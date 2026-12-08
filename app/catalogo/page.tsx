@@ -1,3 +1,0 @@
-import Link from 'next/link';
-export const metadata = { title: 'Catalogo dimostrativo | DealFinder Next', robots: { index: false, follow: false } };
-export default function Catalogo() { return <main className="shell"><header className="top"><Link className="brand" href="/">DealFinder</Link><span className="tag">CATALOGO DEMO</span></header><section className="hero"><p className="eyebrow">CATALOGO</p><h1>Catalogo dimostrativo</h1><p>La prima compilazione usa contenuti sintetici. Il collegamento alle API PHP e al repository MySQL verrà attivato dopo la verifica dei contratti e della preview.</p><Link className="cta" href="/">Torna alla home</Link></section></main>; }

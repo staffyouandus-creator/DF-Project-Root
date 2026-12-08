@@ -2,5 +2,8 @@ node_modules/
 .next/
 out/
 preview-local/
-.env*
+.ci/
+.env
+.env.*
 *.tsbuildinfo
+.DS_Store

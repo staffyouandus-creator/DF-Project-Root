@@ -1,16 +1,16 @@
 {
-  "name": "dealfinder-next",
+  "name": "dealfinder-next-r13",
   "version": "0.1.0",
   "private": true,
-  "engines": {
-    "node": ">=22"
-  },
+  "engines": { "node": ">=22.0.0" },
   "scripts": {
+    "dev": "next dev",
     "build": "next build",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "preview:prepare": "node scripts/prepare-preview.mjs"
   },
   "dependencies": {
-    "next": "16.0.10",
+    "next": "16.5.1",
     "react": "19.2.1",
     "react-dom": "19.2.1"
   },
