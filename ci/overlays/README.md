@@ -1,14 +1,13 @@
-# R14 frontend overlays
+# R14 frontend overlays — archived
 
-These files override the corresponding files from the immutable R13 runtime archive during CI extraction. They are the editable source of truth for the R14 UI work.
+**Do not use these overlays as the design source for R15 or production.**
 
-The workflow applies this directory to `.ci/source/DEV-ONLY/NEXT-R13/` before build. The original R13/R12 archive remains unchanged for provenance and rollback.
+These files implement the experimental R14 visual redesign over the immutable R13 runtime. They are retained for historical comparison and for reuse of isolated technical logic only.
 
-Current scope:
-- shared header, footer and light/dark theme control;
-- homepage hero, discovery collections, featured demo offers and promo-code introduction;
-- catalogue presentation with filters, search, sorting and pagination;
-- product detail shell, collections, categories, brands and promo-code routes;
-- responsive design tokens and components.
+The user directive dated 8 December 2026 requires the current DealFinder frontend to remain visually and structurally identical. Future Next.js components must reproduce the existing PHP templates, class names, CSS cascade, assets, DOM hierarchy, interactions and responsive behaviour. No new visual system or replacement header/footer/cards is approved.
 
-All content is explicitly synthetic. The current R12 fixture does not yet provide real product images, verified coupon records or historical price series; the UI labels these gaps instead of inventing data.
+The historical R14 overlay pipeline is now manual-only. See:
+- docs/FRONTEND-PRESERVATION.md
+- docs/R15-VISUAL-PARITY-PLAN.md
+
+The synthetic R12 fixture remains read-only and does not represent live offers, coupons, images or historical prices.

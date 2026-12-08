@@ -1,18 +1,14 @@
-name: DealFinder Next R14 CI
+name: DealFinder Next R14 — archived prototype (manual only)
 
 on:
-  push:
-    branches: [main, 'work/**']
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
-    name: Verify R14 static export and PHP catalog fixture
+    name: Rebuild archived R14 prototype (not visual acceptance)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -111,7 +107,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: dealfinder-next-r14-browser-qa
+          name: dealfinder-next-r14-archived-browser-qa
           path: |
             .ci/source/DEV-ONLY/NEXT-R13/test-results/
             .ci/source/DEV-ONLY/NEXT-R13/playwright-report/
@@ -121,7 +117,7 @@ jobs:
       - name: Upload isolated preview
         uses: actions/upload-artifact@v4
         with:
-          name: dealfinder-next-r14-preview
+          name: dealfinder-next-r14-archived-preview
           path: .ci/source/DEV-ONLY/NEXT-R13/preview-local/
           if-no-files-found: error
           retention-days: 7
@@ -135,7 +131,7 @@ jobs:
           tar --exclude='node_modules' --exclude='.next' -cf - -C .ci/source DEV-ONLY ROOT | tar -xf - -C .ci/checkpoint
           cp -a .github ci docs README.md .ci/checkpoint/
           cat > .ci/checkpoint/CHECKPOINT-INFO.md <<EOF
-          # DealFinder Next — R14 checkpoint
+          # DealFinder Next — R14 archived prototype checkpoint
 
           - Branch: ${GITHUB_REF_NAME}
           - Source commit: $(git rev-parse HEAD)
@@ -164,25 +160,10 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: dealfinder-r14-complete-checkpoint
+          name: dealfinder-next-r14-archived-checkpoint
           path: |
             .ci/dealfinder-r14-complete-checkpoint.tar.gz
             .ci/dealfinder-r14-complete-checkpoint.tar.gz.sha256
           if-no-files-found: error
           retention-days: 90
 
-      - name: Persist resolved npm lockfile
-        if: success() && github.event_name == 'push'
-        shell: bash
-        run: |
-          set -euo pipefail
-          cp .ci/source/DEV-ONLY/NEXT-R13/package-lock.json ci/next-package-lock.json
-          git add ci/next-package-lock.json
-          if ! git diff --cached --quiet; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "build: lock DealFinder Next R14 dependencies"
-            git fetch origin "$GITHUB_REF_NAME"
-            git rebase "origin/$GITHUB_REF_NAME"
-            git push origin "HEAD:$GITHUB_REF_NAME"
-          fi

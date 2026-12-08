@@ -1,37 +1,38 @@
-# DealFinder Next — laboratorio R14
+# DealFinder Next — laboratorio R15 Visual Parity
 
-Repository privato per la nuova architettura DealFinder. La baseline PHP installata su AlterVista resta separata e invariata.
+Repository privato per la nuova architettura DealFinder. La produzione AlterVista resta separata e invariata.
 
-## Stato
+## Direttiva frontend vincolante
 
-- Sorgenti Next.js App Router R13/R14 e contratto catalogo PHP/TypeScript R12 importati come snapshot di laboratorio.
-- Build cloud con Node.js 22, Next.js 16.5.1, React 19.2.1 e TypeScript 5.9.3.
-- Next.js usa `output: export` e il base path isolato `/__df_next_r13`.
-- API PHP e fixture R12 restano separate dal frontend.
-- I dati del POC sono sintetici: nessuna offerta reale, credenziale, cache o connessione MySQL.
-- Stato DealFinder legacy: v3.7.10.5 è la baseline operativa dichiarata; v3.7.10.6 6E.5B2B2F resta solo staging.
-- Il filesystem resta autorevole per gli stati runtime; MySQL è una copia/mirror verificata, non è stato effettuato alcun cutover.
-- GitHub Actions esegue audit dipendenze, build, typecheck e smoke test PHP/HTTP, poi conserva un artefatto preview.
+Il frontend DealFinder esistente deve rimanere **visivamente e strutturalmente identico**: nessun redesign, restyling, cambio di layout, font, colori, spaziature, card, HERO, footer, responsive o interazioni. Next.js/React/TypeScript sono il nuovo framework, non una ragione per cambiare l'interfaccia.
 
-## Documentazione di progetto
+Riferimenti:
+- [Direttiva di preservazione frontend](docs/FRONTEND-PRESERVATION.md)
+- [Piano R15 di parità visuale](docs/R15-VISUAL-PARITY-PLAN.md)
+- [Mappa route e sorgenti visuali](docs/R15-ROUTE-MAP.md)
+- [Manifest dei sorgenti visuali](docs/BASELINE-UI-MANIFEST.json)
 
-- [Benchmark pubblico DealSeek e implicazioni architetturali](docs/DEALSEEK-BENCHMARK.md)
-- [R14 — prototipo UI e collaudo browser](docs/R14-UI.md)
-- [R14 — checkpoint completo, SHA-256 e artefatti](docs/R14-CHECKPOINT.md)
+## Stato del laboratorio
+
+- R13/R12/R14 resta un prototipo isolato, con dati sintetici e API PHP read-only.
+- **Il frontend grafico R14 è archiviato e non approvato** come nuova interfaccia DealFinder.
+- Il branch work/r15-visual-parity avvia l'integrazione partendo dai template, CSS, JS e asset originali.
+- Le route PHP originali restano il riferimento e il fallback finché la parità Next.js non è dimostrata.
+- La build cloud usa Node.js/Next.js; non è richiesta installazione software sul PC dell'utente.
+- AlterVista resta il target obbligatorio: static export + PHP API + MySQL da validare; nessun Node runtime persistente presunto.
+
+## Documentazione storica
+
+- [Benchmark DealSeek](docs/DEALSEEK-BENCHMARK.md)
+- [R13/R12 import e collaudi](docs/R13-IMPORT.md)
+- [R14 — prototipo grafico storico](docs/R14-UI.md)
+- [R14 — checkpoint storico](docs/R14-CHECKPOINT.md)
 - [Decisioni architetturali](docs/ARCHITECTURE-DECISIONS.md)
-- [Import e verifiche R13/R12](docs/R13-IMPORT.md)
-
-## Come funziona il build
-
-Il runtime sorgente R13/R12 è conservato in `source/` come archivio compresso segmentato. La pipeline ne ricostruisce i byte, verifica SHA-256, estrae in `.ci/source/` e compila il progetto originale in `DEV-ONLY/NEXT-R13`. Il manifest e la documentazione della sorgente originale sono nel kit allegato al progetto.
-
-Il toolchain CI è definito in `ci/next-package.json`; il lockfile risolto viene conservato in `ci/next-package-lock.json`.
 
 ## Invarianti
 
-- Nessun deploy automatico su AlterVista.
-- Nessuna modifica alla produzione o al database live.
+- Nessun deploy automatico o modifica su AlterVista.
+- Nessuna modifica al database live, cache, lock, configurazioni o file privati.
 - Nessun segreto o dato reale nel repository.
-- L'artefatto è una preview isolata, non una release installabile.
-- Non presumere che AlterVista supporti un runtime Node.js persistente: la compatibilità va dimostrata con static export + PHP + MySQL.
-- Nessuna migrazione di autorità verso MySQL finché tutti i writer non sono inventariati, i gate SQL non sono superati e l'utente non ha autorizzato esplicitamente il cutover.
+- Nessun cutover SQL implicito: filesystem ancora autorevole, MySQL mirror secondo il checkpoint documentato.
+- Una route Next.js viene promossa solo dopo parità di DOM, CSS/computed styles, screenshot, interazioni, SEO e URL; in caso contrario resta attiva la route PHP originale.
