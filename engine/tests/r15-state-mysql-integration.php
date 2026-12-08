@@ -23,6 +23,8 @@ mkdir($tmp, 0700, true);
 runCommand('tar -xJf ' . escapeshellarg(__DIR__ . '/fixtures/r15-source-v3.7.10.6.tar.xz') . ' -C ' . escapeshellarg($tmp), 'Fixture extraction failed');
 foreach ([
     'r15-operational-state-counter-shadow.patch',
+    'r15-runtime-diagnostics-mirror.patch',
+    'r15-runtime-state-search-budget.patch',
     'r15-api-budget-counter-hook.patch',
     'r15-sql-operational-state-readonly-kinds.patch',
 ] as $patch) {

@@ -99,8 +99,16 @@ if (!plan.includes('API PHP read-only') || !plan.includes('homepage pubblica non
 
 
 const statePatch = read('engine/patches/r15-operational-state-counter-shadow.patch');
-for (const marker of ['search:creators-budget.json', 'portal-runtime-diagnostics.json', 'validBudget', 'searchKeys', "sync($dir.'/portal-runtime-diagnostics.json',false)"]) {
+for (const marker of ['search:creators-budget.json', 'portal-runtime-diagnostics.json', 'validBudget', 'searchKeys']) {
   if (!statePatch.includes(marker)) throw new Error('R15.2 operational-state patch missing ' + marker);
+}
+const diagnosticsPatch = read('engine/patches/r15-runtime-diagnostics-mirror.patch');
+if (!diagnosticsPatch.includes('validPayload') || !diagnosticsPatch.includes("sync($dir.'/portal-runtime-diagnostics.json',false)")) {
+  throw new Error('R15.2 diagnostics writer must validate and mirror its atomic file generation without recursive telemetry');
+}
+const runtimeStatePatch = read('engine/patches/r15-runtime-state-search-budget.patch');
+for (const marker of ['searchEngineInstance', 'keyPrefix', 'recordDiagnostics']) {
+  if (!runtimeStatePatch.includes(marker)) throw new Error('R15.2 runtime state adapter missing ' + marker);
 }
 if (!statePatch.includes("static fn($key)=>$key!=='portal-runtime-diagnostics.json'")) {
   throw new Error('Bulk state importer must skip diagnostics; the diagnostics writer owns its atomic mirror');

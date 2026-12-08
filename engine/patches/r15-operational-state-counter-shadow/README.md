@@ -14,7 +14,7 @@ The deployable patch archive contains five updated files. Copy them into the exi
 - app/modules/search-engine/services/ApiBudget.php
 - app/services/PortalSqlOperationalStateRepository.php
 
-The three Git patch files in the engineering repository are used for source provenance and CI only; they are not required on AlterVista.
+The five Git patch files in the engineering repository are used for source provenance and CI only; they are not required on AlterVista.
 
 ## New mirrored state keys
 
