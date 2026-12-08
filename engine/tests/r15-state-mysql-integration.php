@@ -61,10 +61,15 @@ foreach ([
 }
 runCommand('php -l ' . escapeshellarg($tmp . '/app/modules/search-engine/services/ApiBudget.php'), 'ApiBudget lint failed');
 runCommand('php -l ' . escapeshellarg($tmp . '/app/services/PortalSqlOperationalStateRepository.php'), 'SQL repository lint failed');
+$apiBudgetSource = file_get_contents($tmp . '/app/modules/search-engine/services/ApiBudget.php');
+$runtimeStateSource = file_get_contents($tmp . '/app/services/PortalRuntimeState.php');
+ok(is_string($apiBudgetSource) && str_contains($apiBudgetSource, "if(!defined('DF_ROOT'))require_once \$app.'/bootstrap.php';"), 'Search/Compare bootstrap fallback missing');
+ok(is_string($apiBudgetSource) && str_contains($apiBudgetSource, "\$this->path===dirname(__DIR__).'/runtime/state/creators-budget.json'"), 'Canonical Creators budget path guard missing');
+ok(is_string($runtimeStateSource) && str_contains($runtimeStateSource, "dirname(__DIR__).'/modules/search-engine/runtime/state'"), 'Canonical Search runtime-state path missing');
 
 /** Build a staging-only package from the exact patched fixture, never from test stubs. */
 $packageBase = getenv('RUNNER_TEMP') ?: sys_get_temp_dir();
-$packageDir = $packageBase . '/dealfinder-r15.2-deployable';
+$packageDir = $packageBase . '/dealfinder-r15.2.1-deployable';
 if (!is_dir($packageDir) && !mkdir($packageDir, 0700, true) && !is_dir($packageDir)) {
     throw new RuntimeException('Deployable package directory unavailable');
 }
@@ -92,18 +97,18 @@ if (!is_file($readmeSource) || !copy($readmeSource, $packageDir . '/README.md'))
 }
 file_put_contents($packageDir . '/SHA256SUMS.txt', implode("\n", $manifest) . "\n");
 $installNotes = <<<'TXT'
-DealFinder R15.2 — STAGING ONLY
+DealFinder R15.2.1 — CONTROLLED ROOT HOTFIX
 Target baseline: DealFinder ROOT v3.7.10.6
-This package contains five PHP source files and no SQL migration or frontend assets.
+This package contains five PHP source files and no SQL migration or frontend assets. It is an incremental backend hotfix package.
 
 PRECONDITIONS
-- Create and verify a full staging ROOT backup and a database backup.
-- Confirm the existing df_cache_operational_state table is present and compatible.
-- Confirm operational_state_storage is set to "mirror" in the staging configuration.
+- Create and verify a full ROOT backup and a database backup before any replacement.
+- Confirm the existing df_cache_operational_state table is present and compatible; no DDL is included.
+- Confirm operational_state_storage is set to "mirror" in the private server configuration.
 - Keep the existing private database configuration on the server; do not copy credentials into this package.
 
 INSTALL
-- Upload only the five files listed in SHA256SUMS.txt to their matching ROOT-relative paths.
+- Upload only the five files listed in SHA256SUMS.txt to their matching ROOT-relative paths, after preserving the original five files separately.
 - Preserve the existing directory structure and file permissions.
 - Do not upload the engineering patch files, CI fixture, or test stubs.
 - Verify each uploaded file against SHA256SUMS.txt.
@@ -118,9 +123,9 @@ SMOKE TEST
 ROLLBACK
 - Restore the five backed-up PHP files from the staging backup.
 - Do not delete the two SQL shadow rows as part of rollback; they are non-authoritative evidence.
-- Do not perform production deployment or SQL authority cutover from this package.
+- This package does not authorize SQL authority cutover. Files remain authoritative and SQL remains shadow-only.
 TXT;
-file_put_contents($packageDir . '/INSTALL-STAGING.txt', $installNotes);
+file_put_contents($packageDir . '/INSTALL-ROOT-HOTFIX.txt', $installNotes);
 
 foreach (['app/config', 'app/cache', 'app/modules/search-engine/runtime/state'] as $dir) {
     if (!is_dir($tmp . '/' . $dir)) mkdir($tmp . '/' . $dir, 0700, true);
