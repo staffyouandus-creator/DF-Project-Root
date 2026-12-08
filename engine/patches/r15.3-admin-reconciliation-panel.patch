@@ -105,7 +105,7 @@
          $out.='</div></div></section>';
  
          $out.=$this->runtimeDiagnosticsPanel();
-+        $out.=$this->operationalStateReconciliationPanel($r);
++        $out.=$this->operationalStateReconciliationPanel($report);
          if(empty($report['available']))return $out.'<p class="alert alert-warning mt-3 mb-0">Directory non disponibile. Nessun dato stimato.</p></div>';
          $out.='<section class="df-cache-operational-card" aria-labelledby="df-inventory-heading"><h4 id="df-inventory-heading">Spazio cache e candidati alla pulizia</h4>';
 --- a/app/modules/admin/AdminController.php
