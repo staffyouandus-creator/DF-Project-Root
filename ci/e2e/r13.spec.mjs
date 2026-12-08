@@ -106,3 +106,20 @@ test('responsive layout, light/dark themes and basic document semantics', async 
   const lightBackground = await page.locator('body').evaluate(element => getComputedStyle(element).backgroundColor);
   expect(darkBackground).not.toEqual(lightBackground);
 });
+
+test('mobile navigation and explicit theme toggle work', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 844 });
+  await page.goto(appPath);
+  const navigation = page.getByRole('navigation', { name: 'Navigazione principale' });
+  await expect(navigation).toBeHidden();
+  await page.getByRole('button', { name: 'Apri navigazione' }).click();
+  await expect(navigation).toBeVisible();
+  await navigation.getByRole('link', { name: 'Collezioni' }).click();
+  await expect(page).toHaveURL(/\\/__df_next_r13\\/collezioni\\/$/);
+
+  const themeToggle = page.getByRole('button', { name: 'Cambia tema' });
+  await themeToggle.click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await themeToggle.click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+});
