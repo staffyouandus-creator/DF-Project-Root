@@ -20,7 +20,7 @@ test('homepage, catalog API, filters, sorting, pagination and stale-snapshot saf
   await page.screenshot({ path: testInfo.outputPath('home-desktop.png'), fullPage: true });
 
   await page.getByRole('link', { name: 'Esplora il catalogo demo' }).click();
-  await expect(page).toHaveURL(/\/__df_next_r13\/catalogo\/$/);
+  await expect(page).toHaveURL(url => url.pathname === '/__df_next_r13/collezioni/');
   await expect(page.locator('h1')).toHaveText('Catalogo dimostrativo');
   await expect(page.getByLabel('Marketplace')).toHaveValue('IT');
   await expect(page.getByRole('status')).toContainText('4 risultati · Snapshot: fresh');
