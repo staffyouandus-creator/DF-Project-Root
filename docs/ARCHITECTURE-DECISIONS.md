@@ -28,6 +28,7 @@ La schermata PDF fornita dall'utente mostra nel footer Portale v3.7.10.6; la bas
 - GitHub Actions compila in cloud: non è richiesta l'installazione di software sul PC dell'utente.
 - La build cloud e il PHP built-in server certificano il POC tecnico, **non** la compatibilità reale con Apache/AlterVista. Restano da verificare rewrite, MIME, fallback 404, URL, API same-origin, PHP runtime e limiti hosting.
 - La parità visuale è un gate bloccante: se non dimostrata, la route PHP originale resta attiva.
+- Il POC deve confrontare Next.js static export + PHP API con PHP SSR + React/TypeScript compilato come asset statici. Se lo static export compromette HTML SEO/dinamico, si mantiene PHP SSR senza cambiare la UI né l'hosting.
 
 ## 3. Stato operativo filesystem / MySQL — vincolo fondamentale
 

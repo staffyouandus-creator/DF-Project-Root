@@ -58,6 +58,15 @@ Dopo il superamento della homepage, applicare la stessa procedura a Offerte, Cat
 
 Un solo rilascio cumulativo dopo tutti i gate e consenso esplicito. Nessuna tranche intermedia va caricata su AlterVista.
 
+## Decisione hosting: POC comparativo obbligatorio
+
+Il framework Next.js resta la prima opzione da provare, ma non si presume disponibile un runtime Node persistente su AlterVista. Il primo vertical slice deve confrontare due build senza cambiare la UI:
+
+- **A — Next.js static export + PHP runtime/API + MySQL:** Node/npm solo in CI, HTML statico e Client Components con fetch verso PHP same-origin.
+- **B — PHP server-rendered + React/TypeScript compilato come asset statici:** PHP mantiene l'HTML iniziale e le route SEO-critical; React gestisce soltanto le interazioni/componenti dove offre un vantaggio concreto.
+
+Il POC deve verificare homepage/hero, catalogo con filtri, ricerca, pagina prodotto/collezione SEO, GET/POST, sessioni, CSRF, cookie, canonical, JSON-LD, sitemap, redirect, 404, HTML iniziale senza JavaScript, immagini, cache, responsive e performance misurate. Se l'export statico compromette contenuti dinamici, SEO o URL, la route resta PHP SSR con React/TypeScript compilato; non si forza una soluzione Next-only né si cambia hosting.
+
 ## Criterio di stop
 
 Se static export non permette di mantenere la parità SEO/funzionale su una route, quella route resta PHP. Non si forza un redesign per adattarla al framework. Il vincolo AlterVista e la parità visuale prevalgono sulla completezza teorica di Next.js.
