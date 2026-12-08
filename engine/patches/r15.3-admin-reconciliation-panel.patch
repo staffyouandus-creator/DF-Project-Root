@@ -57,13 +57,13 @@
 +        $parity=is_array($reconciliation)?($reconciliation['parity']??null):null;
 +        if(is_array($parity)){
 +            $state=$parity['state']??'error';
-+            $allSame=$state==='complete'&&($parity['examined']??0)>0&&($parity['examined']??0)===($parity['identical']??-1)
++            $allSame=$state==='complete'&&($parity['examined']??0)>0&&($parity['files_total']??-1)===($parity['examined']??-2)&&($parity['examined']??0)===($parity['identical']??-1)
 +                &&($parity['missing']??0)===0&&($parity['different']??0)===0&&($parity['skipped']??0)===0&&($parity['sql_only']??null)===0;
 +            $statusLabels=['complete'=>$allSame?'Completa — parità esatta':'Completa — verificare le differenze','partial'=>'Parziale — risultato non conclusivo','error'=>'Errore — confronto non completato'];
 +            $statusClass=$state==='complete'&&$allSame?'bg-success-lt':($state==='complete'?'bg-warning-lt':'bg-danger-lt');
 +            $out.='<p><span class="badge '.$statusClass.'">'.($this->helpers['e'])($statusLabels[$state]??'Esito non disponibile').'</span></p>';
 +            $metrics=[
-+                'File esaminati'=>$parity['examined']??null,
++                'File operativi esaminati'=>$parity['examined']??null,
 +                'Identici'=>$parity['identical']??null,
 +                'Mancanti in SQL'=>$parity['missing']??null,
 +                'Differenti'=>$parity['different']??null,
@@ -73,7 +73,7 @@
 +            $out.='<div class="row row-cards g-2 mb-3">';
 +            foreach($metrics as $label=>$value){$display=$value===null?'N/D':number_format((int)$value,0,',','.');$out.='<div class="col-6 col-md-4 col-xl-2"><div class="border rounded p-2 h-100"><div class="small text-secondary">'.($this->helpers['e'])($label).'</div><div class="h2 mb-0">'.$display.'</div></div></div>';}
 +            $out.='</div>';
-+            $out.='<p class="small text-secondary">File individuati: '.number_format((int)($parity['files_total']??0),0,',','.').' · Righe SQL lette: '.(($parity['sql_rows']??null)===null?'N/D':number_format((int)$parity['sql_rows'],0,',','.')).' · Byte file confrontati: '.number_format((int)($parity['bytes']??0),0,',','.').' · Durata: '.number_format((int)($parity['elapsed_ms']??0),0,',','.').' ms.</p>';
++            $out.='<p class="small text-secondary">File operativi individuati: '.number_format((int)($parity['files_total']??0),0,',','.').' · Righe SQL lette: '.(($parity['sql_rows']??null)===null?'N/D':number_format((int)$parity['sql_rows'],0,',','.')).' · Byte file confrontati: '.number_format((int)($parity['bytes']??0),0,',','.').' · Durata: '.number_format((int)($parity['elapsed_ms']??0),0,',','.').' ms.</p>';
 +            $sources=$parity['sources']??[];
 +            if(is_array($sources)){
 +                $sourceLabels=['app_cache'=>'app/cache','search_runtime'=>'Search runtime/state'];
