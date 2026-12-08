@@ -1,12 +1,12 @@
 --- a/app/services/PortalOperationalStateMigration.php
 +++ b/app/services/PortalOperationalStateMigration.php
-@@ -1,3 +1,5 @@
+@@ -12,2 +12,4 @@
          if(strlen($key)>255)return null;
-+        // Separate namespace: Search state is outside app/cache.
++        // Search state is outside app/cache; its SQL key is explicitly namespaced.
 +        if($key==='search:creators-budget.json')return 'budget';
 +        if($key==='portal-runtime-diagnostics.json')return 'diagnostics';
          if(preg_match('/^portal-refresh-(it|uk|de|fr|es|nl|pl)\.lock$/D',$key))return 'market_stamp';
-@@ -1,3 +1,11 @@
+@@ -22,3 +24,8 @@
          if($kind!==self::kind($key)||strlen($raw)>self::MAX_BYTES)return false;
          if(in_array($kind,['market_stamp','keyword','retry'],true)&&preg_match('/^[0-9]{1,12}$/D',$raw))return true;
 +        if($kind==='diagnostics'){
@@ -16,10 +16,10 @@
 +        // Keep only the known operational budget envelope; never mirror credentials.
 +        if($kind==='budget')return self::validBudget($raw);
          // Empty market locks can exist before the first refresh; no timestamp to import.
-@@ -1,3 +1,34 @@
-        return $kind==='gate'?is_string($v['reason']??null)&&array_key_exists('next',$v)&&($v['next']===null||is_int($v['next'])):is_array($v['attempts']??null);
-    }
-
+@@ -31,3 +38,34 @@
+         return $kind==='gate'?is_string($v['reason']??null)&&array_key_exists('next',$v)&&($v['next']===null||is_int($v['next'])):is_array($v['attempts']??null);
+     }
+ 
 +    private static function validBudget(string $raw): bool {
 +        $v=json_decode($raw,true,64);
 +        if(!is_array($v)||array_diff(array_keys($v),['day','day_count','last_at','updated_at','stats','group_fingerprint','group_usage','group_hold_until','history']))return false;
@@ -50,12 +50,11 @@
 +    }
 +
      /** Canonical SQL identity is unchanged; only the physical stamp name differs.
-@@ -1,3 +1,4 @@
--        $physical=$kind==='market_stamp'?self::stampPhysicalKey($key,$stampSource):$key;
+@@ -50,2 +89,3 @@
+         $physical=$kind==='market_stamp'?self::stampPhysicalKey($key,$stampSource):$key;
 +        $physical=self::physicalKey($key);
-+        if($kind==='market_stamp')$physical=self::stampPhysicalKey($key,$stampSource);
          $path=$dir.'/'.$physical;$s=@lstat($path);
-@@ -1,3 +1,19 @@
+@@ -80,3 +120,18 @@
          sort($keys,SORT_STRING);return $keys;
      }
 +
@@ -73,11 +72,7 @@
 +    }
 +
      /** Compare live files with payload and hash, bounded SQL result. No writes. */
-@@ -1,3 +1,5 @@
--            $keys=self::keys($dir);$r=['state'=>'complete','cursor'=>'','examined'=>0,'copied'=>0,'identical'=>0,'skipped'=>0,'total'=>count($keys),'remaining'=>0];$start=microtime(true);$bytes=0;
-+            $keys=array_values(array_filter(self::keys($dir),static fn($key)=>$key!=='portal-runtime-diagnostics.json'));
-+            $r=['state'=>'complete','cursor'=>'','examined'=>0,'copied'=>0,'identical'=>0,'skipped'=>0,'total'=>count($keys),'remaining'=>0];$start=microtime(true);$bytes=0;
-@@ -1,3 +1,9 @@
+@@ -86,2 +141,7 @@
 -            $keys=self::keys($dir);$rows=$pdo->query('SELECT state_key,kind,payload_sha256,file_mtime,UNHEX(SHA2(payload,256)) AS actual_hash FROM df_cache_operational_state ORDER BY state_key LIMIT 10001')->fetchAll(PDO::FETCH_ASSOC);
 +            $sources=[];foreach(self::keys($dir) as $key)$sources[$key]=$dir;
 +            if(basename($dir)==='cache'&&basename(dirname($dir))==='app'){
@@ -85,6 +80,10 @@
 +                foreach(self::searchKeys($dir) as $key)$sources[$key]=$searchDir;
 +            }
 +            $rows=$pdo->query('SELECT state_key,kind,payload_sha256,file_mtime,UNHEX(SHA2(payload,256)) AS actual_hash FROM df_cache_operational_state ORDER BY state_key LIMIT 10001')->fetchAll(PDO::FETCH_ASSOC);
-@@ -1,3 +1,3 @@
+@@ -89,1 +149,1 @@
 -            foreach($keys as $key){if(microtime(true)-$start>2||$bytes>16777216-self::MAX_BYTES){$r['state']='partial';break;}$r['examined']++;$f=self::read($dir,$key);$kind=self::kind($key);$r['groups'][$kind]=($r['groups'][$kind]??0)+1;$row=$sql[$key]??null;unset($sql[$key]);
 +            foreach($sources as $key=>$sourceDir){if(microtime(true)-$start>2||$bytes>16777216-self::MAX_BYTES){$r['state']='partial';break;}$r['examined']++;$f=self::read($sourceDir,$key);$kind=self::kind($key);$r['groups'][$kind]=($r['groups'][$kind]??0)+1;$row=$sql[$key]??null;unset($sql[$key]);
+@@ -103,1 +164,2 @@
+-            $keys=self::keys($dir);$r=['state'=>'complete','cursor'=>'','examined'=>0,'copied'=>0,'identical'=>0,'skipped'=>0,'total'=>count($keys),'remaining'=>0];$start=microtime(true);$bytes=0;
++            $keys=array_values(array_filter(self::keys($dir),static fn($key)=>$key!=='portal-runtime-diagnostics.json'));
++            $r=['state'=>'complete','cursor'=>'','examined'=>0,'copied'=>0,'identical'=>0,'skipped'=>0,'total'=>count($keys),'remaining'=>0];$start=microtime(true);$bytes=0;
