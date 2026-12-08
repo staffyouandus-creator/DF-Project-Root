@@ -12,6 +12,27 @@ function db(): PDO {
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     ]);
 }
+
+function normalizeUnifiedDiff(string $raw): string {
+    $lines = explode("\n", $raw);
+    for ($i = 0, $n = count($lines); $i < $n; $i++) {
+        if (!preg_match('/^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@(.*)$/', $lines[$i], $m)) continue;
+        $oldCount = 0;
+        $newCount = 0;
+        for ($j = $i + 1; $j < $n; $j++) {
+            $line = $lines[$j];
+            if (str_starts_with($line, '@@ ') || str_starts_with($line, '--- a/')) break;
+            if ($line === '' && $j === $n - 1) continue;
+            $prefix = $line[0] ?? '';
+            if ($prefix === ' ') { $oldCount++; $newCount++; }
+            elseif ($prefix === '-') $oldCount++;
+            elseif ($prefix === '+') $newCount++;
+        }
+        $lines[$i] = '@@ -' . $m[1] . ',' . $oldCount . ' +' . $m[2] . ',' . $newCount . ' @@' . $m[3];
+    }
+    return implode("\n", $lines);
+}
+
 function runCommand(string $command, string $error): void {
     exec($command, $output, $status);
     if ($status !== 0) throw new RuntimeException($error . ': ' . implode("\n", $output));
@@ -21,8 +42,6 @@ $root = dirname(__DIR__, 2);
 $tmp = sys_get_temp_dir() . '/df-r152-' . bin2hex(random_bytes(6));
 mkdir($tmp, 0700, true);
 runCommand('tar -xJf ' . escapeshellarg(__DIR__ . '/fixtures/r15-source-v3.7.10.6.tar.xz') . ' -C ' . escapeshellarg($tmp), 'Fixture extraction failed');
-$baselineProbe = $tmp . '/app/services/PortalOperationalStateMigration.php';
-if (is_file($baselineProbe)) { echo "R15.2 fixture target source:\n" . implode("\n", array_slice(file($baselineProbe), 0, 55)); }
 foreach ([
     'r15-operational-state-counter-shadow.patch',
     'r15-runtime-diagnostics-mirror.patch',
@@ -30,7 +49,11 @@ foreach ([
     'r15-api-budget-counter-hook.patch',
     'r15-sql-operational-state-readonly-kinds.patch',
 ] as $patch) {
-    runCommand('git -C ' . escapeshellarg($tmp) . ' apply --recount -p1 ' . escapeshellarg($root . '/engine/patches/' . $patch), 'Patch application failed: ' . $patch);
+    $patchSource = file_get_contents($root . '/engine/patches/' . $patch);
+    if (!is_string($patchSource)) throw new RuntimeException('Patch file unavailable: ' . $patch);
+    $normalizedPath = $tmp . '/' . basename($patch) . '.normalized';
+    file_put_contents($normalizedPath, normalizeUnifiedDiff($patchSource));
+    runCommand('patch --fuzz=3 --batch -p1 -d ' . escapeshellarg($tmp) . ' -i ' . escapeshellarg($normalizedPath), 'Patch application failed: ' . $patch);
 }
 runCommand('php -l ' . escapeshellarg($tmp . '/app/modules/search-engine/services/ApiBudget.php'), 'ApiBudget lint failed');
 runCommand('php -l ' . escapeshellarg($tmp . '/app/services/PortalSqlOperationalStateRepository.php'), 'SQL repository lint failed');
