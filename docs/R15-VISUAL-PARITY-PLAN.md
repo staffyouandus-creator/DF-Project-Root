@@ -22,6 +22,7 @@ Adottare Next.js App Router, React e TypeScript come base della nuova architettu
 - Recupero e verifica dei kit R5, della ROOT .5 e della ROOT candidata .6.
 - Manifest dei file che controllano il frontend e confronto .5/.6.
 - Riconciliazione del PDF di schermate con i sorgenti disponibili.
+- Le suite R5 sono CLI/fixture e non sostituiscono i test browser, HTTP autenticati, POST, MySQL/InnoDB e hosting richiesti per la nuova migrazione.
 - Mappa di route, template, stylesheet, script, font, immagini, metadata e interazioni.
 
 ### Fase 2 — vertical slice Homepage

@@ -31,6 +31,8 @@ La schermata di pagina 3 mostra nel footer Portale v3.7.10.6. Questo è registra
 
 Il Recovery R5 è stato verificato in sola lettura: manifest esterno 45/45, manifest interno 1.983/1.983, CRC e SHA-256 degli archivi annidati corretti, ricostruzione della baseline e rollback logici corrispondenti. Nessuna prova runtime o modifica live è stata eseguita.
 
+Il QA R5 documenta 79 confronti CLI/fixture complessivi (12 R2 + 21 R3 + 22 R4 + 24 R5, con sovrapposizioni), 467/467 lint PHP e 36/36 syntax JS. Sono confronti HTML/status e caricamento selettivo su fixture: non certificano autenticazione HTTP completa, esecuzione POST, CSRF end-to-end, MySQL/InnoDB reale, browser, AlterVista o prestazioni live. Le suite commerciali storiche non sono state tutte rieseguite. Questi limiti restano aperti e non vanno confusi con i nuovi test di parità R15.
+
 ## Differenze v3.7.10.5 → v3.7.10.6 RC
 
 Il confronto byte-per-byte delle ROOT ha rilevato 67 file modificati, 16 nuovi e 42 rimossi. Nel perimetro visuale:
