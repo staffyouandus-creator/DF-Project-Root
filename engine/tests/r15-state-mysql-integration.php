@@ -21,6 +21,8 @@ $root = dirname(__DIR__, 2);
 $tmp = sys_get_temp_dir() . '/df-r152-' . bin2hex(random_bytes(6));
 mkdir($tmp, 0700, true);
 runCommand('tar -xJf ' . escapeshellarg(__DIR__ . '/fixtures/r15-source-v3.7.10.6.tar.xz') . ' -C ' . escapeshellarg($tmp), 'Fixture extraction failed');
+$baselineProbe = $tmp . '/app/services/PortalOperationalStateMigration.php';
+if (is_file($baselineProbe)) { echo "R15.2 fixture target source:\n" . implode("\n", array_slice(file($baselineProbe), 0, 55)); }
 foreach ([
     'r15-operational-state-counter-shadow.patch',
     'r15-runtime-diagnostics-mirror.patch',
