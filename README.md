@@ -26,6 +26,7 @@ Repository privato per modernizzare il motore applicativo DealFinder, senza sost
 - [Inventario persistenze e writer](docs/R15-PERSISTENCE-INVENTORY.md)
 - [Confini di sicurezza](docs/R15-SECURITY-BOUNDARIES.md)
 - [Piano d'implementazione e gate](docs/R15-IMPLEMENTATION-PLAN.md)
+- [R15.3 — Riconciliazione stati operativi](docs/R15.3-OPERATIONAL-STATE-RECONCILIATION.md)
 - [Engine](engine/README.md)
 - [Migrazioni MySQL](engine/migrations/mysql/README.md)
 
