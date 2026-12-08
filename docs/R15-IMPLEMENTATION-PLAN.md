@@ -16,7 +16,6 @@ Non ripetere audit già conclusi. Ogni tranche deve produrre codice eseguibile, 
 - Next.js App Router, React e TypeScript in un workspace isolato di CI.
 - Contratti TypeScript condivisi per le API PHP.
 - Build Next.js statica e typecheck strict in CI, senza deploy e senza sostituire il frontend pubblico.
-- Riutilizzo delle dipendenze già bloccate nel repository; nessun software richiesto sul PC dell'utente.
 
 ## Tranche C — API PHP read-only (R15.1)
 
@@ -24,32 +23,32 @@ Non ripetere audit già conclusi. Ogni tranche deve produrre codice eseguibile, 
 - Riutilizzo dei reader e validatori snapshot esistenti.
 - Nessuna chiamata Creators API, nessuna scrittura file/SQL, nessuna mutazione di retry, budget, lock o stato.
 - Contratto versionato, allowlist campi, validazione market/currency/URL/freshness, ETag.
-- Test unitari sintetici e controlli CI no-write.
-- La homepage pubblica non viene collegata né modificata in questa tranche; anche l'Admin resta invariato.
 
 ## Tranche D — Consumer integration (solo dopo approvazione)
 
 - Collegare un consumer tecnico isolato all'API PHP.
 - Non modificare la homepage pubblica o l'Admin.
-- Se un futuro consumer richiede variazioni di markup, CSS, JS, asset o comportamento, fermarsi e chiedere approvazione.
 
-## Tranche E — Operational counters shadow mirror (R15.2, in collaudo)
+## Tranche E — Operational counters shadow mirror (R15.2/R15.2.1)
 
-- Estendere df_cache_operational_state senza DDL con i kind budget e diagnostics.
-- Mirroring del budget Creators dal file creators-budget.json mentre il lock esclusivo del file è ancora detenuto.
-- Mirroring dei contatori diagnostici dopo atomic rename, senza telemetria ricorsiva; il bulk importer li esclude.
+- Estende df_cache_operational_state senza DDL con i kind budget e diagnostics.
+- Il Creators Budget viene specchiato dopo flush mentre il lock esclusivo file è ancora detenuto.
+- Le diagnostiche vengono specchiate dopo atomic rename, sopprimendo la telemetria ricorsiva.
+- Correzione R15.2.1: bootstrap condizionale per Search/Compare e path Search indipendente dalla forma storica di DF_ROOT.
 - File ancora autorevoli; nessuna decisione letta da SQL e nessun cambio di modalità.
-- Il CAS SQL può leggere budget/diagnostics ma rifiuta le scritture su questi kind.
-- Test MySQL 8.0 effettivi su connessioni PDO indipendenti, CAS, conflitti, lock contention, hash e read authority.
-- Non includere ancora circuit breaker (serve delete/tombstone), IP rate-limit state, segreti o lock inode.
+- CAS SQL legge/verifica ma rifiuta scritture su budget/diagnostics.
+- Live smoke screenshot: entrambi i record presenti, JSON valido e SHA-256 self-check OK. Reconciliation completa filesystem/SQL ancora da eseguire.
 
-## Tranche F — Reconciliation completa e repository unificato
+## Tranche F — Reconciliation completa e repository unificato (prossimo obiettivo R15.3)
 
 - Confrontare filesystem e SQL allo stesso timestamp, sullo stesso ROOT e con i writer quiescenti.
-- Riconciliare i 2.716 stati/30 snapshot dell'export con il precedente checkpoint solo dopo aver acquisito due snapshot realmente comparabili.
-- Unificare i writer shadow dietro repository e contratti comuni, senza perdere la lettura stabile del file sotto lock.
-- Estendere a circuit breaker e altri contatori solo dopo aver definito delete/tombstone e privacy dei dati.
-- Definire nuovi modelli prodotti/offerte/storico/coupon solo dopo l'analisi dei dati reali.
+- Estendere il confronto alle directory operative Search senza conteggiare file lock, cache token o segreti.
+- Produrre un report read-only con conteggi per kind: identical, missing, different, SQL-only, skipped e partial/error.
+- Non importare o cancellare automaticamente righe durante il report.
+- Unificare i writer shadow dietro repository e contratti comuni, preservando la lettura stabile del file sotto lock.
+- Aggiungere circuit breaker solo dopo aver implementato e testato delete/tombstone semantics.
+- Mantenere esclusi IP/client rate-limit state, token, segreti e lock inode.
+- Definire nuovi modelli prodotti/offerte/storico/coupon solo dopo l'analisi dei dati reali Creators API.
 
 ## Tranche G — Lock cutover e accettazione
 
