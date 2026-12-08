@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import CollectionCard, { type CollectionItem } from '../../components/CollectionCard';
 import SectionHeading from '../../components/SectionHeading';
 
@@ -25,7 +26,7 @@ export default function CollectionsPage() {
   return (
     <div className="inner-page">
       <div className="page-intro">
-        <nav className="breadcrumbs" aria-label="Percorso"><a href="/">Home</a><span>/</span><span>Collezioni</span></nav>
+        <nav className="breadcrumbs" aria-label="Percorso"><Link href="/">Home</Link><span>/</span><span>Collezioni</span></nav>
         <p className="eyebrow">ISPIRAZIONE</p>
         <h1>Collezioni di offerte</h1>
         <p>Raccolte tematiche dimostrative. Le selezioni commerciali saranno pubblicate dopo l'integrazione dei dati reali.</p>
