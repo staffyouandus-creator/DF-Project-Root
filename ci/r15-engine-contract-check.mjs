@@ -11,11 +11,11 @@ const migrations = [
 
 for (const [file, table, columns] of migrations) {
   const sql = read(file);
-  if (!sql.includes("CREATE TABLE IF NOT EXISTS `" + table + "`")) throw new Error(`${file}: missing expected table DDL`);
+  if (!sql.includes('CREATE TABLE IF NOT EXISTS `' + table + '`')) throw new Error(`${file}: missing expected table DDL`);
   for (const column of columns) {
-    if (!sql.includes("`" + column + "`")) throw new Error(`${file}: missing column ${column}`);
+    if (!sql.includes('`' + column + '`')) throw new Error(`${file}: missing column ${column}`);
   }
-  if (!/ENGINE\s*=\s*InnoDB/i.test(sql)) throw new Error(`${file}: InnoDB not declared`);
+  if (!/ENGINEs*=s*InnoDB/i.test(sql)) throw new Error(`${file}: InnoDB not declared`);
   if (!/Development artifact only/i.test(sql)) throw new Error(`${file}: missing non-production warning`);
 }
 
@@ -26,4 +26,6 @@ for (const rule of ['/app/cache/', '/app/modules/search-engine/cache/', '/app/mo
 
 const engineDoc = read('engine/README.md');
 if (!engineDoc.includes('Non si crea una nuova UI pubblica')) throw new Error('Engine boundary does not explicitly preserve the UI');
-console.log(`R15 engine contracts OK: ${migrations.length} migration files, InnoDB declarations and secret/runtime ignore rules.`);
+const reader = read('engine/src/Database/PdoSchemaMetadataReader.php');
+if (/(^|[^A-Z_])(INSERT|UPDATE|DELETE|REPLACE|CREATE|ALTER|DROP|TRUNCATE)([^A-Z_]|$)/i.test(reader)) throw new Error('Schema metadata adapter must remain read-only');
+console.log(`R15 engine contracts OK: ${migrations.length} migration files, read-only schema adapter and secret/runtime ignore rules.`);

@@ -32,6 +32,15 @@ jobs:
       - name: Verify migration contracts and secret exclusions
         run: node ci/r15-engine-contract-check.mjs
 
+      - name: PHP lint for the engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          find engine -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Run read-only schema inspector unit tests
+        run: php engine/tests/run.php
+
       - name: Verify migration files are never auto-run
         shell: bash
         run: |
