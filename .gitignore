@@ -7,3 +7,22 @@ preview-local/
 .env.*
 *.tsbuildinfo
 .DS_Store
+
+# DealFinder private configuration and credentials
+/app/config/*.local.php
+/app/config/*.local.json
+/app/config/*secrets*.php
+/app/config/.df-admin-rollback*
+/app/config/.df-admin-translation-usage*
+/app/modules/search-engine/config/*.local.php
+/admin/.htpasswd
+**/creators-token-*.json
+*.pem
+*.p12
+*.pfx
+*.key
+
+# DealFinder runtime state: never commit cache, locks, retries, gates or diagnostics
+/app/cache/
+/app/modules/search-engine/cache/
+/app/modules/search-engine/runtime/

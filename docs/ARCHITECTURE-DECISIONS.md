@@ -1,54 +1,40 @@
-# DealFinder Next — decisioni architetturali vincolanti
+# DealFinder — decisioni architetturali aggiornate
 
-## 1. Baseline, staging e perimetro
+## Baseline e hosting
+- Baseline operativa dichiarata dall'utente: **v3.7.10.6**.
+- Il `.htaccess` principale della ROOT specifica `AddHandler av-php84 .php`.
+- AlterVista offre PHP server-side; non si presume un runtime Node.js persistente.
+- Il database AlterVista è MySQL 8.0; l'accesso esterno al DB non è disponibile.
+- Nessun cambio hosting e nessun costo aggiuntivo.
 
-- Baseline operativa dichiarata installata su AlterVista: **v3.7.10.5**.
-- **v3.7.10.6 — 6E.5B2B2F** è un checkpoint di sviluppo **solo staging** e non è una release pronta. Non reinstallare la baseline e non caricare il checkpoint su AlterVista.
-- Il repository GitHub `dealfinder-next` e la preview R14 sono un laboratorio separato. Non rappresentano una modifica al sito live.
-- Nessun deploy, modifica al database live o attivazione di writer è autorizzato implicitamente dalla build CI.
+## Frontend — congelato
+Il frontend pubblico esistente è definitivo. Non va ricostruito, ridisegnato, convertito in React o sostituito da Next.js. Template PHP, markup, CSS, JavaScript, immagini, font, testi, layout, responsive, interazioni, URL e SEO restano invariati.
 
-## 2. Frontend e compatibilità hosting
+La stessa cautela vale per l'interfaccia Admin: si possono migliorare i servizi dietro i controlli, ma non cambiare la UI senza richiesta esplicita.
 
-- Next.js App Router, React e TypeScript sono la direzione frontend da verificare.
-- Il POC R14 usa `output: export`, un `basePath` isolato e una API PHP same-origin con fixture sintetico.
-- L'obiettivo hosting da dimostrare è static export + PHP + MySQL su AlterVista; non assumere un processo Node.js persistente.
-- GitHub Actions compila in cloud: non è richiesta l'installazione di software sul PC dell'utente.
-- La build cloud e il PHP built-in server certificano il POC tecnico, **non** la compatibilità reale con Apache/AlterVista. Restano da verificare rewrite, MIME, fallback 404, URL, API same-origin, PHP runtime e limiti hosting.
+## Backend — libero di evolvere
+Si può riorganizzare il backend in moduli PHP, servizi applicativi, contratti, repository, API, job, sicurezza e monitoraggio. Gli endpoint e i comportamenti esterni restano compatibili per evitare regressioni.
 
-## 3. Stato operativo filesystem / MySQL — vincolo fondamentale
+## Ruolo di Next.js
+Next.js/React/TypeScript restano nel laboratorio di sviluppo, nel toolchain, nei contratti tipizzati e nei test isolati. Non vengono usati come server Node in produzione su AlterVista. Il motore server-side live resta PHP.
 
-**Il filesystem resta l'unica fonte autorevole del runtime operativo. MySQL è una copia/mirror verificata, non ancora il repository autorevole attivo.**
+## Persistenza
+- MySQL/InnoDB è la destinazione autorevole futura.
+- Filesystem ancora autorevole per gli stati operativi; MySQL in mirror/guard.
+- Nessun cutover SQL è avvenuto o autorizzato.
+- Segreti e credenziali restano in configurazione privata protetta.
+- Asset, build e sorgenti restano nel filesystem.
 
-Snapshot di controllo del giorno 8 dicembre 2026:
-- 47/47 file snapshot confrontati: corrispondenza completa;
-- 2.705/2.705 stati operativi confrontati: corrispondenza completa;
-- la parità dimostra che la copia MySQL è allineata al filesystem in quel momento, non che il runtime sia stato trasferito o che il cutover sia avvenuto.
+## Sicurezza e rilasci
+- Mai versionare configurazioni locali, credenziali, token, cache, lock, retry, gate, log o backup.
+- Nessun deploy o modifica DB live implicita.
+- Migrazioni versionate, checksum, schema inspector read-only, backup e rollback.
+- Promozione di MySQL a fonte autorevole solo dopo inventario completo di tutti i writer, prove concorrenti e approvazione esplicita.
 
-Il repository SQL, incluso `PortalSqlOperationalStateRepository.php`, è stato implementato e verificato in isolamento. Non va descritto come già collegato al runtime né come fonte attiva di verità. Mirror e guard SQL restano opt-in; il filesystem resta autorevole; **nessun cutover è autorizzato**.
+## Prototipo R14
+R14 è un prototipo tecnico storico. La sua UI non è un riferimento approvato e non deve essere adottata nel sito pubblico.
 
-Il collaudo di barriera/lock eseguito su richieste strumentate non dimostra da solo che tutti i writer siano coordinati. Devono essere inventariati e trattati separatamente anche writer Admin, job pianificati, processi legacy, scheduler e processi esterni.
-
-## 4. Gate obbligatori prima di qualsiasi cutover SQL
-
-1. Inventario completo di ogni percorso di scrittura, upsert, purge, import, manutenzione e recovery, con chiamanti e frequenza.
-2. Prova di ammissione/blocco per tutti i writer, non solo per le richieste web strumentate.
-3. Prove MySQL reali e isolate su transazioni, lock, concorrenza, revoca, retry, idempotenza e rollback.
-4. Riconciliazione verificabile di snapshot, stati operativi, marker consumati, cache e log; nessuna discrepanza non spiegata.
-5. Piano di rollback testato e barriera di scrittura coordinata.
-6. Approvazione esplicita dell'utente prima di qualunque cutover o modifica al runtime live.
-
-Fino al completamento e all'approvazione di tutti i gate, non attivare DML runtime su MySQL e non cambiare la fonte autorevole.
-
-## 5. Perimetro del POC R13/R12/R14
-
-- R13/R14 è un frontend statico isolato sotto `/__df_next_r13`, con metadati noindex.
-- R12 fornisce contratto e API PHP read-only con dati sintetici.
-- Nessuna connessione MySQL, Creators API, marketplace reale, cache reale o credenziale è inclusa.
-- I prezzi demo non sono acquistabili; i coupon e lo storico prezzi non sono inventati.
-- Nessun file del POC viene caricato su AlterVista automaticamente.
-
-## 6. Direzione strategica
-
-L'obiettivo è una piattaforma DealFinder con UX, discovery, catalogo, offerte, coupon, schede prodotto, SEO e strumenti editoriali comparabili al riferimento DealSeek, preservando il patrimonio DealFinder e rispettando i vincoli AlterVista.
-
-L'architettura deve mantenere separati frontend, contratti API, repository dati, ingestione, cache e processi Admin. La futura promozione di MySQL a fonte autorevole è una decisione distinta e subordinata ai gate del punto 4.
+## Riferimenti hosting
+- [AlterVista — PHP](https://help.altervista.org/it/PHP)
+- [AlterVista — database MySQL](https://help.altervista.org/it/Classi_di_potenza_database_Mysql)
+- [AlterVista — aggiornamento PHP 8.4 e MySQL 8.0, forum staff 2026](https://forum.it.altervista.org/problemi-tecnici-account/295500-problemi-di-aggiornamento-versione-php.html)
