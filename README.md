@@ -1,12 +1,26 @@
-# DealFinder Next
+# DealFinder Next — laboratorio R13
 
-Repository privato per la nuova architettura DealFinder basata su Next.js, React e TypeScript.
+Repository privato per la nuova architettura DealFinder. La baseline PHP installata su AlterVista resta separata e invariata.
 
 ## Stato
-- Baseline PHP dichiarata: v3.7.10.6.
-- Next.js App Router con static export per hosting Apache/AlterVista.
-- API PHP same-origin; MySQL/InnoDB come destinazione autorevole tramite migrazione graduale.
-- Nessuna credenziale, cache reale, dump SQL o dato personale deve essere committato.
-- Nessun deploy automatico su AlterVista: solo build e artefatti preview da verificare.
 
-Il repository deve rimanere **Private**. Le credenziali future vanno esclusivamente in GitHub Actions Secrets. La produzione non viene modificata da questo repository.
+- Sorgenti Next.js App Router R13 e contratto catalogo PHP/TypeScript R12 importati come snapshot di laboratorio.
+- Build cloud con Node.js 22, Next.js 16.5.1, React 19.2.1 e TypeScript 5.9.3.
+- Next.js usa `output: export` e il base path isolato `/__df_next_r13`.
+- API PHP e fixture R12 restano separate dal frontend.
+- I dati del POC sono sintetici: nessuna offerta reale, credenziale, cache o connessione MySQL.
+- GitHub Actions esegue audit dipendenze, build, typecheck e smoke test PHP/HTTP, poi conserva un artefatto preview.
+
+## Come funziona il build
+
+Il runtime sorgente R13/R12 è conservato in `source/` come archivio compresso segmentato. La pipeline ne ricostruisce i byte, verifica SHA-256, estrae in `.ci/source/` e compila il progetto originale in `DEV-ONLY/NEXT-R13`. Il manifest e la documentazione della sorgente originale sono nel kit allegato al progetto.
+
+Il toolchain CI è definito in `ci/next-package.json`; il lockfile risolto viene conservato in `ci/next-package-lock.json`.
+
+## Invarianti
+
+- Nessun deploy automatico su AlterVista.
+- Nessuna modifica alla produzione o al database live.
+- Nessun segreto o dato reale nel repository.
+- L'artefatto è una preview isolata, non una release installabile.
+- Non presumere che AlterVista supporti un runtime Node.js persistente: la compatibilità va dimostrata con static export + PHP + MySQL.

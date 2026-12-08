@@ -1,32 +1,113 @@
-name: Next.js CI
+name: DealFinder Next R13 CI
+
 on:
   push:
     branches: [main, 'work/**']
   pull_request:
     branches: [main]
   workflow_dispatch:
+
 permissions:
-  contents: read
+  contents: write
+
 jobs:
   build:
+    name: Verify R13 static export and PHP catalog fixture
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Resolve lockfile and install
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      - name: Reconstruct and verify R13/R12 source snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .ci/source
+          cat source/r13-runtime.tar.gz.b64.* > /tmp/r13-runtime.tar.gz.b64
+          base64 --decode /tmp/r13-runtime.tar.gz.b64 > /tmp/r13-runtime.tar.gz
+          echo "78d7919f803b45acc58131a6ac615447f009185d59f6913b9122491bdcf4204c  /tmp/r13-runtime.tar.gz" | sha256sum --check -
+          tar -xzf /tmp/r13-runtime.tar.gz -C .ci/source
+          test -f .ci/source/DEV-ONLY/NEXT-R13/app/layout.tsx
+          test -f .ci/source/DEV-ONLY/POC-CATALOG-R12/src/catalog-contract.ts
+          test -f .ci/source/ROOT/app/modules/search-engine/services/ProductIdentityMatcher.php
+
+      - name: Apply pinned CI toolchain
+        run: |
+          cp ci/next-package.json .ci/source/DEV-ONLY/NEXT-R13/package.json
+          if [ -f ci/next-package-lock.json ]; then
+            cp ci/next-package-lock.json .ci/source/DEV-ONLY/NEXT-R13/package-lock.json
+          fi
+
+      - name: Install dependencies and resolve lockfile
+        working-directory: .ci/source/DEV-ONLY/NEXT-R13
         run: npm install --package-lock-only --ignore-scripts && npm ci
-      - name: Dependency audit
+
+      - name: Audit dependencies
+        working-directory: .ci/source/DEV-ONLY/NEXT-R13
         run: npm audit --audit-level=high
-      - name: Type check
-        run: npm run typecheck
-      - name: Build static export
+
+      - name: Build authentic Next.js static export
+        working-directory: .ci/source/DEV-ONLY/NEXT-R13
         run: npm run build
-      - name: Upload preview artifact
+
+      - name: TypeScript strict check
+        working-directory: .ci/source/DEV-ONLY/NEXT-R13
+        run: npm run typecheck
+
+      - name: Prepare isolated PHP preview
+        working-directory: .ci/source/DEV-ONLY/NEXT-R13
+        run: npm run preview:prepare
+
+      - name: PHP syntax checks
+        run: |
+          php -l .ci/source/DEV-ONLY/POC-CATALOG-R12/public/api/catalog.php
+          php -l .ci/source/DEV-ONLY/POC-CATALOG-R12/private/catalog_repository.php
+          php -l .ci/source/DEV-ONLY/POC-CATALOG-R12/private/catalog_service.php
+
+      - name: PHP and static HTTP smoke tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          php -S 127.0.0.1:8765 -t "$GITHUB_WORKSPACE/.ci/source/DEV-ONLY/NEXT-R13/preview-local/public" >/tmp/dealfinder-php-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail "http://127.0.0.1:8765/api/catalog.php?market=IT" >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          node ci/smoke-preview.mjs
+
+      - name: Upload isolated preview
         uses: actions/upload-artifact@v4
         with:
-          name: dealfinder-next-static-preview
-          path: out/
+          name: dealfinder-next-r13-preview
+          path: .ci/source/DEV-ONLY/NEXT-R13/preview-local/
           if-no-files-found: error
           retention-days: 7
+
+      - name: Persist resolved npm lockfile
+        if: success() && github.event_name == 'push'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp .ci/source/DEV-ONLY/NEXT-R13/package-lock.json ci/next-package-lock.json
+          git add ci/next-package-lock.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "build: lock DealFinder Next R13 dependencies"
+            git push
+          fi
