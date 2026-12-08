@@ -27,6 +27,14 @@ test('homepage, catalog API, filters, sorting, pagination and stale-snapshot saf
   await expect(page.locator('article.product')).toHaveCount(2);
   await page.screenshot({ path: testInfo.outputPath('catalog-desktop.png'), fullPage: true });
 
+  await page.locator('article.product').first().getByRole('link', { name: 'Dettagli prodotto' }).click();
+  await expect(page).toHaveURL(/\\/__df_next_r13\\/prodotto\\/\\?id=/);
+  await expect(page.locator('h1')).toHaveText('Cuffie wireless demo');
+  await expect(page.locator('.detail-price')).toHaveText('39,99 €');
+  await expect(page.getByText('Storico prezzi')).toBeVisible();
+  await page.goto('/__df_next_r13/catalogo/');
+  await expect(page.getByRole('status')).toContainText('4 risultati · Snapshot: fresh');
+
   await page.getByLabel('Categoria').selectOption('tech');
   await expect(page.getByRole('status')).toContainText('3 risultati · Snapshot: fresh');
   await expect(page.locator('article.product')).toHaveCount(2);
@@ -46,6 +54,22 @@ test('homepage, catalog API, filters, sorting, pagination and stale-snapshot saf
   await expect(page.getByRole('status')).toContainText('0 risultati · Snapshot: stale');
   await expect(page.locator('article.product')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Successiva' })).toBeDisabled();
+
+  await page.goto('/__df_next_r13/collezioni/');
+  await expect(page.locator('h1')).toHaveText('Collezioni di offerte');
+  await expect(page.locator('.collection-card')).toHaveCount(14);
+
+  await page.goto('/__df_next_r13/categorie/');
+  await expect(page.locator('h1')).toHaveText('Offerte per categoria');
+  await expect(page.locator('.collection-card')).toHaveCount(6);
+
+  await page.goto('/__df_next_r13/brand/');
+  await expect(page.locator('h1')).toHaveText('Brand del catalogo');
+  await expect(page.locator('.brand-directory__item')).toHaveCount(3);
+
+  await page.goto('/__df_next_r13/codici-promo/');
+  await expect(page.locator('h1')).toHaveText('Codici promo');
+  await expect(page.getByText(/Nessun codice nel fixture R12/)).toBeVisible();
 
   expect(pageErrors).toEqual([]);
 });
