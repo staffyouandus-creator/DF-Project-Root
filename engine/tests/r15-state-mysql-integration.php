@@ -220,4 +220,21 @@ ok($corrupt, 'Corrupt SQL hash must be rejected explicitly');
 $pdo->prepare("UPDATE df_cache_operational_state SET payload='{}' WHERE state_key='search:creators-budget.json'")->execute();
 ok(file_get_contents($budgetPath) === $budgetFileRaw, 'SQL tampering must not alter the authoritative budget file');
 
+
+/** SQL row cap must return a partial result and must not mutate either store. */
+$bulkInsert = $pdo->prepare('INSERT INTO df_cache_operational_state (state_key,kind,payload,payload_sha256,file_mtime,copied_at) VALUES (?,?,?,?,?,?)');
+$bulkNow = time();
+$bulkPayload = '1';
+$bulkHash = hash('sha256', $bulkPayload, true);
+for ($i = 0; $i < 10001; $i++) {
+    $bulkKey = sprintf('r15-r153-limit-%05d', $i);
+    $bulkInsert->execute([$bulkKey, 'retry', $bulkPayload, $bulkHash, $bulkNow, $bulkNow]);
+}
+$bulkRowsBefore = (int)$pdo->query('SELECT COUNT(*) FROM df_cache_operational_state')->fetchColumn();
+$bounded = DF_PortalOperationalStateMigration::compare($pdo, $tmp . '/app/cache');
+$bulkRowsAfter = (int)$pdo->query('SELECT COUNT(*) FROM df_cache_operational_state')->fetchColumn();
+ok($bounded['state'] === 'partial' && $bounded['sql_rows'] === 10001 && $bounded['sql_only'] === null,
+    'SQL row cap must fail closed as partial with no authoritative parity claim: ' . var_export($bounded, true));
+ok($bulkRowsAfter === $bulkRowsBefore, 'Bounded SQL comparison must not mutate SQL rows');
+
 echo "R15.3 MySQL integration tests passed: diagnostics/budget mirrors, bounded source reconciliation, missing-directory and invalid-payload handling, SQL-only no-mutation, read-only shadow CAS, independent PDO CAS, conflicts, lock contention, keyword deletion and hash-corruption rejection.\n";
