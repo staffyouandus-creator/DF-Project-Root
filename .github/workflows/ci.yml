@@ -45,6 +45,7 @@ jobs:
       - name: Apply pinned CI toolchain
         run: |
           cp ci/next-package.json .ci/source/DEV-ONLY/NEXT-R13/package.json
+          cp ci/next.config.mjs .ci/source/DEV-ONLY/NEXT-R13/next.config.mjs
           if [ -f ci/next-package-lock.json ]; then
             cp ci/next-package-lock.json .ci/source/DEV-ONLY/NEXT-R13/package-lock.json
           fi
