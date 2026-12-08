@@ -99,7 +99,7 @@ if (!plan.includes('API PHP read-only') || !plan.includes('homepage pubblica non
 
 
 const statePatch = read('engine/patches/r15-operational-state-counter-shadow.patch');
-for (const marker of ['search:creators-budget.json', 'portal-runtime-diagnostics.json', 'validBudget', 'searchKeys', 'recordDiagnostics']) {
+for (const marker of ['search:creators-budget.json', 'portal-runtime-diagnostics.json', 'validBudget', 'searchKeys', "sync($dir.'/portal-runtime-diagnostics.json',false)"]) {
   if (!statePatch.includes(marker)) throw new Error('R15.2 operational-state patch missing ' + marker);
 }
 if (!statePatch.includes("static fn($key)=>$key!=='portal-runtime-diagnostics.json'")) {
