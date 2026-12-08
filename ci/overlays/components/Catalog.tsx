@@ -41,7 +41,7 @@ export default function Catalog({ compact = false }: { compact?: boolean }) {
     const category = params.get('category');
     if (query) {
       setSearch(query);
-      setFilters(previous => ({ ...previous, page: 1, pageSize: 20 }));
+      setFilters(previous => ({ ...previous, page: 1, pageSize: 12 }));
     } else if (category === 'tech' || category === 'home') {
       setFilters(previous => ({ ...previous, category, page: 1 }));
     }
