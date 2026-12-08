@@ -28,7 +28,7 @@ foreach ([
     'r15-api-budget-counter-hook.patch',
     'r15-sql-operational-state-readonly-kinds.patch',
 ] as $patch) {
-    runCommand('patch -p1 -d ' . escapeshellarg($tmp) . ' -i ' . escapeshellarg($root . '/engine/patches/' . $patch), 'Patch application failed: ' . $patch);
+    runCommand('git -C ' . escapeshellarg($tmp) . ' apply --recount -p1 ' . escapeshellarg($root . '/engine/patches/' . $patch), 'Patch application failed: ' . $patch);
 }
 runCommand('php -l ' . escapeshellarg($tmp . '/app/modules/search-engine/services/ApiBudget.php'), 'ApiBudget lint failed');
 runCommand('php -l ' . escapeshellarg($tmp . '/app/services/PortalSqlOperationalStateRepository.php'), 'SQL repository lint failed');
