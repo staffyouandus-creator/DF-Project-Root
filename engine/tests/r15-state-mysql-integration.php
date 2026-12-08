@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** R15.2 integration suite: pinned source fixture + disposable MySQL 8.0 only. */
+/** R15.3 integration suite: pinned source fixture + disposable MySQL 8.0 only. */
 function ok(bool $value, string $message): void { if (!$value) throw new RuntimeException($message); }
 function db(): PDO {
     return new PDO('mysql:host=localhost;dbname=my_dealfinder;charset=utf8mb4', 'root', getenv('MYSQL_PASSWORD') ?: 'root', [
@@ -52,6 +52,7 @@ foreach ([
     // and resolve the Search state directory independently of DF_ROOT's legacy '..' form.
     'r15-runtime-state-search-budget-hotfix.patch',
     'r15-api-budget-counter-hook-hotfix.patch',
+    'r15.3-operational-state-reconciliation.patch',
 ] as $patch) {
     $patchSource = file_get_contents($root . '/engine/patches/' . $patch);
     if (!is_string($patchSource)) throw new RuntimeException('Patch file unavailable: ' . $patch);
@@ -61,6 +62,7 @@ foreach ([
 }
 runCommand('php -l ' . escapeshellarg($tmp . '/app/modules/search-engine/services/ApiBudget.php'), 'ApiBudget lint failed');
 runCommand('php -l ' . escapeshellarg($tmp . '/app/services/PortalSqlOperationalStateRepository.php'), 'SQL repository lint failed');
+runCommand('php -l ' . escapeshellarg($tmp . '/app/services/PortalOperationalStateMigration.php'), 'Operational-state reconciliation lint failed');
 $apiBudgetSource = file_get_contents($tmp . '/app/modules/search-engine/services/ApiBudget.php');
 $runtimeStateSource = file_get_contents($tmp . '/app/services/PortalRuntimeState.php');
 ok(is_string($apiBudgetSource) && str_contains($apiBudgetSource, "if(!defined('DF_ROOT'))require_once \$app.'/bootstrap.php';"), 'Search/Compare bootstrap fallback missing');
@@ -184,7 +186,46 @@ $budgetRow = $pdo->query("SELECT kind,payload,payload_sha256,file_mtime FROM df_
 ok(is_array($budgetRow) && $budgetRow['kind'] === 'budget' && $budgetRow['payload'] === $budgetFileRaw, 'Budget SQL mirror missing or different');
 ok(hash_equals(hash('sha256', $budgetFileRaw, true), $budgetRow['payload_sha256']), 'Budget SHA-256 mismatch');
 $comparison = DF_PortalOperationalStateMigration::compare($pdo, $tmp . '/app/cache');
-ok($comparison['state'] === 'complete' && $comparison['examined'] === 2 && $comparison['identical'] === 2 && $comparison['missing'] === 0 && $comparison['different'] === 0 && $comparison['sql_only'] === 0, 'Reconciliation must include diagnostics and Search budget directories');
+ok($comparison['state'] === 'complete' && $comparison['examined'] === 2 && $comparison['files_total'] === 2
+    && $comparison['identical'] === 2 && $comparison['missing'] === 0 && $comparison['different'] === 0
+    && $comparison['skipped'] === 0 && $comparison['sql_only'] === 0 && $comparison['sql_rows'] === 2
+    && $comparison['sources']['app_cache']['identical'] === 1
+    && $comparison['sources']['search_runtime']['identical'] === 1
+    && $comparison['groups']['diagnostics'] === 1 && $comparison['groups']['budget'] === 1
+    && $comparison['bytes'] === strlen($diagRaw) + strlen($budgetFileRaw)
+    && is_int($comparison['elapsed_ms']), 'Reconciliation must report complete parity, source groups, bytes and duration');
+
+// Missing Search state directory must fail closed instead of being reported as a complete empty scan.
+$searchStateDir = $tmp . '/app/modules/search-engine/runtime/state';
+$hiddenSearchStateDir = $tmp . '/app/modules/search-engine/runtime/state.r153-disabled';
+ok(rename($searchStateDir, $hiddenSearchStateDir), 'Could not isolate Search state directory for negative test');
+try {
+    $missingSearch = DF_PortalOperationalStateMigration::compare($pdo, $tmp . '/app/cache');
+    ok($missingSearch['state'] === 'error' && $missingSearch['sql_only'] === null, 'Missing Search state directory must not pass reconciliation');
+} finally {
+    ok(rename($hiddenSearchStateDir, $searchStateDir), 'Could not restore Search state directory after negative test');
+}
+
+// An unreadable/invalid source is reported as skipped, never misclassified as missing or silently absent.
+$budgetMtime = filemtime($budgetPath);
+ok(file_put_contents($budgetPath, '{invalid-json') !== false, 'Could not write invalid-budget negative fixture');
+$invalidBudget = DF_PortalOperationalStateMigration::compare($pdo, $tmp . '/app/cache');
+ok($invalidBudget['state'] === 'complete' && $invalidBudget['skipped'] === 1
+    && $invalidBudget['missing'] === 0 && $invalidBudget['sql_only'] === 0, 'Invalid source payload must be skipped, not treated as missing');
+ok(file_put_contents($budgetPath, $budgetFileRaw) !== false && touch($budgetPath, $budgetMtime), 'Could not restore budget fixture after invalid-payload test');
+
+// A SQL-only row is reported but never removed by the read-only comparison.
+$orphanKey = 'portal-category-v2-it-elettronica.json.retry';
+$orphanRaw = (string)time();
+$orphanMtime = time();
+$orphanHash = hash('sha256', $orphanRaw, true);
+$orphanInsert = $pdo->prepare('INSERT INTO df_cache_operational_state (state_key,kind,payload,payload_sha256,file_mtime,copied_at) VALUES (?,?,?,?,?,?)');
+ok($orphanInsert->execute([$orphanKey,'retry',$orphanRaw,$orphanHash,$orphanMtime,$orphanMtime]), 'Could not create SQL-only fixture');
+$rowsBeforeCompare = (int)$pdo->query('SELECT COUNT(*) FROM df_cache_operational_state')->fetchColumn();
+$sqlOnly = DF_PortalOperationalStateMigration::compare($pdo, $tmp . '/app/cache');
+$rowsAfterCompare = (int)$pdo->query('SELECT COUNT(*) FROM df_cache_operational_state')->fetchColumn();
+ok($sqlOnly['state'] === 'complete' && $sqlOnly['sql_only'] === 1 && $rowsBeforeCompare === $rowsAfterCompare, 'SQL-only state must be reported without mutation');
+$pdo->prepare('DELETE FROM df_cache_operational_state WHERE state_key=?')->execute([$orphanKey]);
 
 $repo = new DF_PortalSqlOperationalStateRepository(static fn(): PDO => db());
 $budgetValue = $repo->read('search:creators-budget.json');
@@ -239,4 +280,4 @@ ok($corrupt, 'Corrupt SQL hash must be rejected explicitly');
 $pdo->prepare("UPDATE df_cache_operational_state SET payload='{}' WHERE state_key='search:creators-budget.json'")->execute();
 ok(file_get_contents($budgetPath) === $budgetFileRaw, 'SQL tampering must not alter the authoritative budget file');
 
-echo "R15.2 MySQL integration tests passed: diagnostics/budget mirrors, reconciliation, read-only shadow CAS, independent PDO CAS, conflicts, lock contention, keyword deletion and hash-corruption rejection.\n";
+echo "R15.3 MySQL integration tests passed: diagnostics/budget mirrors, bounded source reconciliation, missing-directory and invalid-payload handling, SQL-only no-mutation, read-only shadow CAS, independent PDO CAS, conflicts, lock contention, keyword deletion and hash-corruption rejection.\n";
