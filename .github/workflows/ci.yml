@@ -153,8 +153,11 @@ jobs:
             sha256sum --check SHA256SUMS
           )
           tar -czf .ci/dealfinder-r14-complete-checkpoint.tar.gz -C .ci checkpoint
-          sha256sum .ci/dealfinder-r14-complete-checkpoint.tar.gz > .ci/dealfinder-r14-complete-checkpoint.tar.gz.sha256
-          sha256sum --check .ci/dealfinder-r14-complete-checkpoint.tar.gz.sha256
+          (
+            cd .ci
+            sha256sum dealfinder-r14-complete-checkpoint.tar.gz > dealfinder-r14-complete-checkpoint.tar.gz.sha256
+            sha256sum --check dealfinder-r14-complete-checkpoint.tar.gz.sha256
+          )
           tar -tzf .ci/dealfinder-r14-complete-checkpoint.tar.gz >/dev/null
 
       - name: Upload complete R14 checkpoint
