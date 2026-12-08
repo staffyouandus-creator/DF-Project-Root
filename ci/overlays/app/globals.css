@@ -368,7 +368,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .detail-visual > span { display: grid; place-items: center; width: 160px; height: 160px; border: 1px solid rgba(255,255,255,.9); border-radius: 42px; background: rgba(255,255,255,.7); box-shadow: 0 20px 40px rgba(56,74,142,.12); font-size: 6rem; }
 .detail-visual small { margin-top: -60px; color: #697691; font-size: .72rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
 .detail-price-card { display: flex; flex-direction: column; align-items: flex-start; padding: 26px; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); box-shadow: var(--shadow-soft); }
-.detail-price-top { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.detail-price-top { position: relative; display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.detail-price-top .product-card__discount { position: static; }
 .detail-price-label { margin: 28px 0 4px; color: var(--muted); font-size: .8rem; font-weight: 700; }
 .detail-price { font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1; letter-spacing: -.07em; }
 .detail-reference { margin: 10px 0 0; color: var(--muted); font-size: .82rem; }
