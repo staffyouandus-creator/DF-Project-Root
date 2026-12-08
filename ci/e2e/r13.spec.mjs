@@ -32,6 +32,7 @@ test('homepage, catalog API, filters, sorting, pagination and stale-snapshot saf
   await expect(page.locator('h1')).toHaveText('Cuffie wireless demo');
   await expect(page.locator('.detail-price')).toHaveText('39,99 €');
   await expect(page.getByRole('heading', { name: 'Storico prezzi' })).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath('product-detail-desktop.png'), fullPage: true });
   await page.goto('/__df_next_r13/catalogo/');
   await expect(page.locator('.catalog-status')).toContainText('4 risultati · Snapshot: fresh');
   await page.getByLabel('Risultati per pagina').selectOption('2');
