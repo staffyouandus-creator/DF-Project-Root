@@ -29,6 +29,7 @@ test('homepage, catalog API, filters, sorting, pagination and stale-snapshot saf
 
   await page.locator('article.product').first().getByRole('link', { name: 'Dettagli prodotto' }).click();
   await expect(page).toHaveURL(url => url.pathname === '/__df_next_r13/prodotto/' && url.searchParams.has('id'));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.locator('h1')).toHaveText('Cuffie wireless demo');
   await expect(page.locator('.detail-price')).toHaveText('39,99 €');
   await expect(page.getByRole('heading', { name: 'Storico prezzi' })).toBeVisible();
