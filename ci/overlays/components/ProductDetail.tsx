@@ -19,7 +19,8 @@ export default function ProductDetail() {
     const params = new URLSearchParams(window.location.search);
     setId(params.get('id') ?? '');
     const requestedMarket = params.get('market');
-    if (requestedMarket && Object.hasOwn({ ...Object.fromEntries(Object.keys({ IT: 1, DE: 1, FR: 1, ES: 1, UK: 1, NL: 1, PL: 1 }).map(key => [key, true])) }, requestedMarket)) {
+    const supportedMarkets = ['IT', 'DE', 'FR', 'ES', 'UK', 'NL', 'PL'];
+    if (requestedMarket && supportedMarkets.includes(requestedMarket)) {
       setMarket(requestedMarket as CatalogFilters['market']);
     }
   }, []);
