@@ -15,6 +15,7 @@ Repository privato per la nuova architettura DealFinder. La baseline PHP install
 
 - [Benchmark pubblico DealSeek e implicazioni architetturali](docs/DEALSEEK-BENCHMARK.md)
 - [R14 — prototipo UI e collaudo browser](docs/R14-UI.md)
+- [R14 — checkpoint completo, SHA-256 e artefatti](docs/R14-CHECKPOINT.md)
 - [Decisioni architetturali](docs/ARCHITECTURE-DECISIONS.md)
 - [Import e verifiche R13/R12](docs/R13-IMPORT.md)
 
