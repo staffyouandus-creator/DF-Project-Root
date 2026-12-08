@@ -3,6 +3,7 @@
 Repository privato per modernizzare il motore applicativo DealFinder, senza sostituire né ridisegnare il sito esistente.
 
 ## Stato
+- R15.2.1 hotfix aggiunta al ramo di sviluppo dopo il live smoke: entrambi i record shadow (diagnostics e budget) risultano presenti, JSON validi e SHA-256 self-check OK; la riconciliazione filesystem/SQL completa resta il prossimo gate.
 - Baseline operativa dichiarata dall'utente: **v3.7.10.6**.
 - Sorgente di audit: ROOT `v3.7.10.6.zip` allegata l'8 dicembre 2026.
 - Hosting: AlterVista.
