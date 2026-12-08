@@ -89,8 +89,8 @@ if (!nextPage.includes('HOME_OFFERS_API_PATH') || !nextPage.includes('Non è una
 }
 
 const architecture = read('docs/R15-APPLICATION-ENGINE-FOUNDATION.md');
-if (!architecture.includes('frontend pubblico e Admin UI sono congelati') || !architecture.includes('Next.js, React e TypeScript sono confinati')) {
-  throw new Error('Architecture must preserve the frontend freeze and the approved Next.js tooling role');
+if (!architecture.includes('Il frontend pubblico è congelato') || !architecture.includes('L\'Admin Center può ricevere estensioni tecniche') || !architecture.includes('Next.js, React e TypeScript sono confinati')) {
+  throw new Error('Architecture must preserve the public frontend freeze, scoped Admin diagnostics and approved Next.js tooling role');
 }
 const plan = read('docs/R15-IMPLEMENTATION-PLAN.md');
 if (!plan.includes('API PHP read-only') || !plan.includes('homepage pubblica non viene collegata né modificata')) {
@@ -129,14 +129,25 @@ const r152Doc = read('docs/R15.2-OPERATIONAL-STATE-COUNTERS.md');
 for (const marker of ['filesystem remains authoritative', 'search:creators-budget.json', 'creators-circuit-*.json', 'delete/tombstone', 'rejects compareAndSet writes']) {
   if (!r152Doc.includes(marker)) throw new Error('R15.2 documentation missing safety boundary ' + marker);
 }
+const reconcilePatch = read('engine/patches/r15.3-operational-state-reconciliation.patch');
+for (const marker of ['files_total', 'sql_rows', 'search_runtime', 'elapsed_ms', 'strictly read-only']) {
+  if (!reconcilePatch.includes(marker)) throw new Error('R15.3 reconciliation patch missing ' + marker);
+}
+const adminReconcilePatch = read('engine/patches/r15.3-admin-reconciliation-panel.patch');
+for (const marker of ['operational_reconcile=1', 'diagnostics-reconciliation', 'AdminApiCacheOperational.php', 'AdminApiCacheRenderer.php', 'AdminController.php']) {
+  if (!adminReconcilePatch.includes(marker)) throw new Error('R15.3 Admin diagnostics patch missing ' + marker);
+}
+if (/^\+.*(?:INSERT INTO|UPDATE [a-z_]+ SET|DELETE FROM|DROP TABLE|ALTER TABLE)/im.test(adminReconcilePatch)) {
+  throw new Error('R15.3 Admin reconciliation endpoint must not introduce SQL mutations');
+}
 const fixtureBytes = fs.readFileSync(path.join(root, 'engine/tests/fixtures/r15-source-v3.7.10.6.tar.xz'));
 const fixtureHash = createHash('sha256').update(fixtureBytes).digest('hex');
 if (fixtureHash !== 'fac926996810c1f3bb165410afba914d789df36d53cdfa9b336947a6880a870d') {
   throw new Error('Pinned R15.2 source fixture archive hash mismatch');
 }
 const integration = read('engine/tests/r15-state-mysql-integration.php');
-for (const marker of ['patch --fuzz=3', "$budget->recordOutcome(true, 'search', 'IT')", 'GET_LOCK', 'Corrupt SQL hash', 'search:creators-budget.json']) {
-  if (!integration.includes(marker)) throw new Error('R15.2 MySQL integration test missing ' + marker);
+for (const marker of ['patch --fuzz=3', "$budget->recordOutcome(true, 'search', 'IT')", 'GET_LOCK', 'Corrupt SQL hash', 'search:creators-budget.json', 'files_total', 'missingSearch', 'invalidBudget', 'rowsBeforeCompare']) {
+  if (!integration.includes(marker)) throw new Error('R15.3 MySQL integration test missing ' + marker);
 }
 
-console.log('R15 contracts OK: MySQL schema, PHP read-only offers API, TypeScript contract and isolated Next.js build workspace.');
+console.log('R15.3 contracts OK: MySQL schema, read-only offers API, operational-state reconciliation, scoped Admin diagnostic patch, TypeScript contract and isolated Next.js build workspace.');
