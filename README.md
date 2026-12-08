@@ -3,7 +3,8 @@
 Repository privato per modernizzare il motore applicativo DealFinder, senza sostituire né ridisegnare il sito esistente.
 
 ## Stato
-- R15.2.1 hotfix aggiunta al ramo di sviluppo dopo il live smoke: entrambi i record shadow (diagnostics e budget) risultano presenti, JSON validi e SHA-256 self-check OK; la riconciliazione filesystem/SQL completa resta il prossimo gate.
+- R15.2.1 hotfix live smoke verificato: entrambi i record shadow (diagnostics e budget) risultano presenti, JSON validi e SHA-256 self-check OK.
+- R15.3 in sviluppo: pannello dedicato di riconciliazione filesystem/SQL read-only nella scheda Admin API & Cache → Diagnostica; patch cumulativa in preparazione, non installata.
 - Baseline operativa dichiarata dall'utente: **v3.7.10.6**.
 - Sorgente di audit: ROOT `v3.7.10.6.zip` allegata l'8 dicembre 2026.
 - Hosting: AlterVista.
@@ -14,8 +15,9 @@ Repository privato per modernizzare il motore applicativo DealFinder, senza sost
 - Nessun deploy o modifica al sito/database live è incluso in questo laboratorio.
 
 ## Direttiva vincolante
-- **Frontend pubblico invariato**: homepage, tutte le pagine, header, menu, Search, Compare, Blog, Hub, categorie, collezioni, prodotto, footer, Admin UI, CSS, JS, asset, testi, URL, SEO, responsive e interazioni.
-- Backend libero di essere modularizzato e migliorato dietro gli stessi contratti esterni.
+- **Frontend pubblico invariato**: homepage, tutte le pagine, header, menu, Search, Compare, Blog, Hub, categorie, collezioni, prodotto, footer, CSS, JS, asset, testi, URL, SEO, responsive e interazioni.
+- Il backend è libero di essere modularizzato e migliorato dietro gli stessi contratti esterni.
+- L'Admin Center può essere esteso soltanto con strumenti tecnici operativi approvati; nessun ridisegno o regressione dei flussi esistenti.
 - PHP 8.4 è il runtime server-side compatibile con la configurazione AlterVista rilevata.
 - MySQL/InnoDB è la futura fonte autorevole, dopo migrazione e gate verificati.
 - Next.js/React/TypeScript restano nel toolchain di sviluppo, nel laboratorio isolato e nei contratti tipizzati; non vengono distribuiti come frontend pubblico né presunti come runtime Node server-side su AlterVista.
