@@ -51,8 +51,9 @@
 +
      /** Canonical SQL identity is unchanged; only the physical stamp name differs.
 @@ -50,2 +89,3 @@
-         $physical=$kind==='market_stamp'?self::stampPhysicalKey($key,$stampSource):$key;
+-        $physical=$kind==='market_stamp'?self::stampPhysicalKey($key,$stampSource):$key;
 +        $physical=self::physicalKey($key);
++        if($kind==='market_stamp')$physical=self::stampPhysicalKey($key,$stampSource);
          $path=$dir.'/'.$physical;$s=@lstat($path);
 @@ -80,3 +120,18 @@
          sort($keys,SORT_STRING);return $keys;
