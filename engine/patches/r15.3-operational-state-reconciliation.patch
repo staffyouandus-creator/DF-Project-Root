@@ -42,35 +42,39 @@
 -            foreach($sources as $key=>$sourceDir){if(microtime(true)-$start>2||$bytes>16777216-self::MAX_BYTES){$r['state']='partial';break;}$r['examined']++;$f=self::read($sourceDir,$key);$kind=self::kind($key);$r['groups'][$kind]=($r['groups'][$kind]??0)+1;$row=$sql[$key]??null;unset($sql[$key]);
 -                if($f===null){$r['skipped']++;continue;}$bytes+=strlen($f['raw']);
 -                if($row===null)$r['missing']++;elseif($row['kind']===$f['kind']&&(int)$row['file_mtime']===$f['mtime']&&hash_equals($f['hash'],$row['payload_sha256'])&&hash_equals($f['hash'],$row['actual_hash']))$r['identical']++;else $r['different']++;
+-            }
+-            if($r['state']==='complete')$r['sql_only']=count($sql);
 +            $r['sql_rows']=count($rows);
-+            if(count($rows)>self::LIMIT){$r['state']='partial';return $r;}
-+            $sql=[];foreach($rows as $row)$sql[$row['state_key']]=$row;
-+            $compareStarted=microtime(true);
-+            foreach($sources as $key=>$source){
-+                if(microtime(true)-$compareStarted>2||$r['bytes']>16777216-self::MAX_BYTES){$r['state']='partial';break;}
-+                $r['examined']++;
-+                $sourceName=$source['source'];
-+                $r['sources'][$sourceName]['examined']++;
-+                $file=self::read($source['dir'],$key);
-+                $kind=self::kind($key);
-+                $r['groups'][$kind]=($r['groups'][$kind]??0)+1;
-+                $row=$sql[$key]??null;
-+                unset($sql[$key]);
-+                if($file===null){
-+                    $r['skipped']++;$r['sources'][$sourceName]['skipped']++;
-+                    continue;
++            if(count($rows)>self::LIMIT){$r['state']='partial';}
++            else{
++                $sql=[];foreach($rows as $row)$sql[$row['state_key']]=$row;
++                $compareStarted=microtime(true);
++                foreach($sources as $key=>$source){
++                    if(microtime(true)-$compareStarted>2||$r['bytes']>16777216-self::MAX_BYTES){$r['state']='partial';break;}
++                    $r['examined']++;
++                    $sourceName=$source['source'];
++                    $r['sources'][$sourceName]['examined']++;
++                    $file=self::read($source['dir'],$key);
++                    $kind=self::kind($key);
++                    $r['groups'][$kind]=($r['groups'][$kind]??0)+1;
++                    $row=$sql[$key]??null;
++                    unset($sql[$key]);
++                    if($file===null){
++                        $r['skipped']++;$r['sources'][$sourceName]['skipped']++;
++                        continue;
++                    }
++                    $r['bytes']+=strlen($file['raw']);
++                    if($row===null){
++                        $r['missing']++;$r['sources'][$sourceName]['missing']++;
++                    }elseif($row['kind']===$file['kind']&&(int)$row['file_mtime']===$file['mtime']
++                        &&hash_equals($file['hash'],$row['payload_sha256'])&&hash_equals($file['hash'],$row['actual_hash'])){
++                        $r['identical']++;$r['sources'][$sourceName]['identical']++;
++                    }else{
++                        $r['different']++;$r['sources'][$sourceName]['different']++;
++                    }
 +                }
-+                $r['bytes']+=strlen($file['raw']);
-+                if($row===null){
-+                    $r['missing']++;$r['sources'][$sourceName]['missing']++;
-+                }elseif($row['kind']===$file['kind']&&(int)$row['file_mtime']===$file['mtime']
-+                    &&hash_equals($file['hash'],$row['payload_sha256'])&&hash_equals($file['hash'],$row['actual_hash'])){
-+                    $r['identical']++;$r['sources'][$sourceName]['identical']++;
-+                }else{
-+                    $r['different']++;$r['sources'][$sourceName]['different']++;
-+                }
-             }
-             if($r['state']==='complete')$r['sql_only']=count($sql);
++                if($r['state']==='complete')$r['sql_only']=count($sql);
++            }
 -        }catch(Throwable $e){$r['state']='error';}return $r;
 +        }catch(Throwable $e){$r['state']='error';}
 +        finally{$r['elapsed_ms']=(int)round((microtime(true)-$started)*1000);}
