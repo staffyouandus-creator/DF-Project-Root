@@ -69,7 +69,7 @@ test('homepage, catalog API, filters, sorting, pagination and stale-snapshot saf
 
   await page.goto('/__df_next_r13/codici-promo/');
   await expect(page.locator('h1')).toHaveText('Codici promo');
-  await expect(page.getByText(/Nessun codice nel fixture R12/)).toBeVisible();
+  await expect(page.getByText(/Nessun codice nel fixture R12/i)).toBeVisible();
 
   expect(pageErrors).toEqual([]);
 });
