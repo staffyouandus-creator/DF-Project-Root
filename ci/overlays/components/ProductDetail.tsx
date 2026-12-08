@@ -31,7 +31,7 @@ export default function ProductDetail() {
       return;
     }
     const controller = new AbortController();
-    const filters: CatalogFilters = { market, category: 'all', sort: 'featured', page: 1, pageSize: 20 };
+    const filters: CatalogFilters = { market, category: 'all', sort: 'featured', page: 1, pageSize: 12 };
     fetchCatalog(fetch, '/api/catalog.php', filters, controller.signal).then(data => {
       if (controller.signal.aborted) return;
       setSnapshot(data.snapshot.status);
