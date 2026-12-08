@@ -9,6 +9,7 @@ Il frontend DealFinder esistente deve rimanere **visivamente e strutturalmente i
 Riferimenti:
 - [Direttiva di preservazione frontend](docs/FRONTEND-PRESERVATION.md)
 - [Piano R15 di parità visuale](docs/R15-VISUAL-PARITY-PLAN.md)
+- [Mappa route e sorgenti visuali](docs/R15-ROUTE-MAP.md)
 - [Manifest dei sorgenti visuali](docs/BASELINE-UI-MANIFEST.json)
 
 ## Stato del laboratorio

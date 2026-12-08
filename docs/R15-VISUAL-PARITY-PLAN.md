@@ -18,6 +18,7 @@ Adottare Next.js App Router, React e TypeScript come base della nuova architettu
 ## Sequenza di lavoro
 
 ### Fase 1 — baseline e inventario (avviata)
+- Mappa route/template/asset: [R15-ROUTE-MAP.md](R15-ROUTE-MAP.md).
 - Recupero e verifica dei kit R5, della ROOT .5 e della ROOT candidata .6.
 - Manifest dei file che controllano il frontend e confronto .5/.6.
 - Riconciliazione del PDF di schermate con i sorgenti disponibili.
