@@ -84,3 +84,20 @@ jobs:
       - name: Build isolated Next.js App Router static artifact
         working-directory: engine/next
         run: ../../ci/node_modules/.bin/next build
+
+      - name: Package staging-only R15.2 PHP patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -d "$RUNNER_TEMP/dealfinder-r15.2-deployable"
+          (cd "$RUNNER_TEMP/dealfinder-r15.2-deployable" && zip -q -r "$RUNNER_TEMP/DealFinder-R15.2-v3.7.10.6.zip" .)
+          unzip -t "$RUNNER_TEMP/DealFinder-R15.2-v3.7.10.6.zip"
+          unzip -l "$RUNNER_TEMP/DealFinder-R15.2-v3.7.10.6.zip"
+
+      - name: Upload staging-only R15.2 patch artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DealFinder-R15.2-v3.7.10.6-staging-only
+          path: ${{ runner.temp }}/DealFinder-R15.2-v3.7.10.6.zip
+          if-no-files-found: error
+          retention-days: 30
