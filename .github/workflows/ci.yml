@@ -46,7 +46,8 @@ jobs:
         run: |
           cp ci/next-package.json .ci/source/DEV-ONLY/NEXT-R13/package.json
           cp ci/next.config.mjs .ci/source/DEV-ONLY/NEXT-R13/next.config.mjs
-          cp -a ci/overlays/. .ci/source/DEV-ONLY/NEXT-R13/
+          cp -a ci/overlays/app/. .ci/source/DEV-ONLY/NEXT-R13/app/
+          cp -a ci/overlays/components/. .ci/source/DEV-ONLY/NEXT-R13/components/
           if [ -f ci/next-package-lock.json ]; then
             cp ci/next-package-lock.json .ci/source/DEV-ONLY/NEXT-R13/package-lock.json
           fi
