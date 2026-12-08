@@ -48,6 +48,10 @@ foreach ([
     'r15-runtime-state-search-budget.patch',
     'r15-api-budget-counter-hook.patch',
     'r15-sql-operational-state-readonly-kinds.patch',
+    // R15.2.1 hotfix: bootstrap the Portal runtime from Search/Compare entry points
+    // and resolve the Search state directory independently of DF_ROOT's legacy '..' form.
+    'r15-runtime-state-search-budget-hotfix.patch',
+    'r15-api-budget-counter-hook-hotfix.patch',
 ] as $patch) {
     $patchSource = file_get_contents($root . '/engine/patches/' . $patch);
     if (!is_string($patchSource)) throw new RuntimeException('Patch file unavailable: ' . $patch);
