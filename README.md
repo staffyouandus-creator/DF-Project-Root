@@ -4,7 +4,7 @@ Repository privato per modernizzare il motore applicativo DealFinder, senza sost
 
 ## Stato
 - R15.2.1 hotfix live smoke verificato: entrambi i record shadow (diagnostics e budget) risultano presenti, JSON validi e SHA-256 self-check OK.
-- R15.3 pronta in ramo di sviluppo: pannello dedicato di riconciliazione filesystem/SQL read-only in Admin API & Cache → Diagnostica; patch cumulativa a 8 file preparata e verificata, non installata.
+- R15.3: codice e test di riconciliazione read-only superano la CI isolata; il rilascio installabile resta **bloccato** finché la patch Admin non è applicata e verificata contro l'intera ROOT v3.7.10.6 e non sono prodotti i file sostitutivi/rollback con manifest.
 - Baseline operativa dichiarata dall'utente: **v3.7.10.6**.
 - Sorgente di audit: ROOT `v3.7.10.6.zip` allegata l'8 dicembre 2026.
 - Hosting: AlterVista.
