@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 const root = path.resolve(import.meta.dirname, '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
@@ -94,6 +95,40 @@ if (!architecture.includes('frontend pubblico e Admin UI sono congelati') || !ar
 const plan = read('docs/R15-IMPLEMENTATION-PLAN.md');
 if (!plan.includes('API PHP read-only') || !plan.includes('homepage pubblica non viene collegata né modificata')) {
   throw new Error('Implementation plan must keep the first API slice isolated from the public UI');
+}
+
+
+const statePatch = read('engine/patches/r15-operational-state-counter-shadow.patch');
+for (const marker of ['search:creators-budget.json', 'portal-runtime-diagnostics.json', 'validBudget', 'searchKeys', 'recordDiagnostics']) {
+  if (!statePatch.includes(marker)) throw new Error('R15.2 operational-state patch missing ' + marker);
+}
+if (!statePatch.includes("static fn($key)=>$key!=='portal-runtime-diagnostics.json'")) {
+  throw new Error('Bulk state importer must skip diagnostics; the diagnostics writer owns its atomic mirror');
+}
+const budgetPatch = read('engine/patches/r15-api-budget-counter-hook.patch');
+const budgetAdded = budgetPatch.split('\n').filter((line) => line.startsWith('+') && !line.startsWith('+++')).join('\n');
+if (!budgetAdded.includes('DF_PortalRuntimeState::searchEngineInstance()->sync($this->path)')) {
+  throw new Error('Creators API budget writer must mirror its committed file generation');
+}
+if (/\b(?:SELECT|INSERT|UPDATE|DELETE)\b|->read\(/i.test(budgetAdded)) {
+  throw new Error('Creators API budget hook must remain write-only shadow; SQL cannot decide the budget');
+}
+const sqlRepoPatch = read('engine/patches/r15-sql-operational-state-readonly-kinds.patch');
+if (!sqlRepoPatch.includes("DF_PortalSqlStateException('readonly')")) {
+  throw new Error('SQL CAS candidate must reject writes to budget and diagnostics shadow rows');
+}
+const r152Doc = read('docs/R15.2-OPERATIONAL-STATE-COUNTERS.md');
+for (const marker of ['filesystem remains authoritative', 'search:creators-budget.json', 'creators-circuit-*.json', 'delete/tombstone', 'rejects compareAndSet writes']) {
+  if (!r152Doc.includes(marker)) throw new Error('R15.2 documentation missing safety boundary ' + marker);
+}
+const fixtureBytes = fs.readFileSync(path.join(root, 'engine/tests/fixtures/r15-source-v3.7.10.6.tar.xz'));
+const fixtureHash = createHash('sha256').update(fixtureBytes).digest('hex');
+if (fixtureHash !== 'fac926996810c1f3bb165410afba914d789df36d53cdfa9b336947a6880a870d') {
+  throw new Error('Pinned R15.2 source fixture archive hash mismatch');
+}
+const integration = read('engine/tests/r15-state-mysql-integration.php');
+for (const marker of ['patch -p1', 'DF_PortalRuntimeState::searchEngineInstance()->sync($budgetPath)', 'GET_LOCK', 'Corrupt SQL hash', 'search:creators-budget.json']) {
+  if (!integration.includes(marker)) throw new Error('R15.2 MySQL integration test missing ' + marker);
 }
 
 console.log('R15 contracts OK: MySQL schema, PHP read-only offers API, TypeScript contract and isolated Next.js build workspace.');

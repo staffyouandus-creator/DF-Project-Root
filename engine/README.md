@@ -37,3 +37,7 @@ La configurazione privata viene iniettata nel connection provider; nessuna crede
 engine/patches/r15-home-offers-api/ contiene un patch PHP GET/HEAD read-only per esporre offerte già verificate dalla cache esistente. Non chiama Creators API, non modifica stati, lock, retry, file o MySQL e non modifica la homepage pubblica. Il contratto TypeScript condiviso è in engine/contracts/home-offers.ts.
 
 Il workspace engine/next/ è esclusivamente CI/tooling: build App Router e typecheck, non una nuova UI del sito.
+
+## R15.2 — operational counters mirror
+
+R15.2 estende il mirror esistente alla contabilità Creators (search:creators-budget.json) e ai contatori diagnostici (portal-runtime-diagnostics.json). I file restano autorevoli; non vengono attivate letture decisionali SQL e non viene introdotto alcun DDL. Il CAS SQL può leggere questi record ma rifiuta esplicitamente le scritture sui kind budget e diagnostics. Lock fisici, segreti, token e rate-limit file con identificatori client restano esclusi. La suite engine/tests/r15-state-mysql-integration.php usa MySQL 8.0 usa-e-getta in CI e fixture SOURCE-SAFE v3.7.10.6.

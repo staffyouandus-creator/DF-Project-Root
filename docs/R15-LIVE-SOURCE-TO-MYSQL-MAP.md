@@ -25,13 +25,15 @@ Il dump non contiene una tabella normalizzata per prodotti, offerte, storico pre
 | Tabella | Sorgenti PHP principali | Letture e scritture | Autorità attuale |
 |---|---|---|---|
 | **df_cache_snapshots** | app/services/PortalSnapshotStorage.php; PortalSnapshotReader.php; PortalDatabaseCacheRepository.php; PortalCacheMigration.php; PortalCacheSchema.php; app/modules/admin/AdminApiCacheOperational.php | Lettura snapshot, upsert con protezione timestamp, verifica hash, purge TTL limitato, confronto file/SQL e import amministrativo | **Mirror**: il file resta fonte primaria nella modalità mirror. La modalità mysql è prevista dal codice, ma il passaggio esclusivo non è autorizzato |
-| **df_cache_operational_state** | app/services/PortalRuntimeState.php; PortalOperationalStateMigration.php; PortalSqlOperationalStateRepository.php; PortalSqlRuntimeStateAccess.php; PortalStructuredState.php; PortalStateMutation.php; AdminApiCacheOperational.php | Copia shadow degli stati, verifica hash e mtime, confronto, import a lotti; il repository SQL offre CAS e lock per le prove isolate | **File autorevole**: il runtime legge e decide ancora dal filesystem. Il repository SQL è predisposto per test isolati e non è collegato al runtime di produzione |
+| **df_cache_operational_state** | app/services/PortalRuntimeState.php; PortalOperationalStateMigration.php; PortalRuntimeDiagnostics.php; PortalSqlOperationalStateRepository.php; PortalSqlRuntimeStateAccess.php; PortalStructuredState.php; PortalStateMutation.php; app/modules/search-engine/services/ApiBudget.php; AdminApiCacheOperational.php | Copia shadow di retry, recovery, gate, rotazione, market stamp, contatori diagnostici e budget Creators; verifica hash e mtime, confronto e import a lotti; il repository SQL offre CAS e lock per le prove isolate | **File autorevole**: il runtime legge e decide ancora dal filesystem. R15.2 estende il mirror a portal-runtime-diagnostics.json e search:creators-budget.json; non attiva letture SQL decisionali |
 
 Dettagli decisivi:
 
-- PortalRuntimeState è dichiaratamente shadow-only: in modalità mirror scrive prima il file e poi ne verifica la copia SQL.
+- PortalRuntimeState è dichiaratamente shadow-only: in modalità mirror scrive prima il file e poi ne verifica la copia SQL. R15.2 aggiunge un namespace Search separato per creators-budget.json e copia i contatori diagnostici dopo la sostituzione atomica del file.
+- ApiBudget continua a leggere e decidere dal file; la copia SQL viene richiesta da writeToHandle() mentre il lock esclusivo del file è ancora detenuto. Un errore SQL non cambia il risultato della scrittura locale.
+- Il CAS SQL può leggere i kind budget e diagnostics ma rifiuta le scritture su entrambi: restano record shadow-only.
 - PortalSqlOperationalStateRepository non è istanziato da un factory di produzione. Le integrazioni SQL di PortalStructuredState, PortalStateMutation e PortalCommercialStateDispatch sono esposte tramite factory isolate per CLI/test.
-- PortalOperationalStateMigration importa e confronta dati; non effettua il cutover dell'autorità.
+- PortalOperationalStateMigration importa e confronta dati; non effettua il cutover dell'autorità. I nuovi kind riutilizzano la tabella e lo schema esistenti: nessun DDL è richiesto.
 - PortalSnapshotStorage supporta file, mirror e mysql. PortalSnapshotReader usa il filesystem nelle modalità file/mirror e SQL nella modalità mysql.
 - La configurazione privata esaminata nel precedente audit indicava mirror per snapshot e stati operativi e guard per il lock marketplace. I file privati sono esclusi dal pacchetto SOURCE-SAFE: i valori vanno riconfermati dal server prima di qualunque cutover.
 

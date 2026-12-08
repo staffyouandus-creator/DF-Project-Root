@@ -1,0 +1,17 @@
+--- a/app/modules/search-engine/services/ApiBudget.php
++++ b/app/modules/search-engine/services/ApiBudget.php
+@@ -434,6 +434,15 @@
+         }
+         $ok = fflush($fp) && $ok;
+         @chmod($this->path, 0600);
++        // The caller still owns the creators-budget.json flock here. Mirror the
++        // committed file generation before releasing it; SQL never decides budget.
++        if($ok&&defined('DF_ROOT')){
++            try{
++                require_once DF_ROOT.'/app/services/PortalRuntimeState.php';
++                DF_PortalRuntimeState::searchEngineInstance()->sync($this->path);
++            }catch(Throwable $e){error_log('DealFinder API budget mirror not confirmed');}
++        }
+         return $ok;
+     }
+ 

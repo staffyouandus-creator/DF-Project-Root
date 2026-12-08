@@ -12,8 +12,24 @@ permissions:
 
 jobs:
   engine-contracts:
-    name: Validate PHP engine, API contracts and isolated Next.js build
+    name: Validate PHP engine, SQL mirrors and isolated Next.js build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MYSQL_PASSWORD: root
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: my_dealfinder
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -27,12 +43,13 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
+          extensions: pdo_mysql
           coverage: none
 
       - name: Verify MySQL, PHP API and TypeScript contracts
         run: node ci/r15-engine-contract-check.mjs
 
-      - name: PHP lint for engine and deployable patch
+      - name: PHP lint for engine and deployable patches
         shell: bash
         run: |
           set -euo pipefail
@@ -40,6 +57,9 @@ jobs:
 
       - name: Run R15 PHP unit tests
         run: php engine/tests/run.php
+
+      - name: Run R15.2 MySQL operational-state integration tests
+        run: php engine/tests/r15-state-mysql-integration.php
 
       - name: Verify migration files are never auto-run
         shell: bash

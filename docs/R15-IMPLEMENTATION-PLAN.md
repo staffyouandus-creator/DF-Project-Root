@@ -33,14 +33,25 @@ Non ripetere audit già conclusi. Ogni tranche deve produrre codice eseguibile, 
 - Non modificare la homepage pubblica o l'Admin.
 - Se un futuro consumer richiede variazioni di markup, CSS, JS, asset o comportamento, fermarsi e chiedere approvazione.
 
-## Tranche E — Persistenza MySQL
+## Tranche E — Operational counters shadow mirror (R15.2, in collaudo)
 
-- Completare i repository per le tabelle esistenti senza duplicarle.
-- Mantenere filesystem autorevole fino a confronto completo e prove concorrenti.
-- Riconciliare la differenza tra 2.716 stati/30 snapshot dell'export e il precedente checkpoint.
+- Estendere df_cache_operational_state senza DDL con i kind budget e diagnostics.
+- Mirroring del budget Creators dal file creators-budget.json mentre il lock esclusivo del file è ancora detenuto.
+- Mirroring dei contatori diagnostici dopo atomic rename, senza telemetria ricorsiva; il bulk importer li esclude.
+- File ancora autorevoli; nessuna decisione letta da SQL e nessun cambio di modalità.
+- Il CAS SQL può leggere budget/diagnostics ma rifiuta le scritture su questi kind.
+- Test MySQL 8.0 effettivi su connessioni PDO indipendenti, CAS, conflitti, lock contention, hash e read authority.
+- Non includere ancora circuit breaker (serve delete/tombstone), IP rate-limit state, segreti o lock inode.
+
+## Tranche F — Reconciliation completa e repository unificato
+
+- Confrontare filesystem e SQL allo stesso timestamp, sullo stesso ROOT e con i writer quiescenti.
+- Riconciliare i 2.716 stati/30 snapshot dell'export con il precedente checkpoint solo dopo aver acquisito due snapshot realmente comparabili.
+- Unificare i writer shadow dietro repository e contratti comuni, senza perdere la lettura stabile del file sotto lock.
+- Estendere a circuit breaker e altri contatori solo dopo aver definito delete/tombstone e privacy dei dati.
 - Definire nuovi modelli prodotti/offerte/storico/coupon solo dopo l'analisi dei dati reali.
 
-## Tranche F — Lock cutover e accettazione
+## Tranche G — Lock cutover e accettazione
 
 - Inventario di tutti i writer, inclusi cron e processi esterni.
 - Prove concorrenti su connessioni MySQL indipendenti.
