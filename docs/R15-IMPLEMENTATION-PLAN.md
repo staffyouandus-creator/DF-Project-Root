@@ -22,6 +22,7 @@ Non ripetere audit già conclusi. Ogni tranche deve produrre codice eseguibile, 
 - Endpoint same-origin /api/v1/home/offers.php.
 - Riutilizzo dei reader e validatori snapshot esistenti.
 - Nessuna chiamata Creators API, nessuna scrittura file/SQL, nessuna mutazione di retry, budget, lock o stato.
+- La homepage pubblica non viene collegata né modificata in questa tranche; anche l'Admin resta invariato.
 - Contratto versionato, allowlist campi, validazione market/currency/URL/freshness, ETag.
 
 ## Tranche D — Consumer integration (solo dopo approvazione)
