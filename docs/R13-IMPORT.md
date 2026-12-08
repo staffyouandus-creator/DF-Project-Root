@@ -53,3 +53,31 @@ La configurazione CI in `ci/next.config.mjs` imposta `turbopack.root` sul genito
 - pubblicazione o deploy.
 
 La preview non è una release e non è stata caricata sul sito live.
+
+## Collaudo browser — 8 dicembre 2026
+
+Esecuzione [GitHub Actions #23](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/48046563821), con Chromium headless e server PHP locale:
+
+- **2 test browser superati**.
+- Navigazione home → catalogo e verifica del meta robots noindex.
+- Caricamento reale della fixture PHP tramite API same-origin.
+- Filtri marketplace e categoria, ordinamento prezzo e paginazione.
+- Marketplace DE con snapshot stale: nessuna card/prezzo mostrato.
+- Nessun errore JavaScript in pagina durante il flusso principale.
+- Layout controllato a 375, 768 e 1280 px in tema chiaro e scuro, senza overflow orizzontale.
+- Lingua documento `it` e singolo H1 verificati.
+
+### Artefatti
+
+- [Report browser, screenshot e tracce Playwright](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/48046563821/artifacts/16159204912)
+- [Preview statica + PHP](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/48046563821/artifacts/16161540826)
+
+Gli artefatti sono temporanei (7 giorni). Le schermate mostrano un prototipo tecnico pulito e responsive, non ancora la UI/UX editoriale definitiva da allineare a DealSeek.
+
+## Gate ancora aperti
+
+- confronto visuale dettagliato con DealSeek e definizione del design system definitivo;
+- test browser su Safari/Firefox e dispositivi reali;
+- test su AlterVista reale (Apache, rewrite, MIME, fallback 404, API same-origin);
+- collegamento al database MySQL e migrazione controllata dei dati;
+- pubblicazione o deploy.
