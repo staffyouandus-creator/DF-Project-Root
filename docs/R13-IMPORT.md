@@ -87,3 +87,16 @@ Gli artefatti sono temporanei (7 giorni). Le schermate mostrano un prototipo tec
 Il prototipo R14 sovrappone un nuovo design system e pagine di discovery al runtime R13, senza alterare l'archivio sorgente immutabile. Il dettaglio di pagine, limiti dei dati, screenshot e prossimi gate è in [docs/R14-UI.md](R14-UI.md).
 
 La build R14 e i 3 test Chromium sono passati nell'esecuzione [GitHub Actions #69](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/48050413476). La preview resta isolata, noindex e non pubblicata su AlterVista.
+
+## Stato SQL legacy — controllo 8 dicembre 2026
+
+Il documento di controllo API & Cache del giorno 8 dicembre 2026 registra:
+- 47/47 file snapshot confrontati e corrispondenti;
+- 2.705/2.705 stati operativi confrontati e corrispondenti;
+- filesystem ancora autorevole;
+- MySQL come mirror/copia verificata, non come repository runtime attivo;
+- SQL mirror e guard opt-in; nessun cutover autorizzato.
+
+Il repository SQL (incluso `PortalSqlOperationalStateRepository.php`) è stato implementato/verificato in isolamento, ma non è collegato come fonte attiva del runtime. La prova della barriera sulle richieste web strumentate non sostituisce l'inventario e il coordinamento dei writer Admin, scheduler, job legacy ed eventuali processi esterni.
+
+**Vincolo:** non attivare DML runtime, non spostare l'autorità su MySQL e non eseguire cutover senza inventario completo dei writer, prove isolate di transazioni/concorrenza/rollback e approvazione esplicita dell'utente. Il sito AlterVista e il database live restano invariati.
