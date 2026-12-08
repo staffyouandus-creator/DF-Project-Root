@@ -20,7 +20,7 @@ test('homepage, catalog API, filters, sorting, pagination and stale-snapshot saf
   await page.screenshot({ path: testInfo.outputPath('home-desktop.png'), fullPage: true });
 
   await page.getByRole('link', { name: 'Esplora il catalogo demo' }).click();
-  await expect(page).toHaveURL(url => url.pathname === '/__df_next_r13/collezioni/');
+  await expect(page).toHaveURL(/\/__df_next_r13\/catalogo\/$/);
   await expect(page.locator('h1')).toHaveText('Catalogo dimostrativo');
   await expect(page.getByLabel('Marketplace')).toHaveValue('IT');
   await expect(page.getByRole('status')).toContainText('4 risultati · Snapshot: fresh');
@@ -115,7 +115,7 @@ test('mobile navigation and explicit theme toggle work', async ({ page }) => {
   await page.getByRole('button', { name: 'Apri navigazione' }).click();
   await expect(navigation).toBeVisible();
   await navigation.getByRole('link', { name: 'Collezioni' }).click();
-  await expect(page).toHaveURL(/\\/__df_next_r13\\/collezioni\\/$/);
+  await expect(page).toHaveURL(url => url.pathname === '/__df_next_r13/collezioni/');
 
   const themeToggle = page.getByRole('button', { name: 'Cambia tema' });
   await themeToggle.click();
