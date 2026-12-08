@@ -17,9 +17,9 @@
 +        if($kind==='budget')return self::validBudget($raw);
          // Empty market locks can exist before the first refresh; no timestamp to import.
 @@ -1,3 +1,34 @@
-         return true;
-     }
- 
+        return $kind==='gate'?is_string($v['reason']??null)&&array_key_exists('next',$v)&&($v['next']===null||is_int($v['next'])):is_array($v['attempts']??null);
+    }
+
 +    private static function validBudget(string $raw): bool {
 +        $v=json_decode($raw,true,64);
 +        if(!is_array($v)||array_diff(array_keys($v),['day','day_count','last_at','updated_at','stats','group_fingerprint','group_usage','group_hold_until','history']))return false;
@@ -49,7 +49,7 @@
 +        return str_starts_with($key,'search:')?substr($key,7):$key;
 +    }
 +
-+    /** Canonical SQL identity is unchanged; only the physical stamp name differs.
+     /** Canonical SQL identity is unchanged; only the physical stamp name differs.
 @@ -1,3 +1,4 @@
 -        $physical=$kind==='market_stamp'?self::stampPhysicalKey($key,$stampSource):$key;
 +        $physical=self::physicalKey($key);
