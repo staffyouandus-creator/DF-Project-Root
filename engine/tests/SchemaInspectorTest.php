@@ -77,8 +77,18 @@ final class SchemaInspectorTest
 
         [$engines, $columns, $indexes] = self::validFixture();
         unset($indexes['df_cache_operational_state']['PRIMARY']);
-        $badIndex = (new SchemaInspector(new FakeMetadataReader($engines, $columns, $indexes)))->inspect();
-        self::assert($badIndex['tables']['df_cache_operational_state']['state'] === 'incompatible', 'Expected missing primary key rejection');
+        $badPrimary = (new SchemaInspector(new FakeMetadataReader($engines, $columns, $indexes)))->inspect();
+        self::assert($badPrimary['tables']['df_cache_operational_state']['state'] === 'incompatible', 'Expected missing primary key rejection');
+        $tests++;
+
+        [$engines, $columns, $indexes] = self::validFixture();
+        unset($indexes['df_cache_operational_state']['idx_df_state_kind']);
+        $badKindIndex = (new SchemaInspector(new FakeMetadataReader($engines, $columns, $indexes)))->inspect();
+        self::assert(
+            $badKindIndex['tables']['df_cache_operational_state']['state'] === 'incompatible'
+            && in_array('idx_df_state_kind', $badKindIndex['tables']['df_cache_operational_state']['missing_indexes'], true),
+            'Expected missing kind index rejection'
+        );
         $tests++;
 
         return $tests;

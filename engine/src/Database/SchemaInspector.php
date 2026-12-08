@@ -44,7 +44,10 @@ final class SchemaInspector
                     'file_mtime' => 'bigint unsigned',
                     'copied_at' => 'bigint unsigned',
                 ],
-                'indexes' => ['PRIMARY' => [[0, 'state_key']]],
+                'indexes' => [
+                    'PRIMARY' => [[0, 'state_key']],
+                    'idx_df_state_kind' => [[1, 'kind']],
+                ],
             ],
         ];
     }
