@@ -51,7 +51,7 @@ foreach ([
 ] as $patch) {
     if ($patch === 'r15-operational-state-counter-shadow.patch') {
         $probe = $tmp . '/app/services/PortalOperationalStateMigration.php';
-        if (is_file($probe)) echo "BASELINE MIGRATION SOURCE 100-220:\\n" . implode("\\n", array_slice(file($probe), 99, 121));
+        if (is_file($probe)) echo "BASELINE MIGRATION SOURCE FULL:\\n" . file_get_contents($probe);
     }
     $patchSource = file_get_contents($root . '/engine/patches/' . $patch);
     if (!is_string($patchSource)) throw new RuntimeException('Patch file unavailable: ' . $patch);
