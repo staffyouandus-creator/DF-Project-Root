@@ -1,0 +1,12 @@
+--- a/app/services/PortalRuntimeState.php
++++ b/app/services/PortalRuntimeState.php
+@@ -16,7 +16,7 @@
+     /** Separate mirror namespace for Search's persistent Creators budget counters. */
+     public static function searchEngineInstance(): self {
+         static $s=null;
+-        return $s??=new self(DF_ROOT.'/app/modules/search-engine/runtime/state',self::configuredMode(),static fn()=>DF_PortalRuntimeConnection::open(),'search:');
++        return $s??=new self(dirname(__DIR__).'/modules/search-engine/runtime/state',self::configuredMode(),static fn()=>DF_PortalRuntimeConnection::open(),'search:');
+     }
+     public static function configuredMode(): string {
+         $v=df_portal_refresh_settings()['operational_state_storage']??'file';
+         return in_array($v,['file','mirror'],true)?$v:'invalid';
