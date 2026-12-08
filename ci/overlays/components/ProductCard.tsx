@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { CatalogResponse } from '../../../DEV-ONLY/POC-CATALOG-R12/src/catalog-contract';
+import type { CatalogResponse } from '../../POC-CATALOG-R12/src/catalog-contract';
 
 type CatalogItem = CatalogResponse['items'][number];
 
