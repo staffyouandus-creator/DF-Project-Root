@@ -98,11 +98,14 @@ Administrative write endpoints must be separately authenticated, authorized and 
 The current target remains:
 
 - Next.js App Router + React + TypeScript frontend;
-- static export for the first AlterVista compatibility target;
-- PHP 8.0.30 same-origin API on the existing hosting;
-- MySQL/InnoDB as the initial authoritative store;
-- scheduled PHP/cron ingestion and maintenance, separated from request-time reads;
+- static export as the first AlterVista compatibility candidate;
+- PHP same-origin API on the existing hosting;
+- filesystem remains the authoritative runtime state today;
+- MySQL/InnoDB is currently a verified mirror/copy, not the active source of truth;
+- PHP/cron ingestion and maintenance remain separate from request-time reads;
 - explicit cache and repository interfaces so external services can be introduced later.
+
+**Important operational distinction:** the 8 December 2026 control snapshot reports 47/47 snapshot files and 2,705/2,705 operational states matching between filesystem and MySQL. This is a parity check of a mirror, not a runtime cutover. The SQL repository has been implemented and verified in isolation but is not yet connected as the active runtime repository. The filesystem remains authoritative; SQL mirror/guard are opt-in; no cutover is authorized. All remaining writers (Admin, scheduled jobs, legacy and external processes) must be inventoried and coordinated before any migration. See [the binding architecture decisions](ARCHITECTURE-DECISIONS.md).
 
 Do not introduce Go, PostgreSQL, Redis, ClickHouse or Milvus merely to imitate DealSeek. AlterVista's available runtime and database are the binding constraints for the first production migration. Keep the API and worker boundaries clean so a future move to external services remains possible.
 
@@ -112,11 +115,12 @@ The currently enabled DealFinder markets remain IT, DE, FR, ES, UK, NL and PL. D
 
 1. **R14 product UI:** evolve the current technical shell into a coherent responsive design system and the main discovery pages, still using synthetic fixtures.
 2. **Contract expansion:** define product detail, price history, coupon verification and collections without breaking the R12 catalogue contract.
-3. **Database mapping:** inspect the actual authoritative MySQL schema and existing SQL repository before proposing tables or migrations. Avoid parallel sources of truth.
-4. **Read-only integration:** implement PHP repositories and API reads against MySQL, with parity tests against the fixture contract.
-5. **Ingestion:** connect the approved marketplace sources and Creators API by market; persist run logs, idempotency and freshness.
-6. **Editorial trust:** add verification workflows for prices, coupons and seller/product quality.
-7. **SEO and localization:** category, collection, brand and product metadata; canonical URLs, hreflang, sitemap and complete market-language handling.
+3. **SQL writer audit:** complete the inventory of Admin, scheduler, legacy and external writers; preserve filesystem authority while the SQL mirror remains opt-in.
+4. **Isolated SQL validation:** inspect the exact authoritative schema and SQL repository; prove transactions, concurrency, lock, revocation and rollback in staging only. Do not connect production runtime or cut over without explicit approval.
+5. **Read-only integration:** only after source/schema review, add a read-only PHP adapter in isolated staging and compare it against the filesystem/fixture without changing authority.
+6. **Ingestion:** connect approved marketplace sources and Creators API by market only after the data model and writer/rollback gates are settled; persist run logs, idempotency and freshness.
+7. **Editorial trust:** add verification workflows for prices, coupons and seller/product quality.
+8. **SEO and localization:** category, collection, brand and product metadata; canonical URLs, hreflang, sitemap and complete market-language handling.
 
 ## 6. Current status
 
