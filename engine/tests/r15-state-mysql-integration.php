@@ -58,6 +58,66 @@ foreach ([
 runCommand('php -l ' . escapeshellarg($tmp . '/app/modules/search-engine/services/ApiBudget.php'), 'ApiBudget lint failed');
 runCommand('php -l ' . escapeshellarg($tmp . '/app/services/PortalSqlOperationalStateRepository.php'), 'SQL repository lint failed');
 
+/** Build a staging-only package from the exact patched fixture, never from test stubs. */
+$packageBase = getenv('RUNNER_TEMP') ?: sys_get_temp_dir();
+$packageDir = $packageBase . '/dealfinder-r15.2-deployable';
+if (!is_dir($packageDir) && !mkdir($packageDir, 0700, true) && !is_dir($packageDir)) {
+    throw new RuntimeException('Deployable package directory unavailable');
+}
+$deployFiles = [
+    'app/services/PortalOperationalStateMigration.php',
+    'app/services/PortalRuntimeDiagnostics.php',
+    'app/services/PortalRuntimeState.php',
+    'app/modules/search-engine/services/ApiBudget.php',
+    'app/services/PortalSqlOperationalStateRepository.php',
+];
+$manifest = [];
+foreach ($deployFiles as $relative) {
+    $source = $tmp . '/' . $relative;
+    $destination = $packageDir . '/' . $relative;
+    if (!is_file($source)) throw new RuntimeException('Patched deployable source missing: ' . $relative);
+    if (!is_dir(dirname($destination)) && !mkdir(dirname($destination), 0700, true) && !is_dir(dirname($destination))) {
+        throw new RuntimeException('Deployable package path unavailable: ' . $relative);
+    }
+    if (!copy($source, $destination)) throw new RuntimeException('Deployable source copy failed: ' . $relative);
+    $manifest[] = hash_file('sha256', $destination) . '  ' . $relative;
+}
+$readmeSource = $root . '/engine/patches/r15-operational-state-counter-shadow/README.md';
+if (!is_file($readmeSource) || !copy($readmeSource, $packageDir . '/README.md')) {
+    throw new RuntimeException('Deployable README unavailable');
+}
+file_put_contents($packageDir . '/SHA256SUMS.txt', implode("\n", $manifest) . "\n");
+$installNotes = <<<'TXT'
+DealFinder R15.2 — STAGING ONLY
+Target baseline: DealFinder ROOT v3.7.10.6
+This package contains five PHP source files and no SQL migration or frontend assets.
+
+PRECONDITIONS
+- Create and verify a full staging ROOT backup and a database backup.
+- Confirm the existing df_cache_operational_state table is present and compatible.
+- Confirm operational_state_storage is set to "mirror" in the staging configuration.
+- Keep the existing private database configuration on the server; do not copy credentials into this package.
+
+INSTALL
+- Upload only the five files listed in SHA256SUMS.txt to their matching ROOT-relative paths.
+- Preserve the existing directory structure and file permissions.
+- Do not upload the engineering patch files, CI fixture, or test stubs.
+- Verify each uploaded file against SHA256SUMS.txt.
+
+SMOKE TEST
+- Confirm normal PHP pages and Admin still load.
+- Trigger one successful Creators budget write and one diagnostics persist event.
+- Verify SQL shadow rows exist for search:creators-budget.json (kind budget) and portal-runtime-diagnostics.json (kind diagnostics).
+- Verify filesystem payloads remain authoritative and SQL errors do not block file writes.
+- Run the existing operational-state reconciliation and confirm both rows match hash and file mtime.
+
+ROLLBACK
+- Restore the five backed-up PHP files from the staging backup.
+- Do not delete the two SQL shadow rows as part of rollback; they are non-authoritative evidence.
+- Do not perform production deployment or SQL authority cutover from this package.
+TXT;
+file_put_contents($packageDir . '/INSTALL-STAGING.txt', $installNotes);
+
 foreach (['app/config', 'app/cache', 'app/modules/search-engine/runtime/state'] as $dir) {
     if (!is_dir($tmp . '/' . $dir)) mkdir($tmp . '/' . $dir, 0700, true);
 }
