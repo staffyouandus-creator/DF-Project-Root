@@ -1,14 +1,16 @@
-# DealFinder Next — laboratorio R13
+# DealFinder Next — laboratorio R14
 
 Repository privato per la nuova architettura DealFinder. La baseline PHP installata su AlterVista resta separata e invariata.
 
 ## Stato
 
-- Sorgenti Next.js App Router R13 e contratto catalogo PHP/TypeScript R12 importati come snapshot di laboratorio.
+- Sorgenti Next.js App Router R13/R14 e contratto catalogo PHP/TypeScript R12 importati come snapshot di laboratorio.
 - Build cloud con Node.js 22, Next.js 16.5.1, React 19.2.1 e TypeScript 5.9.3.
 - Next.js usa `output: export` e il base path isolato `/__df_next_r13`.
 - API PHP e fixture R12 restano separate dal frontend.
 - I dati del POC sono sintetici: nessuna offerta reale, credenziale, cache o connessione MySQL.
+- Stato DealFinder legacy: v3.7.10.5 è la baseline operativa dichiarata; v3.7.10.6 6E.5B2B2F resta solo staging.
+- Il filesystem resta autorevole per gli stati runtime; MySQL è una copia/mirror verificata, non è stato effettuato alcun cutover.
 - GitHub Actions esegue audit dipendenze, build, typecheck e smoke test PHP/HTTP, poi conserva un artefatto preview.
 
 ## Documentazione di progetto
@@ -32,3 +34,4 @@ Il toolchain CI è definito in `ci/next-package.json`; il lockfile risolto viene
 - Nessun segreto o dato reale nel repository.
 - L'artefatto è una preview isolata, non una release installabile.
 - Non presumere che AlterVista supporti un runtime Node.js persistente: la compatibilità va dimostrata con static export + PHP + MySQL.
+- Nessuna migrazione di autorità verso MySQL finché tutti i writer non sono inventariati, i gate SQL non sono superati e l'utente non ha autorizzato esplicitamente il cutover.
