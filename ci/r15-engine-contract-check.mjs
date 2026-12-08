@@ -135,7 +135,7 @@ if (fixtureHash !== 'fac926996810c1f3bb165410afba914d789df36d53cdfa9b336947a6880
   throw new Error('Pinned R15.2 source fixture archive hash mismatch');
 }
 const integration = read('engine/tests/r15-state-mysql-integration.php');
-for (const marker of ['git -C', "$budget->recordOutcome(true, 'search', 'IT')", '--recount', 'GET_LOCK', 'Corrupt SQL hash', 'search:creators-budget.json']) {
+for (const marker of ['patch --fuzz=3', "$budget->recordOutcome(true, 'search', 'IT')", 'GET_LOCK', 'Corrupt SQL hash', 'search:creators-budget.json']) {
   if (!integration.includes(marker)) throw new Error('R15.2 MySQL integration test missing ' + marker);
 }
 
