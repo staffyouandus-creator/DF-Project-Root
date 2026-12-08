@@ -48,6 +48,7 @@ if (!class_exists('DF_ConfigLocator', false)) {
 }
 require_once $tmp . '/app/services/PortalRuntimeState.php';
 require_once $tmp . '/app/services/PortalSqlOperationalStateRepository.php';
+require_once $tmp . '/app/modules/search-engine/services/ApiBudget.php';
 ok(DF_PortalWriterAdmission::admitCli($tmp), 'Writer fixture admission failed');
 
 $pdo = db();
@@ -70,17 +71,10 @@ ok(is_array($diagRow) && $diagRow['kind'] === 'diagnostics' && $diagRow['payload
 ok(hash_equals(hash('sha256', $diagRaw, true), $diagRow['payload_sha256']) && (int)$diagRow['file_mtime'] === filemtime($diagPath), 'Diagnostics hash/mtime mismatch');
 ok(!isset(json_decode($diagRaw, true)['events']['state_copy_ok']), 'Diagnostics mirror recursively counted itself');
 
-// Simulate the ApiBudget writer: flush the JSON generation and mirror it before releasing its flock.
+// Exercise the real ApiBudget writer: writeToHandle mirrors before its caller releases flock.
 $budgetPath = $tmp . '/app/modules/search-engine/runtime/state/creators-budget.json';
-$budgetRaw = json_encode([
-    'day'=>gmdate('Y-m-d'), 'day_count'=>1, 'last_at'=>microtime(true), 'updated_at'=>time(),
-    'stats'=>['calls_succeeded'=>1,'operations'=>['search'=>['calls'=>1]],'marketplaces'=>['IT'=>['calls'=>1]]],
-], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
-$fp = fopen($budgetPath, 'x+');
-ok(is_resource($fp) && flock($fp, LOCK_EX), 'Budget file lock failed');
-ok(fwrite($fp, $budgetRaw) === strlen($budgetRaw) && fflush($fp), 'Budget file write failed');
-ok(DF_PortalRuntimeState::searchEngineInstance()->sync($budgetPath), 'Budget SQL mirror failed while file lock was held');
-flock($fp, LOCK_UN); fclose($fp);
+$budget = new DF_ApiBudget($budgetPath, ['max_tps'=>1.0, 'max_tpd'=>500]);
+$budget->recordOutcome(true, 'search', 'IT');
 register_shutdown_function(static function () use ($tmp): void {
     if (!is_dir($tmp) || is_link($tmp)) return;
     $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($tmp, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
@@ -88,7 +82,8 @@ register_shutdown_function(static function () use ($tmp): void {
     @rmdir($tmp);
 });
 $budgetFileRaw = file_get_contents($budgetPath);
-ok(is_string($budgetFileRaw) && $budgetFileRaw === $budgetRaw && DF_PortalOperationalStateMigration::valid('search:creators-budget.json', 'budget', $budgetFileRaw), 'Budget payload validation failed');
+$budgetDecoded = is_string($budgetFileRaw) ? json_decode($budgetFileRaw, true) : null;
+ok(is_string($budgetFileRaw) && is_array($budgetDecoded) && ($budgetDecoded['stats']['calls_succeeded'] ?? 0) === 1 && DF_PortalOperationalStateMigration::valid('search:creators-budget.json', 'budget', $budgetFileRaw), 'Actual ApiBudget write or payload validation failed');
 ok(DF_PortalOperationalStateMigration::kind('creators-budget.json') === null, 'Un-namespaced budget key must be rejected');
 ok(DF_PortalOperationalStateMigration::kind('search:creators-circuit-it.json') === null, 'Circuit breaker key must remain deferred');
 $budgetRow = $pdo->query("SELECT kind,payload,payload_sha256,file_mtime FROM df_cache_operational_state WHERE state_key='search:creators-budget.json'")->fetch();
