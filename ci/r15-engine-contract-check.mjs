@@ -134,6 +134,9 @@ for (const marker of ['files_total', 'sql_rows', 'search_runtime', 'elapsed_ms',
   if (!reconcilePatch.includes(marker)) throw new Error('R15.3 reconciliation patch missing ' + marker);
 }
 const adminReconcilePatch = read('engine/patches/r15.3-admin-reconciliation-panel.patch');
+if (!adminReconcilePatch.includes('operationalStateReconciliationPanel($report)')) {
+  throw new Error('R15.3 renderer must receive the full operational report');
+}
 for (const marker of ['operational_reconcile=1', 'diagnostics-reconciliation', 'AdminApiCacheOperational.php', 'AdminApiCacheRenderer.php', 'AdminController.php']) {
   if (!adminReconcilePatch.includes(marker)) throw new Error('R15.3 Admin diagnostics patch missing ' + marker);
 }
