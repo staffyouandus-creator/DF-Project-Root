@@ -91,6 +91,31 @@ jobs:
           done
           node ci/smoke-preview.mjs
 
+      - name: Stage Playwright browser suite
+        run: |
+          cp ci/playwright.config.mjs .ci/source/DEV-ONLY/NEXT-R13/playwright.config.mjs
+          mkdir -p .ci/source/DEV-ONLY/NEXT-R13/e2e
+          cp ci/e2e/r13.spec.mjs .ci/source/DEV-ONLY/NEXT-R13/e2e/r13.spec.mjs
+
+      - name: Install Chromium for browser QA
+        working-directory: .ci/source/DEV-ONLY/NEXT-R13
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser interaction and responsive QA
+        working-directory: .ci/source/DEV-ONLY/NEXT-R13
+        run: npm run test:e2e
+
+      - name: Upload browser QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dealfinder-next-r13-browser-qa
+          path: |
+            .ci/source/DEV-ONLY/NEXT-R13/test-results/
+            .ci/source/DEV-ONLY/NEXT-R13/playwright-report/
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Upload isolated preview
         uses: actions/upload-artifact@v4
         with:
