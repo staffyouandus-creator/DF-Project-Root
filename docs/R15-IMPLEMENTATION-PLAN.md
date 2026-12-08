@@ -60,8 +60,6 @@ Non ripetere audit già conclusi. Ogni tranche deve produrre codice eseguibile, 
 
 ## Tranche H — Lock cutover e accettazione
 
-## Tranche H — Lock cutover e accettazione
-
 - Inventario di tutti i writer, inclusi cron e processi esterni.
 - Prove concorrenti su connessioni MySQL indipendenti.
 - Test timeout, rilascio, perdita connessione, crash e rollback.
@@ -70,7 +68,7 @@ Non ripetere audit già conclusi. Ogni tranche deve produrre codice eseguibile, 
 
 ## Criteri di accettazione
 
-- Nessuna variazione non approvata a frontend, CSS, JS, asset, URL, SEO o Admin.
+- Nessuna variazione non approvata al frontend pubblico, CSS, JS, asset, URL o SEO; l'Admin può ricevere soltanto le estensioni tecniche approvate.
 - API same-origin e read-only verificata.
 - Nessun segreto o dato reale nel repository o nel bundle browser.
 - PHP 8.4 e MySQL 8.0/InnoDB verificati.
