@@ -1,31 +1,22 @@
 --- a/app/services/PortalOperationalStateMigration.php
 +++ b/app/services/PortalOperationalStateMigration.php
-@@ -16,6 +16,11 @@
-     public static function kind(string $key): ?string {
+@@ -1,3 +1,5 @@
          if(strlen($key)>255)return null;
-+        // Search's Creators API budget is a separate physical directory. The
-+        // namespace prevents collisions with portal cache keys in the shared SQL table.
++        // Separate namespace: Search state is outside app/cache.
 +        if($key==='search:creators-budget.json')return 'budget';
 +        if($key==='portal-runtime-diagnostics.json')return 'diagnostics';
          if(preg_match('/^portal-refresh-(it|uk|de|fr|es|nl|pl)\.lock$/D',$key))return 'market_stamp';
-         if(preg_match('/^portal-cache-rotation-(it|uk|de|fr|es|nl|pl)\.json$/D',$key))return 'rotation';
-         if(preg_match('/^portal-(?:category|collection|homepage|product)-v[0-9]+-(it|uk|de|fr|es|nl|pl)-[a-z0-9-]+\.json\.(?:retry|recovery|gate)$/D',$key))return substr($key,strrpos($key,'.')+1);
-@@ -33,8 +38,15 @@
-     }
-     public static function valid(string $key,string $kind,string $raw): bool {
+@@ -1,3 +1,11 @@
          if($kind!==self::kind($key)||strlen($raw)>self::MAX_BYTES)return false;
          if(in_array($kind,['market_stamp','keyword','retry'],true)&&preg_match('/^[0-9]{1,12}$/D',$raw))return true;
 +        if($kind==='diagnostics'){
 +            require_once __DIR__.'/PortalRuntimeDiagnostics.php';
 +            return DF_PortalRuntimeDiagnostics::validPayload($raw);
 +        }
-+        // Creators budget is an operational counter document, not provider configuration.
-+        // Keep only its known state envelope; never mirror credentials or arbitrary settings.
++        // Keep only the known operational budget envelope; never mirror credentials.
 +        if($kind==='budget')return self::validBudget($raw);
          // Empty market locks can exist before the first refresh; no timestamp to import.
-         $v=json_decode($raw,true,64);if(!is_array($v))return false;
-         if($kind==='retry')return is_int($v['next']??null)&&$v['next']>=0&&is_int($v['last']??null)&&$v['last']>=0&&is_int($v['cursor']??null)&&$v['cursor']>=0;
-@@ -52,6 +64,40 @@
+@@ -1,3 +1,34 @@
          return true;
      }
  
@@ -58,22 +49,16 @@
 +        return str_starts_with($key,'search:')?substr($key,7):$key;
 +    }
 +
-     /** Canonical SQL identity is unchanged; only the physical stamp name differs.
-      * Never infer the source from file existence or accept a sidecar as a SQL key. */
-     public static function stampPhysicalKey(string $key,string $source): string {
-@@ -71,7 +117,8 @@
-     public static function read(string $dir,string $key,string $stampSource='legacy'): ?array {
-         $kind=self::kind($key);if($kind===null||is_link($dir)||!is_dir($dir)||!is_readable($dir))return null;
++    /** Canonical SQL identity is unchanged; only the physical stamp name differs.
+@@ -1,3 +1,4 @@
 -        $physical=$kind==='market_stamp'?self::stampPhysicalKey($key,$stampSource):$key;
 +        $physical=self::physicalKey($key);
 +        if($kind==='market_stamp')$physical=self::stampPhysicalKey($key,$stampSource);
          $path=$dir.'/'.$physical;$s=@lstat($path);
-         if(!is_array($s)||($s['mode']&0170000)!==0100000||$s['nlink']!==1||$s['size']<=0||$s['size']>self::MAX_BYTES)return null;
-         $fp=@fopen($path,'rb');if(!$fp)return null;
-@@ -89,7 +136,22 @@
-         return $keys;
+@@ -1,3 +1,19 @@
+         sort($keys,SORT_STRING);return $keys;
      }
- 
++
 +    /** Search budget lives outside app/cache; include its namespaced key in comparison. */
 +    private static function searchKeys(string $cacheDir): array {
 +        $dir=dirname($cacheDir).'/modules/search-engine/runtime/state';
@@ -87,27 +72,19 @@
 +        sort($keys,SORT_STRING);return $keys;
 +    }
 +
-     public static function run(PDO $pdo,string $dir,int $actor,string $cursor=''): array {
--        $keys=self::keys($dir);$r=['state'=>'complete','cursor'=>'','examined'=>0,'copied'=>0,'identical'=>0,'skipped'=>0,'total'=>count($keys),'remaining'=>0];
-+        $keys=array_values(array_filter(self::keys($dir),static fn($key)=>$key!=='portal-runtime-diagnostics.json'));$r=['state'=>'complete','cursor'=>'','examined'=>0,'copied'=>0,'identical'=>0,'skipped'=>0,'total'=>count($keys),'remaining'=>0];
-         if($cursor!==''&&self::kind($cursor)===null)throw new InvalidArgumentException('Cursor non valido');
-         $keys=array_values(array_filter($keys,static fn($k)=>$k>$cursor));$r['remaining']=count($keys);
-         if(!$keys){$r['cursor']=$cursor;return $r;}
-@@ -120,9 +182,14 @@
-     }
-     public static function compare(PDO $pdo,string $dir): array {
-         $r=['state'=>'complete','examined'=>0,'identical'=>0,'missing'=>0,'different'=>0,'sql_only'=>0,'groups'=>[]];
--        try{$keys=self::keys($dir);$rows=$pdo->query('SELECT state_key,kind,payload_sha256,file_mtime,UNHEX(SHA2(payload,256)) AS actual_hash FROM df_cache_operational_state ORDER BY state_key LIMIT 10001')->fetchAll(PDO::FETCH_ASSOC);
-+        try{$sources=[];foreach(self::keys($dir) as $key)$sources[$key]=$dir;
+     /** Compare live files with payload and hash, bounded SQL result. No writes. */
+@@ -1,3 +1,5 @@
+-            $keys=self::keys($dir);$r=['state'=>'complete','cursor'=>'','examined'=>0,'copied'=>0,'identical'=>0,'skipped'=>0,'total'=>count($keys),'remaining'=>0];$start=microtime(true);$bytes=0;
++            $keys=array_values(array_filter(self::keys($dir),static fn($key)=>$key!=='portal-runtime-diagnostics.json'));
++            $r=['state'=>'complete','cursor'=>'','examined'=>0,'copied'=>0,'identical'=>0,'skipped'=>0,'total'=>count($keys),'remaining'=>0];$start=microtime(true);$bytes=0;
+@@ -1,3 +1,9 @@
+-            $keys=self::keys($dir);$rows=$pdo->query('SELECT state_key,kind,payload_sha256,file_mtime,UNHEX(SHA2(payload,256)) AS actual_hash FROM df_cache_operational_state ORDER BY state_key LIMIT 10001')->fetchAll(PDO::FETCH_ASSOC);
++            $sources=[];foreach(self::keys($dir) as $key)$sources[$key]=$dir;
 +            if(basename($dir)==='cache'&&basename(dirname($dir))==='app'){
 +                $searchDir=dirname($dir).'/modules/search-engine/runtime/state';
 +                foreach(self::searchKeys($dir) as $key)$sources[$key]=$searchDir;
 +            }
 +            $rows=$pdo->query('SELECT state_key,kind,payload_sha256,file_mtime,UNHEX(SHA2(payload,256)) AS actual_hash FROM df_cache_operational_state ORDER BY state_key LIMIT 10001')->fetchAll(PDO::FETCH_ASSOC);
-             if(count($rows)>self::LIMIT){$r['state']='partial';return $r;}$sql=[];foreach($rows as $row)$sql[$row['state_key']]=$row;
-             $start=microtime(true);$bytes=0;
+@@ -1,3 +1,3 @@
 -            foreach($keys as $key){if(microtime(true)-$start>2||$bytes>16777216-self::MAX_BYTES){$r['state']='partial';break;}$r['examined']++;$f=self::read($dir,$key);$kind=self::kind($key);$r['groups'][$kind]=($r['groups'][$kind]??0)+1;$row=$sql[$key]??null;unset($sql[$key]);
 +            foreach($sources as $key=>$sourceDir){if(microtime(true)-$start>2||$bytes>16777216-self::MAX_BYTES){$r['state']='partial';break;}$r['examined']++;$f=self::read($sourceDir,$key);$kind=self::kind($key);$r['groups'][$kind]=($r['groups'][$kind]??0)+1;$row=$sql[$key]??null;unset($sql[$key]);
-                 if(!$f||!$row){$r['missing']++;continue;}$bytes+=$f['size'];
-                 if($row['kind']===$kind&&hash_equals($f['hash'],$row['payload_sha256'])&&(int)$row['file_mtime']===$f['mtime']&&hash_equals($f['hash'],$row['actual_hash']))$r['identical']++;else$r['different']++;
-             }
