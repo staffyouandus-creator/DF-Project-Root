@@ -1,0 +1,9 @@
+--- a/app/services/PortalSqlOperationalStateRepository.php
++++ b/app/services/PortalSqlOperationalStateRepository.php
+@@ -133,6 +133,9 @@
+     public function compareAndSet(string $key,?DF_PortalSqlStateValue $expected,string $payload,int $mtime,int $now): DF_PortalSqlStateValue {
+         $kind=self::kind($key);
++        // These rows are file-authoritative shadow copies in R15.2. The CAS
++        // candidate may inspect them but must not overwrite the live mirror.
++        if(in_array($kind,['budget','diagnostics'],true))throw new DF_PortalSqlStateException('readonly');
+         if(!self::valid($key,$kind,$payload,$mtime,$now)||$mtime>$now)throw new DF_PortalSqlStateException('invalid_payload');

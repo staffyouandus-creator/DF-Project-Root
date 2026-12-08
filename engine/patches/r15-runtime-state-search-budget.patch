@@ -1,0 +1,53 @@
+--- a/app/services/PortalRuntimeState.php
++++ b/app/services/PortalRuntimeState.php
+@@ -8,11 +8,16 @@
+ final class DF_PortalRuntimeState {
+     private ?PDO $pdo=null;
+     private bool $failed=false;
+-    public function __construct(private string $dir,private string $mode,private Closure $connect) {}
++    public function __construct(private string $dir,private string $mode,private Closure $connect,private string $keyPrefix='') {}
+     public static function instance(): self {
+         static $s=null;
+         return $s??=new self(DF_ROOT.'/app/cache',self::configuredMode(),static fn()=>DF_PortalRuntimeConnection::open());
+     }
++    /** Separate mirror namespace for Search's persistent Creators budget counters. */
++    public static function searchEngineInstance(): self {
++        static $s=null;
++        return $s??=new self(DF_ROOT.'/app/modules/search-engine/runtime/state',self::configuredMode(),static fn()=>DF_PortalRuntimeConnection::open(),'search:');
++    }
+     public static function configuredMode(): string {
+         $v=df_portal_refresh_settings()['operational_state_storage']??'file';
+         return in_array($v,['file','mirror'],true)?$v:'invalid';
+@@ -29,13 +34,13 @@
+     }
+     /** Reread the CURRENT file after acquiring a per-key SQL lock, not the caller's possibly stale bytes.
+      * A failed mirror does not invalidate the authoritative file. Admin imports must not run concurrently. */
+-    public function sync(string $path): bool {
++    public function sync(string $path,bool $recordDiagnostics=true): bool {
+         if($this->mode==='file')return true;
+         if($this->mode!=='mirror')return false;
+         DF_PortalWriterAdmission::assertAllowed();
+-        $key=basename($path);$kind=DF_PortalOperationalStateMigration::kind($key);
++        $key=$this->keyPrefix.basename($path);$kind=DF_PortalOperationalStateMigration::kind($key);
+         if(dirname($path)!==$this->dir||$kind===null)return false;
+-        if($this->failed){DF_PortalRuntimeDiagnostics::record('state_copy_skipped');return false;}
++        if($this->failed){if($recordDiagnostics)DF_PortalRuntimeDiagnostics::record('state_copy_skipped');return false;}
+         $lock='df_os_'.substr(hash('sha256','my_dealfinder:'.$key),0,56);$held=false;
+         try{
+             $v=$this->scalar('SELECT GET_LOCK(?,0)',[$lock]);
+@@ -45,11 +50,11 @@
+             $q=$this->query('INSERT INTO df_cache_operational_state (state_key,kind,payload,payload_sha256,file_mtime,copied_at) VALUES (?,?,?,?,?,?) ON DUPLICATE KEY UPDATE kind=VALUES(kind),payload=VALUES(payload),payload_sha256=VALUES(payload_sha256),file_mtime=VALUES(file_mtime),copied_at=VALUES(copied_at)',[$key,$f['kind'],$f['raw'],$f['hash'],$f['mtime'],time()]);$q->closeCursor();
+             $q=$this->query('SELECT kind,payload,payload_sha256,file_mtime FROM df_cache_operational_state WHERE state_key=?',[$key]);$r=$q->fetch(PDO::FETCH_ASSOC);$q->closeCursor();
+             if(!is_array($r)||$r['kind']!==$f['kind']||$r['payload']!==$f['raw']||!hash_equals($f['hash'],$r['payload_sha256'])||(int)$r['file_mtime']!==$f['mtime'])throw new RuntimeException('Shadow verification failed');
+-            DF_PortalRuntimeDiagnostics::record('state_copy_ok');return true;
+-        }catch(Throwable $e){DF_PortalRuntimeDiagnostics::record('state_copy_failed');$this->fail();return false;}
++            if($recordDiagnostics)DF_PortalRuntimeDiagnostics::record('state_copy_ok');return true;
++        }catch(Throwable $e){if($recordDiagnostics)DF_PortalRuntimeDiagnostics::record('state_copy_failed');$this->fail();return false;}
+         finally{if($held){try{ // Use the existing connection even after a failure.
+-            $q=$this->pdo->prepare('SELECT RELEASE_LOCK(?)');$q->execute([$lock]);$v=$q->fetchColumn();$q->closeCursor();if((string)$v!=='1'){DF_PortalRuntimeDiagnostics::record('state_release_failed');$this->fail();}
+-        }catch(Throwable $e){DF_PortalRuntimeDiagnostics::record('state_release_failed');$this->fail();}if($this->failed)$this->pdo=null;}}
++            $q=$this->pdo->prepare('SELECT RELEASE_LOCK(?)');$q->execute([$lock]);$v=$q->fetchColumn();$q->closeCursor();if((string)$v!=='1'){if($recordDiagnostics)DF_PortalRuntimeDiagnostics::record('state_release_failed');$this->fail();}
++        }catch(Throwable $e){if($recordDiagnostics)DF_PortalRuntimeDiagnostics::record('state_release_failed');$this->fail();}if($this->failed)$this->pdo=null;}}
+     }
+     private function fail(): void {if(!$this->failed)error_log('DealFinder operational shadow not confirmed');$this->failed=true;}
+     /** Preserve legacy writes, bytes, return values and read authority. */

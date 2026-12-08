@@ -1,0 +1,120 @@
+--- a/app/modules/admin/AdminApiCacheOperational.php
++++ b/app/modules/admin/AdminApiCacheOperational.php
+@@ -7,7 +7,7 @@
+         return ($config['operational_api_read']??false)===true && ($m['role']??null)==='administrator'
+             && DF_AdminSecurity::permits($m['role'],'api.read') && DF_AdminAccounts::verified($m,$proof,$config,$now);
+     }
+-    public static function report(array $m,array $proof,array $config,int $now,bool $inventory=false,?PDO $pdo=null): array {
++    public static function report(array $m,array $proof,array $config,int $now,bool $inventory=false,?PDO $pdo=null,bool $operationalReconcile=false): array {
+         if(!self::allows($m,$proof,$config,$now))throw new InvalidArgumentException('Accesso negato');
+         // Only after authorization: initialize the internal context for guarded readers.
+         if (!defined('DF_INTERNAL')) define('DF_INTERNAL',true);
+@@ -70,12 +70,27 @@
+         if($inventory&&$pdo!==null){
+             require_once $root.'/services/PortalOperationalStateMigration.php';
+             require_once $root.'/services/PortalMarketLockGuard.php';
++            require_once $root.'/services/PortalRuntimeState.php';
+             $report['cache_inventory']['operational_mode']=DF_PortalRuntimeState::configuredMode();
+             $report['cache_inventory']['market_lock_mode']=DF_PortalMarketLockGuard::configuredMode();
+             $state=DF_PortalOperationalStateMigration::schema($pdo);
+             $report['cache_inventory']['state_schema']=$state;
+             if($state['state']==='ready')$report['cache_inventory']['state_parity']=DF_PortalOperationalStateMigration::compare($pdo,$root.'/cache');
+         }
++        if($operationalReconcile){
++            require_once $root.'/services/PortalOperationalStateMigration.php';
++            require_once $root.'/services/PortalMarketLockGuard.php';
++            require_once $root.'/services/PortalRuntimeState.php';
++            $schema=$pdo!==null?DF_PortalOperationalStateMigration::schema($pdo):['state'=>'unavailable','rows'=>null,'bytes'=>null];
++            $reconciliation=[
++                'state_schema'=>$schema,
++                'operational_mode'=>DF_PortalRuntimeState::configuredMode(),
++                'market_lock_mode'=>DF_PortalMarketLockGuard::configuredMode(),
++                'parity'=>null,
++            ];
++            if($pdo!==null&&$schema['state']==='ready')$reconciliation['parity']=DF_PortalOperationalStateMigration::compare($pdo,$root.'/cache');
++            $report['operational_reconciliation']=$reconciliation;
++        }
+         return $report;
+     }
+ }
+--- a/app/modules/admin/AdminApiCacheRenderer.php
++++ b/app/modules/admin/AdminApiCacheRenderer.php
+@@ -105,6 +105,61 @@
+         foreach(['IT','DE','FR','ES','UK','NL','PL'] as $market){$row=$events['snapshot_write_ok:'.$market]??null;$out.='<tr><th scope="row">'.$market.'</th><td>'.(int)($row['count']??0).'</td><td>'.($row?($this->helpers['e'])(gmdate('c',$row['at'])):'N/D').'</td></tr>';}
+         return $out.'</tbody></table></div></section>';
+     }
++    private function operationalStateReconciliationPanel(array $report): string {
++        $reconciliation=$report['operational_reconciliation']??null;
++        $schema=is_array($reconciliation)?($reconciliation['state_schema']??['state'=>'unavailable']):['state'=>'unavailable'];
++        $schemaLabels=['ready'=>'Schema rilevato','missing'=>'Tabella assente','incompatible'=>'Schema incompatibile','unavailable'=>'Schema non verificabile'];
++        $url='/admin/index.php?section=api-cache&amp;dataset=real&amp;operational_reconcile=1#df-operational-reconciliation';
++        $out='<section class="card mb-3" id="df-operational-reconciliation" data-df84-report="diagnostics-reconciliation"><div class="card-header"><h2 class="card-title">Diagnostica locale — Riconciliazione stati operativi</h2></div><div class="card-body">';
++        $out.='<p class="text-secondary">Confronto in sola lettura tra i file operativi in <code>app/cache</code> e <code>Search runtime/state</code> e le relative copie nella tabella <code>df_cache_operational_state</code>. Non importa, corregge o cancella dati; non modifica i file e non cambia l’autorità del filesystem.</p>';
++        $out.='<p class="small mb-2"><strong>Schema SQL:</strong> '.($this->helpers['e'])($schemaLabels[$schema['state']??'unavailable']??'Non verificabile');
++        if(($schema['state']??null)==='ready')$out.=' · Record SQL: '.(int)($schema['rows']??0).' · Payload: '.number_format((int)($schema['bytes']??0),0,',','.').' B';
++        if(is_array($reconciliation))$out.=' · Modalità stati: '.($this->helpers['e'])((string)($reconciliation['operational_mode']??'N/D')).' · Lock marketplace: '.($this->helpers['e'])((string)($reconciliation['market_lock_mode']??'N/D'));
++        $out.='</p>';
++        $parity=is_array($reconciliation)?($reconciliation['parity']??null):null;
++        if(is_array($parity)){
++            $state=$parity['state']??'error';
++            $allSame=$state==='complete'&&($parity['examined']??0)>0&&($parity['examined']??0)===($parity['identical']??-1)
++                &&($parity['missing']??0)===0&&($parity['different']??0)===0&&($parity['skipped']??0)===0&&($parity['sql_only']??null)===0;
++            $statusLabels=['complete'=>$allSame?'Completa — parità esatta':'Completa — verificare le differenze','partial'=>'Parziale — risultato non conclusivo','error'=>'Errore — confronto non completato'];
++            $statusClass=$state==='complete'&&$allSame?'bg-success-lt':($state==='complete'?'bg-warning-lt':'bg-danger-lt');
++            $out.='<p><span class="badge '.$statusClass.'">'.($this->helpers['e'])($statusLabels[$state]??'Esito non disponibile').'</span></p>';
++            $metrics=[
++                'File esaminati'=>$parity['examined']??null,
++                'Identici'=>$parity['identical']??null,
++                'Mancanti in SQL'=>$parity['missing']??null,
++                'Differenti'=>$parity['different']??null,
++                'Non leggibili / non validi'=>$parity['skipped']??null,
++                'Solo SQL'=>$parity['sql_only']??null,
++            ];
++            $out.='<div class="row row-cards g-2 mb-3">';
++            foreach($metrics as $label=>$value){$display=$value===null?'N/D':number_format((int)$value,0,',','.');$out.='<div class="col-6 col-md-4 col-xl-2"><div class="border rounded p-2 h-100"><div class="small text-secondary">'.($this->helpers['e'])($label).'</div><div class="h2 mb-0">'.$display.'</div></div></div>';}
++            $out.='</div>';
++            $out.='<p class="small text-secondary">File individuati: '.number_format((int)($parity['files_total']??0),0,',','.').' · Righe SQL lette: '.(($parity['sql_rows']??null)===null?'N/D':number_format((int)$parity['sql_rows'],0,',','.')).' · Byte file confrontati: '.number_format((int)($parity['bytes']??0),0,',','.').' · Durata: '.number_format((int)($parity['elapsed_ms']??0),0,',','.').' ms.</p>';
++            $sources=$parity['sources']??[];
++            if(is_array($sources)){
++                $sourceLabels=['app_cache'=>'app/cache','search_runtime'=>'Search runtime/state'];
++                $out.='<h3 class="h4 mt-3">Dettaglio per origine</h3><div class="table-responsive"><table class="table table-sm"><thead><tr><th>Origine</th><th>Esaminati</th><th>Identici</th><th>Mancanti</th><th>Differenti</th><th>Non validi</th></tr></thead><tbody>';
++                foreach($sourceLabels as $key=>$label){$row=is_array($sources[$key]??null)?$sources[$key]:[];$out.='<tr><th>'.($this->helpers['e'])($label).'</th><td>'.(int)($row['examined']??0).'</td><td>'.(int)($row['identical']??0).'</td><td>'.(int)($row['missing']??0).'</td><td>'.(int)($row['different']??0).'</td><td>'.(int)($row['skipped']??0).'</td></tr>';}
++                $out.='</tbody></table></div>';
++            }
++            $groups=$parity['groups']??[];
++            if(is_array($groups)&&$groups){
++                $out.='<h3 class="h4 mt-3">Dettaglio per tipologia</h3><div class="table-responsive"><table class="table table-sm"><thead><tr><th>Tipo di stato</th><th>File individuati</th></tr></thead><tbody>';
++                foreach($groups as $kind=>$count)$out.='<tr><th>'.($this->helpers['e'])((string)$kind).'</th><td>'.(int)$count.'</td></tr>';
++                $out.='</tbody></table></div>';
++            }
++            $out.='<p class="small text-secondary mb-0">Un risultato completo significa che la scansione è terminata entro i limiti previsti, non che i dati siano automaticamente pronti per il cutover. La lettura non è uno snapshot atomico: writer attivi possono aggiornare i file durante il confronto. Le righe Solo SQL sono soltanto segnalate e non vengono eliminate.</p>';
++        }elseif(is_array($reconciliation)){
++            $out.='<p class="alert alert-warning">Confronto non eseguito: la tabella SQL deve risultare presente e compatibile. Nessun dato è stato modificato.</p>';
++        }else{
++            $out.='<p class="small text-secondary">Nessun confronto eseguito in questa lettura. Avvia la scansione quando vuoi; l’operazione è limitata e non modifica i dati.</p>';
++        }
++        $button=is_array($parity)?'Aggiorna confronto':'Esegui confronto';
++        $out.='<a class="btn btn-primary btn-sm" href="'.$url.'">'.$button.'</a>';
++        return $out.'</div></section>';
++    }
++
+     private function cacheMaintenancePreview(?array $report): string {
+         $out='<div class="card-body border-top" id="df-cache-maintenance"><h3 class="h4">Manutenzione cache portale</h3><p class="small text-secondary">Inventario di /app/cache/ in sola lettura. Non include la cache dei provider né gli stati runtime. Pulizia automatica degli snapshot scaduti attiva per impostazione predefinita: fino a 100 per ciclo, ogni 5 minuti in presenza di visite commerciali. Nessun intervento sui file operativi.</p><a class="btn btn-outline-primary btn-sm" href="/admin/index.php?section=api-cache&amp;dataset=real&amp;cache_inventory=1#df-cache-maintenance">Analizza spazio e candidati</a>';
+         if($report===null)return $out.'</div>';
+@@ -169,6 +224,7 @@
+         $out.='</div></div></section>';
+ 
+         $out.=$this->runtimeDiagnosticsPanel();
++        $out.=$this->operationalStateReconciliationPanel($r);
+         if(empty($report['available']))return $out.'<p class="alert alert-warning mt-3 mb-0">Directory non disponibile. Nessun dato stimato.</p></div>';
+         $out.='<section class="df-cache-operational-card" aria-labelledby="df-inventory-heading"><h4 id="df-inventory-heading">Spazio cache e candidati alla pulizia</h4>';
+--- a/app/modules/admin/AdminController.php
++++ b/app/modules/admin/AdminController.php
+@@ -695,7 +695,7 @@
+                 if (!DF_AdminApiCacheSupport::allows($m)) { http_response_code(403);DF_AdminScreen::message('Accesso negato','Modulo non autorizzato.');return; }
+                 $real=DF_AdminApiCacheOperational::allows($m,$_SESSION['df_admin_proof'],$this->config,time());
+                 if(!$real||!DF_AdminAccounts::epochMatches($this->pdo,(int)$m['id'],$this->auth->logoutEpoch())){http_response_code(403);DF_AdminScreen::message('Accesso negato','Le statistiche reali richiedono opt-in e MFA.');return;}
+-                try {$report=DF_AdminApiCacheOperational::report($m,$_SESSION['df_admin_proof'],$this->config,time(),($_GET['cache_inventory']??null)==='1'&&($_GET['auto']??null)!=='1',$this->pdo);}catch(Throwable $e){http_response_code(503);DF_AdminScreen::message('Statistiche reali non disponibili','Verifica la configurazione e i file di stato.');return;}
++                try {$report=DF_AdminApiCacheOperational::report($m,$_SESSION['df_admin_proof'],$this->config,time(),($_GET['cache_inventory']??null)==='1'&&($_GET['auto']??null)!=='1',$this->pdo,($_GET['operational_reconcile']??null)==='1');}catch(Throwable $e){http_response_code(503);DF_AdminScreen::message('Statistiche reali non disponibili','Verifica la configurazione e i file di stato.');return;}
+                 if(isset($report['cache_inventory'])){
+                     $report['cache_inventory']['migration_allowed']=DF_AdminLogMaintenance::allowed($m,$_SESSION['df_admin_proof']??[],$this->config,time(),'api-cache');

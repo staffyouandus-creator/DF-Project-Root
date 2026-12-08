@@ -1,0 +1,103 @@
+name: DealFinder R15 Application Engine CI
+
+on:
+  push:
+    branches: ['work/r15-application-engine-foundation']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  engine-contracts:
+    name: Validate PHP engine, SQL mirrors and isolated Next.js build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MYSQL_PASSWORD: root
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: my_dealfinder
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql
+          coverage: none
+
+      - name: Verify MySQL, PHP API and TypeScript contracts
+        run: node ci/r15-engine-contract-check.mjs
+
+      - name: PHP lint for engine and deployable patches
+        shell: bash
+        run: |
+          set -euo pipefail
+          find engine -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Run R15 PHP unit tests
+        run: php engine/tests/run.php
+
+      - name: Run R15.2 MySQL operational-state integration tests
+        run: php engine/tests/r15-state-mysql-integration.php
+
+      - name: Verify migration files are never auto-run
+        shell: bash
+        run: |
+          set -euo pipefail
+          ! grep -RniE 'AUTO.?MIGRATE|RUN.?ON.?REQUEST|execute.*migration' engine/migrations/mysql
+          grep -Rni 'Development artifact only' engine/migrations/mysql
+
+      - name: Install pinned Next.js toolchain from the existing repository lock
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp ci/next-package.json ci/package.json
+          cp ci/next-package-lock.json ci/package-lock.json
+          npm ci --prefix ci --no-audit --no-fund
+          ln -s "$GITHUB_WORKSPACE/ci/node_modules" "$GITHUB_WORKSPACE/engine/next/node_modules"
+
+      - name: Typecheck isolated Next.js App Router contract workspace
+        working-directory: engine/next
+        run: ../../ci/node_modules/.bin/tsc --noEmit
+
+      - name: Build isolated Next.js App Router static artifact
+        working-directory: engine/next
+        run: ../../ci/node_modules/.bin/next build
+
+      - name: Package R15.2.1 ROOT hotfix PHP patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -d "$RUNNER_TEMP/dealfinder-r15.2.1-deployable"
+          (cd "$RUNNER_TEMP/dealfinder-r15.2.1-deployable" && zip -q -r "$RUNNER_TEMP/DealFinder-R15.2.1-v3.7.10.6.zip" .)
+          unzip -t "$RUNNER_TEMP/DealFinder-R15.2.1-v3.7.10.6.zip"
+          unzip -l "$RUNNER_TEMP/DealFinder-R15.2.1-v3.7.10.6.zip"
+
+      - name: Upload R15.2.1 PHP hotfix artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DealFinder-R15.2.1-v3.7.10.6-hotfix
+          path: ${{ runner.temp }}/DealFinder-R15.2.1-v3.7.10.6.zip
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,18 @@
+--- a/app/modules/search-engine/services/ApiBudget.php
++++ b/app/modules/search-engine/services/ApiBudget.php
+@@ -444,9 +444,13 @@
+         @chmod($this->path, 0600);
+         // The caller still owns the creators-budget.json flock here. Mirror the
+         // committed file generation before releasing it; SQL never decides budget.
+-        if($ok&&defined('DF_ROOT')){
++        // Only the canonical live budget is mirrored, never an alternate test state.
++        if($ok&&$this->path===dirname(__DIR__).'/runtime/state/creators-budget.json'){
+             try{
+-                require_once DF_ROOT.'/app/services/PortalRuntimeState.php';
++                $app=dirname(__DIR__,3);
++                // Search/Compare JSON entry points do not load the portal bootstrap.
++                if(!defined('DF_ROOT'))require_once $app.'/bootstrap.php';
++                require_once $app.'/services/PortalRuntimeState.php';
+                 DF_PortalRuntimeState::searchEngineInstance()->sync($this->path);
+             }catch(Throwable $e){error_log('DealFinder API budget mirror not confirmed');}
+         }

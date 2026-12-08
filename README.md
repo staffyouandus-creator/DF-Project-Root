@@ -1,37 +1,36 @@
-# DealFinder Next — laboratorio R14
+# DealFinder — backend engine laboratory
 
-Repository privato per la nuova architettura DealFinder. La baseline PHP installata su AlterVista resta separata e invariata.
+Repository privato per modernizzare il motore applicativo DealFinder, senza sostituire né ridisegnare il sito esistente.
 
 ## Stato
+- R15.2.1 hotfix live smoke verificato: entrambi i record shadow (diagnostics e budget) risultano presenti, JSON validi e SHA-256 self-check OK.
+- R15.3 in sviluppo: pannello dedicato di riconciliazione filesystem/SQL read-only nella scheda Admin API & Cache → Diagnostica; patch cumulativa in preparazione, non installata.
+- Baseline operativa dichiarata dall'utente: **v3.7.10.6**.
+- Sorgente di audit: ROOT `v3.7.10.6.zip` allegata l'8 dicembre 2026.
+- Hosting: AlterVista.
+- Runtime indicato nel `.htaccess` della ROOT: PHP 8.4 (`AddHandler av-php84 .php`).
+- Database: MySQL 8.0 / InnoDB.
+- Il filesystem resta autorevole; MySQL è ancora in modalità mirror/guard. Nessun cutover è avvenuto.
+- R14 resta un prototipo storico: la sua UI non è approvata.
+- Nessun deploy o modifica al sito/database live è incluso in questo laboratorio.
 
-- Sorgenti Next.js App Router R13/R14 e contratto catalogo PHP/TypeScript R12 importati come snapshot di laboratorio.
-- Build cloud con Node.js 22, Next.js 16.5.1, React 19.2.1 e TypeScript 5.9.3.
-- Next.js usa `output: export` e il base path isolato `/__df_next_r13`.
-- API PHP e fixture R12 restano separate dal frontend.
-- I dati del POC sono sintetici: nessuna offerta reale, credenziale, cache o connessione MySQL.
-- Stato DealFinder legacy: v3.7.10.5 è la baseline operativa dichiarata; v3.7.10.6 6E.5B2B2F resta solo staging.
-- Il filesystem resta autorevole per gli stati runtime; MySQL è una copia/mirror verificata, non è stato effettuato alcun cutover.
-- GitHub Actions esegue audit dipendenze, build, typecheck e smoke test PHP/HTTP, poi conserva un artefatto preview.
+## Direttiva vincolante
+- **Frontend pubblico invariato**: homepage, tutte le pagine, header, menu, Search, Compare, Blog, Hub, categorie, collezioni, prodotto, footer, CSS, JS, asset, testi, URL, SEO, responsive e interazioni.
+- Il backend è libero di essere modularizzato e migliorato dietro gli stessi contratti esterni.
+- L'Admin Center può essere esteso soltanto con strumenti tecnici operativi approvati; nessun ridisegno o regressione dei flussi esistenti.
+- PHP 8.4 è il runtime server-side compatibile con la configurazione AlterVista rilevata.
+- MySQL/InnoDB è la futura fonte autorevole, dopo migrazione e gate verificati.
+- Next.js/React/TypeScript restano nel toolchain di sviluppo, nel laboratorio isolato e nei contratti tipizzati; non vengono distribuiti come frontend pubblico né presunti come runtime Node server-side su AlterVista.
+- Nessun costo aggiuntivo e nessun software da installare sul PC.
 
-## Documentazione di progetto
+## Documentazione R15
+- [Application Engine Foundation](docs/R15-APPLICATION-ENGINE-FOUNDATION.md)
+- [Inventario persistenze e writer](docs/R15-PERSISTENCE-INVENTORY.md)
+- [Confini di sicurezza](docs/R15-SECURITY-BOUNDARIES.md)
+- [Piano d'implementazione e gate](docs/R15-IMPLEMENTATION-PLAN.md)
+- [R15.3 — Riconciliazione stati operativi](docs/R15.3-OPERATIONAL-STATE-RECONCILIATION.md)
+- [Engine](engine/README.md)
+- [Migrazioni MySQL](engine/migrations/mysql/README.md)
 
-- [Benchmark pubblico DealSeek e implicazioni architetturali](docs/DEALSEEK-BENCHMARK.md)
-- [R14 — prototipo UI e collaudo browser](docs/R14-UI.md)
-- [R14 — checkpoint completo, SHA-256 e artefatti](docs/R14-CHECKPOINT.md)
-- [Decisioni architetturali](docs/ARCHITECTURE-DECISIONS.md)
-- [Import e verifiche R13/R12](docs/R13-IMPORT.md)
-
-## Come funziona il build
-
-Il runtime sorgente R13/R12 è conservato in `source/` come archivio compresso segmentato. La pipeline ne ricostruisce i byte, verifica SHA-256, estrae in `.ci/source/` e compila il progetto originale in `DEV-ONLY/NEXT-R13`. Il manifest e la documentazione della sorgente originale sono nel kit allegato al progetto.
-
-Il toolchain CI è definito in `ci/next-package.json`; il lockfile risolto viene conservato in `ci/next-package-lock.json`.
-
-## Invarianti
-
-- Nessun deploy automatico su AlterVista.
-- Nessuna modifica alla produzione o al database live.
-- Nessun segreto o dato reale nel repository.
-- L'artefatto è una preview isolata, non una release installabile.
-- Non presumere che AlterVista supporti un runtime Node.js persistente: la compatibilità va dimostrata con static export + PHP + MySQL.
-- Nessuna migrazione di autorità verso MySQL finché tutti i writer non sono inventariati, i gate SQL non sono superati e l'utente non ha autorizzato esplicitamente il cutover.
+## Sicurezza e rilasci
+I file locali, le credenziali, i token OAuth, le cache, i lock, i retry, i gate, i log runtime e i backup non devono entrare nel repository. Le migrazioni sono artefatti di sviluppo e non vengono eseguite automaticamente. Nessun workflow distribuisce file su AlterVista.
