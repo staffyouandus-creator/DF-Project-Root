@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   engine-contracts:
-    name: Validate R15 engine contracts and migration artifacts
+    name: Validate PHP engine, API contracts and isolated Next.js build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -29,16 +29,16 @@ jobs:
           php-version: '8.4'
           coverage: none
 
-      - name: Verify migration contracts and secret exclusions
+      - name: Verify MySQL, PHP API and TypeScript contracts
         run: node ci/r15-engine-contract-check.mjs
 
-      - name: PHP lint for the engine
+      - name: PHP lint for engine and deployable patch
         shell: bash
         run: |
           set -euo pipefail
           find engine -name '*.php' -print0 | xargs -0 -n1 php -l
 
-      - name: Run read-only schema inspector unit tests
+      - name: Run R15 PHP unit tests
         run: php engine/tests/run.php
 
       - name: Verify migration files are never auto-run
@@ -47,3 +47,20 @@ jobs:
           set -euo pipefail
           ! grep -RniE 'AUTO.?MIGRATE|RUN.?ON.?REQUEST|execute.*migration' engine/migrations/mysql
           grep -Rni 'Development artifact only' engine/migrations/mysql
+
+      - name: Install pinned Next.js toolchain from the existing repository lock
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp ci/next-package.json ci/package.json
+          cp ci/next-package-lock.json ci/package-lock.json
+          npm ci --prefix ci --no-audit --no-fund
+          ln -s "$GITHUB_WORKSPACE/ci/node_modules" "$GITHUB_WORKSPACE/engine/next/node_modules"
+
+      - name: Typecheck isolated Next.js App Router contract workspace
+        working-directory: engine/next
+        run: ../../ci/node_modules/.bin/tsc --noEmit
+
+      - name: Build isolated Next.js App Router static artifact
+        working-directory: engine/next
+        run: ../../ci/node_modules/.bin/next build

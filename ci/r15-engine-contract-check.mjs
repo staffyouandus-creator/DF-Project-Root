@@ -3,6 +3,8 @@ import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
+const readJson = (p) => JSON.parse(read(p));
+
 const migrations = [
   ['engine/migrations/mysql/0001-create-engine-schema-migrations.sql', 'df_engine_schema_migrations', ['migration_id', 'checksum_sha256', 'applied_at', 'execution_ms']],
   ['engine/migrations/mysql/0002-create-cache-snapshots.sql', 'df_cache_snapshots', ['cache_key', 'kind', 'market', 'fetched_at', 'expires_at', 'payload', 'payload_sha256']],
@@ -11,16 +13,16 @@ const migrations = [
 
 for (const [file, table, columns] of migrations) {
   const sql = read(file);
-  if (!sql.includes("CREATE TABLE IF NOT EXISTS \x60" + table + "\x60")) throw new Error(file + ': missing expected table DDL');
+  if (!sql.includes('CREATE TABLE IF NOT EXISTS \`' + table + '\`')) throw new Error(file + ': missing expected table DDL');
   for (const column of columns) {
-    if (!sql.includes("\x60" + column + "\x60")) throw new Error(file + ': missing column ' + column);
+    if (!sql.includes('\`' + column + '\`')) throw new Error(file + ': missing column ' + column);
   }
   if (!/ENGINE\s*=\s*InnoDB/i.test(sql)) throw new Error(file + ': InnoDB not declared');
   if (!/Development artifact only/i.test(sql)) throw new Error(file + ': missing non-production warning');
 }
 
 const operationalSql = read('engine/migrations/mysql/0003-create-operational-state.sql');
-if (!operationalSql.includes("KEY \x60idx_df_state_kind\x60 (\x60kind\x60)")) {
+if (!operationalSql.includes('KEY \`idx_df_state_kind\` (\`kind\`)')) {
   throw new Error('Operational-state migration must preserve idx_df_state_kind(kind)');
 }
 
@@ -34,23 +36,12 @@ for (const rule of ['/app/cache/', '/app/modules/search-engine/cache/', '/app/mo
   if (!ignore.includes(rule)) throw new Error('.gitignore missing security rule ' + rule);
 }
 
-// Keep the architecture guard aligned with the approved Next.js-first direction
-// and the non-negotiable visual parity with the v3.7.10.6 frontend.
-const engineDoc = read('engine/README.md');
-if (!engineDoc.includes('Next.js App Router') || !engineDoc.includes('static export') || !engineDoc.includes('parità visiva e funzionale con v3.7.10.6')) {
-  throw new Error('Engine architecture must preserve Next.js-first and frontend parity');
-}
-const architecture = read('docs/R15-APPLICATION-ENGINE-FOUNDATION.md');
-if (!architecture.includes('Next.js App Router') || !architecture.includes('static export') || !architecture.includes('identità visiva')) {
-  throw new Error('Architecture foundation is missing the approved Next.js/static-export/frontend-parity direction');
-}
 const sourceMap = read('docs/R15-LIVE-SOURCE-TO-MYSQL-MAP.md');
 const liveTables = [
   'df_cache_snapshots', 'df_cache_operational_state', 'df_members',
   'df_newsletter_audit', 'df_newsletter_subscribers', 'df_users',
   'df_users_2fa', 'df_users_audit_log', 'df_users_confirmations',
-  'df_users_otps', 'df_users_remembered', 'df_users_resets',
-  'df_users_throttling'
+  'df_users_otps', 'df_users_remembered', 'df_users_resets', 'df_users_throttling',
 ];
 for (const table of liveTables) {
   if (!sourceMap.includes(table)) throw new Error('PHP/MySQL source map missing ' + table);
@@ -60,4 +51,49 @@ const reader = read('engine/src/Database/PdoSchemaMetadataReader.php');
 if (/(^|[^A-Z_])(INSERT|UPDATE|DELETE|REPLACE|CREATE|ALTER|DROP|TRUNCATE)([^A-Z_]|$)/i.test(reader)) {
   throw new Error('Schema metadata adapter must remain read-only');
 }
-console.log('R15 engine contracts OK: ' + migrations.length + ' migration files, read-only schema adapter, live 13-table source map and Next.js-first UI parity direction.');
+
+const endpoint = read('engine/patches/r15-home-offers-api/api/v1/home/offers.php');
+if (!endpoint.includes('df_portal_offers_api_enabled($market)') || !endpoint.includes('df_portal_offers_cached($market)')) {
+  throw new Error('Homepage offers API must reuse the existing configuration and snapshot readers');
+}
+for (const forbidden of ['df_portal_offers_load(', 'df_portal_offers_refresh(', 'df_portal_with_refresh_slot(', 'df_portal_homepage_retry_work(', 'DF_PortalWriterAdmission::', '->write(', '->purge(']) {
+  if (endpoint.includes(forbidden)) throw new Error('Homepage offers API must be read-only; forbidden call: ' + forbidden);
+}
+if (!endpoint.includes("['GET', 'HEAD']") || !endpoint.includes('HTTP_IF_NONE_MATCH')) {
+  throw new Error('Homepage offers API must restrict methods and support ETag validation');
+}
+
+const readModel = read('engine/patches/r15-home-offers-api/app/services/PortalHomeOffersReadModel.php');
+for (const marker of ['verified', 'preview', 'retrieved_at', 'price_currency', 'validAmazonUrl', 'validImageUrl', 'MAX_ITEMS']) {
+  if (!readModel.includes(marker)) throw new Error('Homepage offers read model missing validation: ' + marker);
+}
+
+const tsContract = read('engine/contracts/home-offers.ts');
+for (const marker of ['HOME_OFFERS_API_PATH', 'HOME_OFFERS_MARKETS', 'HomeOffersResponse', 'isHomeOffersResponse']) {
+  if (!tsContract.includes(marker)) throw new Error('TypeScript API contract missing ' + marker);
+}
+
+const enginePackage = readJson('engine/next/package.json');
+const lockedPackage = readJson('ci/next-package.json');
+for (const section of ['dependencies', 'devDependencies']) {
+  for (const [name, version] of Object.entries(enginePackage[section] ?? {})) {
+    if (lockedPackage[section]?.[name] !== version) throw new Error('Next.js dependency is not aligned with the repository lock: ' + name);
+  }
+}
+const nextConfig = read('engine/next/next.config.mjs');
+if (!nextConfig.includes("output: 'export'")) throw new Error('Internal Next.js contract workspace must build as a static CI artifact');
+const nextPage = read('engine/next/app/page.tsx');
+if (!nextPage.includes('HOME_OFFERS_API_PATH') || !nextPage.includes('Non è una pagina del sito pubblico')) {
+  throw new Error('Next.js workspace must document the API contract and remain CI-only');
+}
+
+const architecture = read('docs/R15-APPLICATION-ENGINE-FOUNDATION.md');
+if (!architecture.includes('frontend pubblico e Admin UI sono congelati') || !architecture.includes('Next.js, React e TypeScript sono confinati')) {
+  throw new Error('Architecture must preserve the frontend freeze and the approved Next.js tooling role');
+}
+const plan = read('docs/R15-IMPLEMENTATION-PLAN.md');
+if (!plan.includes('API PHP read-only') || !plan.includes('homepage pubblica non viene collegata né modificata')) {
+  throw new Error('Implementation plan must keep the first API slice isolated from the public UI');
+}
+
+console.log('R15 contracts OK: MySQL schema, PHP read-only offers API, TypeScript contract and isolated Next.js build workspace.');

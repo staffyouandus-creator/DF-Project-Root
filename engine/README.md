@@ -1,13 +1,13 @@
 # DealFinder Application Engine
 
-Il backend applicativo resta PHP sul server AlterVista. Il frontend della nuova generazione è Next.js App Router, React e TypeScript.
+Il motore server-side di produzione resta PHP sul server AlterVista. Il frontend pubblico e la UI Admin esistenti sono congelati e non vengono convertiti, ridisegnati o sostituiti.
 
 ## Architettura
 
-- **Frontend:** Next.js centrale, static export compilato in CI e servito da Apache/AlterVista.
-- **Backend:** API PHP same-origin, riuso dei servizi esistenti e contratti OpenAPI.
-- **Persistenza:** MySQL/InnoDB come fonte autorevole futura, con repository PDO e migrazioni esplicite.
-- **Compatibilità:** le route PHP attuali restano attive durante la migrazione; nessun Node server-side persistente è richiesto su AlterVista.
+- **Frontend pubblico:** template PHP, markup, CSS, JavaScript, asset, URL, SEO e comportamenti attuali, invariati.
+- **Backend:** servizi PHP 8.4 modulari e API HTTP same-origin, riutilizzando i servizi commerciali, di autenticazione, newsletter, sicurezza e cache esistenti.
+- **Tooling e contratti:** Next.js App Router, React e TypeScript in un workspace isolato di CI per compilare e verificare contratti applicativi. Nessun output viene distribuito sul sito pubblico e nessun runtime Node è richiesto su AlterVista.
+- **Persistenza:** MySQL/InnoDB come futura fonte autorevole, con repository PDO e migrazioni esplicite; filesystem ancora autorevole fino al cutover approvato.
 
 ## Confini
 
@@ -24,7 +24,7 @@ Il backend applicativo resta PHP sul server AlterVista. Il frontend della nuova 
 
 Non creare un secondo backend. I servizi PHP esistenti sono la base da riutilizzare e collegare alle API. I repository vengono introdotti dietro i servizi e gli endpoint correnti; un dominio viene migrato alla volta.
 
-Il frontend pubblico e l'Admin devono mantenere la parità visiva e funzionale con v3.7.10.6. Il prototipo R14 non è il riferimento grafico.
+Il prototipo R14 è storico e contiene UI/dati dimostrativi: non è un riferimento approvato e non viene distribuito.
 
 ## MySQL
 
@@ -32,6 +32,8 @@ Le 13 tabelle esistenti sono inventariate in docs/R15-LIVE-MYSQL-FULL-EXPORT-AUD
 
 La configurazione privata viene iniettata nel connection provider; nessuna credenziale viene serializzata nei log, nelle risposte API o nei bundle client.
 
-## Primo vertical slice
+## Primo vertical slice — homepage offers API
 
-Homepage Next.js con offerte reali ottenute da un endpoint PHP GET read-only. L'endpoint riutilizza i reader/validator esistenti e non effettua refresh upstream o scritture. La UI deve riprodurre quella attuale senza redesign. Solo dopo il superamento dei gate si estende il percorso alle altre pagine.
+engine/patches/r15-home-offers-api/ contiene un patch PHP GET/HEAD read-only per esporre offerte già verificate dalla cache esistente. Non chiama Creators API, non modifica stati, lock, retry, file o MySQL e non modifica la homepage pubblica. Il contratto TypeScript condiviso è in engine/contracts/home-offers.ts.
+
+Il workspace engine/next/ è esclusivamente CI/tooling: build App Router e typecheck, non una nuova UI del sito.
