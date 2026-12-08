@@ -17,7 +17,7 @@ const initial: CatalogFilters = {
   category: 'all',
   sort: 'featured',
   page: 1,
-  pageSize: 2,
+  pageSize: 4,
 };
 
 type Result = { key: string; data: CatalogResponse; expires: number };
@@ -25,7 +25,7 @@ type Result = { key: string; data: CatalogResponse; expires: number };
 export default function Catalog({ compact = false }: { compact?: boolean }) {
   const [filters, setFilters] = useState<CatalogFilters>(() => ({
     ...initial,
-    pageSize: compact ? 4 : 2,
+    pageSize: 4,
   }));
   const [search, setSearch] = useState('');
   const [result, setResult] = useState<Result | null>(null);
@@ -134,6 +134,14 @@ export default function Catalog({ compact = false }: { compact?: boolean }) {
                 <option value="price_desc">Prezzo decrescente</option>
               </select>
             </label>
+            <label>Risultati per pagina
+              <select value={filters.pageSize} onChange={event => update({ pageSize: Number(event.target.value) })}>
+                <option value={2}>2</option>
+                <option value={4}>4</option>
+                <option value={8}>8</option>
+                <option value={12}>12</option>
+              </select>
+            </label>
           </fieldset>
         </>
       )}
@@ -158,7 +166,7 @@ export default function Catalog({ compact = false }: { compact?: boolean }) {
       )}
 
       {!visible && !error && !compact && (
-        <div className="catalog-loading" role="status" aria-live="polite">
+        <div className="catalog-loading">
           <span className="loading-dot" /> Caricamento delle offerte dimostrative…
         </div>
       )}
