@@ -58,7 +58,7 @@ jobs:
       - name: Run R15 PHP unit tests
         run: php engine/tests/run.php
 
-      - name: Run R15.2 MySQL operational-state integration tests
+      - name: Run R15.3 MySQL operational-state integration tests
         run: php engine/tests/r15-state-mysql-integration.php
 
       - name: Verify migration files are never auto-run
