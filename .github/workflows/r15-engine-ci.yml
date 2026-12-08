@@ -53,12 +53,17 @@ jobs:
           ROOT="$RUNNER_TEMP/df-r15-source"
           mkdir -p "$ROOT"
           tar -xJf engine/tests/fixtures/r15-source-v3.7.10.6.tar.xz -C "$ROOT"
+          echo '--- ARCHIVE TOP LEVEL ---'
+          tar -tJf engine/tests/fixtures/r15-source-v3.7.10.6.tar.xz | head -n 60
+          ADMIN="$(find "$ROOT" -type d -name admin -print -quit)"
+          test -n "$ADMIN"
+          echo "--- ADMIN ROOT: $ADMIN ---"
           echo '--- ADMIN FILE INVENTORY ---'
-          find "$ROOT/admin" -type f -name '*.php' | sort
+          find "$ADMIN" -type f -name '*.php' | sort
           echo '--- RELEVANT ADMIN MATCHES ---'
-          grep -RniE 'API & Cache Dashboard|Diagnostica|df_cache_operational_state|PortalOperationalStateMigration|operational.state' "$ROOT/admin" --include='*.php' | head -n 240 || true
+          grep -RniE 'API & Cache Dashboard|Diagnostica|df_cache_operational_state|PortalOperationalStateMigration|operational.state' "$ADMIN" --include='*.php' | head -n 240 || true
           echo '--- TAB RENDERER MATCH CONTEXT ---'
-          for f in $(grep -RilE 'API & Cache Dashboard|Diagnostica' "$ROOT/admin" --include='*.php' | head -n 8); do
+          for f in $(grep -RilE 'API & Cache Dashboard|Diagnostica' "$ADMIN" --include='*.php' | head -n 8); do
             echo "### $f"
             grep -n -C 10 -E 'API & Cache Dashboard|Diagnostica|api-cache|operational.state' "$f" | head -n 300 || true
           done
