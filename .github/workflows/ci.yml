@@ -1,4 +1,4 @@
-name: DealFinder Next R13 CI
+name: DealFinder Next R14 CI
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build:
-    name: Verify R13 static export and PHP catalog fixture
+    name: Verify R14 static export and PHP catalog fixture
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -46,6 +46,8 @@ jobs:
         run: |
           cp ci/next-package.json .ci/source/DEV-ONLY/NEXT-R13/package.json
           cp ci/next.config.mjs .ci/source/DEV-ONLY/NEXT-R13/next.config.mjs
+          cp -a ci/overlays/app/. .ci/source/DEV-ONLY/NEXT-R13/app/
+          cp -a ci/overlays/components/. .ci/source/DEV-ONLY/NEXT-R13/components/
           if [ -f ci/next-package-lock.json ]; then
             cp ci/next-package-lock.json .ci/source/DEV-ONLY/NEXT-R13/package-lock.json
           fi
@@ -109,7 +111,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: dealfinder-next-r13-browser-qa
+          name: dealfinder-next-r14-browser-qa
           path: |
             .ci/source/DEV-ONLY/NEXT-R13/test-results/
             .ci/source/DEV-ONLY/NEXT-R13/playwright-report/
@@ -119,10 +121,55 @@ jobs:
       - name: Upload isolated preview
         uses: actions/upload-artifact@v4
         with:
-          name: dealfinder-next-r13-preview
+          name: dealfinder-next-r14-preview
           path: .ci/source/DEV-ONLY/NEXT-R13/preview-local/
           if-no-files-found: error
           retention-days: 7
+
+      - name: Prepare and verify complete R14 checkpoint
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .ci/checkpoint
+          tar --exclude='node_modules' --exclude='.next' -cf - -C .ci/source DEV-ONLY ROOT | tar -xf - -C .ci/checkpoint
+          cp -a .github ci docs README.md .ci/checkpoint/
+          cat > .ci/checkpoint/CHECKPOINT-INFO.md <<EOF
+          # DealFinder Next — R14 checkpoint
+
+          - Branch: ${GITHUB_REF_NAME}
+          - Source commit: $(git rev-parse HEAD)
+          - Workflow run: ${GITHUB_RUN_ID}
+          - Generated: $(date -u +'%Y-%m-%dT%H:%M:%SZ')
+          - Build: Next.js static export
+          - Backend fixture: PHP read-only R12 synthetic catalog
+          - Hosting target: AlterVista compatibility still requires a separate server-side verification
+          - Deployment status: staging only; production was not modified
+          - Contents: source snapshot, R14 overlays, CI configuration, documentation, static preview and browser QA evidence
+          EOF
+          (
+            cd .ci/checkpoint
+            find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+            sha256sum --check SHA256SUMS
+          )
+          tar -czf .ci/dealfinder-r14-complete-checkpoint.tar.gz -C .ci checkpoint
+          (
+            cd .ci
+            sha256sum dealfinder-r14-complete-checkpoint.tar.gz > dealfinder-r14-complete-checkpoint.tar.gz.sha256
+            sha256sum --check dealfinder-r14-complete-checkpoint.tar.gz.sha256
+          )
+          tar -tzf .ci/dealfinder-r14-complete-checkpoint.tar.gz >/dev/null
+
+      - name: Upload complete R14 checkpoint
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dealfinder-r14-complete-checkpoint
+          path: |
+            .ci/dealfinder-r14-complete-checkpoint.tar.gz
+            .ci/dealfinder-r14-complete-checkpoint.tar.gz.sha256
+          if-no-files-found: error
+          retention-days: 90
 
       - name: Persist resolved npm lockfile
         if: success() && github.event_name == 'push'
@@ -134,7 +181,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "build: lock DealFinder Next R13 dependencies"
+            git commit -m "build: lock DealFinder Next R14 dependencies"
             git fetch origin "$GITHUB_REF_NAME"
             git rebase "origin/$GITHUB_REF_NAME"
             git push origin "HEAD:$GITHUB_REF_NAME"

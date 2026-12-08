@@ -15,7 +15,15 @@ assert.equal(css.status, 200, 'exported CSS asset must be served');
 
 const catalogPage = await fetch(base + '/__df_next_r13/catalogo/');
 assert.equal(catalogPage.status, 200, 'catalog route must be statically exported');
-assert.match(await catalogPage.text(), /Catalogo|catalogo/i);
+const catalogHtml = await catalogPage.text();
+assert.match(catalogHtml, /Catalogo|catalogo/i);
+assert.doesNotMatch(catalogHtml, /Cuffie wireless demo|39,99 €/i, 'fixture product data must be fetched at runtime, not baked into static HTML');
+
+for (const route of ['collezioni', 'categorie', 'brand', 'codici-promo', 'prodotto']) {
+  const response = await fetch(base + `/__df_next_r13/${route}/`);
+  assert.equal(response.status, 200, `${route} route must be statically exported`);
+  assert.match(await response.text(), /noindex/i);
+}
 
 const apiUrl = base + '/api/catalog.php?market=IT&category=all&sort=featured&page=1&page_size=2';
 const apiResponse = await fetch(apiUrl);

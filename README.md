@@ -11,6 +11,13 @@ Repository privato per la nuova architettura DealFinder. La baseline PHP install
 - I dati del POC sono sintetici: nessuna offerta reale, credenziale, cache o connessione MySQL.
 - GitHub Actions esegue audit dipendenze, build, typecheck e smoke test PHP/HTTP, poi conserva un artefatto preview.
 
+## Documentazione di progetto
+
+- [Benchmark pubblico DealSeek e implicazioni architetturali](docs/DEALSEEK-BENCHMARK.md)
+- [R14 — prototipo UI e collaudo browser](docs/R14-UI.md)
+- [Decisioni architetturali](docs/ARCHITECTURE-DECISIONS.md)
+- [Import e verifiche R13/R12](docs/R13-IMPORT.md)
+
 ## Come funziona il build
 
 Il runtime sorgente R13/R12 è conservato in `source/` come archivio compresso segmentato. La pipeline ne ricostruisce i byte, verifica SHA-256, estrae in `.ci/source/` e compila il progetto originale in `DEV-ONLY/NEXT-R13`. Il manifest e la documentazione della sorgente originale sono nel kit allegato al progetto.

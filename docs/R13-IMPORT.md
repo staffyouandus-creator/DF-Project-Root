@@ -81,3 +81,9 @@ Gli artefatti sono temporanei (7 giorni). Le schermate mostrano un prototipo tec
 - test su AlterVista reale (Apache, rewrite, MIME, fallback 404, API same-origin);
 - collegamento al database MySQL e migrazione controllata dei dati;
 - pubblicazione o deploy.
+
+## Evoluzione R14
+
+Il prototipo R14 sovrappone un nuovo design system e pagine di discovery al runtime R13, senza alterare l'archivio sorgente immutabile. Il dettaglio di pagine, limiti dei dati, screenshot e prossimi gate è in [docs/R14-UI.md](R14-UI.md).
+
+La build R14 e i 3 test Chromium sono passati nell'esecuzione [GitHub Actions #69](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/48050413476). La preview resta isolata, noindex e non pubblicata su AlterVista.
