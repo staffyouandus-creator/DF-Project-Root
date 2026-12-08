@@ -15,7 +15,7 @@ for (const [file, table, columns] of migrations) {
   for (const column of columns) {
     if (!sql.includes("\x60" + column + "\x60")) throw new Error(file + ': missing column ' + column);
   }
-  if (!/ENGINE\\s*=\\s*InnoDB/i.test(sql)) throw new Error(file + ': InnoDB not declared');
+  if (!/ENGINE\s*=\s*InnoDB/i.test(sql)) throw new Error(file + ': InnoDB not declared');
   if (!/Development artifact only/i.test(sql)) throw new Error(file + ': missing non-production warning');
 }
 
