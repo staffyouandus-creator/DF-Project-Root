@@ -1,0 +1,80 @@
+--- a/app/services/PortalOperationalStateMigration.php
++++ b/app/services/PortalOperationalStateMigration.php
+@@ -123,8 +123,7 @@
+     /** Search budget lives outside app/cache; include its namespaced key in comparison. */
+     private static function searchKeys(string $cacheDir): array {
+         $dir=dirname($cacheDir).'/modules/search-engine/runtime/state';
+-        if(!is_dir($dir))return [];
+-        if(is_link($dir)||!is_readable($dir))throw new RuntimeException('Search state non disponibile');
++        if(!is_dir($dir)||is_link($dir)||!is_readable($dir))throw new RuntimeException('Search state non disponibile');
+         $keys=[];$n=0;$start=microtime(true);
+         foreach(new FilesystemIterator($dir,FilesystemIterator::SKIP_DOTS) as $f){
+             if(++$n>self::LIMIT||microtime(true)-$start>2)throw new RuntimeException('Inventario Search parziale');
+@@ -133,24 +132,57 @@
+         sort($keys,SORT_STRING);return $keys;
+     }
+
+-    /** Compare live files with payload and hash, bounded SQL result. No writes. */
++    /** Compare live files with SQL shadows, bounded and strictly read-only. Not an atomic snapshot. */
+     public static function compare(PDO $pdo,string $dir): array {
+-        $r=['state'=>'complete','examined'=>0,'identical'=>0,'missing'=>0,'different'=>0,'skipped'=>0,'sql_only'=>0,'groups'=>[]];
++        $started=microtime(true);
++        $emptySource=['examined'=>0,'identical'=>0,'missing'=>0,'different'=>0,'skipped'=>0];
++        $r=[
++            'state'=>'complete','examined'=>0,'files_total'=>0,'identical'=>0,'missing'=>0,
++            'different'=>0,'skipped'=>0,'sql_only'=>null,'sql_rows'=>null,'bytes'=>0,
++            'elapsed_ms'=>0,'groups'=>[],
++            'sources'=>['app_cache'=>$emptySource,'search_runtime'=>$emptySource],
++        ];
+         try{
+-            $sources=[];foreach(self::keys($dir) as $key)$sources[$key]=$dir;
++            $sources=[];
++            foreach(self::keys($dir) as $key)$sources[$key]=['dir'=>$dir,'source'=>'app_cache'];
+             if(basename($dir)==='cache'&&basename(dirname($dir))==='app'){
+                 $searchDir=dirname($dir).'/modules/search-engine/runtime/state';
+-                foreach(self::searchKeys($dir) as $key)$sources[$key]=$searchDir;
++                foreach(self::searchKeys($dir) as $key)$sources[$key]=['dir'=>$searchDir,'source'=>'search_runtime'];
+             }
++            $r['files_total']=count($sources);
+             $rows=$pdo->query('SELECT state_key,kind,payload_sha256,file_mtime,UNHEX(SHA2(payload,256)) AS actual_hash FROM df_cache_operational_state ORDER BY state_key LIMIT 10001')->fetchAll(PDO::FETCH_ASSOC);
+-            if(count($rows)>self::LIMIT){$r['state']='partial';return $r;}$sql=[];foreach($rows as $row)$sql[$row['state_key']]=$row;
+-            $start=microtime(true);$bytes=0;
+-            foreach($sources as $key=>$sourceDir){if(microtime(true)-$start>2||$bytes>16777216-self::MAX_BYTES){$r['state']='partial';break;}$r['examined']++;$f=self::read($sourceDir,$key);$kind=self::kind($key);$r['groups'][$kind]=($r['groups'][$kind]??0)+1;$row=$sql[$key]??null;unset($sql[$key]);
+-                if($f===null){$r['skipped']++;continue;}$bytes+=strlen($f['raw']);
+-                if($row===null)$r['missing']++;elseif($row['kind']===$f['kind']&&(int)$row['file_mtime']===$f['mtime']&&hash_equals($f['hash'],$row['payload_sha256'])&&hash_equals($f['hash'],$row['actual_hash']))$r['identical']++;else $r['different']++;
++            $r['sql_rows']=count($rows);
++            if(count($rows)>self::LIMIT){$r['state']='partial';return $r;}
++            $sql=[];foreach($rows as $row)$sql[$row['state_key']]=$row;
++            $compareStarted=microtime(true);
++            foreach($sources as $key=>$source){
++                if(microtime(true)-$compareStarted>2||$r['bytes']>16777216-self::MAX_BYTES){$r['state']='partial';break;}
++                $r['examined']++;
++                $sourceName=$source['source'];
++                $r['sources'][$sourceName]['examined']++;
++                $file=self::read($source['dir'],$key);
++                $kind=self::kind($key);
++                $r['groups'][$kind]=($r['groups'][$kind]??0)+1;
++                $row=$sql[$key]??null;
++                unset($sql[$key]);
++                if($file===null){
++                    $r['skipped']++;$r['sources'][$sourceName]['skipped']++;
++                    continue;
++                }
++                $r['bytes']+=strlen($file['raw']);
++                if($row===null){
++                    $r['missing']++;$r['sources'][$sourceName]['missing']++;
++                }elseif($row['kind']===$file['kind']&&(int)$row['file_mtime']===$file['mtime']
++                    &&hash_equals($file['hash'],$row['payload_sha256'])&&hash_equals($file['hash'],$row['actual_hash'])){
++                    $r['identical']++;$r['sources'][$sourceName]['identical']++;
++                }else{
++                    $r['different']++;$r['sources'][$sourceName]['different']++;
++                }
+             }
+             if($r['state']==='complete')$r['sql_only']=count($sql);
+-        }catch(Throwable $e){$r['state']='error';}return $r;
++        }catch(Throwable $e){$r['state']='error';}
++        finally{$r['elapsed_ms']=(int)round((microtime(true)-$started)*1000);}
++        return $r;
+     }
+     public static function run(PDO $pdo,string $dir,int $actor,string $cursor=''): array {
+         DF_PortalWriterAdmission::assertAllowed();
