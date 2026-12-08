@@ -8,7 +8,7 @@ export default function ProductCard({ item }: { item: CatalogItem }) {
   const href = `/prodotto/?id=${encodeURIComponent(product.canonicalId)}&market=${offer.market}`;
   const category = product.category === 'tech' ? 'Tecnologia' : product.category === 'home' ? 'Casa' : 'In evidenza';
   const symbol = product.category === 'tech' ? '⌁' : product.category === 'home' ? '⌂' : '✦';
-  const scrollToTop = () => window.scrollTo(0, 0);
+  const scrollToTop = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 
   return (
     <article className="product product-card">
