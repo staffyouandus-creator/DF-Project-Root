@@ -20,7 +20,7 @@ test('homepage, catalog API, filters, sorting, pagination and stale-snapshot saf
   await page.screenshot({ path: testInfo.outputPath('home-desktop.png'), fullPage: true });
 
   await page.getByRole('link', { name: 'Esplora il catalogo demo' }).click();
-  await expect(page).toHaveURL(url => url.pathname === '/__df_next_r13/prodotto/' && url.searchParams.has('id'));
+  await expect(page).toHaveURL(/\/__df_next_r13\/catalogo\/$/);
   await expect(page.locator('h1')).toHaveText('Catalogo dimostrativo');
   await expect(page.getByLabel('Marketplace')).toHaveValue('IT');
   await expect(page.getByRole('status')).toContainText('4 risultati · Snapshot: fresh');
@@ -28,7 +28,7 @@ test('homepage, catalog API, filters, sorting, pagination and stale-snapshot saf
   await page.screenshot({ path: testInfo.outputPath('catalog-desktop.png'), fullPage: true });
 
   await page.locator('article.product').first().getByRole('link', { name: 'Dettagli prodotto' }).click();
-  await expect(page).toHaveURL(/\\/__df_next_r13\\/prodotto\\/\\?id=/);
+  await expect(page).toHaveURL(url => url.pathname === '/__df_next_r13/prodotto/' && url.searchParams.has('id'));
   await expect(page.locator('h1')).toHaveText('Cuffie wireless demo');
   await expect(page.locator('.detail-price')).toHaveText('39,99 €');
   await expect(page.getByText('Storico prezzi')).toBeVisible();
