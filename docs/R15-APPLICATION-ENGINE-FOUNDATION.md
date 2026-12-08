@@ -6,7 +6,7 @@
 
 ## 1. Binding direction
 
-Il frontend pubblico e Admin UI sono congelati. Non ridisegnare, convertire, sostituire o rigenerare i template PHP, markup, CSS, JavaScript, asset, testi, URL, SEO, responsive behavior o interazioni. Il sito PHP live resta online e invariato.
+Il frontend pubblico è congelato: non ridisegnare, convertire, sostituire o rigenerare homepage, pagine pubbliche, template PHP pubblici, markup, CSS, JavaScript, asset, testi, URL, SEO, responsive behavior o interazioni. Il sito pubblico PHP live resta online e invariato. L'Admin Center può ricevere estensioni tecniche strettamente necessarie al backend (come report read-only), senza ridisegno e senza alterare i flussi amministrativi esistenti.
 
 Il backend può essere modularizzato e migliorato dietro le interfacce attuali. PHP resta il runtime server-side di produzione su AlterVista. MySQL è la persistenza autorevole pianificata dopo migrazione controllata e approvazione.
 
@@ -15,6 +15,7 @@ Next.js, React e TypeScript sono confinati al livello di sviluppo/tooling, ai co
 ## 2. Hosting-aware architecture
 
 - **Public UI:** current PHP templates and existing assets, unchanged.
+- **Admin Center:** existing backend interface; narrowly scoped technical diagnostics may be added without redesigning or changing existing workflows.
 - **Production application services:** modular PHP 8.4 services and same-origin HTTP endpoints.
 - **Typed contracts/tooling:** TypeScript contracts and an isolated Next.js App Router CI workspace; no production UI output.
 - **Persistence:** existing MySQL 8.0/InnoDB database my_dealfinder; preserve the 13 existing tables and their contracts.
@@ -62,5 +63,5 @@ The Creators budget reader remains file-based. Circuit-breaker files are deferre
 2. Endpoint contract and no-write boundary are checked in CI.
 3. Next.js App Router static build and TypeScript strict check pass in CI.
 4. A staging-only smoke test confirms response codes, ETag and market behavior.
-5. Public homepage and Admin UI visual/functional regression checks pass.
+5. Public homepage and all public routes/assets remain unchanged; existing Admin workflows pass regression checks and any explicitly approved technical diagnostic extension is verified.
 6. No production upload or DB write occurs without explicit approval.
