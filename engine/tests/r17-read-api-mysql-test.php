@@ -18,4 +18,17 @@ $put->execute([$key,'homepage','IT',$now-5,$now-5+3300,$raw,str_repeat('x',32)])
 $old=$make($now-3301);$put->execute([$key,'homepage','IT',$now-3301,$now-1,$old,hash('sha256',$old,true)]);ck($s->observeReadOnly($path,$now)===null,'expired SQL row');
 $put->execute([$key,'homepage','IT',$now-3301,$now-1,$old,str_repeat('x',32)]);throws(fn()=>$s->observeReadOnly($path,$now),'expired corrupted row fails closed');
 $put->execute([$key,'homepage','IT',$now-5,$now-5+3300,$raw,hash('sha256',$raw,true)]);$before=$pdo->query('SELECT HEX(payload_sha256),fetched_at,expires_at FROM df_cache_snapshots')->fetchAll();$s->observeReadOnly($path,$now);ck($pdo->query('SELECT HEX(payload_sha256),fetched_at,expires_at FROM df_cache_snapshots')->fetchAll()===$before,'SQL metadata unchanged');
-$down=new DF_PortalSnapshotStorage($dir,'mysql',static fn()=>throw new RuntimeException('database unavailable'));throws(fn()=>$down->observeReadOnly($path,$now),'database exception no fallback');echo "PASS $n real MySQL R17 read-only assertions\n";
+$down=new DF_PortalSnapshotStorage($dir,'mysql',static fn()=>throw new RuntimeException('database unavailable'));throws(fn()=>$down->observeReadOnly($path,$now),'database exception no fallback');// New catalog snapshot identities exercise the same strict SQL repository, with
+// deliberately corrupt replicas and payload checks. No change to production data.
+foreach ([['portal-category-v2-it-elettronica.json','categories','IT',2,'category','elettronica'],['portal-collection-v3-natale.json','collections','IT',3,'collection','natale'],['portal-category-v2-de-alt-collection-primary-natale-0123456789abcdef.json','alternatives','DE',2,'category','alt-collection-primary-natale-0123456789abcdef']] as [$k,$kind,$market,$schema,$field,$slug]) {
+ $p=$dir.'/'.$k;file_put_contents($p,'{"replica":"never read"}');$h=hash_file('sha256',$p);
+ ck($s->observeReadOnly($p,$now)===null,'missing '.$kind);
+ $body=json_encode(['schema'=>$schema,'market'=>$market,'source'=>'creators-api','fetched_at'=>$now-5,$field=>$slug,'items'=>[]],JSON_THROW_ON_ERROR);
+ $put->execute([$k,$kind,$market,$now-5,$now-5+3300,$body,hash('sha256',$body,true)]);
+ ck($s->observeReadOnly($p,$now)===json_decode($body,true),'valid '.$kind);
+ ck(hash_file('sha256',$p)===$h,'replica unchanged '.$kind);
+ $put->execute([$k,$kind,$market,$now-5,$now-5+3300,$body,str_repeat('x',32)]);
+ throws(fn()=>$s->observeReadOnly($p,$now),'corrupt '.$kind);
+ $put->execute([$k,$kind,$market,$now-5,$now-5+3300,$body,hash('sha256',$body,true)]);
+}
+echo "PASS $n real MySQL R17 read-only assertions\n";

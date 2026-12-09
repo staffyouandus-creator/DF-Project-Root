@@ -1,0 +1,9 @@
+const assert=require('node:assert/strict');const fs=require('node:fs');
+const {decodeCatalogSnapshot}=require(process.argv[2]);const {decodeHomeOffers}=require(process.argv[3]);const wire=JSON.parse(fs.readFileSync(process.argv[4],'utf8'));
+// Accept either actual catalog HTTP fixture or homepage projection converted to a catalog wire fixture.
+const raw=wire.kind?wire:{kind:'category',slug:'elettronica',scope:'primary_snapshot',...wire};const now=raw.updated_at+1;let n=0;
+function test(name,mutate,want='invalid_contract',kind='category',slug='elettronica',market='IT'){const x=structuredClone(raw);mutate(x);const r=decodeCatalogSnapshot(x,kind,slug,market,now);if(want==='ok')assert.equal(r.ok,true,name);else assert.deepEqual(r,{ok:false,reason:want},name);n++;}
+test('valid',()=>{},'ok');test('zero discount',x=>{x.offers[0].discount='';x.offers[0].discount_pct=0},'ok');test('zero discount mismatch',x=>{x.offers[0].discount='';x.offers[0].discount_pct=1});test('fake zero display',x=>{x.offers[0].discount='-0%';x.offers[0].discount_pct=0});test('wrong scope',x=>x.scope='full_page');test('wrong slug',x=>x.slug='casa');test('wrong kind',x=>x.kind='collection');test('wrong market',()=>{},'invalid_contract','category','elettronica','DE');test('internal slug',()=>{},'invalid_contract','category','../config');test('unknown field',x=>x.internal_token='x');test('bad product currency',x=>x.offers[0].price_currency='GBP');test('expired',x=>{x.offers[0].retrieved_at=now-3301;x.updated_at=Math.max(...x.offers.map(i=>i.retrieved_at));},'expired');
+for(const status of ['empty','disabled','unavailable'])test(status,x=>Object.assign(x,{status,available:false,count:0,updated_at:null,offers:[]}),'ok');
+const {kind,slug,scope,...home}=structuredClone(raw);home.offers[0].discount='';home.offers[0].discount_pct=0;assert.equal(decodeHomeOffers(home,'IT',now).ok,false);n++;
+console.log(`PASS ${n} catalog contract assertions`);

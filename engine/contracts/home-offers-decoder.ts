@@ -20,22 +20,22 @@ function https(v:unknown):URL|null{
 }
 function amazon(v:unknown,market:HomeOffersMarket):URL|null{const u=https(v);return u&&(u.hostname===MARKET[market][0]||u.hostname==='www.'+MARKET[market][0])?u:null;}
 function image(v:unknown):boolean{const u=https(v);return !!u&&(['images-eu.ssl-images-amazon.com','images-na.ssl-images-amazon.com'].includes(u.hostname)||/^[a-z0-9-]+\.media-amazon\.com$/.test(u.hostname));}
-function validOffer(v:unknown,market:HomeOffersMarket,rank:number,now:number):v is HomeOffer {
+function validOffer(v:unknown,market:HomeOffersMarket,rank:number,now:number,allowUndiscounted:boolean):v is HomeOffer {
  if(!record(v)||!exact(v,offerKeys)||typeof v.asin!=='string'||! /^[A-Z0-9]{10}$/.test(v.asin)||v.id!==v.asin||v.verified!==true||v.preview!==false||v.store_key!=='amazon'||v.rank!==rank||!int(v.retrieved_at,1,now)||v.price_currency!==MARKET[market][1])return false;
- if(!amazon(v.url,market)||!image(v.image)||typeof v.discount!=='string'||!/^-[1-9][0-9]?%$/.test(v.discount)||!int(v.discount_pct,1,99)||Number(v.discount.slice(1,-1))!==v.discount_pct)return false;
+ if(!amazon(v.url,market)||!image(v.image)||typeof v.discount!=='string'||(!(/^-[1-9][0-9]?%$/.test(v.discount)&&int(v.discount_pct,1,99)&&Number(v.discount.slice(1,-1))===v.discount_pct)&&!(allowUndiscounted&&v.discount===''&&v.discount_pct===0)))return false;
  for(const [k,max] of Object.entries(requiredText))if(!text(v[k],max,k==='title'||k==='price'))return false;
  for(const [k,max] of Object.entries(nullableText))if(v[k]!==null&&!text(v[k],max))return false;
  if(!numeric(v.price_amount,0,Number.MAX_VALUE,true)||!numeric(v.review_rating,0,5,true)||!numeric(v.deal_claimed,0,100)||!int(v.review_count,0)||!int(v.deal_end_at,0))return false;
  if(v.review_link!==''){const u=amazon(v.review_link,market);if(!u||!u.pathname.includes('/product-reviews/'))return false;}
  return true;
 }
-export function decodeHomeOffers(raw:unknown,market:HomeOffersMarket,now:number=Math.floor(Date.now()/1000)):HomeOffersDecode{
+export function decodeHomeOffers(raw:unknown,market:HomeOffersMarket,now:number=Math.floor(Date.now()/1000),allowUndiscounted=false):HomeOffersDecode{
  const invalid={ok:false,reason:'invalid_contract'} as const;
  if(!isHomeOffersMarket(market)||!int(now,1)||!record(raw)||!exact(raw,envelopeKeys)||raw.schema_version!==1||raw.market!==market||!Array.isArray(raw.offers)||!int(raw.count,0,50)||raw.count!==raw.offers.length||(typeof raw.status!=='string'||!['ready','empty','disabled','unavailable'].includes(raw.status)))return invalid;
  if(raw.status!=='ready')return raw.available===false&&raw.count===0&&raw.updated_at===null?{ok:true,value:raw as unknown as HomeOffersResponse}:invalid;
  if(raw.available!==true||raw.count===0||!int(raw.updated_at,1,now))return invalid;
  const seen=new Set<string>();let max=0;let expired=false;
- for(let i=0;i<raw.offers.length;i++){const offer:unknown=raw.offers[i];if(!validOffer(offer,market,i+1,now)||seen.has(offer.asin))return invalid;seen.add(offer.asin);max=Math.max(max,offer.retrieved_at);if(now-offer.retrieved_at>MAX_AGE)expired=true;}
+ for(let i=0;i<raw.offers.length;i++){const offer:unknown=raw.offers[i];if(!validOffer(offer,market,i+1,now,allowUndiscounted)||seen.has(offer.asin))return invalid;seen.add(offer.asin);max=Math.max(max,offer.retrieved_at);if(now-offer.retrieved_at>MAX_AGE)expired=true;}
  if(raw.updated_at!==max)return invalid;
  return expired?{ok:false,reason:'expired'}:{ok:true,value:raw as unknown as HomeOffersResponse};
 }

@@ -16,14 +16,14 @@ final class DF_PortalHomeOffersReadModel {
     }
     private static function num(mixed $v,float $max,bool $positive=false):?float {if(!is_int($v)&&!is_float($v))return null;$v=(float)$v;return is_finite($v)&&($positive?$v>0:$v>=0)&&$v<=$max?$v:null;}
     private static function integer(mixed $v):int{return is_int($v)&&$v>=0&&$v<=9007199254740991?$v:0;}
-    public static function build(string $market,string $status,array $items,int $now,int $max=50):array {
+    public static function build(string $market,string $status,array $items,int $now,int $max=50,bool $allowUndiscounted=false):array {
         if(!isset(self::MARKETS[$market])||!in_array($status,['ready','empty','disabled','unavailable'],true)||$now<=0)throw new InvalidArgumentException('Invalid projection');
         $out=[];$seen=[];$updated=null;$currency=self::MARKETS[$market];
         if($status==='ready')foreach($items as $v){
             if(!is_array($v)||($v['verified']??null)!==true||($v['preview']??null)!==false)continue;
             $asin=$v['asin']??null;$at=$v['retrieved_at']??null;$discount=$v['discount']??null;
-            if(!is_string($asin)||!preg_match('/^[A-Z0-9]{10}$/D',$asin)||isset($seen[$asin])||!is_int($at)||$at<=0||$at>$now||$now-$at>3300||!is_string($discount)||!preg_match('/^-[1-9][0-9]?%$/D',$discount)||($v['price_currency']??$currency)!==$currency)continue;
-            $pct=(int)substr($discount,1,-1);if(isset($v['discount_pct'])&&$v['discount_pct']!==$pct)continue;
+            if(!is_string($asin)||!preg_match('/^[A-Z0-9]{10}$/D',$asin)||isset($seen[$asin])||!is_int($at)||$at<=0||$at>$now||$now-$at>3300||!is_string($discount)||(!preg_match('/^-[1-9][0-9]?%$/D',$discount)&&!($allowUndiscounted&&$discount===''))||($v['price_currency']??$currency)!==$currency)continue;
+            $pct=$discount===''?0:(int)substr($discount,1,-1);if(isset($v['discount_pct'])&&$v['discount_pct']!==$pct)continue;
             $title=self::txt($v['title']??null,500);$price=self::txt($v['price']??null,100);$url=$v['url']??null;$image=$v['image']??null;
             if($title===''||$price===''||!self::url($url)||!df_portal_offers_valid_url($url,$market)||!self::url($image)||!df_portal_offers_valid_image($image))continue;
             $host=strtolower((string)parse_url($image,PHP_URL_HOST));if(!in_array($host,['images-eu.ssl-images-amazon.com','images-na.ssl-images-amazon.com'],true)&&!preg_match('/^[a-z0-9-]+\.media-amazon\.com$/D',$host))continue;

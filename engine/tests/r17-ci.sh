@@ -13,10 +13,11 @@ cp ci/next-package.json ci/package.json
 cp ci/next-package-lock.json ci/package-lock.json
 npm ci --prefix ci --no-audit --no-fund
 ln -s "$GITHUB_WORKSPACE/ci/node_modules" engine/next/node_modules
-ci/node_modules/.bin/tsc --strict --target es2022 --module commonjs --outDir "$RUNNER_TEMP/r17-compiled" engine/contracts/home-offers*.ts
+ci/node_modules/.bin/tsc --strict --target es2022 --module commonjs --outDir "$RUNNER_TEMP/r17-compiled" engine/contracts/*.ts
 node engine/tests/home-offers-decoder-test.cjs "$RUNNER_TEMP/r17-compiled/home-offers-decoder.js"
 node engine/tests/home-offers-client-test.cjs "$RUNNER_TEMP/r17-compiled/home-offers-client.js"
 node engine/tests/r17-wire-cross-test.cjs "$RUNNER_TEMP/r17-compiled/home-offers-decoder.js" "$RUNNER_TEMP/r17-compiled/home-offers-client.js" "$RUNNER_TEMP/r17-wire.json"
+node engine/tests/catalog-snapshot-test.cjs "$RUNNER_TEMP/r17-compiled/catalog-snapshot.js" "$RUNNER_TEMP/r17-compiled/home-offers-decoder.js" "$RUNNER_TEMP/r17-wire.json"
 (cd engine/next && ../../ci/node_modules/.bin/tsc --noEmit && ../../ci/node_modules/.bin/next build)
 
 # Exercise the compiled App Router export and the real PHP endpoint at the same
