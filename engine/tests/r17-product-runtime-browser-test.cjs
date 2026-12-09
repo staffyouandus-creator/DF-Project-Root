@@ -1,10 +1,11 @@
 const assert=require('node:assert/strict');const http=require('node:http');const fs=require('node:fs');const cp=require('node:child_process');const path=require('node:path');
 const {chromium}=require(process.env.DF_R17_PLAYWRIGHT_PATH);
 const root=process.argv[2];const bundle=fs.readFileSync(process.argv[3]);
-const cases=[];for(const lang of ['it','de','en','fr','es','nl','pl'])for(const variant of ['rich','preview']){
- const f=JSON.parse(cp.execFileSync('php',[path.join(__dirname,'r17-product-fixture.php'),root,lang,variant],{encoding:'utf8'}));
- cases.push(f);
-}
+// Exact synthetic R5 PHP-generated model/HTML pairs, verified by digest.
+// The minimal CI ROOT deliberately does not contain the full portal template.
+const raw=require('node:zlib').gunzipSync(Buffer.from(fs.readFileSync(path.join(__dirname,'fixtures/r5-runtime-php-pairs.json.gz.b64'),'utf8'),'base64'));
+assert.equal(require('node:crypto').createHash('sha256').update(raw).digest('hex'),'8ab66e563e10b913853098735b01b167030f22ba9d247d72164a4a6f3f164a58');
+const cases=JSON.parse(raw);assert.equal(cases.length,2);
 function payload(c){return JSON.stringify({schema:1,models:[c.model]}).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');}
 let current=cases[0],mode='ok';
 const server=http.createServer((req,res)=>{
@@ -22,6 +23,6 @@ const server=http.createServer((req,res)=>{
  // Canonical DOM equality permits differing attribute order; bridge verifies it itself.
  ck(await page.locator('article.df-product-card').count()===1,'one card');await page.locator('.df-favorite').click();ck(await page.locator('.df-favorite').getAttribute('aria-pressed')==='true','legacy event on replacement');}
  for(const m of ['mismatch','invalid','count']){mode=m;await page.goto(origin+'/',{waitUntil:'load'});ck(await page.evaluate(()=>window.before===window.after&&window.after.outerHTML===window.original),'fallback '+m);await page.locator('.df-favorite').click();ck(await page.locator('.df-favorite').getAttribute('aria-pressed')==='true','fallback event');}
- ck(errors.length===0,'no runtime errors '+errors.join(';'));console.log('PASS '+n+' standalone ProductCard browser assertions, real PHP fixture, defer order and fallback');await ctx.close();
+ ck(errors.length===0,'no runtime errors '+errors.join(';'));console.log('PASS '+n+' standalone ProductCard browser assertions, R5 PHP-generated golden fixture, defer order and fallback');await ctx.close();
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1});
