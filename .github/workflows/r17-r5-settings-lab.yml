@@ -1,0 +1,52 @@
+name: R17 R5 settings integration lab
+on:
+  push:
+    branches: ['work/r17-read-only-engine-lab']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  settings-php80:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      DF_R17_DISPOSABLE_MYSQL: 'YES'
+      DF_R17_MYSQL_USER: root
+      DF_R17_MYSQL_PASSWORD: root
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: df_r17_ci
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+          extensions: pdo_mysql
+          coverage: none
+      - name: Verify exact candidate sources and exercise MySQL in disposable fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/r5-root"
+          mkdir -p "$root"
+          base64 -d engine/tests/fixtures/r16-dev03-source.tar.xz.b64 > "$RUNNER_TEMP/r5-source.tar.xz"
+          printf '%s  %s\n' '1d64fe1f648ac75e95d85f1166019ef19b0ebd31ec80748b19a8d2839a4f2030' "$RUNNER_TEMP/r5-source.tar.xz" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/r5-source.tar.xz" -C "$root"
+          cp engine/src/Database/SettingsRepository.php "$root/app/services/"
+          cp engine/patches/r17-settings-preview/app/modules/admin/AdminSettingsMigration.php "$root/app/modules/admin/"
+          base64 -d engine/tests/r5/settings-delta.xz.b64 > "$RUNNER_TEMP/r5-delta.xz"
+          printf '%s  %s\n' 'c63703a57c8671f30f50f4d3c94fa81e0906dd4a67c2b61d791e0d4d2d901432' "$RUNNER_TEMP/r5-delta.xz" | sha256sum -c -
+          xz -dc "$RUNNER_TEMP/r5-delta.xz" > "$RUNNER_TEMP/r5.patch"
+          (cd "$root" && patch -p1 --batch --fuzz=0 < "$RUNNER_TEMP/r5.patch" && sha256sum -c "$GITHUB_WORKSPACE/engine/tests/r5/settings-source.sha256")
+          while read -r hash path; do php -l "$root/$path"; done < engine/tests/r5/settings-source.sha256
+          php engine/tests/r5/settings-integration.php "$root" engine/tests/r5/schema-disposable.sql
