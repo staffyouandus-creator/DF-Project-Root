@@ -21,6 +21,8 @@ node engine/tests/catalog-snapshot-test.cjs "$RUNNER_TEMP/r17-compiled/catalog-s
 node engine/tests/catalog-client-test.cjs "$RUNNER_TEMP/r17-compiled/catalog-snapshot-client.js"
 (cd engine/next && ../../ci/node_modules/.bin/tsc --noEmit && ../../ci/node_modules/.bin/next build)
 
+python3 engine/tests/r17-build-category-fragments.py engine/next/out/render-lab/index.html engine/next/app/render-lab/prepublication-grid-data.json "$RUNNER_TEMP/category-grid-v1.json"
+
 # Exercise the compiled App Router export and the real PHP endpoint at the same
 # disposable origin. The minimal source supplement contains no private config.
 base64 -d engine/tests/fixtures/r17-http-source.tar.xz.b64 > "$RUNNER_TEMP/r17-http-source.tar.xz"
