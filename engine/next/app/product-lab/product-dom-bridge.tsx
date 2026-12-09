@@ -18,7 +18,7 @@ function canonical(el:Element):string {
  return JSON.stringify(tree(el));
 }
 export function renderEquivalentProductCard(original:HTMLElement,model:CardModel):boolean {
- if(!original.isConnected||!original.matches('article.df-product-card'))return false;
+ if(!original.isConnected||!original.matches('article.df-product-card')||original.contains(document.activeElement))return false;
  const staging=document.createElement('div');
  const root=createRoot(staging);
  let replacement:HTMLElement|null=null;

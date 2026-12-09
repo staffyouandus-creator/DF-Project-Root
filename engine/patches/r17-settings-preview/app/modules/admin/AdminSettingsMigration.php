@@ -15,7 +15,7 @@ final class DF_AdminSettingsMigration {
         $q=$pdo->query($sql);if($q===false)throw new RuntimeException('Settings metadata unavailable');
         try{return $q->fetchAll(PDO::FETCH_ASSOC);}finally{$q->closeCursor();}
     }
-    private static function schema(PDO $pdo):string {
+    public static function schema(PDO $pdo):string {
         if($pdo->getAttribute(PDO::ATTR_DRIVER_NAME)!=='mysql'||$pdo->inTransaction())throw new LogicException('Invalid settings preview connection');
         $db=self::rows($pdo,'SELECT DATABASE() AS db')[0]['db']??null;
         if($db!=='my_dealfinder'&&!($db==='df_r17_ci'&&PHP_SAPI==='cli'&&getenv('DF_R17_DISPOSABLE_MYSQL')==='YES'))throw new LogicException('Invalid settings preview database');
