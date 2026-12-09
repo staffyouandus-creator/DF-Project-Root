@@ -9,6 +9,7 @@ cp engine/patches/r17-read-api/app/services/*.php "$root/app/services/"
 find engine/patches/r17-read-api -name '*.php' -print0 | xargs -0 -n1 php -l
 php engine/tests/r17-read-api-test.php "$root" "$RUNNER_TEMP/r17-wire.json"
 php engine/tests/r17-read-api-mysql-test.php "$root"
+php engine/tests/r17-offer-settings-mysql-test.php "$root"
 cp ci/next-package.json ci/package.json
 cp ci/next-package-lock.json ci/package-lock.json
 npm ci --prefix ci --no-audit --no-fund
