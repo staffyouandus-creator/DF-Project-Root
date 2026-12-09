@@ -50,3 +50,14 @@ jobs:
           (cd "$root" && patch -p1 --batch --fuzz=0 < "$RUNNER_TEMP/r5.patch" && sha256sum -c "$GITHUB_WORKSPACE/engine/tests/r5/settings-source.sha256")
           while read -r hash path; do php -l "$root/$path"; done < engine/tests/r5/settings-source.sha256
           php engine/tests/r5/settings-integration.php "$root" engine/tests/r5/schema-disposable.sql
+          stage="$RUNNER_TEMP/r5-settings-artifact"
+          mkdir -p "$stage"
+          while read -r hash path; do mkdir -p "$stage/$(dirname "$path")"; cp "$root/$path" "$stage/$path"; done < engine/tests/r5/settings-source.sha256
+          cp engine/tests/r5/settings-source.sha256 "$stage/SHA256SUMS.txt"
+          (cd "$stage" && sha256sum -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r17-r5-settings-exact-candidate
+          path: ${{ runner.temp }}/r5-settings-artifact
+          if-no-files-found: error
+          retention-days: 7

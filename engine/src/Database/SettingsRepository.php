@@ -96,59 +96,33 @@ final class DF_SettingsRepository {
         $s=$this->readScope($domain);if($s['revision']===0)throw new RuntimeException('Settings not initialized');
         return DF_ConfigRegistry::mergeOverrides(DF_ConfigRegistry::mergeOverrides($defaults,$nonMigrated),self::expand($domain,$s['values']));
     }
-    /** Shared transaction boundary. The caller must own the scope lock before mutating. */
-    private function replaceLocked(string $domain,int $expected,array $canonical,int $actor):array{
-        $raw=self::encode($domain,$canonical);$hash=hash('sha256',$raw,true);
-        $q=$this->query('SELECT revision FROM df_settings_scope WHERE domain=? FOR UPDATE',[$domain]);$current=$q->fetchColumn();$q->closeCursor();
-        if($current===false||(int)$current!==$expected)throw new RuntimeException('Stale settings revision');
-        $old=$this->readScope($domain);
-        if($old['revision']!==$expected)throw new RuntimeException('Inconsistent settings revision');
-        if($expected>0&&$old['values']===$canonical)return $old;
-        $next=$expected+1;
-        $this->query('DELETE FROM df_settings WHERE domain=?',[$domain])->closeCursor();
-        foreach($canonical as $k=>$v){
-            $type=match(gettype($v)){'boolean'=>'bool','integer'=>'int','double'=>'float','string'=>'string'};
-            $this->query('INSERT INTO df_settings(domain,setting_key,value_type,value_json) VALUES (?,?,?,?)',[$domain,$k,$type,self::json($v)])->closeCursor();
-        }
-        $q=$this->query('UPDATE df_settings_scope SET revision=?,payload_sha256=? WHERE domain=? AND revision=?',[$next,$hash,$domain,$expected]);if($q->rowCount()!==1)throw new RuntimeException('Settings CAS failed');$q->closeCursor();
-        $this->query('INSERT INTO df_settings_revisions(domain,revision,actor_id,payload,payload_sha256) VALUES (?,?,?,?,?)',[$domain,$next,$actor,$raw,$hash])->closeCursor();
-        $result=$this->readScope($domain);if($result!==['revision'=>$next,'values'=>$canonical])throw new RuntimeException('Settings verification failed');
-        return $result;
-    }
-    private function transaction(Closure $operation):array{
+    public function replace(string $domain,int $expected,array $values,int $actor):array{
+        $this->ready();self::domain($domain);
+        if($expected<0||$actor<=0||($this->authorizeWrite)($domain,$actor)!==true)throw new LogicException('Settings write not authorized');
+        $canonical=self::normalize($domain,$values);$raw=self::encode($domain,$canonical);$hash=hash('sha256',$raw,true);
         $commitAttempted=false;
         if(!$this->pdo->beginTransaction())throw new RuntimeException('Settings transaction unavailable');
         try{
-            $result=$operation();$commitAttempted=true;
-            if(!$this->pdo->commit())throw new RuntimeException('Settings commit unconfirmed');return $result;
+            $q=$this->query('SELECT revision FROM df_settings_scope WHERE domain=? FOR UPDATE',[$domain]);$current=$q->fetchColumn();$q->closeCursor();
+            if($current===false||(int)$current!==$expected)throw new RuntimeException('Stale settings revision');
+            $old=$this->readScope($domain);
+            if($old['revision']!==$expected)throw new RuntimeException('Inconsistent settings revision');
+            if($expected>0&&$old['values']===$canonical){$commitAttempted=true;if(!$this->pdo->commit())throw new RuntimeException('Settings commit unconfirmed');return $old;}
+            $next=$expected+1;
+            $this->query('DELETE FROM df_settings WHERE domain=?',[$domain])->closeCursor();
+            foreach($canonical as $k=>$v){
+                $type=match(gettype($v)){'boolean'=>'bool','integer'=>'int','double'=>'float','string'=>'string'};
+                $this->query('INSERT INTO df_settings(domain,setting_key,value_type,value_json) VALUES (?,?,?,?)',[$domain,$k,$type,self::json($v)])->closeCursor();
+            }
+            $q=$this->query('UPDATE df_settings_scope SET revision=?,payload_sha256=? WHERE domain=? AND revision=?',[$next,$hash,$domain,$expected]);if($q->rowCount()!==1)throw new RuntimeException('Settings CAS failed');$q->closeCursor();
+            $this->query('INSERT INTO df_settings_revisions(domain,revision,actor_id,payload,payload_sha256) VALUES (?,?,?,?,?)',[$domain,$next,$actor,$raw,$hash])->closeCursor();
+            $result=$this->readScope($domain);if($result!==['revision'=>$next,'values'=>$canonical])throw new RuntimeException('Settings verification failed');
+            $commitAttempted=true;if(!$this->pdo->commit())throw new RuntimeException('Settings commit unconfirmed');return $result;
         }catch(Throwable $e){
             if($commitAttempted)$this->poisoned=true;
             try{if($this->pdo->inTransaction()&&!$this->pdo->rollBack())$this->poisoned=true;}catch(Throwable $ignored){$this->poisoned=true;}
             throw $e;
         }
-    }
-    public function replace(string $domain,int $expected,array $values,int $actor):array{
-        $this->ready();self::domain($domain);
-        if($expected<0||$actor<=0||($this->authorizeWrite)($domain,$actor)!==true)throw new LogicException('Settings write not authorized');
-        $canonical=self::normalize($domain,$values);
-        return $this->transaction(fn()=>$this->replaceLocked($domain,$expected,$canonical,$actor));
-    }
-    /** Stage BOTH candidate scopes atomically. Fixed lock order; no file/authority mutation. */
-    public function stagePair(array $expected,array $values,int $actor,Closure $sourceUnchanged):array{
-        $this->ready();$domains=['offers','provider'];
-        if(array_keys($expected)!==$domains||array_keys($values)!==$domains||$actor<=0)throw new InvalidArgumentException('Invalid settings pair');
-        $canonical=[];
-        foreach($domains as $d){
-            if(!is_int($expected[$d])||$expected[$d]<0||($this->authorizeWrite)($d,$actor)!==true)throw new LogicException('Settings pair not authorized');
-            $canonical[$d]=self::normalize($d,$values[$d]);
-        }
-        return $this->transaction(function()use($domains,$expected,$canonical,$actor,$sourceUnchanged){
-            // Acquire both row locks before any snapshot read (REPEATABLE READ).
-            foreach($domains as $d){$q=$this->query('SELECT revision FROM df_settings_scope WHERE domain=? FOR UPDATE',[$d]);$rev=$q->fetchColumn();$q->closeCursor();if($rev===false||(int)$rev!==$expected[$d])throw new RuntimeException('Stale settings pair');}
-            $out=[];foreach($domains as $d)$out[$d]=$this->replaceLocked($d,$expected[$d],$canonical[$d],$actor);
-            if($sourceUnchanged()!==true)throw new RuntimeException('Settings source changed');
-            return $out;
-        });
     }
     public function restore(string $domain,int $expected,int $revision,int $actor):array{
         $this->ready();self::domain($domain);

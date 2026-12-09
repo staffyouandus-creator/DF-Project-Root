@@ -13,8 +13,6 @@ php engine/tests/r17-offer-settings-mysql-test.php "$root"
 mkdir -p "$root/app/modules/admin"
 cp engine/src/Database/SettingsRepository.php "$root/app/services/"
 cp engine/patches/r17-settings-preview/app/modules/admin/AdminSettingsMigration.php "$root/app/modules/admin/"
-cp engine/patches/r17-settings-preview/app/modules/admin/AdminSettingsSeed.php "$root/app/modules/admin/"
-php engine/tests/r17-settings-seed-mysql-test.php "$root"
 php engine/tests/r17-settings-mysql-test.php "$root"
 cp ci/next-package.json ci/package.json
 cp ci/next-package-lock.json ci/package-lock.json
