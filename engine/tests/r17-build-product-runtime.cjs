@@ -1,0 +1,20 @@
+const fs=require('node:fs');const path=require('node:path');const crypto=require('node:crypto');
+const ts=require('../../ci/node_modules/typescript');
+const w=require('../../ci/node_modules/next/dist/compiled/webpack/webpack');w.init();
+const webpack=w.webpack;
+if(typeof webpack!=='function')throw Error('Next bundled webpack unavailable');
+const src=path.resolve(__dirname,'../next/app/product-lab');
+const dir=path.resolve(process.argv[2]);const build=path.join(dir,'transpiled');const output=path.join(dir,'artifact');
+fs.mkdirSync(build,{recursive:true});fs.mkdirSync(output,{recursive:true});
+for(const f of ['product-card.tsx','product-dom-bridge.tsx','product-runtime.ts']){
+ const r=ts.transpileModule(fs.readFileSync(path.join(src,f),'utf8'),{fileName:f,compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true},reportDiagnostics:true});
+ if(r.diagnostics?.some(d=>d.category===ts.DiagnosticCategory.Error))throw Error('TypeScript transpile error');
+ fs.writeFileSync(path.join(build,f.replace(/\.tsx?$/,'.js')),r.outputText);
+}
+webpack({mode:'production',target:'web',devtool:false,entry:path.join(build,'product-runtime.js'),output:{path:output,filename:'portal-product-react-r17.js'},resolve:{modules:[path.resolve(__dirname,'../../ci/node_modules'),'node_modules']},optimization:{minimize:false}},(err,stats)=>{
+ if(err||!stats||stats.hasErrors()){console.error(err||stats?.toString({errors:true,errorDetails:true}));process.exitCode=1;return;}
+ const file=path.join(output,'portal-product-react-r17.js');const data=fs.readFileSync(file);
+ if(!data.length||data.length>2500000)throw Error('bundle size gate');
+ fs.writeFileSync(path.join(output,'SHA256SUMS.txt'),crypto.createHash('sha256').update(data).digest('hex')+'  portal-product-react-r17.js\n');
+ console.log('PASS standalone ProductCard bundle '+data.length+' bytes');
+});

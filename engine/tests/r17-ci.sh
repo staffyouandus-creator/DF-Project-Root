@@ -44,3 +44,7 @@ else
   ci/node_modules/.bin/playwright install --with-deps chromium
 fi
 DF_R17_NEXT_OUT="$GITHUB_WORKSPACE/engine/next/out" DF_R17_PLAYWRIGHT_PATH="$GITHUB_WORKSPACE/ci/node_modules/playwright" python3 engine/tests/r17-http-smoke.py "$root" engine/patches/r17-read-api
+
+# Standalone browser asset: build from the same React renderer as Next.
+node engine/tests/r17-build-product-runtime.cjs "$RUNNER_TEMP/r17-product-runtime"
+DF_R17_PLAYWRIGHT_PATH="$GITHUB_WORKSPACE/ci/node_modules/playwright" node engine/tests/r17-product-runtime-browser-test.cjs "$root" "$RUNNER_TEMP/r17-product-runtime/artifact/portal-product-react-r17.js"
