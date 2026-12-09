@@ -18,6 +18,7 @@ node engine/tests/home-offers-decoder-test.cjs "$RUNNER_TEMP/r17-compiled/home-o
 node engine/tests/home-offers-client-test.cjs "$RUNNER_TEMP/r17-compiled/home-offers-client.js"
 node engine/tests/r17-wire-cross-test.cjs "$RUNNER_TEMP/r17-compiled/home-offers-decoder.js" "$RUNNER_TEMP/r17-compiled/home-offers-client.js" "$RUNNER_TEMP/r17-wire.json"
 node engine/tests/catalog-snapshot-test.cjs "$RUNNER_TEMP/r17-compiled/catalog-snapshot.js" "$RUNNER_TEMP/r17-compiled/home-offers-decoder.js" "$RUNNER_TEMP/r17-wire.json"
+node engine/tests/catalog-client-test.cjs "$RUNNER_TEMP/r17-compiled/catalog-snapshot-client.js"
 (cd engine/next && ../../ci/node_modules/.bin/tsc --noEmit && ../../ci/node_modules/.bin/next build)
 
 # Exercise the compiled App Router export and the real PHP endpoint at the same

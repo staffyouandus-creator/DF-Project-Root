@@ -12,7 +12,7 @@ def ck(cond,label):
 
 with tempfile.TemporaryDirectory(prefix='df-r17-http-') as tmp:
     root=pathlib.Path(tmp)
-    paths=['app/bootstrap.php','app/templates/script-assets.php','app/config/Config.php','app/config/ConfigLocator.php','app/config/site.php','app/config/portal.php','app/modules/search-engine/services/CreatorsCredentials.php','app/modules/search-engine/shared/AffiliateTags.php']
+    paths=['app/data/portal-taxonomy.php','app/bootstrap.php','app/templates/script-assets.php','app/config/Config.php','app/config/ConfigLocator.php','app/config/site.php','app/config/portal.php','app/modules/search-engine/services/CreatorsCredentials.php','app/modules/search-engine/shared/AffiliateTags.php']
     paths.extend(str(p.relative_to(source)) for p in (source/'app/services').glob('Portal*.php'))
     for path in paths:
         dest=root/path;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source/path,dest)
@@ -26,6 +26,9 @@ with tempfile.TemporaryDirectory(prefix='df-r17-http-') as tmp:
     key=cache/'portal-offers-v4-it.json';now=int(time.time()); item={'asin':'B000000001','title':'Synthetic fixture','image':'https://m.media-amazon.com/images/test.jpg','url':'https://www.amazon.it/dp/B000000001','price':'10 EUR','price_amount':10,'price_currency':'EUR','verified':True,'preview':False,'retrieved_at':now-1,'discount':'-20%','discount_pct':20,'internal_token':'not for response'}
     def snapshot(at): return json.dumps({'schema':4,'market':'IT','source':'creators-api','fetched_at':at,'items':[dict(item,retrieved_at=at)]})
     key.write_text(snapshot(now-1));
+    category=cache/'portal-category-v2-it-elettronica.json';category.write_text(json.dumps({'schema':2,'market':'IT','category':'elettronica','source':'creators-api','fetched_at':now-1,'items':[dict(item,title='Synthetic category',discount='',discount_pct=0)]}))
+    collection=cache/'portal-collection-v3-offerte-top.json';collection.write_text(json.dumps({'schema':3,'market':'IT','collection':'offerte-top','source':'creators-api','fetched_at':now-1,'items':[dict(item,title='Synthetic collection',discount='-25%',discount_pct=25)]}))
+    (cache/'portal-category-v2-it-casa.json').write_text('{}')
     next_out=os.environ.get('DF_R17_NEXT_OUT')
     if next_out:
         export=pathlib.Path(next_out)
@@ -52,8 +55,17 @@ with tempfile.TemporaryDirectory(prefix='df-r17-http-') as tmp:
             finally:c.close()
         def files():return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
         before=files();status,h,b=req();ck(status==200,'GET ready');data=json.loads(b);ck(data['status']=='ready' and data['count']==1,'ready envelope');ck('internal_token' not in b.decode(),'allowlist');ck(h.get('cache-control')=='no-store','no stale cache');ck(h.get('x-robots-tag')=='noindex, nofollow','no index');ck(h.get('x-content-type-options')=='nosniff','content type protection');ck(req('HEAD')[0]==200 and req('HEAD')[2]==b'','HEAD no body');ck(req('POST')[0]==405,'POST rejected');ck(req(query='market=US')[0]==400,'unsupported market');ck(req(query='market%5B%5D=IT')[0]==400,'array market rejected');ck(json.loads(req(query='market=DE')[2])['status']=='disabled','disabled distinct');ck(files()==before,'HTTP reads leave all fixture files unchanged');
+        def catalog(query):
+            c=http.client.HTTPConnection('127.0.0.1',port,timeout=5)
+            try:
+                c.request('GET','/api/v1/catalog/snapshot.php?'+query);r=c.getresponse();return r.status,json.loads(r.read())
+            finally:c.close()
+        for query,want,count in [('market=IT&kind=category&slug=elettronica','ready',1),('market=IT&kind=collection&slug=offerte-top','ready',1),('market=IT&kind=category&slug=moda','empty',0),('market=IT&kind=category&slug=casa','unavailable',0),('market=DE&kind=category&slug=elettronica','disabled',0)]:
+            status,payload=catalog(query);ck(status==(503 if want=='unavailable' else 200) and payload['status']==want and payload['count']==count and payload['scope']=='primary_snapshot',(query,status,payload))
+        ck(files()==before,'catalog GET reads leave fixture unchanged')
         if next_out:
             subprocess.run(['node',str(pathlib.Path(__file__).with_name('r17-next-browser-test.cjs')),f'http://127.0.0.1:{port}'],check=True,timeout=90,env=os.environ.copy())
+            subprocess.run(['node',str(pathlib.Path(__file__).with_name('r17-catalog-render-browser-test.cjs')),f'http://127.0.0.1:{port}'],check=True,timeout=90,env=os.environ.copy())
             ck(files()==before,'Next client leaves PHP fixture files unchanged')
         key.unlink();ck(json.loads(req()[2])['status']=='empty','confirmed missing');key.write_text(snapshot(now-3305));ck(json.loads(req()[2])['status']=='empty','expired distinct');key.write_text('{}');status,h,b=req();ck(status==503 and json.loads(b)['status']=='unavailable','corrupt distinct');key.write_text(snapshot(now-1));(cfg/'portal-authority-r16.json').write_text('{"invalid":true}');status,h,b=req();ck(status==503 and json.loads(b)['status']=='unavailable','invalid authority blocks file fallback');(cfg/'portal-authority-r16.json').write_text(json.dumps({'schema':1,'mode':'mysql','scope':'commercial','generation':'a'*32,'at':now,'actor':1}));status,h,b=req();ck(status==503 and json.loads(b)['status']=='unavailable','SQL unavailable despite good replica');
         print(f'PASS {n} actual PHP loopback HTTP assertions')
