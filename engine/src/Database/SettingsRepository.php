@@ -1,0 +1,104 @@
+<?php
+declare(strict_types=1);
+/** Repository candidate. No runtime factory, DDL, import or live authority changes. */
+final class DF_SettingsRepository {
+    private bool $poisoned=false;
+    public function __construct(private PDO $pdo,private Closure $authorizeWrite){
+        if($pdo->getAttribute(PDO::ATTR_DRIVER_NAME)!=='mysql'||(int)$pdo->getAttribute(PDO::ATTR_ERRMODE)!==PDO::ERRMODE_EXCEPTION||$pdo->getAttribute(PDO::ATTR_EMULATE_PREPARES)||$pdo->getAttribute(PDO::ATTR_PERSISTENT)||!$pdo->getAttribute(PDO::ATTR_AUTOCOMMIT)||$pdo->inTransaction())throw new LogicException('Invalid settings connection');
+    }
+    private static function domain(string $domain):void {
+        if(!in_array($domain,['offers','provider'],true))throw new InvalidArgumentException('Unsupported settings domain');
+    }
+    private static function json(mixed $v):string{return json_encode($v,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES|JSON_PRESERVE_ZERO_FRACTION);}
+    public static function expand(string $domain,array $values):array {
+        self::domain($domain);
+        if(count($values)>64)throw new InvalidArgumentException('Settings limit');
+        $out=[];
+        foreach($values as $path=>$value){
+            if(!is_string($path)||strlen($path)>96||!preg_match('/^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*$/D',$path)||(!is_bool($value)&&!is_int($value)&&!is_float($value)&&!is_string($value)))throw new InvalidArgumentException('Invalid settings field');
+            $parts=explode('.',$path);$last=array_pop($parts);$node=&$out;
+            foreach($parts as $key){if(!array_key_exists($key,$node))$node[$key]=[];if(!is_array($node[$key]))throw new InvalidArgumentException('Overlapping fields');$node=&$node[$key];}
+            if(array_key_exists($last,$node))throw new InvalidArgumentException('Overlapping fields');$node[$last]=$value;unset($node);
+        }
+        return $out;
+    }
+    public static function normalize(string $domain,array $values):array {
+        $nested=self::expand($domain,$values);
+        if(!$values)return [];
+        $out=DF_PortalOperationalConfigProjection::decode($domain,DF_PortalOperationalConfigProjection::project($domain,$nested));
+        if(array_diff_key($values,$out)||array_diff_key($out,$values))throw new InvalidArgumentException('Unknown settings fields');
+        return $out;
+    }
+    private static function encode(string $domain,array $values):string {
+        return self::json(['schema'=>1,'domain'=>$domain,'overrides'=>(object)self::normalize($domain,$values)]);
+    }
+    private static function decode(string $domain,string $raw):array {
+        if(strlen($raw)>4096)throw new RuntimeException('Invalid settings history');
+        $v=json_decode($raw,true,16,JSON_THROW_ON_ERROR);
+        if(!is_array($v)||!is_array($v['overrides']??null)||self::encode($domain,$v['overrides'])!==$raw)throw new RuntimeException('Invalid settings history');
+        return self::normalize($domain,$v['overrides']);
+    }
+    private function query(string $sql,array $args):PDOStatement{$q=$this->pdo->prepare($sql);$q->execute($args);return $q;}
+    private function ready():void{if($this->poisoned||$this->pdo->inTransaction())throw new LogicException('Settings connection not available');}
+    private function readScope(string $domain):array {
+        self::domain($domain);
+        $q=$this->query('SELECT g.revision,g.payload_sha256,v.setting_key,v.value_type,v.value_json FROM df_settings_scope g LEFT JOIN df_settings v ON v.domain=g.domain WHERE g.domain=? ORDER BY v.setting_key LIMIT 65',[$domain]);
+        try{$rows=$q->fetchAll(PDO::FETCH_ASSOC);}finally{$q->closeCursor();}
+        if(!$rows||count($rows)>64)throw new RuntimeException('Invalid settings scope');
+        $revision=(int)$rows[0]['revision'];$hash=$rows[0]['payload_sha256'];$values=[];
+        foreach($rows as $r){
+            $k=$r['setting_key'];if($k===null)continue;
+            if(array_key_exists($k,$values)||!is_string($r['value_json']))throw new RuntimeException('Invalid settings row');
+            $v=json_decode($r['value_json'],true,4,JSON_THROW_ON_ERROR);
+            $type=match(gettype($v)){'boolean'=>'bool','integer'=>'int','double'=>'float','string'=>'string',default=>null};
+            if($type===null||$type!==$r['value_type']||self::json($v)!==$r['value_json'])throw new RuntimeException('Invalid settings scalar');
+            $values[$k]=$v;
+        }
+        if($revision===0){if($values||$hash!==null)throw new RuntimeException('Invalid uninitialized scope');return ['revision'=>0,'values'=>[]];}
+        $canonical=self::normalize($domain,$values);
+        if($canonical!==$values||!is_string($hash)||!hash_equals($hash,hash('sha256',self::encode($domain,$values),true)))throw new RuntimeException('Invalid settings digest');
+        return ['revision'=>$revision,'values'=>$canonical];
+    }
+    public function read(string $domain):array{$this->ready();return $this->readScope($domain);}
+    public function effective(string $domain,array $defaults,array $nonMigrated):array{
+        // Non-migrated fields remain independent. Remove migrated paths before SQL overlay.
+        // Caller must supply ONLY non-migrated data, never stale copies of migrated keys.
+        $this->ready();$s=$this->readScope($domain);if($s['revision']===0)throw new RuntimeException('Settings not initialized');
+        return DF_ConfigRegistry::mergeOverrides(DF_ConfigRegistry::mergeOverrides($defaults,$nonMigrated),self::expand($domain,$s['values']));
+    }
+    public function replace(string $domain,int $expected,array $values,int $actor):array{
+        $this->ready();self::domain($domain);
+        if($expected<0||$actor<=0||($this->authorizeWrite)($domain,$actor)!==true)throw new LogicException('Settings write not authorized');
+        $canonical=self::normalize($domain,$values);$raw=self::encode($domain,$canonical);$hash=hash('sha256',$raw,true);
+        $commitAttempted=false;
+        if(!$this->pdo->beginTransaction())throw new RuntimeException('Settings transaction unavailable');
+        try{
+            $q=$this->query('SELECT revision FROM df_settings_scope WHERE domain=? FOR UPDATE',[$domain]);$current=$q->fetchColumn();$q->closeCursor();
+            if($current===false||(int)$current!==$expected)throw new RuntimeException('Stale settings revision');
+            $old=$this->readScope($domain);
+            if($old['revision']!==$expected)throw new RuntimeException('Inconsistent settings revision');
+            if($expected>0&&$old['values']===$canonical){$commitAttempted=true;if(!$this->pdo->commit())throw new RuntimeException('Settings commit unconfirmed');return $old;}
+            $next=$expected+1;
+            $this->query('DELETE FROM df_settings WHERE domain=?',[$domain])->closeCursor();
+            foreach($canonical as $k=>$v){
+                $type=match(gettype($v)){'boolean'=>'bool','integer'=>'int','double'=>'float','string'=>'string'};
+                $this->query('INSERT INTO df_settings(domain,setting_key,value_type,value_json) VALUES (?,?,?,?)',[$domain,$k,$type,self::json($v)])->closeCursor();
+            }
+            $q=$this->query('UPDATE df_settings_scope SET revision=?,payload_sha256=? WHERE domain=? AND revision=?',[$next,$hash,$domain,$expected]);if($q->rowCount()!==1)throw new RuntimeException('Settings CAS failed');$q->closeCursor();
+            $this->query('INSERT INTO df_settings_revisions(domain,revision,actor_id,payload,payload_sha256) VALUES (?,?,?,?,?)',[$domain,$next,$actor,$raw,$hash])->closeCursor();
+            $result=$this->readScope($domain);if($result!==['revision'=>$next,'values'=>$canonical])throw new RuntimeException('Settings verification failed');
+            $commitAttempted=true;if(!$this->pdo->commit())throw new RuntimeException('Settings commit unconfirmed');return $result;
+        }catch(Throwable $e){
+            if($commitAttempted)$this->poisoned=true;
+            try{if($this->pdo->inTransaction()&&!$this->pdo->rollBack())$this->poisoned=true;}catch(Throwable $ignored){$this->poisoned=true;}
+            throw $e;
+        }
+    }
+    public function restore(string $domain,int $expected,int $revision,int $actor):array{
+        $this->ready();self::domain($domain);
+        if($revision<=0||$actor<=0||($this->authorizeWrite)($domain,$actor)!==true)throw new LogicException('Settings restore not authorized');
+        $q=$this->query('SELECT payload,payload_sha256 FROM df_settings_revisions WHERE domain=? AND revision=?',[$domain,$revision]);try{$r=$q->fetch(PDO::FETCH_ASSOC);}finally{$q->closeCursor();}
+        if(!$r||!is_string($r['payload'])||!is_string($r['payload_sha256'])||!hash_equals($r['payload_sha256'],hash('sha256',$r['payload'],true)))throw new RuntimeException('Invalid settings revision history');
+        return $this->replace($domain,$expected,self::decode($domain,$r['payload']),$actor);
+    }
+}
