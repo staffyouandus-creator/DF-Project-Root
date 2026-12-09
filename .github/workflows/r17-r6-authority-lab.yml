@@ -48,4 +48,6 @@ jobs:
           printf '%s  %s\n' '18ec282c57a1ee6ae364cad25fb65b8a45cb49b2eaf84e8579a02670b8ed4e56' "$RUNNER_TEMP/r6-overlay.xz" | sha256sum -c -
           tar -xJf "$RUNNER_TEMP/r6-overlay.xz" -C "$root"
           tar -tJf "$RUNNER_TEMP/r6-overlay.xz" | while read -r path; do php -l "$root/$path"; done
+          cp engine/tests/r6/languages.php "$root/app/modules/search-engine/i18n/languages.php"
+          printf '%s  %s\n' '22b6b93e7559db665f6113f02cbec7100b3155da7ca738d7ff0d1ede2e2e9e2a' "$root/app/modules/search-engine/i18n/languages.php" | sha256sum -c -
           php "$root/qa-r6/integration.php" "$root"
