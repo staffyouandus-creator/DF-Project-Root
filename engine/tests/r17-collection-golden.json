@@ -1,0 +1,44 @@
+{
+  "de": {
+    "market": "DE",
+    "promotions_intro": "Entdecke Kollektionen nach Preis, Rabatt und Thema.",
+    "input_sha256": "bfedae4e532b855aa18a9b91c747077b8b81c6885cad715c96ba1e53859d0a31",
+    "legacy_html_sha256": "40e4dc780eb2e04685279d931992c56767eb0a627fdaa992bd067d9957ed64b1"
+  },
+  "en": {
+    "market": "UK",
+    "promotions_intro": "Explore selections by price, savings and interests.",
+    "input_sha256": "57c394a12d4c107d1b9f4190672624d6d4eaa6645189599aed89368e24dee455",
+    "legacy_html_sha256": "5dabb7297f9e00a081b8a2080c65843a41d502af8acd0485ded6714441b747a5"
+  },
+  "es": {
+    "market": "ES",
+    "promotions_intro": "Explora selecciones por precio, descuento e interés.",
+    "input_sha256": "c0816da932d3ded4363c40e03f25942a475b27a55975dca0362778d8f9b3553f",
+    "legacy_html_sha256": "b06d708d245e61a23811963e8a8a71486d4a7bfd187b6630951dac90d1b675f3"
+  },
+  "fr": {
+    "market": "FR",
+    "promotions_intro": "Explorez les offres par prix, remise ou thème.",
+    "input_sha256": "82a8532fe1a72720740b4414a3ef7b1f9ff4e1fc9d4459751f9ec41a9d48ce74",
+    "legacy_html_sha256": "915d6aa1526d5deac23a12c65d7f25edbd9a150e7aca79c4c52cbfc158ae00c6"
+  },
+  "it": {
+    "market": "IT",
+    "promotions_intro": "Offerte e selezioni ufficiali Amazon.it",
+    "input_sha256": "237b9b334e6a2b8090356fd074c6b2db8738951c9ca6f3642ec901993f17784c",
+    "legacy_html_sha256": "f3fd4d02d39d9ea8545c5920905c184a0c4a723569a3002aa378c9cc79447491"
+  },
+  "nl": {
+    "market": "NL",
+    "promotions_intro": "Bekijk selecties op prijs, korting en thema.",
+    "input_sha256": "b2bc4914c6bde698a25b911f14d0dcde3abdd2e17c2f66251ac5cd6794ac4d3e",
+    "legacy_html_sha256": "32785ec384721ed8d5c6c7a8444a61332286021b132223c650dc02dadaeed08c"
+  },
+  "pl": {
+    "market": "PL",
+    "promotions_intro": "Odkrywaj oferty według ceny, zniżki i tematu.",
+    "input_sha256": "4e356a4f35edf3b5955972d64fc0aa991939e99688f191611fa8b3ad8ce32a39",
+    "legacy_html_sha256": "5f4047b2293ecafc8c5ba5435180d28bb1abe36a907bb027f1f3fd2edb384101"
+  }
+}

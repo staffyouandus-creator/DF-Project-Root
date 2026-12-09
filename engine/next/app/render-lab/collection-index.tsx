@@ -1,0 +1,5 @@
+export type CollectionTile={href:string;image:string;label:string;description:string};
+export type CollectionGroup={label:string;intro:string;links:readonly CollectionTile[]};
+export function CollectionIndex({groups}:{groups:readonly CollectionGroup[]}){
+ return <div className="df-collection-index">{groups.map(group=><section key={group.label} className="df-collection-index-group"><header className="section-header df-portal-section-header df-catalog-group-heading motion-item is-visible"><span className="section-kicker">COLLEZIONI</span><h2>{group.label}</h2><span className="colored-line" aria-hidden="true"></span><p className="section-description">{group.intro}</p></header><div className="df-collection-index-links">{group.links.map(link=><a key={link.href} className="df-collection-photo-card" href={link.href}><img className="df-collection-thumb" src={link.image} alt="" loading="lazy" decoding="async"/><span className="df-collection-photo-copy"><strong>{link.label}</strong><small>{link.description}</small></span></a>)}</div></section>)}</div>;
+}

@@ -19,9 +19,12 @@ node engine/tests/home-offers-client-test.cjs "$RUNNER_TEMP/r17-compiled/home-of
 node engine/tests/r17-wire-cross-test.cjs "$RUNNER_TEMP/r17-compiled/home-offers-decoder.js" "$RUNNER_TEMP/r17-compiled/home-offers-client.js" "$RUNNER_TEMP/r17-wire.json"
 node engine/tests/catalog-snapshot-test.cjs "$RUNNER_TEMP/r17-compiled/catalog-snapshot.js" "$RUNNER_TEMP/r17-compiled/home-offers-decoder.js" "$RUNNER_TEMP/r17-wire.json"
 node engine/tests/catalog-client-test.cjs "$RUNNER_TEMP/r17-compiled/catalog-snapshot-client.js"
+php engine/tests/r17-collection-model.php "$root" > engine/next/app/render-lab/collection-model.generated.json
 (cd engine/next && ../../ci/node_modules/.bin/tsc --noEmit && ../../ci/node_modules/.bin/next build)
 
 python3 engine/tests/r17-build-category-fragments.py engine/next/out/render-lab/index.html engine/next/app/render-lab/prepublication-grid-data.json "$RUNNER_TEMP/category-grid-v1.json"
+
+python3 engine/tests/r17-build-collection-fragments.py engine/next/out/render-lab/index.html engine/next/app/render-lab/collection-model.generated.json "$RUNNER_TEMP/collection-index-v1.json"
 
 # Exercise the compiled App Router export and the real PHP endpoint at the same
 # disposable origin. The minimal source supplement contains no private config.
