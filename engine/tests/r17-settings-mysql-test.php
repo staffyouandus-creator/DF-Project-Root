@@ -3,6 +3,8 @@ declare(strict_types=1);
 if(PHP_SAPI!=='cli'||getenv('DF_R17_DISPOSABLE_MYSQL')!=='YES')throw new RuntimeException('Disposable opt-in required');
 $root=$argv[1]??throw new RuntimeException('Fixture root required');
 require $root.'/app/services/PortalOperationalConfigShadow.php';require $root.'/app/config/Config.php';require __DIR__.'/../src/Database/SettingsRepository.php';
+// Configuration maps have named keys; preserve list ordering and all scalar types.
+function canonical(mixed $v):mixed{if(!is_array($v))return $v;if(!array_is_list($v))ksort($v,SORT_STRING);foreach($v as $k=>$x)$v[$k]=canonical($x);return $v;}
 function conn():PDO{
     $p=new PDO('mysql:host=127.0.0.1;port=3306;dbname=df_r17_ci;charset=utf8mb4',getenv('DF_R17_MYSQL_USER'),getenv('DF_R17_MYSQL_PASSWORD'),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
     if($p->query('SELECT DATABASE()')->fetchColumn()!=='df_r17_ci')throw new RuntimeException('Wrong database');return $p;
@@ -33,7 +35,7 @@ $legacy['creators']['other_private_field']='FIXTURE_RESIDUAL_DO_NOT_STORE';
 $parts=DF_SettingsRepository::splitLocal('provider',$legacy);
 ck($parts['values']===$pr['values'],'exact ownership extraction against R16 projection');
 ck($parts['residual']['creators']['load_balancer']===$legacy['creators']['load_balancer']&&$parts['residual']['creators']['other_private_field']==='FIXTURE_RESIDUAL_DO_NOT_STORE','non-owned fields preserved, not projected');
-ck($repo->effective('provider',$base,$parts['residual'])===DF_ConfigRegistry::mergeOverrides($base,$legacy),'source to SQL effective parity');
+ck(canonical($repo->effective('provider',$base,$parts['residual']))===canonical(DF_ConfigRegistry::mergeOverrides($base,$legacy)),'source to SQL effective parity (named-map order only)');
 ck((int)$p->query("SELECT COUNT(*) FROM df_settings WHERE value_json LIKE '%FIXTURE_RESIDUAL_DO_NOT_STORE%'")->fetchColumn()===0,'residual not persisted');
 throws(fn()=>$repo->effective('provider',$base,$legacy),'legacy owned keys rejected');
 throws(fn()=>DF_SettingsRepository::splitLocal('provider',['creators'=>['budget'=>false]]),'malformed residual structure rejected');
