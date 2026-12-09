@@ -36,7 +36,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/r16-root"
           base64 -d engine/tests/fixtures/r16-dev03-source.tar.xz.b64 > "$RUNNER_TEMP/r16.tar.xz"
-          echo "2bdc4ba8f0ac66eb24317e832fe67d93650ef19b68c9ca34d91178a7e0ed67c6  $RUNNER_TEMP/r16.tar.xz" | sha256sum -c -
+          echo "c6c39294356a91efdeccc9391cabe9e215cd7c21c6f6a6f2370eb43f5927a2e4  $RUNNER_TEMP/r16.tar.xz" | sha256sum -c -
           tar -xJf "$RUNNER_TEMP/r16.tar.xz" -C "$RUNNER_TEMP/r16-root"
           cd "$RUNNER_TEMP/r16-root"
           sha256sum -c SOURCE-SHA256.txt
