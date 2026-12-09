@@ -12,5 +12,18 @@ const compare=async(p,f)=>{const card=p.locator('[data-product-case="'+f.id+'"] 
 const staticCtx=await browser.newContext({javaScriptEnabled:false,serviceWorkers:'block'});await staticCtx.route('**/*',r=>r.request().url().startsWith(origin+'/')?r.continue():r.abort());const staticPage=await staticCtx.newPage();ck((await staticPage.goto(origin+'/product-lab/')).status()===200,'static exported route');await compare(staticPage,fixtures[0]);await staticCtx.close();
 ck((await page.goto(origin+'/product-lab/',{waitUntil:'networkidle'})).status()===200,'client route');
 for(const [i,f] of fixtures.entries()){await page.getByLabel('Scenario').selectOption(String(i));await compare(page,f);}
+ck((await page.goto(origin+'/product-bridge-lab/',{waitUntil:'networkidle'})).status()===200,'bridge export');
+for(const [i,f] of fixtures.entries()){
+ await page.getByLabel('Scenario').selectOption(String(i));
+ const reference=page.locator('[data-reference] > article.df-product-card');
+ const refHash=crypto.createHash('sha256').update(await reference.evaluate(canon)).digest('hex');
+ assert.equal(refHash,f.legacy_sha256,'independent PHP golden '+f.id);n++;
+ await page.getByRole('button',{name:'Render equivalent'}).click();
+ ck(await page.locator('output').getAttribute('data-result')==='replaced','equivalent React replacement');
+ const result=page.locator('[data-handoff] > article.df-product-card');
+ assert.equal(crypto.createHash('sha256').update(await result.evaluate(canon)).digest('hex'),f.legacy_sha256,'handoff preserves PHP golden '+f.id);n++;
+ await page.getByRole('button',{name:'Reject mismatch'}).click();
+ ck(await page.locator('output').getAttribute('data-result')==='retained'&&await result.getAttribute('data-fixture-mismatch')==='true','mismatch leaves original unchanged');
+}
 ck(errors.length===0,'no hydration or runtime errors: '+errors.join(';'));console.log('PASS '+n+' product rendering browser assertions; 11 PHP-derived cases, static HTML and dynamic React selection');await ctx.close();
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
