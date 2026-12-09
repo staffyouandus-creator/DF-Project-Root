@@ -20,6 +20,9 @@ node engine/tests/home-offers-client-test.cjs "$RUNNER_TEMP/r17-compiled/home-of
 node engine/tests/r17-wire-cross-test.cjs "$RUNNER_TEMP/r17-compiled/home-offers-decoder.js" "$RUNNER_TEMP/r17-compiled/home-offers-client.js" "$RUNNER_TEMP/r17-wire.json"
 node engine/tests/catalog-snapshot-test.cjs "$RUNNER_TEMP/r17-compiled/catalog-snapshot.js" "$RUNNER_TEMP/r17-compiled/home-offers-decoder.js" "$RUNNER_TEMP/r17-wire.json"
 node engine/tests/catalog-client-test.cjs "$RUNNER_TEMP/r17-compiled/catalog-snapshot-client.js"
+base64 -d engine/tests/fixtures/r17-http-source.tar.xz.b64 > "$RUNNER_TEMP/r17-http-source.tar.xz"
+printf '%s  %s\n' "$(cat engine/tests/fixtures/r17-http-source.sha256)" "$RUNNER_TEMP/r17-http-source.tar.xz" | sha256sum -c -
+tar -xJf "$RUNNER_TEMP/r17-http-source.tar.xz" -C "$root"
 php engine/tests/r17-collection-model.php "$root" > engine/next/app/render-lab/collection-model.generated.json
 (cd engine/next && ../../ci/node_modules/.bin/tsc --noEmit && ../../ci/node_modules/.bin/next build)
 
@@ -29,9 +32,6 @@ python3 engine/tests/r17-build-collection-fragments.py engine/next/out/render-la
 
 # Exercise the compiled App Router export and the real PHP endpoint at the same
 # disposable origin. The minimal source supplement contains no private config.
-base64 -d engine/tests/fixtures/r17-http-source.tar.xz.b64 > "$RUNNER_TEMP/r17-http-source.tar.xz"
-printf '%s  %s\n' "$(cat engine/tests/fixtures/r17-http-source.sha256)" "$RUNNER_TEMP/r17-http-source.tar.xz" | sha256sum -c -
-tar -xJf "$RUNNER_TEMP/r17-http-source.tar.xz" -C "$root"
 if command -v google-chrome >/dev/null; then
   export DF_R17_CHROMIUM="$(command -v google-chrome)"
 else
