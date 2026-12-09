@@ -18,3 +18,15 @@ node engine/tests/home-offers-decoder-test.cjs "$RUNNER_TEMP/r17-compiled/home-o
 node engine/tests/home-offers-client-test.cjs "$RUNNER_TEMP/r17-compiled/home-offers-client.js"
 node engine/tests/r17-wire-cross-test.cjs "$RUNNER_TEMP/r17-compiled/home-offers-decoder.js" "$RUNNER_TEMP/r17-compiled/home-offers-client.js" "$RUNNER_TEMP/r17-wire.json"
 (cd engine/next && ../../ci/node_modules/.bin/tsc --noEmit && ../../ci/node_modules/.bin/next build)
+
+# Exercise the compiled App Router export and the real PHP endpoint at the same
+# disposable origin. The minimal source supplement contains no private config.
+base64 -d engine/tests/fixtures/r17-http-source.tar.xz.b64 > "$RUNNER_TEMP/r17-http-source.tar.xz"
+printf '%s  %s\n' "$(cat engine/tests/fixtures/r17-http-source.sha256)" "$RUNNER_TEMP/r17-http-source.tar.xz" | sha256sum -c -
+tar -xJf "$RUNNER_TEMP/r17-http-source.tar.xz" -C "$root"
+if command -v google-chrome >/dev/null; then
+  export DF_R17_CHROMIUM="$(command -v google-chrome)"
+else
+  ci/node_modules/.bin/playwright install --with-deps chromium
+fi
+DF_R17_NEXT_OUT="$GITHUB_WORKSPACE/engine/next/out" DF_R17_PLAYWRIGHT_PATH="$GITHUB_WORKSPACE/ci/node_modules/playwright" python3 engine/tests/r17-http-smoke.py "$root" engine/patches/r17-read-api

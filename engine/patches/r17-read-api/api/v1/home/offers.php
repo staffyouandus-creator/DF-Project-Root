@@ -8,10 +8,7 @@ if(!in_array($method,['GET','HEAD'],true)){header('Allow: GET, HEAD');$emit(405,
 if(!in_array($market,['IT','DE','FR','ES','UK','NL','PL'],true)){$emit(400,['error'=>'invalid_market']);exit;}
 try{
  $root=dirname(__DIR__,3);require_once $root.'/app/bootstrap.php';require_once $root.'/app/services/PortalOffers.php';require_once $root.'/app/services/PortalHomeOffersReadModel.php';
- $now=time();$before=DF_PortalAuthorityMode::read($root);if($before==='invalid')throw new RuntimeException('Authority unavailable');
- $enabled=df_portal_offers_api_enabled($market);$entry=$enabled?DF_PortalSnapshotStorage::instance()->observeReadOnly(df_portal_offers_cache_file($market),$now):null;
- $payload=DF_PortalHomeOffersReadModel::build($market,$enabled?($entry===null?'empty':'ready'):'disabled',$entry['items']??[],$now,df_portal_offers_max_items());
- if(DF_PortalAuthorityMode::read($root)!==$before)throw new RuntimeException('Authority changed');
+ $payload=DF_PortalHomeOffersQuery::publicResponse($market);
  $body=json_encode($payload,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);if(strlen($body)>524288)throw new RuntimeException('Response too large');
  http_response_code(200);if($method!=='HEAD')echo $body;
 }catch(Throwable $e){$emit(503,['schema_version'=>1,'market'=>$market,'status'=>'unavailable','available'=>false,'count'=>0,'updated_at'=>null,'offers'=>[]]);}
