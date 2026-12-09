@@ -3,6 +3,34 @@ declare(strict_types=1);
 /** Repository candidate. No runtime factory, DDL, import or live authority changes. */
 final class DF_SettingsRepository {
     private bool $poisoned=false;
+    // Closed ownership catalogue matched against the R16 projection validator.
+    private const OWNED=[
+        'offers'=>['economy_mode','min_market_refresh_interval_seconds','max_homepage_products','max_queries_per_refresh','max_category_queries_per_refresh','max_collection_queries_per_refresh','min_saving_percent','max_products_per_theme'],
+        'provider'=>['mode','fallback_on_error','diagnostics.enabled','diagnostics.retention_days','creators.enabled','creators.features.search','creators.features.get_items','creators.features.comparison','creators.budget.max_tpd','creators.budget.daily_cap_disabled','creators.budget.daily_safety_margin','creators.budget.search_reserve_ratio','creators.cache.offers_ttl','creators.comparison.max_live_marketplaces','creators.comparison.verified_cross_asin_search','endpoint_rate_limit.max_requests','endpoint_rate_limit.window_seconds','comparison_rate_limit.max_requests','comparison_rate_limit.window_seconds']
+    ];
+    /** Read-only migration boundary: split the exact old override map without copying residual secrets.
+     * Returned residual is for internal use only, never log or publish it. */
+    public static function splitLocal(string $domain,array $local):array{
+        self::domain($domain);$values=[];$residual=$local;
+        foreach(self::OWNED[$domain] as $path){
+            $parts=explode('.',$path);$node=&$residual;$present=true;
+            foreach(array_slice($parts,0,-1) as $key){
+                if(!array_key_exists($key,$node)){$present=false;break;}
+                if(!is_array($node[$key]))throw new InvalidArgumentException('Malformed legacy settings path');
+                $node=&$node[$key];
+            }
+            $last=end($parts);
+            if($present&&array_key_exists($last,$node)){$values[$path]=$node[$last];unset($node[$last]);}
+            unset($node);
+        }
+        // Verify that all keys understood by the existing projection are covered.
+        $normalized=self::normalize($domain,$values);
+        if($normalized){
+            $expected=DF_PortalOperationalConfigProjection::decode($domain,DF_PortalOperationalConfigProjection::project($domain,$local));
+            if($normalized!==$expected)throw new RuntimeException('Settings ownership mismatch');
+        }
+        return ['values'=>$normalized,'residual'=>$residual];
+    }
     public function __construct(private PDO $pdo,private Closure $authorizeWrite){
         if($pdo->getAttribute(PDO::ATTR_DRIVER_NAME)!=='mysql'||(int)$pdo->getAttribute(PDO::ATTR_ERRMODE)!==PDO::ERRMODE_EXCEPTION||$pdo->getAttribute(PDO::ATTR_EMULATE_PREPARES)||$pdo->getAttribute(PDO::ATTR_PERSISTENT)||!$pdo->getAttribute(PDO::ATTR_AUTOCOMMIT)||$pdo->inTransaction())throw new LogicException('Invalid settings connection');
     }
@@ -24,6 +52,7 @@ final class DF_SettingsRepository {
     }
     public static function normalize(string $domain,array $values):array {
         $nested=self::expand($domain,$values);
+        if(array_diff_key($values,array_fill_keys(self::OWNED[$domain],true)))throw new InvalidArgumentException('Unknown settings ownership');
         if(!$values)return [];
         $out=DF_PortalOperationalConfigProjection::decode($domain,DF_PortalOperationalConfigProjection::project($domain,$nested));
         if(array_diff_key($values,$out)||array_diff_key($out,$values))throw new InvalidArgumentException('Unknown settings fields');
@@ -61,9 +90,10 @@ final class DF_SettingsRepository {
     }
     public function read(string $domain):array{$this->ready();return $this->readScope($domain);}
     public function effective(string $domain,array $defaults,array $nonMigrated):array{
-        // Non-migrated fields remain independent. Remove migrated paths before SQL overlay.
-        // Caller must supply ONLY non-migrated data, never stale copies of migrated keys.
-        $this->ready();$s=$this->readScope($domain);if($s['revision']===0)throw new RuntimeException('Settings not initialized');
+        // Reject stale file copies, including keys intentionally reset/absent in SQL.
+        $this->ready();
+        if(self::splitLocal($domain,$nonMigrated)['values'])throw new LogicException('Stale migrated override');
+        $s=$this->readScope($domain);if($s['revision']===0)throw new RuntimeException('Settings not initialized');
         return DF_ConfigRegistry::mergeOverrides(DF_ConfigRegistry::mergeOverrides($defaults,$nonMigrated),self::expand($domain,$s['values']));
     }
     public function replace(string $domain,int $expected,array $values,int $actor):array{

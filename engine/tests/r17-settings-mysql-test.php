@@ -27,6 +27,16 @@ $base=['creators'=>['budget'=>['max_tpd'=>500],'other'=>['keep'=>true]],'mode'=>
 $nonMigrated=['creators'=>['load_balancer'=>['enabled'=>false]]];
 $e=$repo->effective('provider',$base,$nonMigrated);ck($e['creators']['budget']['max_tpd']===0&&$e['creators']['other']['keep']===true&&$e['creators']['load_balancer']['enabled']===false,'effective nested overlay');
 ck($repo->effective('offers',['economy_mode'=>true],['snapshot_storage'=>'mirror'])['snapshot_storage']==='mirror','protected R16 mode preserved');
+$legacy=DF_SettingsRepository::expand('provider',$pr['values']);
+$legacy['creators']['load_balancer']=['enabled'=>false,'groups'=>['fixture'=>['max_tpd'=>500]]];
+$legacy['creators']['other_private_field']='FIXTURE_RESIDUAL_DO_NOT_STORE';
+$parts=DF_SettingsRepository::splitLocal('provider',$legacy);
+ck($parts['values']===$pr['values'],'exact ownership extraction against R16 projection');
+ck($parts['residual']['creators']['load_balancer']===$legacy['creators']['load_balancer']&&$parts['residual']['creators']['other_private_field']==='FIXTURE_RESIDUAL_DO_NOT_STORE','non-owned fields preserved, not projected');
+ck($repo->effective('provider',$base,$parts['residual'])===DF_ConfigRegistry::mergeOverrides($base,$legacy),'source to SQL effective parity');
+ck((int)$p->query("SELECT COUNT(*) FROM df_settings WHERE value_json LIKE '%FIXTURE_RESIDUAL_DO_NOT_STORE%'")->fetchColumn()===0,'residual not persisted');
+throws(fn()=>$repo->effective('provider',$base,$legacy),'legacy owned keys rejected');
+throws(fn()=>DF_SettingsRepository::splitLocal('provider',['creators'=>['budget'=>false]]),'malformed residual structure rejected');
 foreach([['offers',['economy_mode'=>1]],['offers',['max_homepage_products'=>51]],['offers',['snapshot_storage'=>'mysql']],['provider',['creators.client_secret'=>'secret']],['provider',['mode'=>'invalid']],['provider',['creators.budget.daily_safety_margin'=>NAN]],['provider',['creators'=>true,'creators.enabled'=>true]],['provider',['creators.enabled'=>true,'creators.unknown'=>false]]] as [$d,$v])throws(fn()=>$repo->replace($d,$repo->read($d)['revision'],$v,1),'invalid field/type rejected');
 throws(fn()=>$repo->replace('offers',2,$offer,99),'unauthorized writer');throws(fn()=>$repo->replace('offers',1,$offer,1),'stale writer');
 ck($repo->read('offers')===$o,'rejected writes unchanged');
@@ -36,7 +46,7 @@ ck($other->read('offers')===$o,'reader sees committed scope under lock');
 $offer['max_homepage_products']=49;$blocked=false;try{$other->replace('offers',2,$offer,2);}catch(PDOException $ex){$blocked=($ex->errorInfo[1]??null)===1205;}
 ck($blocked,'real concurrent row lock timeout');$p->rollBack();ck($other->read('offers')===$o,'lock timeout leaves no partial writes');
 $next=$other->replace('offers',2,$offer,2);ck($next['revision']===3&&$next['values']['max_homepage_products']===49,'retry after release');
-$reset=$repo->restore('offers',3,1,1);ck($reset===['revision'=>4,'values'=>[]],'restore empty as new revision');ck($repo->effective('offers',['economy_mode'=>true,'max_homepage_products'=>25],['snapshot_storage'=>'mirror'])['max_homepage_products']===25,'reset returns to defaults');
+$reset=$repo->restore('offers',3,1,1);ck($reset===['revision'=>4,'values'=>[]],'restore empty as new revision');ck($repo->effective('offers',['economy_mode'=>true,'max_homepage_products'=>25],['snapshot_storage'=>'mirror'])['max_homepage_products']===25,'reset returns to defaults');throws(fn()=>$repo->effective('offers',['max_homepage_products'=>25],['max_homepage_products'=>50]),'reset cannot fall back to stale file value');
 $restore=$repo->restore('offers',4,2,2);ck($restore['revision']===5&&$restore['values']===$o['values'],'restore populated settings');
 $p->exec("UPDATE df_settings SET value_json='48' WHERE domain='offers' AND setting_key='max_homepage_products'");
 throws(fn()=>$repo->read('offers'),'corrupt data rejected');throws(fn()=>$repo->replace('offers',5,$offer,1),'corrupt source cannot be overwritten');
