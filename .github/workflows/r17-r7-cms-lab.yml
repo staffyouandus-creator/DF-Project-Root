@@ -1,0 +1,59 @@
+name: R17 R7 CMS integration lab
+on:
+  push:
+    branches: ['work/r17-read-only-engine-lab']
+    paths: ['engine/tests/r7/**','.github/workflows/r17-r7-cms-lab.yml']
+permissions:
+  contents: read
+jobs:
+  authority:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      DF_R17_DISPOSABLE_MYSQL: 'YES'
+      DF_R17_MYSQL_USER: root
+      DF_R17_MYSQL_PASSWORD: root
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: my_dealfinder
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql
+          coverage: none
+      - name: Verify exact candidate sources and exercise MySQL authority
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/r6-root"
+          mkdir -p "$root"
+          base64 -d engine/tests/fixtures/r16-dev03-source.tar.xz.b64 > "$RUNNER_TEMP/r6-base.xz"
+          printf '%s  %s\n' '1d64fe1f648ac75e95d85f1166019ef19b0ebd31ec80748b19a8d2839a4f2030' "$RUNNER_TEMP/r6-base.xz" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/r6-base.xz" -C "$root"
+          base64 -d engine/tests/fixtures/r17-http-source.tar.xz.b64 > "$RUNNER_TEMP/r6-http.xz"
+          printf '%s  %s\n' "$(cat engine/tests/fixtures/r17-http-source.sha256)" "$RUNNER_TEMP/r6-http.xz" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/r6-http.xz" -C "$root"
+          cat engine/tests/r6/source-*.b64 | base64 -d > "$RUNNER_TEMP/r6-overlay.xz"
+          printf '%s  %s\n' '18ec282c57a1ee6ae364cad25fb65b8a45cb49b2eaf84e8579a02670b8ed4e56' "$RUNNER_TEMP/r6-overlay.xz" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/r6-overlay.xz" -C "$root"
+          tar -tJf "$RUNNER_TEMP/r6-overlay.xz" | while read -r path; do php -l "$root/$path"; done
+          cp engine/tests/r6/languages.php "$root/app/modules/search-engine/i18n/languages.php"
+          printf '%s  %s\n' '22b6b93e7559db665f6113f02cbec7100b3155da7ca738d7ff0d1ede2e2e9e2a' "$root/app/modules/search-engine/i18n/languages.php" | sha256sum -c -
+          cat engine/tests/r7/source-*.b64 | base64 -d > "$RUNNER_TEMP/r7-overlay.xz"
+          printf '%s  %s\n' '83c464d39c0eddccf4a8426f18cae81d4c347b553f5f925491ed752fb5c3d31e' "$RUNNER_TEMP/r7-overlay.xz" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/r7-overlay.xz" -C "$root"
+          tar -tJf "$RUNNER_TEMP/r7-overlay.xz" | while read -r path; do php -l "$root/$path"; done
+          php "$root/qa-r7/cms-codec.php" "$root"
+          php "$root/qa-r6/integration.php" "$root"
+          php "$root/qa-r7/cms-integration.php" "$root"
