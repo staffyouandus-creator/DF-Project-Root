@@ -36,7 +36,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/r16-root"
           base64 -d engine/tests/fixtures/r16-dev03-source.tar.xz.b64 > "$RUNNER_TEMP/r16.tar.xz"
-          echo "b7314e4b0bfa99d7dc9b1ad4ce859830db95bbff8dbe2d5376f6652fbd77d6ad  $RUNNER_TEMP/r16.tar.xz" | sha256sum -c -
+          echo "2bdc4ba8f0ac66eb24317e832fe67d93650ef19b68c9ca34d91178a7e0ed67c6  $RUNNER_TEMP/r16.tar.xz" | sha256sum -c -
           tar -xJf "$RUNNER_TEMP/r16.tar.xz" -C "$RUNNER_TEMP/r16-root"
           cd "$RUNNER_TEMP/r16-root"
           sha256sum -c SOURCE-SHA256.txt
@@ -60,3 +60,9 @@ jobs:
           php "$RUNNER_TEMP/r16-root/tests/r16-route-mysql-test.php" "$RUNNER_TEMP/r16-root"
           php "$RUNNER_TEMP/r16-root/tests/r16-barrier-test.php" "$RUNNER_TEMP/r16-root"
           php "$RUNNER_TEMP/r16-root/tests/r16-transition-mysql-test.php" "$RUNNER_TEMP/r16-root"
+          socket="$RUNNER_TEMP/r16-mysql.sock"
+          python3 "$RUNNER_TEMP/r16-root/tests/mysql-socket-relay.py" "$socket" &
+          relay_pid=$!
+          trap 'kill "$relay_pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 50); do [ -S "$socket" ] && break; sleep 0.1; done
+          php -d "pdo_mysql.default_socket=$socket" "$RUNNER_TEMP/r16-root/tests/r16-authority-mysql-test.php" "$RUNNER_TEMP/r16-root"
