@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="${RUNNER_TEMP}/r17-root"
+mkdir -p "$root"
+base64 -d engine/tests/fixtures/r16-dev03-source.tar.xz.b64 > "$RUNNER_TEMP/r17-source.tar.xz"
+echo '1d64fe1f648ac75e95d85f1166019ef19b0ebd31ec80748b19a8d2839a4f2030  '"$RUNNER_TEMP/r17-source.tar.xz" | sha256sum -c -
+tar -xJf "$RUNNER_TEMP/r17-source.tar.xz" -C "$root"
+cp engine/patches/r17-read-api/app/services/*.php "$root/app/services/"
+find engine/patches/r17-read-api -name '*.php' -print0 | xargs -0 -n1 php -l
+php engine/tests/r17-read-api-test.php "$root" "$RUNNER_TEMP/r17-wire.json"
+php engine/tests/r17-read-api-mysql-test.php "$root"
+cp ci/next-package.json ci/package.json
+cp ci/next-package-lock.json ci/package-lock.json
+npm ci --prefix ci --no-audit --no-fund
+ln -s "$GITHUB_WORKSPACE/ci/node_modules" engine/next/node_modules
+ci/node_modules/.bin/tsc --strict --target es2022 --module commonjs --outDir "$RUNNER_TEMP/r17-compiled" engine/contracts/home-offers*.ts
+node engine/tests/home-offers-decoder-test.cjs "$RUNNER_TEMP/r17-compiled/home-offers-decoder.js"
+node engine/tests/home-offers-client-test.cjs "$RUNNER_TEMP/r17-compiled/home-offers-client.js"
+node engine/tests/r17-wire-cross-test.cjs "$RUNNER_TEMP/r17-compiled/home-offers-decoder.js" "$RUNNER_TEMP/r17-compiled/home-offers-client.js" "$RUNNER_TEMP/r17-wire.json"
+(cd engine/next && ../../ci/node_modules/.bin/tsc --noEmit && ../../ci/node_modules/.bin/next build)
