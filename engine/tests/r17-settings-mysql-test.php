@@ -2,7 +2,7 @@
 declare(strict_types=1);
 if(PHP_SAPI!=='cli'||getenv('DF_R17_DISPOSABLE_MYSQL')!=='YES')throw new RuntimeException('Disposable opt-in required');
 $root=$argv[1]??throw new RuntimeException('Fixture root required');
-require $root.'/app/services/PortalOperationalConfigShadow.php';require $root.'/app/config/Config.php';require __DIR__.'/../src/Database/SettingsRepository.php';
+require $root.'/app/services/PortalOperationalConfigShadow.php';require $root.'/app/config/Config.php';require_once $root.'/app/modules/admin/AdminSettingsMigration.php';
 // Configuration maps have named keys; preserve list ordering and all scalar types.
 function canonical(mixed $v):mixed{if(!is_array($v))return $v;if(!array_is_list($v))ksort($v,SORT_STRING);foreach($v as $k=>$x)$v[$k]=canonical($x);return $v;}
 function conn():PDO{
@@ -13,9 +13,18 @@ $n=0;function ck(bool $b,string $label):void{global $n;if(!$b)throw new RuntimeE
 function throws(callable $fn,string $label):void{try{$fn();}catch(Throwable){ck(true,$label);return;}throw new RuntimeException($label);}
 $p=conn();$p2=conn();$allow=static fn($domain,$actor)=>in_array($actor,[1,2],true);
 $repo=new DF_SettingsRepository($p,$allow);$other=new DF_SettingsRepository($p2,$allow);
-// Candidate DDL executed solely in the fresh disposable database, never on live.
+$previewSource=static fn($kind)=>$kind==='offers'?['economy_mode'=>true,'snapshot_storage'=>'mirror']:['mode'=>'hybrid','private_marker'=>'NEVER_EXPORT'];
+$preview=DF_AdminSettingsMigration::report($p,$previewSource);
+ck($preview['schema']==='missing'&&$preview['domains']['offers']['explicit']===1&&$preview['domains']['offers']['residual']===1,'preview missing schema and validated counts');
+ck(!str_contains(json_encode($preview),'NEVER_EXPORT'),'preview redacted');
+ // Candidate DDL executed solely in the fresh disposable database, never on live.
 $sql=file_get_contents(__DIR__.'/../migrations/mysql/r17-settings-candidate-NOT-FOR-DEPLOY.sql');
-foreach(explode(';',$sql) as $statement)if(trim($statement)!=='')$p->exec($statement);
+$step=0;foreach(explode(';',$sql) as $statement)if(trim($statement)!==''){$p->exec($statement);if(++$step===1)ck(DF_AdminSettingsMigration::report($p,$previewSource)['schema']==='partial','partial schema');}
+$preview=DF_AdminSettingsMigration::report($p,$previewSource);
+ck($preview['schema']==='ready'&&$preview['domains']['offers']['sql']==='uninitialized','schema verified without initialization');
+$p->exec('ALTER TABLE df_settings ADD COLUMN fixture_incompatible INT NULL');
+ck(DF_AdminSettingsMigration::report($p,$previewSource)['schema']==='incompatible','unexpected columns refused');
+$p->exec('ALTER TABLE df_settings DROP COLUMN fixture_incompatible');
 ck($repo->read('offers')===['revision'=>0,'values'=>[]],'uninitialized offers');
 throws(fn()=>$repo->effective('offers',[],[]),'no read of uninitialized scope');
 $empty=$repo->replace('offers',0,[],1);ck($empty===['revision'=>1,'values'=>[]],'explicit empty initialized');
@@ -25,6 +34,19 @@ $o=$repo->replace('offers',1,$offer,1);ck($o['revision']===2&&count($o['values']
 $pv=['mode'=>'hybrid','fallback_on_error'=>true,'diagnostics.enabled'=>true,'diagnostics.retention_days'=>14,'creators.enabled'=>true,'creators.features.search'=>true,'creators.features.get_items'=>false,'creators.features.comparison'=>true,'creators.budget.max_tpd'=>0,'creators.budget.daily_cap_disabled'=>true,'creators.budget.daily_safety_margin'=>0.99,'creators.budget.search_reserve_ratio'=>0,'creators.cache.offers_ttl'=>300,'creators.comparison.max_live_marketplaces'=>7,'creators.comparison.verified_cross_asin_search'=>false,'endpoint_rate_limit.max_requests'=>10,'endpoint_rate_limit.window_seconds'=>60,'comparison_rate_limit.max_requests'=>12,'comparison_rate_limit.window_seconds'=>90];
 $pr=$repo->replace('provider',0,$pv,2);ck($pr['revision']===1&&count($pr['values'])===19,'19 provider fields');ck($pr['values']['creators.budget.search_reserve_ratio']===0.0&&$pr['values']['mode']==='hybrid','typed ratios and enum');
 ck($other->read('provider')===$pr&&$other->read('offers')===$o,'independent connections and domains');
+$source=static fn($kind)=>DF_SettingsRepository::expand($kind,$kind==='offers'?$o['values']:$pr['values'])+['fixture_private'=>'SECRET_NEVER_RETURNED'];
+$beforeCount=(int)$p->query('SELECT COUNT(*) FROM df_settings_revisions')->fetchColumn();
+$preview=DF_AdminSettingsMigration::report($p,$source);
+ck($preview['schema']==='ready'&&$preview['domains']['offers']['sql']==='identical'&&$preview['domains']['provider']['sql']==='identical','identical two domains');
+ck($preview['domains']['offers']['explicit']===8&&$preview['domains']['provider']['explicit']===19,'exact typed counts');
+ck(!str_contains(json_encode($preview),'SECRET_NEVER_RETURNED'),'residual values not returned');
+$diff=DF_AdminSettingsMigration::report($p,static fn($k)=>$k==='offers'?['economy_mode'=>true]:[]);
+ck($diff['domains']['offers']['sql']==='different'&&$diff['domains']['provider']['source']==='valid'&&$diff['domains']['provider']['explicit']===0,'different and empty source');
+$reads=0;$unstable=DF_AdminSettingsMigration::report($p,static function($k)use(&$reads){return $k==='offers'?['economy_mode'=>(++$reads===1)]:[];});
+ck($unstable['domains']['offers']['source']==='changed'&&$unstable['domains']['offers']['sql']==='not_checked','changed source refuses comparison');
+$bad=DF_AdminSettingsMigration::report($p,static fn($k)=>$k==='offers'?['economy_mode'=>2]:[]);
+ck($bad['domains']['offers']['source']==='invalid'&&$bad['domains']['offers']['explicit']===null,'invalid source refuses comparison');
+ck((int)$p->query('SELECT COUNT(*) FROM df_settings_revisions')->fetchColumn()===$beforeCount&&$other->read('offers')===$o&&$other->read('provider')===$pr,'preview has no data changes');
 $base=['creators'=>['budget'=>['max_tpd'=>500],'other'=>['keep'=>true]],'mode'=>'legacy'];
 $nonMigrated=['creators'=>['load_balancer'=>['enabled'=>false]]];
 $e=$repo->effective('provider',$base,$nonMigrated);ck($e['creators']['budget']['max_tpd']===0&&$e['creators']['other']['keep']===true&&$e['creators']['load_balancer']['enabled']===false,'effective nested overlay');
