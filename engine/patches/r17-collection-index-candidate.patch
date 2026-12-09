@@ -1,0 +1,66 @@
+--- a/app/templates/portal-catalog.php
++++ b/app/templates/portal-catalog.php
+@@ -45,6 +45,33 @@
+     echo '</div>';
+ }
+ 
++/** Static Next/React collection-index fragment. This is a build artifact, not a settings cache. */
++function df_portal_catalog_collection_compiled(array $groups): ?string {
++    $path=__DIR__.'/collection-index-v1.json';
++    if(!is_file($path))return null;
++    $raw=@file_get_contents($path,false,null,0,262145);
++    if(!is_string($raw)||strlen($raw)>262144||!hash_equals('4eb07df39e1cc2491f038458e85fa0e046009855eec7ab7e72122a88d7790917',hash('sha256',$raw)))return null;
++    try {
++        $bundle=json_decode($raw,true,32,JSON_THROW_ON_ERROR);
++        if(!is_array($bundle)||($bundle['schema']??null)!==1||($bundle['renderer']??null)!=='next-static-collection-index-v1')return null;
++        $key=hash('sha256',json_encode($groups,JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR));
++        $fragment=$bundle['fragments'][$key]??null;
++        if(!is_array($fragment)||!is_string($fragment['html']??null)||!is_string($fragment['sha256']??null)||!hash_equals($fragment['sha256'],hash('sha256',$fragment['html'])))return null;
++        return $fragment['html'];
++    } catch (Throwable $e) { return null; }
++}
++function df_portal_catalog_collection_model(string $market): array {
++    $groups=[];
++    foreach(df_portal_collection_groups() as $group){
++        $links=[];
++        foreach($group['links'] as $link){
++            $links[]=['href'=>'/collezioni/'.rawurlencode((string)$link['slug']).'/','image'=>df_portal_collection_image((string)$link['slug']),'label'=>$link['label'],'description'=>$link['description']];
++        }
++        $groups[]=['label'=>$group['label'],'intro'=>$market!=='IT'&&$group['slug']==='promozioni'?df_portal_t('megaCollectionsDesc'):$group['intro'],'links'=>$links];
++    }
++    return $groups;
++}
++
+ /** Decorative, real editorial artwork, using the existing per-theme WebP assets. */
+ function df_portal_catalog_empty_art(string $type,string $slug): void {
+     $src=df_portal_hero_visual_src($type,$slug);
+@@ -141,17 +168,20 @@
+         echo '</div>';
+     } elseif ($view === 'collezioni' && $slug === '') {
+         df_portal_render_horizontal_hero(['modifier' => 'df-catalog-hero--collection', 'type' => 'collection', 'slug' => 'collections-index', 'kicker' => $market==='IT'?'SELEZIONI TEMATICHE / AMAZON.IT':df_portal_catalog_text('SELEZIONE DEALFINDER').' / '.strtoupper(df_portal_market_domain($market)), 'title' => df_portal_t('megaCollectionsTitle'), 'description' => 'Esplora le selezioni per prezzo, ribasso e tipologia: dalle occasioni a tempo alle raccolte dedicate a casa, tecnologia, moda e altri interessi. Scegli prima il criterio che conta per te e poi confronta i prodotti disponibili.', 'id' => 'catalog-title', 'breadcrumb_html' => $breadcrumb]);
+-        echo '<div class="df-collection-index">';
+-        foreach (df_portal_collection_groups() as $group) {
+-            echo '<section class="df-collection-index-group"><header class="section-header df-portal-section-header df-catalog-group-heading motion-item is-visible"><span class="section-kicker">COLLEZIONI</span><h2>' . df_portal_h($group['label']) . '</h2><span class="colored-line" aria-hidden="true"></span><p class="section-description">' . df_portal_h($market!=='IT'&&$group['slug']==='promozioni'?df_portal_t('megaCollectionsDesc'):$group['intro']) . '</p></header><div class="df-collection-index-links">';
+-            foreach ($group['links'] as $link) {
+-                $url = '/collezioni/' . rawurlencode((string)$link['slug']) . '/';
+-                $image = df_portal_collection_image((string)$link['slug']);
+-                echo '<a class="df-collection-photo-card" href="' . df_portal_h($url) . '"><img class="df-collection-thumb" src="' . df_portal_h($image) . '" alt="" loading="lazy" decoding="async"><span class="df-collection-photo-copy"><strong>' . df_portal_h((string)$link['label']) . '</strong><small>' . df_portal_h((string)$link['description']) . '</small></span></a>';
++        $compiled=df_portal_catalog_collection_compiled(df_portal_catalog_collection_model($market));
++        if($compiled!==null){echo $compiled;}else{
++            echo '<div class="df-collection-index">';
++            foreach (df_portal_collection_groups() as $group) {
++                echo '<section class="df-collection-index-group"><header class="section-header df-portal-section-header df-catalog-group-heading motion-item is-visible"><span class="section-kicker">COLLEZIONI</span><h2>' . df_portal_h($group['label']) . '</h2><span class="colored-line" aria-hidden="true"></span><p class="section-description">' . df_portal_h($market!=='IT'&&$group['slug']==='promozioni'?df_portal_t('megaCollectionsDesc'):$group['intro']) . '</p></header><div class="df-collection-index-links">';
++                foreach ($group['links'] as $link) {
++                    $url = '/collezioni/' . rawurlencode((string)$link['slug']) . '/';
++                    $image = df_portal_collection_image((string)$link['slug']);
++                    echo '<a class="df-collection-photo-card" href="' . df_portal_h($url) . '"><img class="df-collection-thumb" src="' . df_portal_h($image) . '" alt="" loading="lazy" decoding="async"><span class="df-collection-photo-copy"><strong>' . df_portal_h((string)$link['label']) . '</strong><small>' . df_portal_h((string)$link['description']) . '</small></span></a>';
++                }
++                echo '</div></section>';
+             }
+-            echo '</div></section>';
++            echo '</div>';
+         }
+-        echo '</div>';
+         df_portal_render_advice('Come orientarti tra le collezioni', [
+             'Scegli una fascia di prezzo se hai un budget preciso; considera anche eventuali costi di spedizione.',
+             'Per gli sconti elevati confronta prodotti dalle specifiche simili. Coupon e promozioni a tempo vanno controllati direttamente nella pagina Amazon.'
