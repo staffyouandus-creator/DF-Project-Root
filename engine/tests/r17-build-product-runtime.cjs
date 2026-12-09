@@ -1,7 +1,8 @@
 const fs=require('node:fs');const path=require('node:path');const crypto=require('node:crypto');
 const ts=require('../../ci/node_modules/typescript');
-const w=require('../../ci/node_modules/next/dist/compiled/webpack/webpack');w.init();
-const webpack=w.webpack;
+const w=require('../../ci/node_modules/next/dist/compiled/webpack/webpack');
+if(typeof w.init==='function')w.init();
+const webpack=typeof w==='function'?w:typeof w.webpack==='function'?w.webpack:typeof w.default==='function'?w.default:null;
 if(typeof webpack!=='function')throw Error('Next bundled webpack unavailable');
 const src=path.resolve(__dirname,'../next/app/product-lab');
 const dir=path.resolve(process.argv[2]);const build=path.join(dir,'transpiled');const output=path.join(dir,'artifact');
