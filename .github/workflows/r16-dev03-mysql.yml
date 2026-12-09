@@ -36,7 +36,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/r16-root"
           base64 -d engine/tests/fixtures/r16-dev03-source.tar.xz.b64 > "$RUNNER_TEMP/r16.tar.xz"
-          echo "75cf4e21fb1d344d74dcf430b53edd880e9ad453ae54992e578ab4b3b7438ee1  $RUNNER_TEMP/r16.tar.xz" | sha256sum -c -
+          echo "3e8ab3af5397133b7c7dcdb46bfb2513d4c4703e9bf0e0d9e37e36be3c3e2587  $RUNNER_TEMP/r16.tar.xz" | sha256sum -c -
           tar -xJf "$RUNNER_TEMP/r16.tar.xz" -C "$RUNNER_TEMP/r16-root"
           cd "$RUNNER_TEMP/r16-root"
           sha256sum -c SOURCE-SHA256.txt
@@ -56,3 +56,5 @@ jobs:
           php "$RUNNER_TEMP/r16-root/tests/r16-config-render-test.php" "$RUNNER_TEMP/r16-root"
           php "$RUNNER_TEMP/r16-root/tests/r16-rollback-mysql-test.php" "$RUNNER_TEMP/r16-root"
           php "$RUNNER_TEMP/r16-root/tests/r16-residual-mysql-test.php" "$RUNNER_TEMP/r16-root"
+          php "$RUNNER_TEMP/r16-root/tests/r16-owner-test.php" "$RUNNER_TEMP/r16-root"
+          php "$RUNNER_TEMP/r16-root/tests/r16-route-mysql-test.php" "$RUNNER_TEMP/r16-root"
