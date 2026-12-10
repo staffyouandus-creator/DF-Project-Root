@@ -26,7 +26,7 @@ Ogni report e pacchetto mostra sempre FRONTEND e BACKEND separatamente. La conve
 - Blog SQL R10 e Vault Creators devono ancora essere integrati/collaudati nella cumulativa.
 - Nessuna patch ROOT installabile, nessun deploy automatico o modifica live.
 
-Per la matrice versioni e lo stato aggiornato vedere [R17.11 — stato](docs/R17.11-STATUS.md) e [Release Versioning](docs/RELEASE-VERSIONING.md).
+Per la matrice versioni e lo stato aggiornato vedere [R17.11 — stato](docs/R17.11-STATUS.md), [R17.11 — piano](docs/R17.11-PLAN.md) e [Release Versioning](docs/RELEASE-VERSIONING.md).
 
 ## Architettura e direzione
 - Hosting di produzione: AlterVista, PHP 8.4 e MySQL/InnoDB.
