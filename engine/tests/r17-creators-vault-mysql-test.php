@@ -58,6 +58,29 @@ $repo->restoreFileAuthority(1,1,true);
 ck($repo->authorityStatus()['authority']==='file','pristine file rollback is allowed');
 $repo->activateAuthority(2,1);
 reject(fn()=>$repo->activateAuthority(0,1),'stale authority transition rejected');
+
+ // Hold the singleton row using a separate connection. All mutation paths
+ // must wait/refuse rather than write while an authority transition is fenced.
+$locker=new PDO('mysql:host=127.0.0.1;port=3306;dbname=df_r17_ci;charset=utf8mb4',getenv('DF_R17_MYSQL_USER'),getenv('DF_R17_MYSQL_PASSWORD'),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false,PDO::ATTR_PERSISTENT=>false]);
+$pdo->exec('SET SESSION innodb_lock_wait_timeout=1');
+$beforeLock=$repo->readProfileForServer('default');
+$beforeRoutes=$repo->marketplaceAssignments();
+$locker->beginTransaction();
+$locker->query('SELECT singleton_id FROM df_creators_vault_schema WHERE singleton_id=1 FOR UPDATE')->closeCursor();
+try{
+    reject(fn()=>$repo->saveProfile('default','3.2',null,'lock-test',1,1),'profile writer waits for authority fence');
+    reject(fn()=>$repo->saveProfileAndAssignment('default','3.2',null,'lock-test',1,'IT','de',1,1),'atomic writer waits for authority fence');
+    reject(fn()=>$repo->assignMarketplace('IT','de',1,1),'route writer waits for authority fence');
+}finally{$locker->rollBack();}
+ck($repo->readProfileForServer('default')===$beforeLock&&$repo->marketplaceAssignments()===$beforeRoutes,'authority contention leaves profiles and routes unchanged');
+ck(!$pdo->inTransaction(),'lock timeout rolls back transaction');
+// The disabled profile did not exist in the imported nine profiles. Its first
+// SQL revision must not be mistaken for an imported revision.
+$created=$repo->saveProfile('disabled','3.2',null,null,0,1);
+ck($created['revision']===1,'new SQL profile has revision one');
+reject(fn()=>$repo->restoreFileAuthority(3,1,true),'rollback refuses new SQL profile even at revision one');
+ck($repo->authorityStatus()['authority']==='mysql','refused rollback preserves SQL authority');
+
 $runtimeDefault=DF_CreatorsCredentials::load(['_test_creators_vault_repository'=>$repo]);
 $runtimeDe=DF_CreatorsCredentials::loadForMarketplace(['_test_creators_vault_repository'=>$repo],'DE');
 $runtimeFr=DF_CreatorsCredentials::loadForMarketplace(['_test_creators_vault_repository'=>$repo],'FR');

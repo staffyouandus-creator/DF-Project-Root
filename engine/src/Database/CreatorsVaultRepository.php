@@ -40,6 +40,17 @@ final class DF_CreatorsVaultRepository
         return ['schema_version'=>(int)$state['schema_version'],'authority'=>(string)$state['authority'],'revision'=>(int)$state['authority_revision'],'updated_by'=>$state['updated_by']===null?null:(int)$state['updated_by']];
     }
 
+    /** Every mutation locks the authority row before touching profile/route rows.
+     * Compare the revision as well as authority to reject an intervening
+     * file -> SQL -> file (or reverse) transition. */
+    private function lockAuthority(array $expected): void
+    {
+        if(!$this->pdo->inTransaction())throw new LogicException('Creators authority lock requires transaction');
+        $q=$this->query('SELECT schema_version,authority,authority_revision FROM df_creators_vault_schema WHERE singleton_id=1 FOR UPDATE');
+        try{$row=$q->fetch(PDO::FETCH_ASSOC);}finally{$q->closeCursor();}
+        if(!$row||(int)$row['schema_version']!==self::SCHEMA_VERSION||$row['authority']!==$expected['authority']||(int)$row['authority_revision']!==$expected['revision'])throw new RuntimeException('Stale Creators authority');
+    }
+
     private function authorize(string $action, int $actorId): void
     {
         if ($actorId<=0 || ($this->authorizeWrite)($action,$actorId)!==true) {
@@ -196,7 +207,11 @@ final class DF_CreatorsVaultRepository
             try{$changedProfiles=(int)$q->fetchColumn();}finally{$q->closeCursor();}
             $q=$this->pdo->query('SELECT COUNT(*) FROM df_creators_marketplace_profiles WHERE revision>1');
             try{$changedRoutes=(int)$q->fetchColumn();}finally{$q->closeCursor();}
-            if($changedProfiles!==0||$changedRoutes!==0)throw new RuntimeException('SQL settings changed; export before file rollback');
+            // New profiles can have revision 1 too. Audit is authoritative for
+            // post-import mutations, not merely the current numeric revisions.
+            $q=$this->pdo->query("SELECT COUNT(*) FROM df_creators_vault_audit WHERE action IN ('profile_saved','marketplace_assigned')");
+            try{$changedAudit=(int)$q->fetchColumn();}finally{$q->closeCursor();}
+            if($changedProfiles!==0||$changedRoutes!==0||$changedAudit!==0)throw new RuntimeException('SQL settings changed; export before file rollback');
             $next=$expectedRevision+1;
             $u=$this->query("UPDATE df_creators_vault_schema SET authority='file',authority_revision=?,updated_by=? WHERE singleton_id=1 AND authority='mysql' AND authority_revision=?",[$next,$actorId,$expectedRevision]);
             if($u->rowCount()!==1)throw new RuntimeException('Creators authority CAS failed');$u->closeCursor();
@@ -258,6 +273,7 @@ final class DF_CreatorsVaultRepository
         if ($state['authority']!=='mysql') throw new RuntimeException('Creators vault is not authoritative');
         if (!$this->pdo->beginTransaction()) throw new RuntimeException('Creators vault transaction unavailable');
         try {
+            $this->lockAuthority($state);
             $q=$this->query('SELECT * FROM df_creators_vault_profiles WHERE profile_id=? FOR UPDATE',[$profile]);
             try { $oldRow=$q->fetch(PDO::FETCH_ASSOC); } finally { $q->closeCursor(); }
             if (!$oldRow && $expectedRevision!==0) throw new RuntimeException('Stale Creators profile revision');
@@ -325,6 +341,7 @@ final class DF_CreatorsVaultRepository
         $state=$this->ready();if($state['authority']!=='mysql')throw new RuntimeException('Creators vault is not authoritative');
         if(!$this->pdo->beginTransaction())throw new RuntimeException('Creators mutation transaction unavailable');
         try{
+            $this->lockAuthority($state);
             $q=$this->query('SELECT * FROM df_creators_vault_profiles WHERE profile_id=? FOR UPDATE',[$profile]);
             try{$oldRow=$q->fetch(PDO::FETCH_ASSOC);}finally{$q->closeCursor();}
             if(!$oldRow&&$expectedProfileRevision!==0)throw new RuntimeException('Stale Creators profile revision');
@@ -423,6 +440,7 @@ final class DF_CreatorsVaultRepository
         if ($state['authority']!=='file') throw new RuntimeException('Creators vault import requires file authority');
         if (!$this->pdo->beginTransaction()) throw new RuntimeException('Creators import transaction unavailable');
         try {
+            $this->lockAuthority($state);
             foreach (['df_creators_vault_profiles','df_creators_vault_profile_revisions','df_creators_marketplace_profiles','df_creators_marketplace_revisions','df_creators_vault_audit'] as $table) {
                 $q=$this->pdo->query('SELECT COUNT(*) FROM '.$table);
                 try { $count=(int)$q->fetchColumn(); } finally { $q->closeCursor(); }
@@ -477,6 +495,7 @@ final class DF_CreatorsVaultRepository
         if ($state['authority']!=='mysql') throw new RuntimeException('Creators vault is not authoritative');
         if (!$this->pdo->beginTransaction()) throw new RuntimeException('Creators mapping transaction unavailable');
         try {
+            $this->lockAuthority($state);
             $q=$this->query('SELECT revision,profile_id FROM df_creators_marketplace_profiles WHERE marketplace_code=? FOR UPDATE',[$marketplace]);
             try { $old=$q->fetch(PDO::FETCH_ASSOC); } finally { $q->closeCursor(); }
             if (!$old && $expectedRevision!==0) throw new RuntimeException('Stale marketplace mapping');

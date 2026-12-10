@@ -148,6 +148,9 @@ final class DF_CreatorsVaultAdmin {
         foreach($state['marketplaces'] as $row)if((int)($row['revision']??0)>1)$pristine=false;
         $canImport=$authority==='file'&&$empty&&$defaultReady;
         $canActivate=$authority==='file'&&!$empty&&$matches&&$defaultReady;
+        // A newly created profile at revision 1 is also a SQL change.
+        $q=$this->pdo->query("SELECT COUNT(*) FROM df_creators_vault_audit WHERE action IN ('profile_saved','marketplace_assigned')");
+        try{$pristine=$pristine&&(int)$q->fetchColumn()===0;}finally{$q->closeCursor();}
         $canDeactivate=$authority==='mysql'&&$pristine&&$matches&&$defaultReady;
         $operation=$canImport?'import_activate':($canActivate?'activate':($canDeactivate?'deactivate':null));
         $profiles=[];
@@ -179,8 +182,10 @@ final class DF_CreatorsVaultAdmin {
         if($operation==='import_activate'){
             if(($preview['can_import']??false)!==true)throw new RuntimeException('Creators import not ready');
             $snapshot=$this->legacySnapshot($searchConfig);
+            $fingerprint=hash_hmac('sha256',json_encode($snapshot,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES),$this->tokenKey);
+            if(!hash_equals($token,$this->stateToken($this->state(),$fingerprint)))throw new RuntimeException('Stale Creators migration');
             $this->repo->importInitialSet($snapshot['profiles'],$snapshot['marketplace_profiles'],$actorId);
-            if(!$this->matchesSnapshot($snapshot))throw new RuntimeException('Creators SQL readback differs from source');
+            if(!$this->matchesSnapshot($snapshot)||$this->legacySnapshot($searchConfig)!==$snapshot)throw new RuntimeException('Creators SQL readback differs from source; file authority retained');
             $state=$this->repo->authorityStatus();
             $this->repo->activateAuthority($state['revision'],$actorId);
         }elseif($operation==='activate'){
