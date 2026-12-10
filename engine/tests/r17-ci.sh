@@ -58,6 +58,7 @@ find "$root/app/modules/admin" "$root/app/modules/search-engine/shared" "$root/a
 php engine/tests/r10/blog-repository-test.php "$root"
 
 # R11 custom HERO campaign catalog SQL authority and Admin migration controls.
+# Concatenate lexically ordered base64 parts; verify the complete archive before applying it.
 cat engine/tests/r11-transfer/source-*.b64 | base64 -d > "$RUNNER_TEMP/r11-overlay.tar.xz"
 read -r r11_expected_sha _ < engine/tests/r11-transfer/overlay.sha256
 printf '%s  %s\n' "$r11_expected_sha" "$RUNNER_TEMP/r11-overlay.tar.xz" | sha256sum -c -
