@@ -45,6 +45,13 @@ L'archivio privato completo `backup-sito-20261210.zip` è stato ispezionato loca
 - Il CSS contiene `@font-face` Lane e l'archivio include EOT, SVG, TTF e WOFF. La presenza e l'integrità dei file non sostituiscono il controllo visivo/computed-style nei browser.
 - Conservare i font originali; nessuna sostituzione arbitraria.
 
+## Candidata cumulativa R17 R11 — non installata
+
+- **FRONTEND R17 R11:** bundle React Blog article-navigation progressivo, generato dal toolchain Next.js; 193.933 byte; SHA-256 `618b671602f4b6340bfad8fbbba801bc9e854c44a713efd92e20af02ce86a4b3`; SRI `sha256-YYtnFgL0tjQL+tj7u6gBvJ6FTESnE+/ZLiCvAs6GpLM=`. Il renderer PHP e la navigazione server-side restano fallback. La route Blog completa non è ancora Next.js.
+- **BACKEND R17 R11:** repository SQL Blog R10 e Hero Campaign SQL R11, entrambi con CI MySQL disposable superata. Nessun cutover live incluso.
+- **CI:** run `48529738548` — SUCCESS.
+- **Stato:** candidata su copia ROOT; PATCH ROOT e ROLLBACK ROOT non ancora consegnate; non installare.
+
 ## Numerazione interna R17 e stato
 
 - Ultima release interna confermata installata dall'utente: **R17 R08**.
