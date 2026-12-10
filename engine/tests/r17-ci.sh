@@ -37,6 +37,8 @@ php -l "$RUNNER_TEMP/df-budget-source-audit/ApiBudget.php"
 python3 engine/tests/build-budget-sql-candidate.py "$RUNNER_TEMP/df-budget-source-audit/ApiBudget.php" "$RUNNER_TEMP/df-budget-source-audit/ApiBudgetSqlCandidate.php"
 php -l "$RUNNER_TEMP/df-budget-source-audit/ApiBudgetSqlCandidate.php"
 php engine/tests/budget-cas-lab-test.php "$root"
+php -l engine/tests/cache-generation-mysql-test.php
+php engine/tests/cache-generation-mysql-test.php "$root"
 
 # R10 Blog archive authority, writer/reader integration and public typography guard.
 cat engine/tests/r10-transfer/source-*.b64 | base64 -d > "$RUNNER_TEMP/r10-overlay.tar.xz"
@@ -102,6 +104,7 @@ node engine/tests/catalog-client-test.cjs "$RUNNER_TEMP/r17-compiled/catalog-sna
 base64 -d engine/tests/fixtures/r17-http-source.tar.xz.b64 > "$RUNNER_TEMP/r17-http-source.tar.xz"
 printf '%s  %s\n' "$(cat engine/tests/fixtures/r17-http-source.sha256)" "$RUNNER_TEMP/r17-http-source.tar.xz" | sha256sum -c -
 tar -xJf "$RUNNER_TEMP/r17-http-source.tar.xz" -C "$root"
+python3 engine/tests/runtime-source-audit.py "$RUNNER_TEMP" "$RUNNER_TEMP/df-runtime-source-audit"
 php engine/tests/r17-creators-source-audit.php "$root"
 php -l engine/patches/r17-creators-vault/apply.php
 php engine/patches/r17-creators-vault/apply.php "$root"

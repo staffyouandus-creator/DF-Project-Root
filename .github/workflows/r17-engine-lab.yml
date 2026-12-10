@@ -54,6 +54,13 @@ jobs:
           path: ${{ runner.temp }}/df-budget-source-audit/
           if-no-files-found: error
           retention-days: 7
+      - name: Retain allowlisted runtime source audit (not a deploy)
+        uses: actions/upload-artifact@v4
+        with:
+          name: dealfinder-runtime-source-audit
+          path: ${{ runner.temp }}/df-runtime-source-audit/
+          if-no-files-found: error
+          retention-days: 7
       - name: Retain tested ProductCard browser artifact (not a deploy)
         uses: actions/upload-artifact@v4
         with:
