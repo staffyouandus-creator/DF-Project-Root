@@ -12,7 +12,7 @@ def ck(cond,label):
 
 with tempfile.TemporaryDirectory(prefix='df-r17-http-') as tmp:
     root=pathlib.Path(tmp)
-    paths=['app/data/portal-taxonomy.php','app/bootstrap.php','app/templates/script-assets.php','app/config/Config.php','app/config/ConfigLocator.php','app/config/site.php','app/config/portal.php','app/modules/search-engine/services/CreatorsCredentials.php','app/modules/search-engine/shared/AffiliateTags.php']
+    paths=['app/data/portal-taxonomy.php','app/bootstrap.php','app/templates/script-assets.php','app/config/Config.php','app/config/ConfigLocator.php','app/config/site.php','app/config/portal.php','app/modules/search-engine/services/CreatorsCredentials.php','app/services/CreatorsVaultRepository.php','app/modules/search-engine/shared/AffiliateTags.php']
     paths.extend(str(p.relative_to(source)) for p in (source/'app/services').glob('Portal*.php'))
     # Settings authority is tested against disposable MySQL in r17-ci.sh; this HTTP smoke is deliberately file-mode only.
     # Provide a narrow fixture adapter so it never needs private admin.local.php credentials.
@@ -56,7 +56,7 @@ final class DF_SettingsRuntime {
 
     with socket.socket() as sock:
         sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
-    env={k:v for k,v in os.environ.items() if not k.startswith('DF_')};env['DF_R17_TEST_DIAGNOSTICS']='1'
+    env={k:v for k,v in os.environ.items() if not k.startswith('DF_')};env['DF_R17_TEST_DIAGNOSTICS']='1';env['DF_R17_DISPOSABLE_MYSQL']='YES'
     log=tempfile.TemporaryFile()
     proc=subprocess.Popen(['php','-d','display_errors=0','-d','allow_url_fopen=0','-d','disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client,mail,exec,shell_exec,system,passthru,popen,proc_open','-S',f'127.0.0.1:{port}','-t',str(root)],stdout=log,stderr=log,env=env)
     try:
