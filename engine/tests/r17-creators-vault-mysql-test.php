@@ -22,6 +22,7 @@ $legacyProfiles=[
     'pl'=>['credential_version'=>'3.2','client_id'=>'','client_secret'=>''],
 ];
 $legacyMappings=['IT'=>'shared','DE'=>'de','FR'=>'fr','ES'=>'es','UK'=>'uk','NL'=>'nl','PL'=>'pl'];
+reject(fn()=>$repo->importInitialSet($legacyProfiles,['IT'=>'shared'],1),'incomplete marketplace map rejected before import');
 $import=$repo->importInitialSet($legacyProfiles,$legacyMappings,1);
 ck($import['profiles_imported']===7&&$import['marketplaces_imported']===7,'atomic import covers all profiles and marketplaces');
 $shared=$repo->profileStatus('shared');$de=$repo->profileStatus('de');
@@ -43,7 +44,7 @@ reject(fn()=>$repo->importInitialSet($legacyProfiles,$legacyMappings,1),'repeate
 reject(fn()=>$repo->saveProfile('xx','3.2','demo','demo',0,1),'unknown profile rejected');
 reject(fn()=>$repo->saveProfile('shared','bad','demo',null,1,1),'invalid credential version rejected');
 reject(fn()=>$repo->assignMarketplace('US','shared',0,1),'unknown marketplace rejected');
-$denied=new DF_CreatorsVaultRepository($pdo,$key,static fn()=>false);
+$denied=new DF_CreatorsVaultRepository($pdo,$key,static fn(string $action,int $actor):bool=>false);
 reject(fn()=>$denied->saveProfile('shared','3.2',null,'unauthorized',1,1),'repository enforces caller authorization');
 $preserved=$repo->saveProfile('shared','3.2',null,'demo-secret-shared-v2',1,2);
 ck($preserved['revision']===2,'profile update increments revision');
