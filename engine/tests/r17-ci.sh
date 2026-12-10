@@ -31,7 +31,7 @@ cp engine/patches/r17-settings-preview/app/modules/admin/AdminSettingsMigration.
 php engine/tests/r17-settings-mysql-test.php "$root"
 
 # R10 Blog archive authority, writer/reader integration and public typography guard.
-cat engine/tests/r10-transfer/overlay-*.b64 | base64 -d > "$RUNNER_TEMP/r10-overlay.tar.xz"
+cat engine/tests/r10-transfer/source-*.b64 | base64 -d > "$RUNNER_TEMP/r10-overlay.tar.xz"
 printf '%s  %s\n' '1d35ee4f3a6b6c1aeef4c4ee9c61496122361230ff8890cf0e73f199dcefcab1' "$RUNNER_TEMP/r10-overlay.tar.xz" | sha256sum -c -
 tar -xJf "$RUNNER_TEMP/r10-overlay.tar.xz" -C "$GITHUB_WORKSPACE"
 (cd "$GITHUB_WORKSPACE" && sha256sum -c engine/tests/r10/MANIFEST-SHA256.txt)
