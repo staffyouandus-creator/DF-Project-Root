@@ -73,6 +73,15 @@ final class DF_SqlRequestProtection {
         if($until<0||$at<0||($until===0&&$reason!=='')||($until>0&&(!in_array($reason,self::REASONS,true)||$at<1||$until<=$at)))throw new RuntimeException('Circuit state corrupt');
         return ['open_until'=>$until,'updated_at'=>$at,'reason'=>$reason];
     }
+    /** Existing Admin snapshot contract, including expired vs absent state. */
+    public function diagnosticStatus(string $scope,int $now):array{
+        self::circuitScope($scope);self::timestamp($now);$this->available();
+        $row=$this->circuit($scope);
+        if($row['updated_at']>$now)throw new RuntimeException('Circuit clock invalid');
+        if($row['open_until']===0)return ['state'=>'missing','retry_after'=>null];
+        $remaining=max(0,$row['open_until']-$now);
+        return ['state'=>$remaining>0?'open':'expired','retry_after'=>$remaining,'reason'=>$row['reason']];
+    }
     public function status(string $scope,int $now):array{
         self::circuitScope($scope);self::timestamp($now);$this->available();
         $row=$this->circuit($scope);

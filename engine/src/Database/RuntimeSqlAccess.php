@@ -55,20 +55,73 @@ final class DF_RuntimeSqlAccess {
     private ?DF_SqlRequestProtection $protection=null;
     private ?DF_SqlApiCache $cache=null;
     public function __construct(private DF_RuntimeAuthority $authority,private Closure $connect){}
+    public function mode():string{return $this->authority->selected()['mode'];}
+    private static function normalized(string $path):string{
+        if($path===''||$path[0]!=='/'||str_contains($path,"\0")||str_contains($path,'\\'))throw new InvalidArgumentException('Invalid runtime path');
+        $parts=[];
+        foreach(explode('/',$path) as $part){
+            if($part===''||$part==='.')continue;
+            if($part==='..'){if(!$parts)throw new InvalidArgumentException('Invalid runtime path');array_pop($parts);}
+            else $parts[]=$part;
+        }
+        return '/'.implode('/',$parts);
+    }
+    /** Installed path: app/services/RuntimeSqlAccess.php. Only explicit CLI
+     * fixture paths outside ROOT retain the standalone legacy test seam.
+     * Every real path must be admitted and select authority before use. */
+    public static function forPath(string $kind,string $path):?self{
+        $root=realpath(dirname(__DIR__,2));
+        if($root===false)throw new RuntimeException('Runtime root unavailable');
+        $path=self::normalized($path);
+        if(!str_starts_with($path,$root.'/')){
+            if(PHP_SAPI==='cli')return null;
+            throw new RuntimeException('Unexpected runtime path');
+        }
+        $state=$root.'/app/modules/search-engine/runtime/state/';
+        $allowed=match($kind){
+            'budget'=>$path===$state.'creators-budget.json',
+            'rate'=>dirname($path).'/'===$state&&in_array(basename($path),['endpoint-rate-limit.json','compare-batch-rate-limit.json','provider-status-rate-limit.json','capabilities-rate-limit.json','browse-node-endpoint-rate-limit.json','suggestions-rate-limit.json'],true),
+            'circuit'=>dirname($path).'/'===$state&&preg_match('/^creators-circuit-[a-z0-9_-]{1,12}\.json$/D',basename($path))===1,
+            'cache'=>in_array($path,[$root.'/app/modules/search-engine/cache/creators',$root.'/app/modules/search-engine/cache/suggestions'],true),
+            'fx'=>$path===$state.'ecb-eur-rates.json',
+            'diagnostics'=>$path===$root.'/app/cache/portal-runtime-diagnostics.json',
+            default=>false
+        };
+        if(!$allowed)throw new RuntimeException('Unexpected runtime path');
+        $parent=$kind==='cache'?$path:dirname($path);
+        if(is_link($path)||(file_exists($parent)&&realpath($parent)!==$parent))throw new RuntimeException('Invalid runtime path identity');
+        require_once __DIR__.'/PortalWriterAdmission.php';
+        static $instance=null;
+        if($instance===null){
+            $connect=static function():PDO{
+                require_once dirname(__DIR__).'/config/Config.php';
+                require_once __DIR__.'/PortalRuntimeState.php';
+                return DF_PortalRuntimeConnection::open();
+            };
+            $authority=new DF_RuntimeAuthority($root,$connect,static fn()=>DF_PortalWriterAdmission::allowed());
+            $instance=new self($authority,$connect);
+        }
+        $instance->mode();
+        return $instance;
+    }
     public function budget():?DF_PortalSqlOperationalStateRepository {
         if(!$this->authority->mysql())return null;
+        if(!class_exists('DF_PortalSqlOperationalStateRepository',false))require_once __DIR__.'/PortalSqlOperationalStateRepository.php';
         return $this->budget??=new DF_PortalSqlOperationalStateRepository($this->connect,null,fn()=>$this->authority->mysql());
     }
     public function diagnostics():?DF_SqlDiagnosticCounter {
         if(!$this->authority->mysql())return null;
+        if(!class_exists('DF_SqlDiagnosticCounter',false))require_once __DIR__.'/SqlDiagnosticCounter.php';
         return $this->diagnostics??=new DF_SqlDiagnosticCounter(($this->connect)(),fn()=>$this->authority->mysql());
     }
     public function protection():?DF_SqlRequestProtection {
         if(!$this->authority->mysql())return null;
+        if(!class_exists('DF_SqlRequestProtection',false))require_once __DIR__.'/SqlRequestProtection.php';
         return $this->protection??=new DF_SqlRequestProtection(($this->connect)(),fn()=>$this->authority->mysql());
     }
     public function cache():?DF_SqlApiCache {
         if(!$this->authority->mysql())return null;
+        if(!class_exists('DF_SqlApiCache',false))require_once __DIR__.'/SqlApiCache.php';
         return $this->cache??=new DF_SqlApiCache(($this->connect)(),fn()=>$this->authority->mysql());
     }
 }

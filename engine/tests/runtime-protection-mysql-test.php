@@ -36,9 +36,11 @@ try{
  $deny=new DF_SqlRequestProtection($b,static fn()=>false);
  reject(fn()=>$deny->check($rate,'third',2,60,2,$now+121),'writer admission required');
  ck($r->status($circuit,$now)===['open'=>false,'reason'=>''],'initialized closed circuit');
+ ck($r->diagnosticStatus($circuit,$now)===['state'=>'missing','retry_after'=>null],'Admin observes initial absence');
  $r->open($circuit,'throttled',30,$now);
  ck($other->status($circuit,$now+10)===['open'=>true,'reason'=>'throttled','retry_after'=>20],'cross connection cooldown');
  ck($r->status($circuit,$now+30)===['open'=>false,'reason'=>''],'expiry is read only');
+ ck($r->diagnosticStatus($circuit,$now+30)===['state'=>'expired','retry_after'=>0,'reason'=>'throttled'],'Admin observes expired cooldown');
  ck((int)$a->query('SELECT COUNT(*) FROM df_runtime_circuit')->fetchColumn()===1,'expiry does not remove state');
  $other->open($circuit,'network_error',60,$now+31);
  ck($r->status($circuit,$now+32)['retry_after']===59,'new cooldown preserved');
