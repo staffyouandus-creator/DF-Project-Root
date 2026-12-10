@@ -1,43 +1,52 @@
-# DealFinder Application Engine
+# DealFinder Application Engine — R17
 
-Il motore server-side di produzione resta PHP sul server AlterVista. Il frontend pubblico e la UI Admin esistenti sono congelati e non vengono convertiti, ridisegnati o sostituiti.
+Il motore server-side di produzione resta PHP su AlterVista. La replatform del frontend procede progressivamente con Next.js, React e TypeScript, mantenendo invariati design, contenuti, SEO, URL e comportamenti pubblici.
+
+## Stato e autorità
+
+- Produzione: PHP 8.4, MySQL 8.0/InnoDB, hosting AlterVista.
+- R16: autorità commerciale MySQL preservata.
+- R6: configurazioni tecniche MySQL autorevoli sui tre domini.
+- R7: CMS MySQL per Partner Tag e personalizzazioni del portale, attivazione live confermata dall'utente.
+- R8: repository MySQL dei metadati SEO, attivazione live confermata dall'utente.
+- R9/R10: repository Blog e collegamenti applicativi sviluppati e collaudati in laboratorio; nessuna attivazione Blog live è confermata.
+- Catalogo creatività personalizzate e credenziali/configurazioni protette: migrazione ancora da completare.
+- Non ripetere i cutover R6/R7/R8. Non cancellare file legacy finché ogni dominio non è migrato e verificato.
 
 ## Architettura
 
-- **Frontend pubblico:** template PHP, markup, CSS, JavaScript, asset, URL, SEO e comportamenti attuali, invariati.
-- **Backend:** servizi PHP 8.4 modulari e API HTTP same-origin, riutilizzando i servizi commerciali, di autenticazione, newsletter, sicurezza e cache esistenti.
-- **Tooling e contratti:** Next.js App Router, React e TypeScript in un workspace isolato di CI per compilare e verificare contratti applicativi. Nessun output viene distribuito sul sito pubblico e nessun runtime Node è richiesto su AlterVista.
-- **Persistenza:** MySQL/InnoDB come futura fonte autorevole, con repository PDO e migrazioni esplicite; filesystem ancora autorevole fino al cutover approvato.
+- **Frontend pubblico:** rendering PHP esistente e componenti React/Next.js progressivi. Nessun redesign; tutte le pagine pubbliche devono mantenere parità funzionale, SEO, URL, accessibilità e resa grafica.
+- **Build e tooling:** Next.js App Router, React e TypeScript in CI. I bundle statici verificati possono essere integrati progressivamente; nessun runtime Node persistente è richiesto su AlterVista.
+- **Backend:** servizi PHP 8.4 modulari e API HTTP same-origin. Riutilizzare i servizi commerciali, autenticazione, sicurezza, newsletter e cache esistenti.
+- **Persistenza:** MySQL/InnoDB autorevole per i domini migrati; repository PDO, transazioni, revisioni, lock, validazione e migrazioni esplicite.
+- **Filesystem:** asset statici, codice, file di bootstrap e archivi legacy non ancora migrati. Le copie legacy non sono fonte autorevole per i domini SQL già attivi.
 
-## Confini
+## CMS nativo DealFinder
 
-- Domain: regole commerciali, identità prodotto, budget, politiche e invarianti.
-- Application: casi d'uso e orchestrazione.
-- Contracts: repository, clock, provider, lock e job.
-- Infrastructure/MySQL: repository PDO, transazioni, migrazioni e schema inspector.
-- Infrastructure/Filesystem: adapter temporanei di compatibilità e asset statici.
-- HTTP: adapter per endpoint PHP esistenti e nuovi endpoint versionati.
-- Jobs: manutenzione, sincronizzazione, recovery e aggiornamento catalogo.
-- Admin: adapter per la dashboard esistente; UI invariata.
+Il CMS nativo è integrato nell'Admin esistente e gestisce configurazioni strutturate per dominio e campo, con revisioni, storico, validazione, transazioni atomiche e controlli di concorrenza. Non usare un unico JSON indistinto come archivio di configurazioni.
 
-## Regola di integrazione
+Ogni scheda Admin deve indicare l'autorità effettiva (MySQL o filesystem). Messaggi, conferme, salvataggi, ripristini e diagnostica devono corrispondere al sistema di persistenza realmente utilizzato.
 
-Non creare un secondo backend. I servizi PHP esistenti sono la base da riutilizzare e collegare alle API. I repository vengono introdotti dietro i servizi e gli endpoint correnti; un dominio viene migrato alla volta.
+Le credenziali devono essere cifrate; la chiave non deve essere serializzata nei log, nelle risposte API o nei bundle client.
 
-Il prototipo R14 è storico e contiene UI/dati dimostrativi: non è un riferimento approvato e non viene distribuito.
+## Replatform e fallback
 
-## MySQL
+- Migrare progressivamente categorie, collezioni, schede prodotto, Blog, Search, Compare e le altre pagine.
+- Conservare i contratti PHP same-origin e i servizi applicativi.
+- Il renderer PHP resta fallback finché il corrispondente componente React non dimostra equivalenza.
+- I test su fixture depurata non equivalgono a collaudo con ROOT completa, provider reali, flussi autenticati e runtime AlterVista.
+- Nessun output CI viene distribuito automaticamente.
 
-Le 13 tabelle esistenti sono inventariate in docs/R15-LIVE-MYSQL-FULL-EXPORT-AUDIT.md e mappate ai sorgenti PHP in docs/R15-LIVE-SOURCE-TO-MYSQL-MAP.md. Non ricreare tabelle già presenti. Le migrazioni sono versionate, esplicite e mai eseguite automaticamente dal traffico web.
+## CI e checkpoint R17.10
 
-La configurazione privata viene iniettata nel connection provider; nessuna credenziale viene serializzata nei log, nelle risposte API o nei bundle client.
+Il branch operativo è work/r17-read-only-engine-lab. La CI R17 run 48511293447 è SUCCESS: 22 asserzioni API PHP, 20 MySQL R17, 23 repository impostazioni Offerte, 55 asserzioni SQL configurazioni, test Blog R10, 26 scenari di navigazione Blog, build Next.js e test browser/HTTP. I dettagli e i limiti sono in docs/R17.10-CURRENT-STATUS.md.
 
-## Primo vertical slice — homepage offers API
+La verifica tipografica resta aperta: la fixture CI omette il CSS pubblico e il test non produce alcun esito sui font. Non modificare i font arbitrariamente.
 
-engine/patches/r15-home-offers-api/ contiene un patch PHP GET/HEAD read-only per esporre offerte già verificate dalla cache esistente. Non chiama Creators API, non modifica stati, lock, retry, file o MySQL e non modifica la homepage pubblica. Il contratto TypeScript condiviso è in engine/contracts/home-offers.ts.
+## Sicurezza e rilasci
 
-Il workspace engine/next/ è esclusivamente CI/tooling: build App Router e typecheck, non una nuova UI del sito.
-
-## R15.2 — operational counters mirror
-
-R15.2 estende il mirror esistente alla contabilità Creators (search:creators-budget.json) e ai contatori diagnostici (portal-runtime-diagnostics.json). I file restano autorevoli; non vengono attivate letture decisionali SQL e non viene introdotto alcun DDL. Il CAS SQL può leggere questi record ma rifiuta esplicitamente le scritture sui kind budget e diagnostics. Lock fisici, segreti, token e rate-limit file con identificatori client restano esclusi. La suite engine/tests/r15-state-mysql-integration.php usa MySQL 8.0 usa-e-getta in CI e fixture SOURCE-SAFE v3.7.10.6.
+- Le migrazioni sono esplicite e mai eseguite automaticamente dal traffico web.
+- Nessun segreto, token OAuth, lock runtime, cache privata o backup entra nel repository.
+- Nessun deploy automatico su AlterVista.
+- Una release installabile richiede patch cumulativa, rollback verificato, manifest SHA-256, CRC e ZIP DOS/Windows DEFLATE non ZIP64.
+- I documenti R15 descrivono l'architettura storica; lo stato corrente è nel checkpoint R17.10.
