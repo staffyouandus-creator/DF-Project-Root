@@ -31,6 +31,10 @@ cp engine/patches/r17-settings-preview/app/modules/admin/AdminSettingsMigration.
 php engine/tests/r17-settings-mysql-test.php "$root"
 php -l engine/src/Database/SqlDiagnosticCounter.php
 php engine/tests/sql-diagnostic-counter-test.php
+php -l engine/tests/budget-cas-lab-test.php
+php engine/tests/budget-cas-lab-test.php "$root"
+python3 engine/tests/budget-source-audit.py "$RUNNER_TEMP/df-budget-source-audit"
+php -l "$RUNNER_TEMP/df-budget-source-audit/ApiBudget.php"
 
 # R10 Blog archive authority, writer/reader integration and public typography guard.
 cat engine/tests/r10-transfer/source-*.b64 | base64 -d > "$RUNNER_TEMP/r10-overlay.tar.xz"

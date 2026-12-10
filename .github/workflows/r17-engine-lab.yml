@@ -47,6 +47,13 @@ jobs:
           coverage: none
       - name: Verify PHP and MySQL reader, wire contract and Next static build
         run: bash engine/tests/r17-ci.sh
+      - name: Retain pinned historical budget source audit (not a deploy)
+        uses: actions/upload-artifact@v4
+        with:
+          name: dealfinder-budget-source-audit
+          path: ${{ runner.temp }}/df-budget-source-audit/
+          if-no-files-found: error
+          retention-days: 7
       - name: Retain tested ProductCard browser artifact (not a deploy)
         uses: actions/upload-artifact@v4
         with:
