@@ -13,7 +13,9 @@ $key=random_bytes(32);
 $repo=new DF_CreatorsVaultRepository($pdo,$key,$auth);
 $other=new DF_CreatorsVaultRepository(new PDO('mysql:host=127.0.0.1;port=3306;dbname=df_r17_ci;charset=utf8mb4',getenv('DF_R17_MYSQL_USER'),getenv('DF_R17_MYSQL_PASSWORD'),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false,PDO::ATTR_PERSISTENT=>false]),$key,$auth);
 $legacyProfiles=[
-    'shared'=>['credential_version'=>'3.2','client_id'=>'demo-client-shared','client_secret'=>'demo-secret-shared'],
+    'default'=>['credential_version'=>'3.2','client_id'=>'demo-client-default','client_secret'=>'demo-secret-default'],
+    'default'=>['credential_version'=>'3.2','client_id'=>'','client_secret'=>''],
+    'it'=>['credential_version'=>'3.2','client_id'=>'','client_secret'=>''],
     'de'=>['credential_version'=>'3.2','client_id'=>'demo-client-de','client_secret'=>'demo-secret-de'],
     'fr'=>['credential_version'=>'3.2','client_id'=>'','client_secret'=>''],
     'es'=>['credential_version'=>'3.2','client_id'=>'','client_secret'=>''],
@@ -21,47 +23,55 @@ $legacyProfiles=[
     'nl'=>['credential_version'=>'3.2','client_id'=>'','client_secret'=>''],
     'pl'=>['credential_version'=>'3.2','client_id'=>'','client_secret'=>''],
 ];
-$legacyMappings=['IT'=>'shared','DE'=>'de','FR'=>'fr','ES'=>'es','UK'=>'uk','NL'=>'nl','PL'=>'pl'];
-reject(fn()=>$repo->importInitialSet($legacyProfiles,['IT'=>'shared'],1),'incomplete marketplace map rejected before import');
+$legacyMappings=['IT'=>'default','DE'=>'de','FR'=>'fr','ES'=>'es','UK'=>'uk','NL'=>'nl','PL'=>'pl'];
+reject(fn()=>$repo->importInitialSet($legacyProfiles,['IT'=>'default'],1),'incomplete marketplace map rejected before import');
 $import=$repo->importInitialSet($legacyProfiles,$legacyMappings,1);
-ck($import['profiles_imported']===7&&$import['marketplaces_imported']===7,'atomic import covers all profiles and marketplaces');
-$shared=$repo->profileStatus('shared');$de=$repo->profileStatus('de');
-ck($shared['revision']===1&&$de['revision']===1,'first imported profile revisions');
-ck($shared['has_client_id']&&$shared['has_client_secret'],'status reports presence only');
-ck(!array_key_exists('client_id',$shared)&&!array_key_exists('client_secret',$shared),'Admin status never returns credentials');
-ck(!array_key_exists('client_secret',$import['profiles']['shared']),'migration summary never returns secrets');
-$stored=$pdo->query("SELECT * FROM df_creators_vault_profiles WHERE profile_id='shared'")->fetch();
-$sharedEncryptedRow=$stored;
-ck($stored['client_id_cipher']!=='demo-client-shared'&&$stored['client_secret_cipher']!=='demo-secret-shared','database stores ciphertext');
-ck(strpos($stored['client_id_cipher'],'demo-client-shared')===false&&strpos($stored['client_secret_cipher'],'demo-secret-shared')===false,'plaintext absent from encrypted columns');
+ck($import['profiles_imported']===9&&$import['marketplaces_imported']===7,'atomic import covers all profiles and marketplaces');
+$default=$repo->profileStatus('default');$de=$repo->profileStatus('de');
+ck($default['revision']===1&&$de['revision']===1,'first imported profile revisions');
+ck($default['has_client_id']&&$default['has_client_secret'],'status reports presence only');
+ck(!array_key_exists('client_id',$default)&&!array_key_exists('client_secret',$default),'Admin status never returns credentials');
+ck(!array_key_exists('client_secret',$import['profiles']['default']),'migration summary never returns secrets');
+$stored=$pdo->query("SELECT * FROM df_creators_vault_profiles WHERE profile_id='default'")->fetch();
+$defaultEncryptedRow=$stored;
+ck($stored['client_id_cipher']!=='demo-client-default'&&$stored['client_secret_cipher']!=='demo-secret-default','database stores ciphertext');
+ck(strpos($stored['client_id_cipher'],'demo-client-default')===false&&strpos($stored['client_secret_cipher'],'demo-secret-default')===false,'plaintext absent from encrypted columns');
 ck(strlen($stored['client_id_nonce'])===12&&strlen($stored['client_id_tag'])===16,'GCM nonce and tag sizes');
+$authority=$repo->authorityStatus();
+ck($authority['authority']==='file'&&$authority['revision']===0,'initial import does not silently change authority');
+$repo->activateAuthority(0,1);
+ck($repo->authorityStatus()['authority']==='mysql','explicit authority activation');
+$repo->restoreFileAuthority(1,1,true);
+ck($repo->authorityStatus()['authority']==='file','pristine file rollback is allowed');
+$repo->activateAuthority(2,1);
+reject(fn()=>$repo->activateAuthority(0,1),'stale authority transition rejected');
 $it=$repo->resolveForMarketplace('IT');$deResolved=$other->resolveForMarketplace('DE');
-ck($it['client_id']==='demo-client-shared'&&$it['client_secret']==='demo-secret-shared','IT resolves shared profile');
+ck($it['client_id']==='demo-client-default'&&$it['client_secret']==='demo-secret-default','IT resolves default profile');
 ck($deResolved['client_id']==='demo-client-de'&&$deResolved['client_secret']==='demo-secret-de','DE resolves independent profile');
 ck($it['credential_version']==='3.2'&&$it['revision']===1,'version and profile revision returned to server consumer');
 ck($repo->resolveForMarketplace('FR')===null,'empty profile returns no credentials without file fallback');
 reject(fn()=>$repo->importInitialSet($legacyProfiles,$legacyMappings,1),'repeated initial import cannot overwrite SQL');
 reject(fn()=>$repo->saveProfile('xx','3.2','demo','demo',0,1),'unknown profile rejected');
-reject(fn()=>$repo->saveProfile('shared','bad','demo',null,1,1),'invalid credential version rejected');
-reject(fn()=>$repo->assignMarketplace('US','shared',0,1),'unknown marketplace rejected');
+reject(fn()=>$repo->saveProfile('default','bad','demo',null,1,1),'invalid credential version rejected');
+reject(fn()=>$repo->assignMarketplace('US','default',0,1),'unknown marketplace rejected');
 $denied=new DF_CreatorsVaultRepository($pdo,$key,static fn(string $action,int $actor):bool=>false);
-reject(fn()=>$denied->saveProfile('shared','3.2',null,'unauthorized',1,1),'repository enforces caller authorization');
-$preserved=$repo->saveProfile('shared','3.2',null,'demo-secret-shared-v2',1,2);
+reject(fn()=>$denied->saveProfile('default','3.2',null,'unauthorized',1,1),'repository enforces caller authorization');
+$preserved=$repo->saveProfile('default','3.2',null,'demo-secret-default-v2',1,2);
 ck($preserved['revision']===2,'profile update increments revision');
 $resolved=$repo->resolveForMarketplace('IT');
-ck($resolved['client_id']==='demo-client-shared'&&$resolved['client_secret']==='demo-secret-shared-v2','null preserves existing client ID');
-$noop=$repo->saveProfile('shared','3.2',null,null,2,2);
+ck($resolved['client_id']==='demo-client-default'&&$resolved['client_secret']==='demo-secret-default-v2','null preserves existing client ID');
+$noop=$repo->saveProfile('default','3.2',null,null,2,2);
 ck($noop['revision']===2,'no-op does not create revision');
-reject(fn()=>$repo->saveProfile('shared','3.2',null,'stale-write',1,2),'stale profile writer rejected');
-$cleared=$repo->saveProfile('shared','3.2','', '',2,2);
+reject(fn()=>$repo->saveProfile('default','3.2',null,'stale-write',1,2),'stale profile writer rejected');
+$cleared=$repo->saveProfile('default','3.2','', '',2,2);
 ck($cleared['revision']===3&&!$cleared['has_client_secret']&&!$cleared['has_client_id'],'empty string explicitly clears both credentials');
 ck($repo->resolveForMarketplace('IT')===null,'cleared profile has no OAuth credentials');
 $wrongKey=new DF_CreatorsVaultRepository($pdo,random_bytes(32),$auth);
 reject(fn()=>$wrongKey->resolveForMarketplace('DE'),'wrong external key fails authentication');
 $deRow=$pdo->query("SELECT * FROM df_creators_vault_profiles WHERE profile_id='de'")->fetch();
-$sharedRow=$sharedEncryptedRow;
+$defaultRow=$defaultEncryptedRow;
 $swap=$pdo->prepare("UPDATE df_creators_vault_profiles SET client_id_cipher=?,client_id_nonce=?,client_id_tag=?,client_secret_cipher=?,client_secret_nonce=?,client_secret_tag=? WHERE profile_id='de'");
-$swap->execute([$sharedRow['client_id_cipher'],$sharedRow['client_id_nonce'],$sharedRow['client_id_tag'],$sharedRow['client_secret_cipher'],$sharedRow['client_secret_nonce'],$sharedRow['client_secret_tag']]);
+$swap->execute([$defaultRow['client_id_cipher'],$defaultRow['client_id_nonce'],$defaultRow['client_id_tag'],$defaultRow['client_secret_cipher'],$defaultRow['client_secret_nonce'],$defaultRow['client_secret_tag']]);
 reject(fn()=>$repo->resolveForMarketplace('DE'),'AAD prevents cross-profile ciphertext substitution');
 $restore=$pdo->prepare("UPDATE df_creators_vault_profiles SET credential_version=?,client_id_cipher=?,client_id_nonce=?,client_id_tag=?,client_secret_cipher=?,client_secret_nonce=?,client_secret_tag=? WHERE profile_id='de'");
 $restore->execute([$deRow['credential_version'],$deRow['client_id_cipher'],$deRow['client_id_nonce'],$deRow['client_id_tag'],$deRow['client_secret_cipher'],$deRow['client_secret_nonce'],$deRow['client_secret_tag']]);
@@ -72,6 +82,7 @@ $pdo->exec("UPDATE df_creators_vault_profiles SET client_secret_tag=REPEAT(CHAR(
 reject(fn()=>$repo->resolveForMarketplace('DE'),'tampered GCM tag rejected');
 $restore->execute([$deRow['credential_version'],$deRow['client_id_cipher'],$deRow['client_id_nonce'],$deRow['client_id_tag'],$deRow['client_secret_cipher'],$deRow['client_secret_nonce'],$deRow['client_secret_tag']]);
 $repo->assignMarketplace('IT','de',1,2);
+reject(fn()=>$repo->restoreFileAuthority(3,1,true),'file rollback blocked after SQL changes');
 reject(fn()=>$repo->assignMarketplace('IT','shared',1,1),'stale marketplace mapping rejected');
 $map=$pdo->query("SELECT profile_id,revision FROM df_creators_marketplace_profiles WHERE marketplace_code='IT'")->fetch();
 ck($map['profile_id']==='de'&&(int)$map['revision']===2,'marketplace mapping uses CAS revision');
@@ -83,7 +94,7 @@ reject(fn()=>$repo->saveProfile('de','3.2',null,'transaction-rollback-secret',1,
 $after=$pdo->query("SELECT revision,client_secret_cipher FROM df_creators_vault_profiles WHERE profile_id='de'")->fetch();
 ck($after===$before,'profile data unchanged after transaction rollback');
 $audit=json_encode($pdo->query('SELECT action,changed_fields,profile_id,marketplace_code FROM df_creators_vault_audit')->fetchAll(),JSON_THROW_ON_ERROR);
-ck(strpos($audit,'demo-secret-shared')===false&&strpos($audit,'demo-secret-de')===false&&strpos($audit,'transaction-rollback-secret')===false,'audit excludes secret material');
+ck(strpos($audit,'demo-secret-default')===false&&strpos($audit,'demo-secret-de')===false&&strpos($audit,'transaction-rollback-secret')===false,'audit excludes secret material');
 $revisionRows=$pdo->query('SELECT client_id_cipher,client_secret_cipher FROM df_creators_vault_profile_revisions')->fetchAll();
 foreach($revisionRows as $revisionRow) {
     ck(strpos((string)$revisionRow['client_id_cipher'],'demo-client-')===false,'revision client ID is encrypted');
