@@ -14,7 +14,7 @@ final class DF_CreatorsVaultRepository
     private const PROFILES = ['shared','de','fr','es','uk','nl','pl'];
     private const MARKETS = ['IT','DE','FR','ES','UK','NL','PL'];
 
-    public function __construct(private PDO $pdo, private string $key)
+    public function __construct(private PDO $pdo, private string $key, private Closure $authorizeWrite)
     {
         if ($pdo->getAttribute(PDO::ATTR_DRIVER_NAME) !== 'mysql'
             || (int)$pdo->getAttribute(PDO::ATTR_ERRMODE) !== PDO::ERRMODE_EXCEPTION
@@ -40,6 +40,13 @@ final class DF_CreatorsVaultRepository
         }
         if ($version === false || (int)$version !== self::SCHEMA_VERSION) {
             throw new RuntimeException('Creators vault schema unavailable');
+        }
+    }
+
+    private function authorize(string $action, int $actorId): void
+    {
+        if ($actorId<=0 || ($this->authorizeWrite)($action,$actorId)!==true) {
+            throw new LogicException('Creators vault write not authorized');
         }
     }
 
@@ -152,7 +159,8 @@ final class DF_CreatorsVaultRepository
         self::version($credentialVersion);
         $clientId=self::plaintext($clientId,1024,'client_id');
         $clientSecret=self::plaintext($clientSecret,4096,'client_secret');
-        if ($expectedRevision<0 || $actorId<=0) throw new InvalidArgumentException('Invalid revision or actor');
+        if ($expectedRevision<0) throw new InvalidArgumentException('Invalid revision');
+        $this->authorize('profile_save',$actorId);
         $this->ready();
         if (!$this->pdo->beginTransaction()) throw new RuntimeException('Creators vault transaction unavailable');
         try {
@@ -209,6 +217,94 @@ final class DF_CreatorsVaultRepository
     }
 
     /**
+     * Atomic first import from the private legacy creators.secrets.php array.
+     * Requires all seven marketplace mappings; IT defaults to the legacy shared profile.
+     * Returns only counts and presence flags. Never returns imported credential values.
+     */
+    public function importInitialSet(array $profiles, array $marketplaceProfiles, int $actorId): array
+    {
+        $this->authorize('initial_import',$actorId);
+        if (!isset($profiles['shared']) || !is_array($profiles['shared'])) {
+            throw new InvalidArgumentException('Shared Creators profile is required');
+        }
+        if (count($profiles)>count(self::PROFILES)) throw new InvalidArgumentException('Too many Creators profiles');
+        $normalized=[];
+        foreach ($profiles as $profile=>$values) {
+            if (!is_string($profile)) throw new InvalidArgumentException('Invalid Creators profile key');
+            self::profile($profile);
+            if (!is_array($values) || array_diff(array_keys($values),['credential_version','client_id','client_secret'])) {
+                throw new InvalidArgumentException('Unsupported Creators profile structure');
+            }
+            $version=$values['credential_version']??null;
+            if (!is_string($version)) throw new InvalidArgumentException('Missing Creators credential version');
+            self::version($version);
+            $id=self::plaintext($values['client_id']??null,1024,'client_id');
+            $secret=self::plaintext($values['client_secret']??null,4096,'client_secret');
+            $normalized[$profile]=[
+                'credential_version'=>$version,
+                'client_id'=>$id===''?null:$id,
+                'client_secret'=>$secret===''?null:$secret,
+            ];
+        }
+        if (!isset($marketplaceProfiles['IT'])) $marketplaceProfiles['IT']='shared';
+        if (count($marketplaceProfiles)!==count(self::MARKETS)
+            || array_diff(array_keys($marketplaceProfiles),self::MARKETS)) {
+            throw new InvalidArgumentException('All supported marketplace mappings are required');
+        }
+        foreach (self::MARKETS as $market) {
+            if (!isset($marketplaceProfiles[$market]) || !is_string($marketplaceProfiles[$market])) {
+                throw new InvalidArgumentException('Incomplete Creators marketplace mapping');
+            }
+            self::profile($marketplaceProfiles[$market]);
+            if (!isset($normalized[$marketplaceProfiles[$market]])) {
+                throw new InvalidArgumentException('Marketplace references an uninitialized profile');
+            }
+        }
+
+        $this->ready();
+        if (!$this->pdo->beginTransaction()) throw new RuntimeException('Creators import transaction unavailable');
+        try {
+            foreach (['df_creators_vault_profiles','df_creators_vault_profile_revisions','df_creators_marketplace_profiles','df_creators_marketplace_revisions','df_creators_vault_audit'] as $table) {
+                $q=$this->pdo->query('SELECT COUNT(*) FROM '.$table);
+                try { $count=(int)$q->fetchColumn(); } finally { $q->closeCursor(); }
+                if ($count!==0) throw new RuntimeException('Creators vault is not empty; import refused');
+            }
+
+            $statuses=[];
+            foreach ($normalized as $profile=>$values) {
+                $version=$values['credential_version'];
+                $id=$this->encrypt($values['client_id'],$profile,'client_id',$version);
+                $secret=$this->encrypt($values['client_secret'],$profile,'client_secret',$version);
+                $this->query('INSERT INTO df_creators_vault_profiles(profile_id,credential_version,revision) VALUES (?,?,0)',[$profile,$version])->closeCursor();
+                $u=$this->query('UPDATE df_creators_vault_profiles SET revision=1,client_id_cipher=?,client_id_nonce=?,client_id_tag=?,client_secret_cipher=?,client_secret_nonce=?,client_secret_tag=? WHERE profile_id=? AND revision=0',[$id['cipher'],$id['nonce'],$id['tag'],$secret['cipher'],$secret['nonce'],$secret['tag'],$profile]);
+                if ($u->rowCount()!==1) throw new RuntimeException('Creators profile import CAS failed');
+                $u->closeCursor();
+                $this->query('INSERT INTO df_creators_vault_profile_revisions(profile_id,revision,credential_version,client_id_cipher,client_id_nonce,client_id_tag,client_secret_cipher,client_secret_nonce,client_secret_tag,actor_id) VALUES (?,?,?,?,?,?,?,?,?,?)',[$profile,1,$version,$id['cipher'],$id['nonce'],$id['tag'],$secret['cipher'],$secret['nonce'],$secret['tag'],$actorId])->closeCursor();
+                $this->query('INSERT INTO df_creators_vault_audit(actor_id,action,profile_id,revision,changed_fields) VALUES (?,?,?,?,?)',[$actorId,'initial_import',$profile,1,'credential_version,client_id,client_secret'])->closeCursor();
+
+                $q=$this->query('SELECT * FROM df_creators_vault_profiles WHERE profile_id=?',[$profile]);
+                try { $saved=$q->fetch(PDO::FETCH_ASSOC); } finally { $q->closeCursor(); }
+                if (!$saved || $this->decrypt($saved,$profile,'client_id',$version)!==$values['client_id']
+                    || $this->decrypt($saved,$profile,'client_secret',$version)!==$values['client_secret']) {
+                    throw new RuntimeException('Creators profile import readback failed');
+                }
+                $statuses[$profile]=$this->statusFromRow($saved,$profile);
+            }
+
+            foreach ($marketplaceProfiles as $market=>$profile) {
+                $this->query('INSERT INTO df_creators_marketplace_profiles(marketplace_code,profile_id,revision,updated_by) VALUES (?,?,1,?)',[$market,$profile,$actorId])->closeCursor();
+                $this->query('INSERT INTO df_creators_marketplace_revisions(marketplace_code,revision,profile_id,actor_id) VALUES (?,1,?,?)',[$market,$profile,$actorId])->closeCursor();
+                $this->query('INSERT INTO df_creators_vault_audit(actor_id,action,profile_id,marketplace_code,revision,changed_fields) VALUES (?,?,?,?,?,?)',[$actorId,'initial_import',$profile,$market,1,'marketplace_profile'])->closeCursor();
+            }
+            $this->pdo->commit();
+            return ['profiles_imported'=>count($statuses),'marketplaces_imported'=>count($marketplaceProfiles),'profiles'=>$statuses];
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) $this->pdo->rollBack();
+            throw $e;
+        }
+    }
+
+    /**
      * Explicit assignment only. A missing marketplace mapping is an error,
      * not a signal to fall back to a legacy PHP file or implicit profile.
      */
@@ -216,7 +312,8 @@ final class DF_CreatorsVaultRepository
     {
         self::market($marketplace);
         self::profile($profile);
-        if ($expectedRevision<0 || $actorId<=0) throw new InvalidArgumentException('Invalid mapping revision or actor');
+        if ($expectedRevision<0) throw new InvalidArgumentException('Invalid mapping revision');
+        $this->authorize('marketplace_assign',$actorId);
         $this->ready();
         if (!$this->pdo->beginTransaction()) throw new RuntimeException('Creators mapping transaction unavailable');
         try {
