@@ -82,6 +82,10 @@ for file in app/config/Config.php app/config/release-manifest.php app/modules/ad
   php -l "$root/$file"
 done
 php engine/tests/r17-release-matrix-test.php "$root"
+
+# Creators vault prototype: AES-256-GCM, AAD, routing and atomic MySQL contract (synthetic only).
+php -l engine/src/Database/CreatorsVaultRepository.php
+php engine/tests/r17-creators-vault-mysql-test.php
 php engine/tests/r9/navigation-fixtures.php "$root" > engine/next/app/blog-nav-lab/fixtures.generated.json
 cp ci/next-package.json ci/package.json
 cp ci/next-package-lock.json ci/package-lock.json
