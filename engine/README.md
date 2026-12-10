@@ -43,7 +43,7 @@ Le credenziali devono essere cifrate; la chiave non deve essere serializzata nei
 
 ## CI e checkpoint R17.11
 
-Il checkpoint R17.11 è in sviluppo. Il repository Hero Campaigns e il pannello Admin sono stati implementati nella copia locale e applicati al fixture CI esatto dopo R10; PHP lint 7/7 e validazione statica superati. Il test MySQL R11 non è ancora stato eseguito. R10 Blog resta collaudato in laboratorio ma non installato live; Vault Creators e la pagina Blog Next.js effettiva sono ancora da completare. Vedi [R17.11 status](../docs/R17.11-STATUS.md) e [R17.11 plan](../docs/R17.11-PLAN.md).
+Il checkpoint R17.11 è in sviluppo. Il repository Hero Campaigns e il pannello Admin sono stati implementati nella copia locale e applicati al fixture CI esatto dopo R10; PHP lint 7/7 e validazione statica superati. Il test MySQL R11 non è ancora stato eseguito. R10 Blog resta collaudato in laboratorio ma non installato live; Vault Creators e la pagina Blog Next.js effettiva sono ancora da completare. Vedi [R17.11 status](../docs/R17.11-STATUS.md), [R17.11 plan](../docs/R17.11-PLAN.md) e [Release Versioning](../docs/RELEASE-VERSIONING.md).
 
 ## CI e checkpoint R17.10
 
