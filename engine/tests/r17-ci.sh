@@ -53,6 +53,7 @@ else
 fi
 python3 engine/tests/r10/prepare.py "$root"
 python3 engine/tests/r10/apply.py "$root" "$GITHUB_WORKSPACE/engine/patches/r10-blog/app/services"
+python3 engine/tests/r10/patch-blog-audit.py "$root" "$GITHUB_WORKSPACE"
 find "$root/app/modules/admin" "$root/app/modules/search-engine/shared" "$root/app/services" -name '*.php' -print0 | xargs -0 -n1 php -l
 echo '--- R10 BlogArchiveRepository.php ---'
 sed -n '1,220p' engine/patches/r10-blog/app/services/BlogArchiveRepository.php
