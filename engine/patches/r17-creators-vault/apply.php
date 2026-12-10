@@ -133,8 +133,8 @@ $migrationMethod=<<<'METHOD'
                 $target='disabled';
             }elseif($mapped===null||$mapped==='@default'){
                 $target='default';
-            }elseif(is_string($mapped)&&in_array($mapped,$allowed,true)){
-                $target=$mapped;
+            }elseif(is_string($mapped)&&in_array(strtolower(trim($mapped)),$allowed,true)){
+                $target=strtolower(trim($mapped));
                 if(!isset($profiles[$target]))$profiles[$target]=['credential_version'=>$defaultVersion,'client_id'=>null,'client_secret'=>null];
             }else{
                 $target='disabled';
