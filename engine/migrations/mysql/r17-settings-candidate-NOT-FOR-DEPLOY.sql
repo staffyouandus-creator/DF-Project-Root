@@ -1,4 +1,4 @@
--- Candidate only. May be exercised on disposable CI databases; never run on AlterVista/live by the application.
+-- Candidate only. May be exercised on disposable CI databases and never run on AlterVista/live by the application.
 -- Must match DF_AdminSettingsProvision::prepare and DF_AdminSettingsMigration::schema.
 -- The v2 ledger keeps file authority; it is not a cutover to MySQL.
 CREATE TABLE df_settings_scope (

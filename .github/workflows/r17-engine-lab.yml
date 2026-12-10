@@ -1,5 +1,6 @@
 name: DealFinder v3.7.11 cumulative QA
 # Single product release manifest; candidate RCs never create platform sub-releases.
+# Disposable SQL fixtures split statements on semicolons, so SQL comments stay semicolon-free.
 # R11 Hero campaign SQL repository patch is SHA-256 verified and applied in the isolated CI root.
 on:
   push:
