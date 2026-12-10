@@ -42,7 +42,8 @@ read -r r9_expected_sha _ < engine/tests/r9-transfer/overlay.sha256
 printf '%s  %s\n' "$r9_expected_sha" "$RUNNER_TEMP/r9-overlay.tar.xz" | sha256sum -c -
 tar -xJf "$RUNNER_TEMP/r9-overlay.tar.xz" -C "$GITHUB_WORKSPACE"
 cp -a engine/tests/r9/fixture/. "$root/"
-cp engine/tests/r8/fixture/app/modules/admin/AdminBlogRenderer.php "$root/app/modules/admin/AdminBlogRenderer.php"
+# Apply the exact 12-file R8 production patch baseline before R10 integration.
+cp -a engine/tests/r8/fixture/. "$root/"
 # The DEV03 fixture is intentionally source-only and has no public CSS tree.
 # Run the full typography contract only when the exact public stylesheet exists.
 if [ -f "$root/search/assets/css/site.css" ]; then
