@@ -1,0 +1,277 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * DealFinder Creators credential vault — isolated repository candidate.
+ *
+ * The 256-bit key is injected by the server bootstrap and MUST remain outside
+ * MySQL, source control, Admin responses, logs and build artifacts.
+ * No filesystem fallback, automatic DDL or production factory is provided.
+ */
+final class DF_CreatorsVaultRepository
+{
+    private const SCHEMA_VERSION = 1;
+    private const PROFILES = ['shared','de','fr','es','uk','nl','pl'];
+    private const MARKETS = ['IT','DE','FR','ES','UK','NL','PL'];
+
+    public function __construct(private PDO $pdo, private string $key)
+    {
+        if ($pdo->getAttribute(PDO::ATTR_DRIVER_NAME) !== 'mysql'
+            || (int)$pdo->getAttribute(PDO::ATTR_ERRMODE) !== PDO::ERRMODE_EXCEPTION
+            || $pdo->getAttribute(PDO::ATTR_EMULATE_PREPARES)
+            || $pdo->getAttribute(PDO::ATTR_PERSISTENT)
+            || !$pdo->getAttribute(PDO::ATTR_AUTOCOMMIT)
+            || $pdo->inTransaction()
+            || strlen($key) !== 32) {
+            throw new LogicException('Invalid Creators vault connection or key');
+        }
+    }
+
+    private function ready(): void
+    {
+        if ($this->pdo->inTransaction()) {
+            throw new LogicException('Creators vault connection is busy');
+        }
+        $q = $this->pdo->query('SELECT schema_version FROM df_creators_vault_schema WHERE singleton_id=1');
+        try {
+            $version = $q->fetchColumn();
+        } finally {
+            $q->closeCursor();
+        }
+        if ($version === false || (int)$version !== self::SCHEMA_VERSION) {
+            throw new RuntimeException('Creators vault schema unavailable');
+        }
+    }
+
+    private static function profile(string $profile): void
+    {
+        if (!in_array($profile, self::PROFILES, true)) {
+            throw new InvalidArgumentException('Unsupported Creators profile');
+        }
+    }
+
+    private static function market(string $market): void
+    {
+        if (!in_array($market, self::MARKETS, true)) {
+            throw new InvalidArgumentException('Unsupported Creators marketplace');
+        }
+    }
+
+    private static function version(string $version): void
+    {
+        if (strlen($version) > 16 || !preg_match('/^[0-9]+\\.[0-9]+(?:\\.[0-9]+)?$/D', $version)) {
+            throw new InvalidArgumentException('Invalid credential version');
+        }
+    }
+
+    private static function plaintext(?string $value, int $max, string $field): ?string
+    {
+        if ($value === null || $value === '') return null;
+        if (strlen($value) > $max || strpos($value, "\0") !== false) {
+            throw new InvalidArgumentException('Invalid credential field: '.$field);
+        }
+        return $value;
+    }
+
+    private static function aad(string $profile, string $field, string $version): string
+    {
+        self::profile($profile);
+        self::version($version);
+        if (!in_array($field, ['client_id','client_secret'], true)) {
+            throw new InvalidArgumentException('Invalid credential field');
+        }
+        return 'DealFinder|CreatorsVault|schema=1|profile='.$profile.'|field='.$field.'|credential_version='.$version;
+    }
+
+    private function encrypt(?string $value, string $profile, string $field, string $version): array
+    {
+        if ($value === null) return ['cipher'=>null,'nonce'=>null,'tag'=>null];
+        $nonce = random_bytes(12);
+        $tag = '';
+        $cipher = openssl_encrypt($value, 'aes-256-gcm', $this->key, OPENSSL_RAW_DATA, $nonce, $tag, self::aad($profile,$field,$version), 16);
+        if (!is_string($cipher) || strlen($tag) !== 16) {
+            throw new RuntimeException('Creators credential encryption failed');
+        }
+        return ['cipher'=>$cipher,'nonce'=>$nonce,'tag'=>$tag];
+    }
+
+    private function decrypt(array $row, string $profile, string $field, string $version): ?string
+    {
+        $cipher = $row[$field.'_cipher'] ?? null;
+        $nonce = $row[$field.'_nonce'] ?? null;
+        $tag = $row[$field.'_tag'] ?? null;
+        if ($cipher === null && $nonce === null && $tag === null) return null;
+        if (!is_string($cipher) || !is_string($nonce) || strlen($nonce)!==12 || !is_string($tag) || strlen($tag)!==16) {
+            throw new RuntimeException('Creators credential envelope invalid');
+        }
+        $plain = openssl_decrypt($cipher, 'aes-256-gcm', $this->key, OPENSSL_RAW_DATA, $nonce, $tag, self::aad($profile,$field,$version));
+        if (!is_string($plain) || $plain === '') {
+            throw new RuntimeException('Creators credential authentication failed');
+        }
+        return $plain;
+    }
+
+    private function query(string $sql, array $args = []): PDOStatement
+    {
+        $q = $this->pdo->prepare($sql);
+        $q->execute($args);
+        return $q;
+    }
+
+    private function statusFromRow(?array $row, string $profile): array
+    {
+        if ($row === null) {
+            return ['profile_id'=>$profile,'credential_version'=>null,'revision'=>0,'has_client_id'=>false,'has_client_secret'=>false,'updated_at'=>null];
+        }
+        return [
+            'profile_id'=>$profile,
+            'credential_version'=>(string)$row['credential_version'],
+            'revision'=>(int)$row['revision'],
+            'has_client_id'=>is_string($row['client_id_cipher']) && $row['client_id_cipher']!=='',
+            'has_client_secret'=>is_string($row['client_secret_cipher']) && $row['client_secret_cipher']!=='',
+            'updated_at'=>$row['updated_at'] ?? null,
+        ];
+    }
+
+    public function profileStatus(string $profile): array
+    {
+        self::profile($profile);
+        $this->ready();
+        $q = $this->query('SELECT profile_id,credential_version,revision,client_id_cipher,client_secret_cipher,updated_at FROM df_creators_vault_profiles WHERE profile_id=?',[$profile]);
+        try { $row=$q->fetch(PDO::FETCH_ASSOC); } finally { $q->closeCursor(); }
+        return $this->statusFromRow($row ?: null,$profile);
+    }
+
+    /**
+     * null preserves the current field; an empty string explicitly clears it.
+     * The return value contains status only, never credential material.
+     */
+    public function saveProfile(string $profile, string $credentialVersion, ?string $clientId, ?string $clientSecret, int $expectedRevision, int $actorId): array
+    {
+        self::profile($profile);
+        self::version($credentialVersion);
+        $clientId=self::plaintext($clientId,1024,'client_id');
+        $clientSecret=self::plaintext($clientSecret,4096,'client_secret');
+        if ($expectedRevision<0 || $actorId<=0) throw new InvalidArgumentException('Invalid revision or actor');
+        $this->ready();
+        if (!$this->pdo->beginTransaction()) throw new RuntimeException('Creators vault transaction unavailable');
+        try {
+            $q=$this->query('SELECT * FROM df_creators_vault_profiles WHERE profile_id=? FOR UPDATE',[$profile]);
+            try { $oldRow=$q->fetch(PDO::FETCH_ASSOC); } finally { $q->closeCursor(); }
+            if (!$oldRow && $expectedRevision!==0) throw new RuntimeException('Stale Creators profile revision');
+            if ($oldRow && (int)$oldRow['revision']!==$expectedRevision) throw new RuntimeException('Stale Creators profile revision');
+
+            $oldVersion=$oldRow ? (string)$oldRow['credential_version'] : $credentialVersion;
+            $oldId=$oldRow ? $this->decrypt($oldRow,$profile,'client_id',$oldVersion) : null;
+            $oldSecret=$oldRow ? $this->decrypt($oldRow,$profile,'client_secret',$oldVersion) : null;
+            $nextId=$clientId===null ? $oldId : $clientId;
+            $nextSecret=$clientSecret===null ? $oldSecret : $clientSecret;
+            $changed=[];
+            if (!$oldRow || $oldVersion!==$credentialVersion) $changed[]='credential_version';
+            if ($oldId!==$nextId) $changed[]='client_id';
+            if ($oldSecret!==$nextSecret) $changed[]='client_secret';
+
+            if (!$oldRow) {
+                $this->query('INSERT INTO df_creators_vault_profiles(profile_id,credential_version,revision) VALUES (?,?,0)',[$profile,$credentialVersion])->closeCursor();
+                $oldRow=['profile_id'=>$profile,'credential_version'=>$credentialVersion,'revision'=>0,'client_id_cipher'=>null,'client_id_nonce'=>null,'client_id_tag'=>null,'client_secret_cipher'=>null,'client_secret_nonce'=>null,'client_secret_tag'=>null,'updated_at'=>null];
+            }
+
+            if (!$changed) {
+                $this->pdo->commit();
+                return $this->statusFromRow($oldRow,$profile);
+            }
+
+            $id=$this->encrypt($nextId,$profile,'client_id',$credentialVersion);
+            $secret=$this->encrypt($nextSecret,$profile,'client_secret',$credentialVersion);
+            $nextRevision=$expectedRevision+1;
+            $args=[$credentialVersion,$nextRevision,$id['cipher'],$id['nonce'],$id['tag'],$secret['cipher'],$secret['nonce'],$secret['tag'],$profile,$expectedRevision];
+            $u=$this->query('UPDATE df_creators_vault_profiles SET credential_version=?,revision=?,client_id_cipher=?,client_id_nonce=?,client_id_tag=?,client_secret_cipher=?,client_secret_nonce=?,client_secret_tag=? WHERE profile_id=? AND revision=?',$args);
+            if ($u->rowCount()!==1) throw new RuntimeException('Creators profile CAS failed');
+            $u->closeCursor();
+
+            $snapshot=[$profile,$nextRevision,$credentialVersion,$id['cipher'],$id['nonce'],$id['tag'],$secret['cipher'],$secret['nonce'],$secret['tag'],$actorId];
+            $this->query('INSERT INTO df_creators_vault_profile_revisions(profile_id,revision,credential_version,client_id_cipher,client_id_nonce,client_id_tag,client_secret_cipher,client_secret_nonce,client_secret_tag,actor_id) VALUES (?,?,?,?,?,?,?,?,?,?)',$snapshot)->closeCursor();
+            $this->query('INSERT INTO df_creators_vault_audit(actor_id,action,profile_id,revision,changed_fields) VALUES (?,?,?,?,?)',[$actorId,'profile_saved',$profile,$nextRevision,implode(',',$changed)])->closeCursor();
+
+            $q=$this->query('SELECT * FROM df_creators_vault_profiles WHERE profile_id=?',[$profile]);
+            try { $saved=$q->fetch(PDO::FETCH_ASSOC); } finally { $q->closeCursor(); }
+            if (!$saved || (int)$saved['revision']!==$nextRevision
+                || $this->decrypt($saved,$profile,'client_id',$credentialVersion)!==$nextId
+                || $this->decrypt($saved,$profile,'client_secret',$credentialVersion)!==$nextSecret) {
+                throw new RuntimeException('Creators profile readback failed');
+            }
+            $this->pdo->commit();
+            return $this->statusFromRow($saved,$profile);
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) $this->pdo->rollBack();
+            throw $e;
+        }
+    }
+
+    /**
+     * Explicit assignment only. A missing marketplace mapping is an error,
+     * not a signal to fall back to a legacy PHP file or implicit profile.
+     */
+    public function assignMarketplace(string $marketplace, string $profile, int $expectedRevision, int $actorId): array
+    {
+        self::market($marketplace);
+        self::profile($profile);
+        if ($expectedRevision<0 || $actorId<=0) throw new InvalidArgumentException('Invalid mapping revision or actor');
+        $this->ready();
+        if (!$this->pdo->beginTransaction()) throw new RuntimeException('Creators mapping transaction unavailable');
+        try {
+            $q=$this->query('SELECT revision,profile_id FROM df_creators_marketplace_profiles WHERE marketplace_code=? FOR UPDATE',[$marketplace]);
+            try { $old=$q->fetch(PDO::FETCH_ASSOC); } finally { $q->closeCursor(); }
+            if (!$old && $expectedRevision!==0) throw new RuntimeException('Stale marketplace mapping');
+            if ($old && (int)$old['revision']!==$expectedRevision) throw new RuntimeException('Stale marketplace mapping');
+
+            $q=$this->query('SELECT profile_id FROM df_creators_vault_profiles WHERE profile_id=?',[$profile]);
+            try { $exists=$q->fetchColumn(); } finally { $q->closeCursor(); }
+            if ($exists===false) throw new RuntimeException('Creators profile not initialized');
+
+            if ($old && $old['profile_id']===$profile) {
+                $this->pdo->commit();
+                return ['marketplace'=>$marketplace,'profile_id'=>$profile,'revision'=>(int)$old['revision']];
+            }
+
+            $next=$expectedRevision+1;
+            if ($old) {
+                $u=$this->query('UPDATE df_creators_marketplace_profiles SET profile_id=?,revision=?,updated_by=? WHERE marketplace_code=? AND revision=?',[$profile,$next,$actorId,$marketplace,$expectedRevision]);
+                if ($u->rowCount()!==1) throw new RuntimeException('Marketplace mapping CAS failed');
+                $u->closeCursor();
+            } else {
+                $this->query('INSERT INTO df_creators_marketplace_profiles(marketplace_code,profile_id,revision,updated_by) VALUES (?,?,?,?)',[$marketplace,$profile,$next,$actorId])->closeCursor();
+            }
+            $this->query('INSERT INTO df_creators_marketplace_revisions(marketplace_code,revision,profile_id,actor_id) VALUES (?,?,?,?)',[$marketplace,$next,$profile,$actorId])->closeCursor();
+            $this->query('INSERT INTO df_creators_vault_audit(actor_id,action,profile_id,marketplace_code,revision,changed_fields) VALUES (?,?,?,?,?,?)',[$actorId,'marketplace_assigned',$profile,$marketplace,$next,'profile_id'])->closeCursor();
+            $this->pdo->commit();
+            return ['marketplace'=>$marketplace,'profile_id'=>$profile,'revision'=>$next];
+        } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) $this->pdo->rollBack();
+            throw $e;
+        }
+    }
+
+    /**
+     * Server-side OAuth consumer only. Never pass this result to Admin JSON,
+     * HTML, client-side code, telemetry or logs.
+     */
+    public function resolveForMarketplace(string $marketplace): ?array
+    {
+        self::market($marketplace);
+        $this->ready();
+        $q=$this->query('SELECT profile_id FROM df_creators_marketplace_profiles WHERE marketplace_code=?',[$marketplace]);
+        try { $profile=$q->fetchColumn(); } finally { $q->closeCursor(); }
+        if (!is_string($profile)) throw new RuntimeException('Creators marketplace mapping not initialized');
+        self::profile($profile);
+
+        $q=$this->query('SELECT * FROM df_creators_vault_profiles WHERE profile_id=?',[$profile]);
+        try { $row=$q->fetch(PDO::FETCH_ASSOC); } finally { $q->closeCursor(); }
+        if (!$row) throw new RuntimeException('Creators profile not initialized');
+        $version=(string)$row['credential_version'];
+        $id=$this->decrypt($row,$profile,'client_id',$version);
+        $secret=$this->decrypt($row,$profile,'client_secret',$version);
+        if ($id===null || $secret===null) return null;
+        return ['profile_id'=>$profile,'credential_version'=>$version,'client_id'=>$id,'client_secret'=>$secret,'revision'=>(int)$row['revision']];
+    }
+}
