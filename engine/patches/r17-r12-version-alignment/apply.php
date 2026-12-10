@@ -45,7 +45,7 @@ foreach($entries as $name=>$e)$extensions[$name]=[
  'frontend_note'=>$e[2],'backend_note'=>$e[3]
 ];
 $manifest="<?php\ndeclare(strict_types=1);\nreturn ".var_export([
- 'platform_release'=>'R17 R12','release_line'=>'R17','release_number'=>12,'extensions'=>$extensions
+ 'platform_release'=>'R17 R12','release_status'=>'Release Candidate','release_line'=>'R17','release_number'=>12,'extensions'=>$extensions
 ],true).";\n";
 $write('app/config/release-manifest.php',$manifest);
 $replace('app/config/Config.php',"        'portal' => 'portal.php',\n","        'portal' => 'portal.php',\n        'release' => 'release-manifest.php',\n");
@@ -53,7 +53,7 @@ $replace('app/config/Config.php',"        'portal' => 'portal.php',\n","        
 $methods=<<<'PHP'
     public static function releaseManifest(): array {
         $manifest=DF_ConfigRegistry::load('release');
-        if(!is_array($manifest)||!is_string($manifest['platform_release']??null)||!is_array($manifest['extensions']??null))throw new RuntimeException('Registro release non valido');
+        if(!is_array($manifest)||!is_string($manifest['platform_release']??null)||!in_array($manifest['release_status']??null,['Development','Alpha','Beta','Release Candidate','Stable'],true)||!is_array($manifest['extensions']??null))throw new RuntimeException('Registro release non valido');
         return $manifest;
     }
     public static function applicationVersions(): array {
@@ -96,26 +96,26 @@ OLD;
  $newReport=<<<'NEW'
 $free=function_exists("disk_free_space")?@disk_free_space($root):false;$total=function_exists("disk_total_space")?@disk_total_space($root):false;
         $manifest=self::releaseManifest();
-        return ['version'=>DF_ConfigRegistry::load('portal')['version'],'platform_release'=>$manifest['platform_release'],
+        return ['version'=>DF_ConfigRegistry::load('portal')['version'],'platform_release'=>$manifest['platform_release'],'release_status'=>$manifest['release_status'],
 NEW;
  if(substr_count($s,$oldReport)!==1)throw new RuntimeException('AdminSystem report anchor non univoco');$s=str_replace($oldReport,$newReport,$s);
  file_put_contents($admin,$s,LOCK_EX);
 }
 $replace('app/modules/admin/AdminScreen.php',
  '$version=self::e((string)DF_ConfigRegistry::load(\'portal\')[\'version\']);',
- '$version=self::e((string)DF_ConfigRegistry::load(\'portal\')[\'version\']);'."\n        ".'$platformRelease=self::e((string)DF_ConfigRegistry::load(\'release\')[\'platform_release\']);');
+ '$version=self::e((string)DF_ConfigRegistry::load(\'portal\')[\'version\']);'."\n        ".'$platformRelease=self::e((string)DF_ConfigRegistry::load(\'release\')[\'platform_release\']);'."\n        ".'$releaseStatus=self::e((string)DF_ConfigRegistry::load(\'release\')[\'release_status\']);');
 $oldHeader=<<<'OLD'
 DealFinder Administration · v'.$version.' · '.$environment
 OLD;
 $newHeader=<<<'NEW'
-DealFinder Administration · '.$platformRelease.' · Portale v'.$version.' · '.$environment
+DealFinder Administration · '.$platformRelease.' · '.$releaseStatus.' · Portale v'.$version.' · '.$environment
 NEW;
 $replace('app/modules/admin/AdminScreen.php',$oldHeader,$newHeader,2);
 $oldFooter=<<<'OLD'
 <small>v'.$version.'</small>
 OLD;
 $newFooter=<<<'NEW'
-<small>'.$platformRelease.'<br>Portale v'.$version.'</small>
+<small>'.$platformRelease.' · '.$releaseStatus.'<br>Portale v'.$version.'</small>
 NEW;
 $replace('app/modules/admin/AdminScreen.php',$oldFooter,$newFooter);
 $oldTable=<<<'OLD'
@@ -124,7 +124,7 @@ $body.='<section class="card mt-3"><div class="card-header"><h2 class="card-titl
         $body.='</tbody></table></div></section>';
 OLD;
 $newTable=<<<'NEW'
-$body.='<section class="card mt-3"><div class="card-header"><h2 class="card-title">Versioni applicazioni — '.$platformRelease.'</h2></div><div class="table-responsive"><table class="table card-table table-vcenter"><thead><tr><th>Estensione</th><th>Frontend</th><th>Backend</th><th>Versione applicativa</th><th>Relazione e componenti</th></tr></thead><tbody>';
+$body.='<section class="card mt-3"><div class="card-header"><h2 class="card-title">Versioni applicazioni — '.$platformRelease.' · '.$releaseStatus</h2></div><div class="table-responsive"><table class="table card-table table-vcenter"><thead><tr><th>Estensione</th><th>Frontend</th><th>Backend</th><th>Versione applicativa</th><th>Relazione e componenti</th></tr></thead><tbody>';
         foreach(DF_AdminSystem::applicationVersions() as $name=>$row) {
             $details=$row['application_relation'].' · FE: '.$row['frontend_note'].' · BE: '.$row['backend_note'];
             $body.='<tr><th scope="row">'.self::e($name).'</th><td>'.self::e($row['frontend_release']).'</td><td>'.self::e($row['backend_release']).'</td><td>'.self::e($row['application_version']).'</td><td class="text-secondary small">'.self::e($details).'</td></tr>';
@@ -146,7 +146,7 @@ NEW;
 $optional('app/modules/admin/AdminCockpitRenderer.php',$oldCockpit,$newCockpit);
 $optional('app/modules/admin/AdminSystemRenderer.php',
 "foreach(['Versione portale'=>\$r['version'],'PHP'=>\$r['php'],'MySQL'=>\$r['mysql']??'N/D','OPcache'=>\$r['opcache']?'Attiva':'Non rilevata'] as \$label=>\$value)",
-"foreach(['Release piattaforma'=>\$r['platform_release'],'Versione Portale'=>\$r['version'],'PHP'=>\$r['php'],'MySQL'=>\$r['mysql']??'N/D','OPcache'=>\$r['opcache']?'Attiva':'Non rilevata'] as \$label=>\$value)");
+"foreach(['Release piattaforma'=>\$r['platform_release'],'Stato release'=>\$r['release_status'],'Versione Portale'=>\$r['version'],'PHP'=>\$r['php'],'MySQL'=>\$r['mysql']??'N/D','OPcache'=>\$r['opcache']?'Attiva':'Non rilevata'] as \$label=>\$value)");
 foreach([
  ['app/modules/search-engine/helpers.php',"?? '2.9.5'","?? '3.7.10.6'",1],
  ['app/modules/search-engine/helpers.php',"// between portal releases while the historic Search version stayed at 4.3.14;","// The independent Search version is sourced from app/config/search.php; the Portal version is separate.",1],
