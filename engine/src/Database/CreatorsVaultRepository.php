@@ -303,6 +303,70 @@ final class DF_CreatorsVaultRepository
     }
 
     /**
+     * Atomic Admin mutation: profile credentials and optional marketplace route
+     * either commit together or remain unchanged.
+     */
+    public function saveProfileAndAssignment(string $profile,string $credentialVersion,?string $clientId,?string $clientSecret,int $expectedProfileRevision,?string $marketplace,?string $targetProfile,?int $expectedMappingRevision,int $actorId):array
+    {
+        self::profile($profile);self::version($credentialVersion);
+        $clientId=self::plaintext($clientId,1024,'client_id');$clientSecret=self::plaintext($clientSecret,4096,'client_secret');
+        if($expectedProfileRevision<0||$actorId<=0)throw new InvalidArgumentException('Invalid profile revision');
+        $this->authorize('profile_save',$actorId);
+        if($marketplace!==null){self::market($marketplace);if($targetProfile===null||$expectedMappingRevision===null||$expectedMappingRevision<0)throw new InvalidArgumentException('Incomplete marketplace assignment');self::profile($targetProfile);$this->authorize('marketplace_assign',$actorId);}
+        elseif($targetProfile!==null||$expectedMappingRevision!==null)throw new InvalidArgumentException('Unexpected marketplace assignment');
+        $state=$this->ready();if($state['authority']!=='mysql')throw new RuntimeException('Creators vault is not authoritative');
+        if(!$this->pdo->beginTransaction())throw new RuntimeException('Creators mutation transaction unavailable');
+        try{
+            $q=$this->query('SELECT * FROM df_creators_vault_profiles WHERE profile_id=? FOR UPDATE',[$profile]);
+            try{$oldRow=$q->fetch(PDO::FETCH_ASSOC);}finally{$q->closeCursor();}
+            if(!$oldRow&&$expectedProfileRevision!==0)throw new RuntimeException('Stale Creators profile revision');
+            if($oldRow&&(int)$oldRow['revision']!==$expectedProfileRevision)throw new RuntimeException('Stale Creators profile revision');
+            $oldVersion=$oldRow?(string)$oldRow['credential_version']:$credentialVersion;
+            $oldId=$oldRow?$this->decrypt($oldRow,$profile,'client_id',$oldVersion):null;
+            $oldSecret=$oldRow?$this->decrypt($oldRow,$profile,'client_secret',$oldVersion):null;
+            $nextId=$clientId===null?$oldId:($clientId===''?null:$clientId);
+            $nextSecret=$clientSecret===null?$oldSecret:($clientSecret===''?null:$clientSecret);
+            $changed=[];
+            if(!$oldRow||$oldVersion!==$credentialVersion)$changed[]='credential_version';
+            if($oldId!==$nextId)$changed[]='client_id';
+            if($oldSecret!==$nextSecret)$changed[]='client_secret';
+            if(!$oldRow){$this->query('INSERT INTO df_creators_vault_profiles(profile_id,credential_version,revision) VALUES (?,?,0)',[$profile,$credentialVersion])->closeCursor();$oldRow=['profile_id'=>$profile,'credential_version'=>$credentialVersion,'revision'=>0];}
+            $profileRevision=$expectedProfileRevision;
+            if($changed){
+                $id=$this->encrypt($nextId,$profile,'client_id',$credentialVersion);$secret=$this->encrypt($nextSecret,$profile,'client_secret',$credentialVersion);$profileRevision++;
+                $u=$this->query('UPDATE df_creators_vault_profiles SET credential_version=?,revision=?,client_id_cipher=?,client_id_nonce=?,client_id_tag=?,client_secret_cipher=?,client_secret_nonce=?,client_secret_tag=? WHERE profile_id=? AND revision=?',[$credentialVersion,$profileRevision,$id['cipher'],$id['nonce'],$id['tag'],$secret['cipher'],$secret['nonce'],$secret['tag'],$profile,$expectedProfileRevision]);
+                if($u->rowCount()!==1)throw new RuntimeException('Creators profile CAS failed');$u->closeCursor();
+                $this->query('INSERT INTO df_creators_vault_profile_revisions(profile_id,revision,credential_version,client_id_cipher,client_id_nonce,client_id_tag,client_secret_cipher,client_secret_nonce,client_secret_tag,actor_id) VALUES (?,?,?,?,?,?,?,?,?,?)',[$profile,$profileRevision,$credentialVersion,$id['cipher'],$id['nonce'],$id['tag'],$secret['cipher'],$secret['nonce'],$secret['tag'],$actorId])->closeCursor();
+                $this->query('INSERT INTO df_creators_vault_audit(actor_id,action,profile_id,revision,changed_fields) VALUES (?,?,?,?,?)',[$actorId,'profile_saved',$profile,$profileRevision,implode(',',$changed)])->closeCursor();
+            }
+            $assignment=null;
+            if($marketplace!==null){
+                $q=$this->query('SELECT revision,profile_id FROM df_creators_marketplace_profiles WHERE marketplace_code=? FOR UPDATE',[$marketplace]);
+                try{$oldMap=$q->fetch(PDO::FETCH_ASSOC);}finally{$q->closeCursor();}
+                if(!$oldMap&&$expectedMappingRevision!==0)throw new RuntimeException('Stale marketplace mapping');
+                if($oldMap&&(int)$oldMap['revision']!==$expectedMappingRevision)throw new RuntimeException('Stale marketplace mapping');
+                $q=$this->query('SELECT profile_id FROM df_creators_vault_profiles WHERE profile_id=?',[$targetProfile]);
+                try{$targetExists=$q->fetchColumn();}finally{$q->closeCursor();}
+                if($targetExists===false)throw new RuntimeException('Creators target profile not initialized');
+                if($oldMap&&$oldMap['profile_id']===$targetProfile){$assignment=['marketplace'=>$marketplace,'profile_id'=>$targetProfile,'revision'=>(int)$oldMap['revision']];}
+                else{
+                    $mapRevision=$expectedMappingRevision+1;
+                    if($oldMap){$u=$this->query('UPDATE df_creators_marketplace_profiles SET profile_id=?,revision=?,updated_by=? WHERE marketplace_code=? AND revision=?',[$targetProfile,$mapRevision,$actorId,$marketplace,$expectedMappingRevision]);if($u->rowCount()!==1)throw new RuntimeException('Marketplace mapping CAS failed');$u->closeCursor();}
+                    else $this->query('INSERT INTO df_creators_marketplace_profiles(marketplace_code,profile_id,revision,updated_by) VALUES (?,?,?,?)',[$marketplace,$targetProfile,$mapRevision,$actorId])->closeCursor();
+                    $this->query('INSERT INTO df_creators_marketplace_revisions(marketplace_code,revision,profile_id,actor_id) VALUES (?,?,?,?)',[$marketplace,$mapRevision,$targetProfile,$actorId])->closeCursor();
+                    $this->query('INSERT INTO df_creators_vault_audit(actor_id,action,profile_id,marketplace_code,revision,changed_fields) VALUES (?,?,?,?,?,?)',[$actorId,'marketplace_assigned',$targetProfile,$marketplace,$mapRevision,'profile_id'])->closeCursor();
+                    $assignment=['marketplace'=>$marketplace,'profile_id'=>$targetProfile,'revision'=>$mapRevision];
+                }
+            }
+            $q=$this->query('SELECT * FROM df_creators_vault_profiles WHERE profile_id=?',[$profile]);
+            try{$saved=$q->fetch(PDO::FETCH_ASSOC);}finally{$q->closeCursor();}
+            if(!$saved||(int)$saved['revision']!==$profileRevision||$this->decrypt($saved,$profile,'client_id',$credentialVersion)!==$nextId||$this->decrypt($saved,$profile,'client_secret',$credentialVersion)!==$nextSecret)throw new RuntimeException('Creators profile readback failed');
+            $this->pdo->commit();
+            return ['profile'=>$this->statusFromRow($saved,$profile),'marketplace'=>$assignment];
+        }catch(Throwable $e){if($this->pdo->inTransaction())$this->pdo->rollBack();throw $e;}
+    }
+
+    /**
      * Atomic first import from the private legacy creators.secrets.php array.
      * Requires all seven marketplace mappings; IT defaults to the legacy default profile.
      * Returns only counts and presence flags. Never returns imported credential values.
