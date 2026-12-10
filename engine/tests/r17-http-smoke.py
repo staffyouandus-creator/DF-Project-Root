@@ -16,6 +16,7 @@ with tempfile.TemporaryDirectory(prefix='df-r17-http-') as tmp:
     paths.extend(str(p.relative_to(source)) for p in (source/'app/services').glob('Portal*.php'))
     # Settings authority is tested against disposable MySQL in r17-ci.sh; this HTTP smoke is deliberately file-mode only.
     # Provide a narrow fixture adapter so it never needs private admin.local.php credentials.
+    (root/'app/services').mkdir(parents=True,exist_ok=True)
     (root/'app/services/SettingsRuntime.php').write_text("""<?php
 declare(strict_types=1);
 final class DF_SettingsRuntime {
