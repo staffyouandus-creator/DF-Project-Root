@@ -14,6 +14,8 @@ with tempfile.TemporaryDirectory(prefix='df-r17-http-') as tmp:
     root=pathlib.Path(tmp)
     paths=['app/data/portal-taxonomy.php','app/bootstrap.php','app/templates/script-assets.php','app/config/Config.php','app/config/ConfigLocator.php','app/config/site.php','app/config/portal.php','app/modules/search-engine/services/CreatorsCredentials.php','app/modules/search-engine/shared/AffiliateTags.php']
     paths.extend(str(p.relative_to(source)) for p in (source/'app/services').glob('Portal*.php'))
+    # SettingsRuntime is a direct dependency of PortalOfferPolicy, even in the file-mode fixture.
+    paths.append('app/services/SettingsRuntime.php')
     for path in paths:
         dest=root/path;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source/path,dest)
     for p in patch.rglob('*.php'):
