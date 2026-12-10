@@ -25,10 +25,14 @@ find engine/patches/r17-read-api -name '*.php' -print0 | xargs -0 -n1 php -l
 php engine/tests/r17-read-api-test.php "$root" "$RUNNER_TEMP/r17-wire.json"
 php engine/tests/r17-read-api-mysql-test.php "$root"
 php engine/tests/r17-offer-settings-mysql-test.php "$root"
-mkdir -p "$root/app/modules/admin"
-cp engine/src/Database/SettingsRepository.php "$root/app/services/"
-cp engine/patches/r17-settings-preview/app/modules/admin/AdminSettingsMigration.php "$root/app/modules/admin/"
-php engine/tests/r17-settings-mysql-test.php "$root"
+# R5 exact SQL settings candidate: offers, provider and forward (34 typed fields).
+# Apply the pinned source delta to the same disposable ROOT; never to production.
+base64 -d engine/tests/r5/settings-delta.xz.b64 > "$RUNNER_TEMP/r5-delta.xz"
+printf '%s  %s\\n' 'c63703a57c8671f30f50f4d3c94fa81e0906dd4a67c2b61d791e0d4d2d901432' "$RUNNER_TEMP/r5-delta.xz" | sha256sum -c -
+xz -dc "$RUNNER_TEMP/r5-delta.xz" > "$RUNNER_TEMP/r5.patch"
+(cd "$root" && patch -p1 --batch --fuzz=0 < "$RUNNER_TEMP/r5.patch" && sha256sum -c "$GITHUB_WORKSPACE/engine/tests/r5/settings-source.sha256")
+while read -r hash path; do php -l "$root/$path"; done < engine/tests/r5/settings-source.sha256
+php engine/tests/r5/settings-integration.php "$root" engine/tests/r5/schema-disposable.sql
 
 # R10 Blog archive authority, writer/reader integration and public typography guard.
 cat engine/tests/r10-transfer/source-*.b64 | base64 -d > "$RUNNER_TEMP/r10-overlay.tar.xz"
