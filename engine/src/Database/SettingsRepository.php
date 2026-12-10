@@ -1,12 +1,15 @@
 <?php
 declare(strict_types=1);
 /** Repository candidate. No runtime factory, DDL, import or live authority changes. */
+$personalization=dirname(__DIR__).'/config/Personalization.php';
+if(is_file($personalization))require_once $personalization;
 final class DF_SettingsRepository {
     private bool $poisoned=false;
-    // Closed ownership catalogue matched against the R16 projection validator.
+    // Closed ownership catalogue: offers/provider use the R16 projection validator; forward uses the typed Personalization validator.
     private const OWNED=[
         'offers'=>['economy_mode','min_market_refresh_interval_seconds','max_homepage_products','max_queries_per_refresh','max_category_queries_per_refresh','max_collection_queries_per_refresh','min_saving_percent','max_products_per_theme'],
-        'provider'=>['mode','fallback_on_error','diagnostics.enabled','diagnostics.retention_days','creators.enabled','creators.features.search','creators.features.get_items','creators.features.comparison','creators.budget.max_tpd','creators.budget.daily_cap_disabled','creators.budget.daily_safety_margin','creators.budget.search_reserve_ratio','creators.cache.offers_ttl','creators.comparison.max_live_marketplaces','creators.comparison.verified_cross_asin_search','endpoint_rate_limit.max_requests','endpoint_rate_limit.window_seconds','comparison_rate_limit.max_requests','comparison_rate_limit.window_seconds']
+        'provider'=>['mode','fallback_on_error','diagnostics.enabled','diagnostics.retention_days','creators.enabled','creators.features.search','creators.features.get_items','creators.features.comparison','creators.budget.max_tpd','creators.budget.daily_cap_disabled','creators.budget.daily_safety_margin','creators.budget.search_reserve_ratio','creators.cache.offers_ttl','creators.comparison.max_live_marketplaces','creators.comparison.verified_cross_asin_search','endpoint_rate_limit.max_requests','endpoint_rate_limit.window_seconds','comparison_rate_limit.max_requests','comparison_rate_limit.window_seconds'],
+        'forward'=>['search_percent','compare_percent','portal_percent','fallback_delay_ms','enabled','loader_enabled','default_locale']
     ];
     /** Read-only migration boundary: split the exact old override map without copying residual secrets.
      * Returned residual is for internal use only, never log or publish it. */
@@ -25,7 +28,7 @@ final class DF_SettingsRepository {
         }
         // Verify that all keys understood by the existing projection are covered.
         $normalized=self::normalize($domain,$values);
-        if($normalized){
+        if($normalized&&in_array($domain,['offers','provider'],true)){
             $expected=DF_PortalOperationalConfigProjection::decode($domain,DF_PortalOperationalConfigProjection::project($domain,$local));
             if($normalized!==$expected)throw new RuntimeException('Settings ownership mismatch');
         }
@@ -35,7 +38,7 @@ final class DF_SettingsRepository {
         if($pdo->getAttribute(PDO::ATTR_DRIVER_NAME)!=='mysql'||(int)$pdo->getAttribute(PDO::ATTR_ERRMODE)!==PDO::ERRMODE_EXCEPTION||$pdo->getAttribute(PDO::ATTR_EMULATE_PREPARES)||$pdo->getAttribute(PDO::ATTR_PERSISTENT)||!$pdo->getAttribute(PDO::ATTR_AUTOCOMMIT)||$pdo->inTransaction())throw new LogicException('Invalid settings connection');
     }
     private static function domain(string $domain):void {
-        if(!in_array($domain,['offers','provider'],true))throw new InvalidArgumentException('Unsupported settings domain');
+        if(!in_array($domain,['offers','provider','forward'],true))throw new InvalidArgumentException('Unsupported settings domain');
     }
     private static function json(mixed $v):string{return json_encode($v,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES|JSON_PRESERVE_ZERO_FRACTION);}
     public static function expand(string $domain,array $values):array {
@@ -50,10 +53,28 @@ final class DF_SettingsRepository {
         }
         return $out;
     }
+    private static function normalizeForward(array $values):array {
+        if(array_diff_key($values,array_fill_keys(self::OWNED['forward'],true)))throw new InvalidArgumentException('Unknown forward settings ownership');
+        $out=[];
+        foreach(DF_Personalization::FORWARD_NUMS as $key=>[$min,$max])if(array_key_exists($key,$values)){
+            $v=$values[$key];if(!is_int($v)||$v<$min||$v>$max)throw new InvalidArgumentException('Invalid forward numeric setting');$out[$key]=$v;
+        }
+        foreach(['enabled','loader_enabled'] as $key)if(array_key_exists($key,$values)){
+            if(!is_bool($values[$key]))throw new InvalidArgumentException('Invalid forward switch');$out[$key]=$values[$key];
+        }
+        if(array_key_exists('default_locale',$values)){
+            if(!is_string($values['default_locale'])||!in_array($values['default_locale'],DF_Personalization::LANGS,true))throw new InvalidArgumentException('Invalid forward locale');$out['default_locale']=$values['default_locale'];
+        }
+        $shares=array_intersect_key($out,array_flip(['search_percent','compare_percent','portal_percent']));
+        if($shares&&(count($shares)!==3||array_sum($shares)!==100))throw new InvalidArgumentException('Forward share percentages must total 100');
+        ksort($out,SORT_STRING);return $out;
+    }
     public static function normalize(string $domain,array $values):array {
+        self::domain($domain);
         $nested=self::expand($domain,$values);
         if(array_diff_key($values,array_fill_keys(self::OWNED[$domain],true)))throw new InvalidArgumentException('Unknown settings ownership');
         if(!$values)return [];
+        if($domain==='forward')return self::normalizeForward($values);
         $out=DF_PortalOperationalConfigProjection::decode($domain,DF_PortalOperationalConfigProjection::project($domain,$nested));
         if(array_diff_key($values,$out)||array_diff_key($out,$values))throw new InvalidArgumentException('Unknown settings fields');
         return $out;

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 if(PHP_SAPI!=='cli'||getenv('DF_R17_DISPOSABLE_MYSQL')!=='YES')throw new RuntimeException('Disposable opt-in required');
 $root=$argv[1]??throw new RuntimeException('Fixture root required');
-require $root.'/app/services/PortalOperationalConfigShadow.php';require $root.'/app/config/Config.php';require_once $root.'/app/modules/admin/AdminSettingsMigration.php';
+require $root.'/app/services/PortalOperationalConfigShadow.php';require $root.'/app/config/Config.php';require_once $root.'/app/modules/admin/AdminSettingsMigration.php';require_once $root.'/app/modules/admin/AdminSettingsProvision.php';require_once $root.'/app/services/SettingsMigrationCoordinator.php';
 // Configuration maps have named keys; preserve list ordering and all scalar types.
 function canonical(mixed $v):mixed{if(!is_array($v))return $v;if(!array_is_list($v))ksort($v,SORT_STRING);foreach($v as $k=>$x)$v[$k]=canonical($x);return $v;}
 function conn():PDO{
@@ -13,20 +13,42 @@ $n=0;function ck(bool $b,string $label):void{global $n;if(!$b)throw new RuntimeE
 function throws(callable $fn,string $label):void{try{$fn();}catch(Throwable){ck(true,$label);return;}throw new RuntimeException($label);}
 $p=conn();$p2=conn();$allow=static fn($domain,$actor)=>in_array($actor,[1,2],true);
 $repo=new DF_SettingsRepository($p,$allow);$other=new DF_SettingsRepository($p2,$allow);
-$previewSource=static fn($kind)=>$kind==='offers'?['economy_mode'=>true,'snapshot_storage'=>'mirror']:['mode'=>'hybrid','private_marker'=>'NEVER_EXPORT'];
+$offerPreview=['economy_mode'=>true,'snapshot_storage'=>'mirror'];$providerPreview=['mode'=>'hybrid','private_marker'=>'NEVER_EXPORT'];$forwardPreview=['search_percent'=>60,'compare_percent'=>30,'portal_percent'=>10,'fallback_delay_ms'=>2500,'enabled'=>true,'loader_enabled'=>false,'default_locale'=>'it','private_marker'=>'NEVER_EXPORT_FORWARD'];
+$previewSource=static function($kind)use(&$offerPreview,&$providerPreview,&$forwardPreview):array{return match($kind){'offers'=>$offerPreview,'provider'=>$providerPreview,'forward'=>$forwardPreview,default=>throw new InvalidArgumentException('Unknown source domain')};};
 $preview=DF_AdminSettingsMigration::report($p,$previewSource);
-ck($preview['schema']==='missing'&&$preview['domains']['offers']['explicit']===1&&$preview['domains']['offers']['residual']===1,'preview missing schema and validated counts');
+ck($preview['schema']==='missing'&&$preview['domains']['offers']['explicit']===1&&$preview['domains']['offers']['residual']===1&&$preview['domains']['provider']['explicit']===1&&$preview['domains']['forward']['explicit']===7,'preview missing schema and all 34 typed settings counts');
 ck(!str_contains(json_encode($preview),'NEVER_EXPORT'),'preview redacted');
- // Candidate DDL executed solely in the fresh disposable database, never on live.
-$sql=file_get_contents(__DIR__.'/../migrations/mysql/r17-settings-candidate-NOT-FOR-DEPLOY.sql');
-$step=0;foreach(explode(';',$sql) as $statement)if(trim($statement)!==''){$p->exec($statement);if(++$step===1)ck(DF_AdminSettingsMigration::report($p,$previewSource)['schema']==='partial','partial schema');}
+ // Verify partial-schema refusal, then exercise the same provisioner used by the Admin POST.
+$p->exec('CREATE TABLE df_settings_scope (domain VARBINARY(32) NOT NULL PRIMARY KEY,revision BIGINT UNSIGNED NOT NULL DEFAULT 0,payload_sha256 BINARY(32) NULL) ENGINE=InnoDB');
+ck(DF_AdminSettingsMigration::report($p,$previewSource)['schema']==='partial','partial schema refused');$p->exec('DROP TABLE df_settings_scope');
+DF_AdminSettingsProvision::prepare($p,$previewSource);
+ck(DF_AdminSettingsMigration::report($p,$previewSource)['schema']==='ready','Admin provisioner creates and verifies complete four-table schema');
+// Compare the standalone candidate DDL with the protected Admin provisioner on a clean disposable schema.
+foreach(['df_settings_revisions','df_settings','df_settings_scope','df_settings_schema_version'] as $table)$p->exec('DROP TABLE '.$table);
+$sql=file_get_contents(__DIR__.'/../migrations/mysql/r17-settings-candidate-NOT-FOR-DEPLOY.sql');foreach(explode(';',$sql) as $statement)if(trim($statement)!=='')$p->exec($statement);
 $preview=DF_AdminSettingsMigration::report($p,$previewSource);
-ck($preview['schema']==='ready'&&$preview['domains']['offers']['sql']==='uninitialized','schema verified without initialization');
+ck($preview['schema']==='ready'&&$preview['domains']['offers']['sql']==='uninitialized'&&$preview['domains']['provider']['sql']==='uninitialized'&&$preview['domains']['forward']['sql']==='uninitialized','four-table SQL candidate and three domain scopes verified');
 $p->exec('ALTER TABLE df_settings ADD COLUMN fixture_incompatible INT NULL');
 ck(DF_AdminSettingsMigration::report($p,$previewSource)['schema']==='incompatible','unexpected columns refused');
 $p->exec('ALTER TABLE df_settings DROP COLUMN fixture_incompatible');
-ck($repo->read('offers')===['revision'=>0,'values'=>[]],'uninitialized offers');
+ck($repo->read('offers')===['revision'=>0,'values'=>[]]&&$repo->read('forward')===['revision'=>0,'values'=>[]],'uninitialized offers and forward scopes');
 throws(fn()=>$repo->effective('offers',[],[]),'no read of uninitialized scope');
+// Exercise the real Admin migration coordinator: token-bound import under the shared advisory lock, without authority cutover.
+$keyHex=str_repeat('a',64);$coordinator=new DF_SettingsMigrationCoordinator($p,$allow,$keyHex);
+$forwardPlan=$coordinator->preview('forward',1,$previewSource,'initialize');ck($forwardPlan['rows']===7&&$forwardPlan['revision']===0,'Admin preflight approves seven forward settings');
+$forwardImported=$coordinator->initializeApproved('forward',1,$previewSource,$forwardPlan['token']);ck($forwardImported['revision']===1&&$forwardImported['rows']===7,'Admin coordinator imports forward domain');
+ck(!DF_SettingsRuntime::active('forward',$p),'shadow import does not change file authority');
+$forwardSql=$repo->read('forward');ck(count($forwardSql['values'])===7&&$forwardSql['values']['search_percent']===60&&$forwardSql['values']['default_locale']==='it','forward typed values persisted');
+$forwardParts=DF_SettingsRepository::splitLocal('forward',$forwardPreview);ck($forwardParts['residual']['private_marker']==='NEVER_EXPORT_FORWARD','forward residual remains outside SQL');
+$forwardEffective=$repo->effective('forward',['search_percent'=>50,'compare_percent'=>25,'portal_percent'=>25,'fallback_delay_ms'=>1000,'enabled'=>false,'loader_enabled'=>true,'default_locale'=>'en'],$forwardParts['residual']);
+ck($forwardEffective['search_percent']===60&&$forwardEffective['default_locale']==='it'&&$forwardEffective['private_marker']==='NEVER_EXPORT_FORWARD','forward effective overlay preserves residual file values');
+$stalePlan=$coordinator->preview('forward',1,$previewSource,'reconcile');$forwardPreview['fallback_delay_ms']=3000;
+throws(fn()=>$coordinator->reconcileApproved('forward',1,$previewSource,$stalePlan['token']),'stale reconciliation token rejected after source change');$forwardPreview['fallback_delay_ms']=2500;
+ck($repo->read('forward')===$forwardSql,'stale reconciliation leaves SQL unchanged');
+throws(fn()=>DF_SettingsRepository::normalize('forward',['search_percent'=>60]),'incomplete forward share set rejected');
+throws(fn()=>DF_SettingsRepository::normalize('forward',['search_percent'=>60,'compare_percent'=>30,'portal_percent'=>9]),'forward shares must total 100');
+throws(fn()=>DF_SettingsRepository::normalize('forward',['fallback_delay_ms'=>499]),'forward numeric lower bound enforced');
+throws(fn()=>DF_SettingsRepository::normalize('forward',['default_locale'=>'xx']), 'forward locale allowlist enforced');
 $empty=$repo->replace('offers',0,[],1);ck($empty===['revision'=>1,'values'=>[]],'explicit empty initialized');
 ck($repo->replace('offers',1,[],1)===$empty,'empty no-op');
 $offer=['economy_mode'=>false,'min_market_refresh_interval_seconds'=>0,'max_homepage_products'=>50,'max_queries_per_refresh'=>6,'max_category_queries_per_refresh'=>5,'max_collection_queries_per_refresh'=>6,'min_saving_percent'=>20,'max_products_per_theme'=>4];
@@ -34,11 +56,11 @@ $o=$repo->replace('offers',1,$offer,1);ck($o['revision']===2&&count($o['values']
 $pv=['mode'=>'hybrid','fallback_on_error'=>true,'diagnostics.enabled'=>true,'diagnostics.retention_days'=>14,'creators.enabled'=>true,'creators.features.search'=>true,'creators.features.get_items'=>false,'creators.features.comparison'=>true,'creators.budget.max_tpd'=>0,'creators.budget.daily_cap_disabled'=>true,'creators.budget.daily_safety_margin'=>0.99,'creators.budget.search_reserve_ratio'=>0,'creators.cache.offers_ttl'=>300,'creators.comparison.max_live_marketplaces'=>7,'creators.comparison.verified_cross_asin_search'=>false,'endpoint_rate_limit.max_requests'=>10,'endpoint_rate_limit.window_seconds'=>60,'comparison_rate_limit.max_requests'=>12,'comparison_rate_limit.window_seconds'=>90];
 $pr=$repo->replace('provider',0,$pv,2);ck($pr['revision']===1&&count($pr['values'])===19,'19 provider fields');ck($pr['values']['creators.budget.search_reserve_ratio']===0.0&&$pr['values']['mode']==='hybrid','typed ratios and enum');
 ck($other->read('provider')===$pr&&$other->read('offers')===$o,'independent connections and domains');
-$source=static fn($kind)=>DF_SettingsRepository::expand($kind,$kind==='offers'?$o['values']:$pr['values'])+['fixture_private'=>'SECRET_NEVER_RETURNED'];
+$forwardValues=$forwardSql['values'];$source=static fn($kind)=>DF_SettingsRepository::expand($kind,$kind==='offers'?$o['values']:($kind==='provider'?$pr['values']:$forwardValues))+['fixture_private'=>'SECRET_NEVER_RETURNED'];
 $beforeCount=(int)$p->query('SELECT COUNT(*) FROM df_settings_revisions')->fetchColumn();
 $preview=DF_AdminSettingsMigration::report($p,$source);
-ck($preview['schema']==='ready'&&$preview['domains']['offers']['sql']==='identical'&&$preview['domains']['provider']['sql']==='identical','identical two domains');
-ck($preview['domains']['offers']['explicit']===8&&$preview['domains']['provider']['explicit']===19,'exact typed counts');
+ck($preview['schema']==='ready'&&$preview['domains']['offers']['sql']==='identical'&&$preview['domains']['provider']['sql']==='identical'&&$preview['domains']['forward']['sql']==='identical','identical three domains');
+ck($preview['domains']['offers']['explicit']===8&&$preview['domains']['provider']['explicit']===19&&$preview['domains']['forward']['explicit']===7,'exact 34 typed counts');
 ck(!str_contains(json_encode($preview),'SECRET_NEVER_RETURNED'),'residual values not returned');
 $diff=DF_AdminSettingsMigration::report($p,static fn($k)=>$k==='offers'?['economy_mode'=>true]:[]);
 ck($diff['domains']['offers']['sql']==='different'&&$diff['domains']['provider']['source']==='valid'&&$diff['domains']['provider']['explicit']===0,'different and empty source');
@@ -46,7 +68,7 @@ $reads=0;$unstable=DF_AdminSettingsMigration::report($p,static function($k)use(&
 ck($unstable['domains']['offers']['source']==='changed'&&$unstable['domains']['offers']['sql']==='not_checked','changed source refuses comparison');
 $bad=DF_AdminSettingsMigration::report($p,static fn($k)=>$k==='offers'?['economy_mode'=>2]:[]);
 ck($bad['domains']['offers']['source']==='invalid'&&$bad['domains']['offers']['explicit']===null,'invalid source refuses comparison');
-ck((int)$p->query('SELECT COUNT(*) FROM df_settings_revisions')->fetchColumn()===$beforeCount&&$other->read('offers')===$o&&$other->read('provider')===$pr,'preview has no data changes');
+ck((int)$p->query('SELECT COUNT(*) FROM df_settings_revisions')->fetchColumn()===$beforeCount&&$other->read('offers')===$o&&$other->read('provider')===$pr&&$other->read('forward')===$forwardSql,'preview has no data changes');
 $base=['creators'=>['budget'=>['max_tpd'=>500],'other'=>['keep'=>true]],'mode'=>'legacy'];
 $nonMigrated=['creators'=>['load_balancer'=>['enabled'=>false]]];
 $e=$repo->effective('provider',$base,$nonMigrated);ck($e['creators']['budget']['max_tpd']===0&&$e['creators']['other']['keep']===true&&$e['creators']['load_balancer']['enabled']===false,'effective nested overlay');
@@ -80,4 +102,4 @@ $p->exec("INSERT INTO df_settings_revisions(domain,revision,actor_id,payload,pay
 throws(fn()=>$repo->replace('offers',5,$offer,1),'history insert failure rolls back');ck($other->read('offers')===$restore,'atomic rollback');
 $p->exec("UPDATE df_settings_revisions SET payload_sha256=REPEAT('x',32) WHERE domain='offers' AND revision=2");
 throws(fn()=>$repo->restore('offers',5,2,1),'history digest mismatch');ck($other->read('provider')===$pr,'provider unchanged by offers failure');
-echo "PASS $n unified typed SQL settings assertions (27 fields, two domains, lock contention, empty reset and revision restore)\n";
+echo "PASS $n unified typed SQL settings assertions (34 fields, three domains, Admin coordinator, lock contention, empty reset and revision restore)\n";

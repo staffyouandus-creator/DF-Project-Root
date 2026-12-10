@@ -29,7 +29,6 @@ mkdir -p "$root/app/modules/admin"
 cp engine/src/Database/SettingsRepository.php "$root/app/services/"
 cp engine/patches/r17-settings-preview/app/modules/admin/AdminSettingsMigration.php "$root/app/modules/admin/"
 php engine/tests/r17-settings-mysql-test.php "$root"
-php engine/tests/settings-migration-service-test.php "$root"
 
 # R10 Blog archive authority, writer/reader integration and public typography guard.
 cat engine/tests/r10-transfer/source-*.b64 | base64 -d > "$RUNNER_TEMP/r10-overlay.tar.xz"

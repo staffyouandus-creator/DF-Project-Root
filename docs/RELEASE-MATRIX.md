@@ -14,6 +14,9 @@ La schermata Admin non deve più elencare versioni separate di piattaforma, fron
 
 Le versioni tecniche di librerie, schemi dati, estensioni browser e servizi esterni restano nei rispettivi manifest tecnici soltanto se necessarie alla compatibilità. Non sono versioni autonome di DealFinder e non compaiono nella schermata ordinaria.
 
+## Impostazioni operative in consolidamento
+Il perimetro tipizzato del primo blocco comprende 34 valori: 8 offers, 19 provider e 7 forward. L'importazione è gestita dal coordinatore Admin esistente, un dominio per volta, con preflight, token legato alla revisione, lock advisory e verifica readback. Il ledger schema v2 mantiene ancora l'autorità sui file; la copia SQL è soltanto shadow e non attiva alcun cutover.
+
 ## Confini già migrati da preservare
 - Configurazioni tecniche e preferenze già migrate a MySQL.
 - Partner Tag e Personalizzazione.
