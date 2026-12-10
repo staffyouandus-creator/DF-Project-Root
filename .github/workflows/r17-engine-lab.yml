@@ -45,6 +45,13 @@ jobs:
           name: r17-product-runtime-lab
           path: ${{ runner.temp }}/r17-product-runtime/artifact/
           if-no-files-found: error
+      - name: Retain tested Blog navigation runtime (not a deploy)
+        uses: actions/upload-artifact@v4
+        with:
+          name: r17-blog-navigation-runtime-lab
+          path: ${{ runner.temp }}/r17-blog-navigation/artifact/
+          if-no-files-found: error
+          retention-days: 7
       - name: Retain R10 Blog source and QA (not a deploy)
         uses: actions/upload-artifact@v4
         with:
