@@ -61,3 +61,45 @@ jobs:
           path: ${{ runner.temp }}/r5-settings-artifact
           if-no-files-found: error
           retention-days: 7
+
+  r17-engine-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      DF_R17_DISPOSABLE_MYSQL: 'YES'
+      DF_R17_MYSQL_USER: root
+      DF_R17_MYSQL_PASSWORD: root
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: df_r17_ci
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql
+          coverage: none
+      - name: Run cumulative R17/R10/R11 engine contract (isolated; no deploy)
+        run: bash engine/tests/r17-ci.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r17-r11-engine-contract
+          path: |
+            engine/tests/r11/
+            engine/tests/r11-transfer/
+            ${{ runner.temp }}/r17-root/
+          if-no-files-found: error
+          retention-days: 7
