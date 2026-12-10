@@ -141,6 +141,38 @@ try{
     ck($round['rows']['shadow'][0][2]===hash('sha256',$p['files']['app/cache/portal-runtime-diagnostics.json']['raw']),'Diagnostic roundtrip');
     ck($round['rows']['shadow'][1][2]===hash('sha256',$budgetRaw),'Budget digest roundtrip');
     ck($round['tokens_excluded']===0,'No token replicated into fixture');
+    // Publication requires a fresh snapshot and remains SQL-authoritative.
+    $pub=$import->previewRollbackReconciliation(1,$gate);
+    $pdo->exec('UPDATE df_runtime_rate_bucket SET requests=8');
+    reject(fn()=>$import->publishRollbackReconciliation(1,$pub['token'],$gate),'Stale SQL snapshot cannot publish');
+    ck(json_decode(file_get_contents($state.'/endpoint-rate-limit.json'),true)[$key]['count']===4,'Stale approval never modifies files');
+    $pub=$import->previewRollbackReconciliation(1,$gate);
+    reject(fn()=>$import->publishRollbackReconciliation(1,$pub['token'],$deny),'Publication requires explicit release gate');
+    $tokenFile=$creators.'/creators-token-'.hash('sha256','token').'.json';
+    $tokenBefore=file_get_contents($tokenFile);$tokenInode=fileinode($tokenFile);
+    $lock=$creators.'/request-coalescence.lock';file_put_contents($lock,'keep');
+    $stale=dirname($creators).'/suggestions/autocomplete-'.hash('sha256','suggest').'.json';
+    $evil=$creators.'/creators-search-'.hash('sha256','unexpected').'.json';
+    symlink($tokenFile,$evil);
+    reject(fn()=>$import->publishRollbackReconciliation(1,$pub['token'],$gate),'Symlink target rejected before publication');
+    ck(json_decode(file_get_contents($state.'/endpoint-rate-limit.json'),true)[$key]['count']===4,'Preflight refusal leaves state unchanged');
+    unlink($evil);
+    // Force interrupted publication, then retry from a new preview.
+    $calls=0;$interrupt=static function()use(&$calls):bool{return ++$calls<7;};
+    reject(fn()=>$import->publishRollbackReconciliation(1,$pub['token'],$interrupt),'Interrupted publication does not report success');
+    ck($pdo->query('SELECT authority FROM df_runtime_authority')->fetchColumn()==='mysql','Interrupted publication retains SQL authority');
+    $pub=$import->previewRollbackReconciliation(1,$gate);
+    $published=$import->publishRollbackReconciliation(1,$pub['token'],$gate);
+    ck($published['status']==='published'&&!$published['authority_changed'],'Publication separate from authority switch');
+    ck(json_decode(file_get_contents($state.'/endpoint-rate-limit.json'),true)[$key]['count']===8,'Latest SQL counter published');
+    ck(file_get_contents($state.'/creators-budget.json')===$budgetRaw,'Latest budget published');
+    ck(!file_exists($stale)&&!file_exists($state.'/creators-circuit-it.json'),'Stale cache and closed circuit removed');
+    clearstatcache(true,$tokenFile);
+    ck(file_get_contents($tokenFile)===$tokenBefore&&fileinode($tokenFile)===$tokenInode&&file_get_contents($lock)==='keep','Token and coalescence lock untouched');
+    ck($pdo->query('SELECT authority FROM df_runtime_authority')->fetchColumn()==='mysql','Publication keeps SQL authority');
+    $rollbackNow=$import->previewTransition(1,'legacy',$gate);
+    $done=$import->transition(1,'legacy',$rollbackNow['token'],$gate);
+    ck($done['mode']==='legacy'&&$done['revision']===5,'Exact parity rollback after publication');
  });
  echo "PASS $n runtime stage coordinator assertions\n";
 }finally{

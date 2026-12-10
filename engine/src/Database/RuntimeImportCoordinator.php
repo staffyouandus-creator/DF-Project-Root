@@ -3,7 +3,7 @@ declare(strict_types=1);
 require_once __DIR__.'/RuntimeImportPlan.php';
 /** Stage and exact-parity transition coordinator for the existing ROOT. Reuses the cooperative
  * exclusive writer barrier, authenticated actor callback and existing audit.
- * No DDL, no legacy file mutations or commercial snapshot changes.
+ * No DDL or commercial snapshot changes; explicit inverse publication only.
  * Transition needs separate explicit release capability and exclusive lease. */
 final class DF_RuntimeImportCoordinator {
     private const TABLES=[
@@ -158,9 +158,9 @@ final class DF_RuntimeImportCoordinator {
         }
     }
     /** Read-only inverse projection. Requires the same exclusive fence as
-     * activation. No live file writes, no token reads, no authority changes.
+     * activation. Optional explicit inverse publication, no token reads or authority changes.
      * Internal callers only: the raw candidate is CLI-only, never an Admin response. */
-    private function captureRollbackProjection(int $actor,Closure $releaseGate):array{
+    private function captureRollbackProjection(int $actor,Closure $releaseGate,?string $publishToken=null):array{
         $this->transitionGuard($actor,$releaseGate,true);
         require_once __DIR__.'/RuntimeSqlAccess.php';
         require_once __DIR__.'/RuntimeRollbackProjection.php';
@@ -190,6 +190,32 @@ final class DF_RuntimeImportCoordinator {
                 $shadow[$key]=[$r[0][0],$r[0][1],bin2hex($r[0][2]),(int)$r[0][3]];
             }
             $projection=DF_RuntimeRollbackProjection::build($rows,$shadow,time());
+            // Bind approval to the actual SQL snapshot, not projection mtimes generated at preview.
+            $digest=hash('sha256',serialize([$rows,$shadow]));
+            $approval=$this->transitionToken($actor,'legacy+publish',$before['revision'],$digest);
+            $projection['approval']=$approval;
+            if($publishToken!==null){
+                if(!hash_equals($approval,$publishToken))throw new RuntimeException('Rollback publication approval stale');
+                require_once __DIR__.'/RuntimeRollbackPublisher.php';
+                $admit=function()use($actor,$releaseGate,$before,$authority):bool{
+                    $this->transitionGuard($actor,$releaseGate,true);
+                    $authority->assertProvisioned();
+                    return $this->ledger(false)===$before;
+                };
+                $projection['publication']=DF_RuntimeRollbackPublisher::publish($this->root,$projection['files'],$admit);
+                $plan=DF_RuntimeImportPlan::capture($this->root,time());
+                // Verify all representable fields; closed circuit metadata is separately reported.
+                foreach($rows as $group=>$expected){
+                    if($group==='circuit'){
+                        $expected=array_values(array_filter($expected,static fn($r)=>$r[2]!==0||in_array(substr($r[0],17,-5),DF_RuntimeImportPlan::CIRCUITS,true)));
+                        foreach($expected as &$c)if($c[2]===0)$c[3]=0;unset($c);
+                    }
+                    if($plan['rows'][$group]!==$expected)throw new RuntimeException('Published runtime state differs');
+                }
+                $this->verifyShadow($plan['rows']['shadow']);
+                $q=$this->query('INSERT INTO df_users_audit_log(user_id,event_at,event_type,details_json) VALUES(?,?,?,?)',[$actor,time(),'runtime.sql.rollback.publish',json_encode(['revision'=>$before['revision'],'counts'=>$projection['counts'],'publication'=>$projection['publication'],'closed_circuit_parity_blockers'=>$projection['closed_circuit_parity_blockers']],JSON_THROW_ON_ERROR)]);
+                if($q->rowCount()!==1)throw new RuntimeException('Rollback publication audit failed');$q->closeCursor();
+            }
             $this->transitionGuard($actor,$releaseGate,true);$authority->assertProvisioned();
             if($this->ledger(false)!==$before)throw new RuntimeException('Runtime authority changed');
             if(!$this->pdo->commit())throw new RuntimeException('Runtime rollback snapshot unconfirmed');
@@ -202,7 +228,13 @@ final class DF_RuntimeImportCoordinator {
     }
     public function previewRollbackReconciliation(int $actor,Closure $releaseGate):array{
         $p=$this->captureRollbackProjection($actor,$releaseGate);
-        return ['operation'=>'rollback-reconciliation-preview','revision'=>$p['revision'],'counts'=>$p['counts'],'files'=>count($p['files']),'bytes'=>$p['bytes'],'closed_circuit_parity_blockers'=>$p['closed_circuit_parity_blockers'],'authority_changed'=>false,'filesystem_changed'=>false];
+        return ['operation'=>'rollback-reconciliation-preview','revision'=>$p['revision'],'counts'=>$p['counts'],'files'=>count($p['files']),'bytes'=>$p['bytes'],'closed_circuit_parity_blockers'=>$p['closed_circuit_parity_blockers'],'token'=>$p['approval'],'authority_changed'=>false,'filesystem_changed'=>false];
+    }
+    /** Separate publication approval; never changes authority. A partial write
+     * is recoverable by a fresh preview and retry while SQL remains authoritative. */
+    public function publishRollbackReconciliation(int $actor,string $token,Closure $releaseGate):array{
+        $p=$this->captureRollbackProjection($actor,$releaseGate,$token);
+        return ['status'=>'published','revision'=>$p['revision'],'publication'=>$p['publication'],'closed_circuit_parity_blockers'=>$p['closed_circuit_parity_blockers'],'authority_changed'=>false];
     }
     /** QA seam for roundtrip on an isolated synthetic ROOT, not an export endpoint. */
     public function inspectRollbackProjection(int $actor,Closure $releaseGate):array{
