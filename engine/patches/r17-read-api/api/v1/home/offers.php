@@ -11,4 +11,4 @@ try{
  $payload=DF_PortalHomeOffersQuery::publicResponse($market);
  $body=json_encode($payload,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);if(strlen($body)>524288)throw new RuntimeException('Response too large');
  http_response_code(200);if($method!=='HEAD')echo $body;
-}catch(Throwable $e){$emit(503,['schema_version'=>1,'market'=>$market,'status'=>'unavailable','available'=>false,'count'=>0,'updated_at'=>null,'offers'=>[]]);}
+}catch(Throwable $e){if(getenv('DF_R17_TEST_DIAGNOSTICS')==='1')error_log('R17 read API: '.get_class($e).': '.$e->getMessage());$emit(503,['schema_version'=>1,'market'=>$market,'status'=>'unavailable','available'=>false,'count'=>0,'updated_at'=>null,'offers'=>[]]);}
