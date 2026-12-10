@@ -19,14 +19,14 @@ Ogni report e pacchetto mostra sempre FRONTEND e BACKEND separatamente. La conve
 
 ### Sviluppo
 - Branch operativo: work/r17-read-only-engine-lab.
-- Candidata cumulativa corrente: **R17 R10**.
-- Ultima CI R17: run 48513094429, conclusione SUCCESS.
-- L'overlay R10 e il relativo manifest SHA-256 sono stati verificati; i test SQL del Blog, la build Next.js e le verifiche browser/HTTP riportate nel checkpoint R17.10 sono superati.
-- Gli artefatti CI r17-product-runtime-lab, r10-blog-source-lab e r17-sanitized-root-lab sono materiali di laboratorio, non patch di produzione.
-- La verifica tipografica è ancora aperta: la CI la salta perché la fixture sorgente depurata non contiene il CSS pubblico. Nessuna conclusione sui font viene dedotta da quel test.
-- **R17 R10 non è ancora una patch ROOT installabile.** Nessun deploy automatico o modifica live è stato eseguito.
+- R17 R10: CI di laboratorio superata, non installata.
+- Candidata cumulativa corrente: **R17 R11**.
+- FRONTEND R17 R11: Next.js Blog ancora in sviluppo; Next.js non è pubblicato su AlterVista.
+- BACKEND R17 R11: repository SQL Hero Campaigns e pannello Admin implementati localmente; PHP lint 7/7 e validazione statica superati; test MySQL R11 ancora pending.
+- Blog SQL R10 e Vault Creators devono ancora essere integrati/collaudati nella cumulativa.
+- Nessuna patch ROOT installabile, nessun deploy automatico o modifica live.
 
-Per il dettaglio dei test, dei blocchi e delle prossime attività vedere [R17.10 — stato cumulativo](docs/R17.10-CURRENT-STATUS.md).
+Per la matrice versioni e lo stato aggiornato vedere [R17.11 — stato](docs/R17.11-STATUS.md) e [Release Versioning](docs/RELEASE-VERSIONING.md).
 
 ## Architettura e direzione
 - Hosting di produzione: AlterVista, PHP 8.4 e MySQL/InnoDB.
