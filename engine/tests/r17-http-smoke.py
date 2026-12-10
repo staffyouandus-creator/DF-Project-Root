@@ -14,8 +14,21 @@ with tempfile.TemporaryDirectory(prefix='df-r17-http-') as tmp:
     root=pathlib.Path(tmp)
     paths=['app/data/portal-taxonomy.php','app/bootstrap.php','app/templates/script-assets.php','app/config/Config.php','app/config/ConfigLocator.php','app/config/site.php','app/config/portal.php','app/modules/search-engine/services/CreatorsCredentials.php','app/modules/search-engine/shared/AffiliateTags.php']
     paths.extend(str(p.relative_to(source)) for p in (source/'app/services').glob('Portal*.php'))
-    # SettingsRuntime is a direct dependency of PortalOfferPolicy, even in the file-mode fixture.
-    paths.append('app/services/SettingsRuntime.php')
+    # Settings authority is tested against disposable MySQL in r17-ci.sh; this HTTP smoke is deliberately file-mode only.
+    # Provide a narrow fixture adapter so it never needs private admin.local.php credentials.
+    (root/'app/services/SettingsRuntime.php').write_text("""<?php
+declare(strict_types=1);
+final class DF_SettingsRuntime {
+    public static function supported(string $domain):bool { return in_array($domain,['offers','provider','forward'],true); }
+    public static function mode(?PDO $pdo=null):string { return 'legacy'; }
+    public static function active(string $domain,?PDO $pdo=null):bool { return false; }
+    public static function cmsActive(?PDO $pdo=null):bool { return false; }
+    public static function seoActive(?PDO $pdo=null):bool { return false; }
+    public static function overrides(string $domain,array $legacy):array { return $legacy; }
+    public static function cmsOverrides(string $domain):array { throw new LogicException('CMS SQL is outside the file-mode HTTP fixture'); }
+    public static function seoOverrides():array { throw new LogicException('SEO SQL is outside the file-mode HTTP fixture'); }
+}
+""")
     for path in paths:
         dest=root/path;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source/path,dest)
     for p in patch.rglob('*.php'):
