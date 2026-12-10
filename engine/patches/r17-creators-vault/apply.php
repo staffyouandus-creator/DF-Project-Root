@@ -82,5 +82,78 @@ $newMarket=<<<'NEW'
         $base = self::loadLegacy($config);
 NEW;
 $replace($oldMarket,$newMarket);
+
+$resolveAnchor=<<<'ANCHOR'
+    public static function resolveMarketplace(array $config,array $base,array $profiles,string $marketCode): array {
+ANCHOR;
+$migrationMethod=<<<'METHOD'
+    /**
+     * Server-only migration snapshot. Contains plaintext in memory and must never
+     * be returned to HTML, JSON, logs or browser-visible diagnostics.
+     */
+    public static function legacySnapshotForMigration(array $config): array {
+        $base=self::loadLegacy($config);
+        $read=static function(string $name):array {
+            $path=DF_ConfigLocator::privatePath($name);
+            if($path===null||!is_file($path))return [];
+            $value=require $path;
+            if(!is_array($value))throw new RuntimeException('Invalid private Creators configuration');
+            return $value;
+        };
+        $primary=$read('creators.secrets.php');
+        $legacy=$read('creators.marketplace.secrets.php');
+        $raw=[
+            'profiles'=>array_replace((array)($legacy['profiles']??[]),(array)($primary['profiles']??[])),
+            'marketplace_profiles'=>array_replace((array)($legacy['marketplace_profiles']??[]),(array)($primary['marketplace_profiles']??[])),
+        ];
+        $allowed=['default','shared','it','de','fr','es','uk','nl','pl'];
+        $defaultVersion=in_array($base['credential_version']??null,['3.1','3.2','3.3'],true)?$base['credential_version']:'3.2';
+        $profiles=['default'=>[
+            'credential_version'=>$defaultVersion,
+            'client_id'=>is_string($base['client_id']??null)&&$base['client_id']!==''?$base['client_id']:null,
+            'client_secret'=>is_string($base['client_secret']??null)&&$base['client_secret']!==''?$base['client_secret']:null,
+        ]];
+        foreach($raw['profiles'] as $id=>$entry){
+            if(!is_string($id)||!is_array($entry))throw new RuntimeException('Invalid Creators profile structure');
+            $id=strtolower(trim($id));
+            if(!in_array($id,$allowed,true))throw new RuntimeException('Unsupported Creators profile identifier');
+            $version=trim((string)($entry['credential_version']??''));
+            $validVersion=in_array($version,['3.1','3.2','3.3'],true);
+            $profiles[$id]=[
+                'credential_version'=>$validVersion?$version:$defaultVersion,
+                'client_id'=>$validVersion&&is_string($entry['client_id']??null)&&trim($entry['client_id'])!==''?trim($entry['client_id']):null,
+                'client_secret'=>$validVersion&&is_string($entry['client_secret']??null)&&trim($entry['client_secret'])!==''?trim($entry['client_secret']):null,
+            ];
+        }
+        $routes=[];$expected=[];$markets=['IT','DE','FR','ES','UK','NL','PL'];
+        $required=array_map('strtoupper',(array)($config['require_marketplace_profiles']??[]));
+        foreach($markets as $market){
+            $resolved=self::resolveMarketplace($config,$base,$raw,$market);
+            $mapped=$raw['marketplace_profiles'][$market]??null;
+            if(($resolved['source']??'')==='invalid_marketplace_profile'){
+                $target='disabled';
+            }elseif($mapped===null||$mapped==='@default'){
+                $target=in_array($market,$required,true)?'disabled':'default';
+            }elseif(is_string($mapped)&&in_array($mapped,$allowed,true)){
+                $target=$mapped;
+                if(!isset($profiles[$target]))$profiles[$target]=['credential_version'=>$defaultVersion,'client_id'=>null,'client_secret'=>null];
+            }else{
+                $target='disabled';
+            }
+            if($target==='disabled'&&!isset($profiles['disabled']))$profiles['disabled']=['credential_version'=>$defaultVersion,'client_id'=>null,'client_secret'=>null];
+            $routes[$market]=$target;
+            $expected[$market]=[
+                'client_id'=>is_string($resolved['client_id']??null)?$resolved['client_id']:'',
+                'client_secret'=>is_string($resolved['client_secret']??null)?$resolved['client_secret']:'',
+                'credential_version'=>is_string($resolved['credential_version']??null)?$resolved['credential_version']:'',
+                'source'=>(string)($resolved['source']??'invalid_marketplace_profile'),
+            ];
+        }
+        return ['profiles'=>$profiles,'marketplace_profiles'=>$routes,'expected_marketplaces'=>$expected,'source_files'=>['primary'=>is_file(DF_ConfigLocator::privatePath('creators.secrets.php')??''),'legacy'=>is_file(DF_ConfigLocator::privatePath('creators.marketplace.secrets.php')??'')]];
+    }
+
+METHOD;
+$replace($resolveAnchor,$migrationMethod.$resolveAnchor);
+
 if(file_put_contents($path,$s,LOCK_EX)===false)throw new RuntimeException('CreatorsCredentials write failed');
 echo "PASS Creators credentials runtime now selects SQL authority without file fallback\n";
