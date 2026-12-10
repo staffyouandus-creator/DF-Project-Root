@@ -87,6 +87,12 @@ else
   ci/node_modules/.bin/playwright install --with-deps chromium
 fi
 DF_R17_PLAYWRIGHT_PATH="$GITHUB_WORKSPACE/ci/node_modules/playwright" node engine/tests/r9/navigation-browser.cjs engine/next/app/blog-nav-lab/fixtures.generated.json engine/next/out/blog-nav-lab/index.html
+echo '--- Portal runtime connection source ---'
+sed -n '1,240p' "$root/app/services/PortalRuntimeState.php"
+echo '--- Portal config source ---'
+sed -n '1,220p' "$root/app/config/portal.php"
+echo '--- Database config files ---'
+find "$root/app/config" -maxdepth 1 -type f -printf '%f\n' | sort
 DF_R17_NEXT_OUT="$GITHUB_WORKSPACE/engine/next/out" DF_R17_PLAYWRIGHT_PATH="$GITHUB_WORKSPACE/ci/node_modules/playwright" python3 engine/tests/r17-http-smoke.py "$root" engine/patches/r17-read-api
 
 # Standalone browser asset: build from the same React renderer as Next.
