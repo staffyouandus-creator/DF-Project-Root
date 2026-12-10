@@ -5,6 +5,7 @@ name: DealFinder MySQL settings integration lab
 # Integration covers mixed provider/LB writes, stale forms, LB-only policy normalization and revision restore.
 # Cumulative QA verifies effective overlays do not read stale LB file copies.
 # Hash manifest is recomputed from the current PHP 8.0 candidate source.
+# Emit domain-level preflight diagnostics without exposing raw settings.
 on:
   push:
     branches: ['work/v3.7.11']
