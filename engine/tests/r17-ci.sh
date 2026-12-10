@@ -71,7 +71,7 @@ php engine/tests/r11/hero-campaign-repository-test.php "$root"
 # R12 release registry: align FRONTEND and BACKEND across every first-party extension.
 php engine/tests/r17-prepare-release-fixture.php "$root"
 php engine/patches/r17-r12-version-alignment/apply.php "$root"
-for file in app/config/Config.php app/config/release-manifest.php app/modules/admin/AdminScreen.php app/modules/admin/AdminSystem.php; do
+for file in app/config/Config.php app/config/portal.php app/config/release-manifest.php app/modules/admin/AdminScreen.php app/modules/admin/AdminSystem.php; do
   php -l "$root/$file"
 done
 php engine/tests/r17-release-matrix-test.php "$root"

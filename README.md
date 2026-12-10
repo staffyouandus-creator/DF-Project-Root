@@ -1,48 +1,43 @@
-# DealFinder — laboratorio motore applicativo e replatform
+# DealFinder — motore applicativo e replatform
 
 Repository privato per modernizzare il motore applicativo DealFinder e migrare progressivamente il rendering pubblico, preservando integralmente il sito esistente.
-
-## Release separate — obbligatorio
-
-Ogni report e pacchetto mostra sempre FRONTEND e BACKEND separatamente. La convenzione e la baseline verificata sono in [Release Versioning](docs/RELEASE-VERSIONING.md).
 
 ## Stato corrente — 10 dicembre 2026
 
 ### Produzione AlterVista
-- Versione applicativa visualizzata: **v3.7.10.6**.
-- R16: autorità commerciale MySQL preservata.
-- R6: configurazioni tecniche MySQL autorevoli sui tre domini.
-- R7: CMS MySQL per Partner Tag e personalizzazioni del portale, attivazione confermata dall'utente.
-- R8: metadati SEO personalizzati MySQL, attivazione confermata dall'utente.
-- Le attivazioni R6, R7 e R8 sono state confermate dall'utente il 10 dicembre 2026. Non ripetere cutover o preflight già completati.
-- Blog e catalogo delle creatività HERO sono stati attivati dall'utente su MySQL il 10 dicembre 2026; il sito pubblico è stato verificato senza regressioni visibili. Il vault Creators resta da completare.
+- Versione applicativa Portale: **v3.7.10.6**.
+- Release piattaforma installata: **R17 R11** (Frontend e Backend).
+- MySQL autorevole: R6 configurazioni tecniche, R7 Partner Tag/Personalizzazione, R8 SEO, R10 Blog, R11 catalogo HERO e R16 dati/stati commerciali.
+- L'utente ha verificato che homepage, Blog, articoli e creatività HERO restano visibili come prima.
+- Non ripetere cutover o migrazioni già completate.
 
 ### Sviluppo
 - Branch operativo: work/r17-read-only-engine-lab.
-- Release cumulativa installata: **R17 R11** (FRONTEND e BACKEND).
-- FRONTEND R17 R11: React ProductCard e Blog article-navigation progressivi; Next.js non è pubblicato come runtime completo su AlterVista.
-- BACKEND R17 R11: Blog SQL R10 e Hero Campaign SQL R11 attivati dall'utente; R6/R7/R8/R16 preservate.
-- Prossima candidata: **R17 R12**, registro unico release per tutte le estensioni, matrice FE/BE nell'Admin e correzione dei fallback/version markers.
-- Vault Creators e migrazione completa della route Blog a Next.js restano da completare.
+- Candidata cumulativa corrente: **R17 R12 RC1**.
+- RC1 è l'unico identificativo candidato previsto per questo blocco: le correzioni interne restano sulla stessa candidata; niente RC2/RC3 per ogni commit.
+- Il numero applicativo Portale resta **v3.7.10.6** durante la fase candidata. La promozione stabile porterà a **v3.7.10.7**, rimuovendo il suffisso RC1. La versione .7 non è installata né dichiarata pronta.
+- Il vault Creators AES-256-GCM e il relativo flusso Admin sono integrati nel branch e collaudati su MySQL usa-e-getta; l'autorità di produzione resta sui file finché non sarà eseguita una migrazione esplicita approvata.
+- Ultima CI verificata: run **48557922506**, successo. Include 94 asserzioni di allineamento release su 20 estensioni, 75 test MySQL del vault Creators, test Admin, build Next.js/TypeScript e test browser. La fixture CI è ridotta: il controllo tipografico completo è stato saltato perché non contiene il CSS pubblico. Questo non equivale a QA della ROOT completa né a una patch installabile.
 
-Per lo stato installato vedere [R17.11 — stato](docs/R17.11-STATUS.md); per la candidata [R17.12 — piano](docs/R17.12-PLAN.md); per la matrice completa [Release Matrix](docs/RELEASE-MATRIX.md) e [Release Versioning](docs/RELEASE-VERSIONING.md).
+## Versionamento — regola definitiva
+- Mantenere i campi già presenti: Frontend, Backend, versione applicativa e relazione autonoma/condivisa/ereditata.
+- Aggiungere **RC1 direttamente al testo della release FE/BE** già visualizzato.
+- Non aggiungere colonne, campi, registri Admin o una nuova sezione Release Manager.
+- Non generare nuove RC per le normali correzioni di sviluppo.
+- Al rilascio stabile: FE/BE **R17 R12**, Portale **v3.7.10.7**. Le versioni successive (.8, .9, …) saranno assegnate soltanto a blocchi funzionali realmente completati.
 
-## Architettura e direzione
-- Hosting di produzione: AlterVista, PHP 8.4 e MySQL/InnoDB.
-- Frontend: Next.js App Router, React e TypeScript nel toolchain di build/CI; rendering statico e componenti progressivi, con API PHP same-origin e fallback PHP.
-- Nessun runtime Node.js persistente richiesto su AlterVista.
-- MySQL è fonte autorevole per i domini già migrati; il CMS nativo DealFinder deve estendere la stessa disciplina a tutte le configurazioni e registrazioni amministrative.
-- Non installare un secondo backend CMS esterno nell'attuale hosting: mantenere il CMS nativo integrato nell'Admin esistente.
+## Roadmap prioritaria
+1. Completare la persistenza MySQL delle configurazioni Admin, stati operativi, contatori, snapshot, lock metadata, recovery e audit, preservando R16 e distinguendo i lock OS dalla normale persistenza.
+2. Completare CMS nativo e Newsletter, evitando duplicazioni e fallback silenziosi.
+3. Integrare in modo sicuro il vault Creators con chiave esterna al database, importazione esplicita, MFA, audit redatto e nessuna esposizione dei segreti.
+4. Proseguire la replatform Next.js App Router, React e TypeScript con build statiche CI, API PHP same-origin e fallback PHP; preservare tutte le pagine pubbliche, URL, SEO, lingue e interazioni.
+5. Eseguire QA globale e preparare un unico rilascio cumulativo stabile.
 
-## Direttive vincolanti
-- Preservare grafica, UX, contenuti, SEO, URL, accessibilità, responsive e interazioni di **tutte** le pagine pubbliche: homepage, Search, Compare, Blog, Hub, categorie, collezioni, offerte, schede prodotto e tutte le lingue/marketplace.
-- La replatform è progressiva: non congelare il frontend, ma non ridisegnarlo. Sostituire un componente solo dopo aver dimostrato parità; mantenere il renderer PHP come fallback.
-- Sviluppare frontend e backend in parallelo; evitare refactoring fine a sé stesso e tranche preparatorie.
-- Nessuna modifica live, DDL, cambio di autorità o cancellazione di copie legacy senza backup, necessità dimostrata e approvazione esplicita.
-- Nessun deploy automatico. Il benestare allo sviluppo vale fino alla preparazione di una patch cumulativa installabile, non al caricamento sul server.
-- Ogni release installabile deve includere PATCH ROOT, ROLLBACK ROOT, supporto separato non installabile, manifest SHA-256 e QA.
-- ZIP compatibile con Windows/AlterVista: DOS/Windows, DEFLATE, directory esplicite, percorsi relativi, non ZIP64, CRC e SHA-256 verificati.
-- Nessun software PC o costo aggiuntivo come requisito.
-
-## Documentazione
-I documenti R15 descrivono fasi storiche e non rappresentano più lo stato corrente delle autorità live. Per lo stato operativo usare il checkpoint R17.10 e le conferme R6/R7/R8 sopra riportate.
+## Vincoli
+- Nessuna modifica arbitraria alla grafica pubblica; preservare tutte le pagine, non soltanto homepage e Blog.
+- Nessun runtime Node persistente richiesto su AlterVista.
+- Nessun CMS esterno aggiuntivo; proseguire con il CMS nativo.
+- Nessuna installazione di software sul PC, salvo necessità dimostrata e approvata.
+- Nessun DDL, cambio di autorità o deploy automatico in produzione.
+- Niente patch intermedie da installare: consegnare una PATCH ROOT cumulativa e il relativo ROLLBACK ROOT, manifest SHA-256 e ZIP Windows/AlterVista verificato.
+- Distinguere sempre CI/fixture, QA della ROOT completa e collaudo live.

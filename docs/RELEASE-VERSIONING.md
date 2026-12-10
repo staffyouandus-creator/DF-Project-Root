@@ -1,39 +1,44 @@
-# DealFinder — convenzione release FRONTEND / BACKEND
+# DealFinder — convenzione versioni Frontend / Backend
 
-## Tre livelli distinti
+## Regola di visualizzazione
+Mantenere esclusivamente i campi e la struttura già presenti nella schermata Versioni applicazioni:
+- Estensione;
+- Frontend;
+- Backend;
+- Versione applicativa;
+- Relazione (autonoma, condivisa o ereditata).
 
-1. Release di piattaforma: identificativo cumulativo comune, oggi R17 R11 in produzione e R17 R12 nella prossima candidata.
-2. Release FRONTEND e BACKEND: ogni estensione espone entrambi i campi. Nella stessa distribuzione cumulativa devono coincidere con la release di piattaforma; se un modulo non cambia, è indicato come invariato/carried-forward.
-3. Versione applicativa: semver autonomo del motore che implementa il modulo. Non viene alterato per uniformità nominale.
+Non aggiungere colonne, campi di stato, righe, registri Admin o una nuova sezione Release Manager.
 
-## Versioni applicative autorevoli
+Quando una release è candidata, il numero RC va aggiunto **direttamente al testo della release Frontend e Backend**. Esempio: R17 R12 RC1. Non creare un campo separato per RC o per lo stato.
 
-- Portale: 3.7.10.6 da app/config/portal.php.
-- Search: 4.3.16 da app/config/search.php.
-- Compare: 4.3.16, condivisa con Search.
-- Hub: 9.4.0 da app/config/site.php.
-- Blog, Administration Center, Amazon Forward, CMS, API/Cache, Newsletter, Promotion Studio, Offerte, Categorie e Collezioni ereditano la versione applicativa del motore sorgente.
-- Creators API condivide la versione Search.
-- Il catalogo estensioni browser eredita la versione applicativa Hub; le versioni publisher dei singoli prodotti restano indipendenti.
+## RC: uso limitato
+- R17 R12 usa una sola candidata, **RC1**.
+- I commit e le correzioni interne restano sulla stessa RC1.
+- Non incrementare a RC2/RC3 per le normali iterazioni.
+- Solo in presenza di una nuova candidata sostanzialmente diversa, e se indispensabile, si rivaluta il numero; non è il flusso ordinario.
+- Alla promozione stabile si rimuove il suffisso RC1: FE/BE diventano **R17 R12**.
 
-La matrice completa delle 20 estensioni first-party è in RELEASE-MATRIX.md.
+## Versioni applicative
+Le versioni applicative sono indipendenti dalla release piattaforma e non vengono rinumerate artificialmente.
 
-## Produzione e candidata
+| Applicazione | Produzione attuale | Obiettivo del prossimo stabile |
+|---|---:|---:|
+| Portale | 3.7.10.6 | **3.7.10.7** |
+| Search | 4.3.16 | 4.3.16 |
+| Compare | 4.3.16 | 4.3.16 |
+| Hub | 9.4.0 | 9.4.0 |
 
-- Produzione installata: R17 R11, confermata il 10 dicembre 2026.
-- Prossima candidata: R17 R12, che introduce il registro unico e la visualizzazione Admin delle versioni FE/BE.
-- R17 R12 non è installata fino al completamento CI, patch/rollback e installazione manuale.
+Blog, Administration Center, Amazon Forward, CMS, API/Cache, Newsletter, Promotion Studio, Offerte, Categorie e Collezioni ereditano il semver del motore sorgente. Creators condivide Search. Il catalogo estensioni browser eredita Hub; le versioni publisher restano indipendenti.
 
-## Registro runtime
+Durante la candidata R17 R12 RC1 il Portale continua a mostrare **v3.7.10.6**, perché è la versione stabile installata. La promozione finale aggiornerà il Portale a **v3.7.10.7** e rimuoverà RC1. Le versioni successive (.8, .9, …) si assegnano soltanto al completamento di blocchi funzionali stabili.
 
-app/config/release-manifest.php è metadato di build/deploy, non un'impostazione modificabile dall'Admin. Ogni voce dichiara frontend_release, backend_release, il motore applicativo sorgente e la relazione independent, shared o inherited. DF_AdminSystem deriva i semver reali da portal.php, search.php e site.php e blocca una matrice disallineata.
+## Stato installazione
+- Installata: confermata su AlterVista dall'utente.
+- Candidata: in sviluppo e non installata.
+- CI superata: evidenza automatizzata, non equivale a pacchetto installabile.
+- Patch pronta: solo dopo QA della ROOT completa, rollback e ZIP verificato.
+- Stable: solo dopo promozione e installazione manuale confermata.
 
-Il Dashboard e il cockpit mostrano Estensione, release FRONTEND, release BACKEND, versione applicativa effettiva e relazione/componente. Il footer Admin mostra release piattaforma e versione Portale. I report di sviluppo devono continuare a mostrare FRONTEND e BACKEND separatamente.
-
-## Versioni non equivalenti alla release piattaforma
-
-Non cambiare per uniformità versioni di librerie (React 19.2.1), componenti UI (Dynamic Promotion Studio 2.2), schemi (credential schema 3.2, Hub catalog schema 8.3), revisioni dei singoli file JS/CSS o versioni publisher delle estensioni browser.
-
-## Stato di installazione
-
-Usare esclusivamente: installata su AlterVista; candidata di sviluppo; CI superata ma non installabile; PATCH ROOT pronta in attesa di installazione. Non usare "rilasciata" come sinonimo di "CI superata". Nessun deploy automatico, DDL live o cambio autorità senza approvazione esplicita.
+## Metadati di build
+Il manifest tecnico alimenta i valori mostrati nei campi già esistenti; non introduce ulteriori controlli visibili nell'Admin. Non modificare manualmente le versioni dichiarate dall'Admin: i valori provengono dal processo di build/rilascio.
