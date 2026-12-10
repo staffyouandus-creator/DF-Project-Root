@@ -11,7 +11,7 @@ declare(strict_types=1);
 final class DF_CreatorsVaultRepository
 {
     private const SCHEMA_VERSION = 1;
-    private const PROFILES = ['default','shared','it','de','fr','es','uk','nl','pl'];
+    private const PROFILES = ['default','shared','it','de','fr','es','uk','nl','pl','disabled'];
     private const MARKETS = ['IT','DE','FR','ES','UK','NL','PL'];
 
     public function __construct(private PDO $pdo, private string $key, private Closure $authorizeWrite)
