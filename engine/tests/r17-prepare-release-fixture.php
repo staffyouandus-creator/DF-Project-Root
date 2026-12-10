@@ -7,7 +7,7 @@ declare(strict_types=1);
 $root=realpath($argv[1]??'');
 if($root===false||!is_file($root.'/app/config/Config.php'))throw new RuntimeException('Invalid release fixture root');
 $fixtures=[
-    'app/config/portal.php'=>"<?php".PHP_EOL."declare(strict_types=1);".PHP_EOL."return ['version'=>'3.7.10.6','base_url'=>'https://dealfinder.invalid'];".PHP_EOL,
+    'app/config/portal.php'=>"<?php".PHP_EOL."declare(strict_types=1);".PHP_EOL."return ['version'=>'3.7.10.6','base_url'=>'https://dealfinder.invalid','default_lang'=>'it'];".PHP_EOL,
     'app/config/site.php'=>"<?php".PHP_EOL."declare(strict_types=1);".PHP_EOL."return ['version'=>'9.4.0','base_url'=>'https://dealfinder.invalid'];".PHP_EOL,
 ];
 foreach($fixtures as $relative=>$content){
