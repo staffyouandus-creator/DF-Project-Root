@@ -41,6 +41,10 @@ Le credenziali devono essere cifrate; la chiave non deve essere serializzata nei
 - I test su fixture depurata non equivalgono a collaudo con ROOT completa, provider reali, flussi autenticati e runtime AlterVista.
 - Nessun output CI viene distribuito automaticamente.
 
+## CI e checkpoint R17.11
+
+Il checkpoint R17.11 è in sviluppo. Il repository Hero Campaigns e il pannello Admin sono stati implementati nella copia locale e applicati al fixture CI esatto dopo R10; PHP lint 7/7 e validazione statica superati. Il test MySQL R11 non è ancora stato eseguito. R10 Blog resta collaudato in laboratorio ma non installato live; Vault Creators e la pagina Blog Next.js effettiva sono ancora da completare. Vedi [R17.11 status](../docs/R17.11-STATUS.md) e [R17.11 plan](../docs/R17.11-PLAN.md).
+
 ## CI e checkpoint R17.10
 
 Il branch operativo è work/r17-read-only-engine-lab. La CI R17 run 48513094429 è SUCCESS: 22 asserzioni API PHP, 20 MySQL R17, 23 repository impostazioni Offerte, 55 asserzioni SQL configurazioni, test Blog R10, 26 scenari di navigazione Blog, build Next.js e test browser/HTTP. Gli artefatti ProductCard, Blog e ROOT depurata sono materiali di laboratorio, non deploy. I dettagli e i limiti sono in docs/R17.10-CURRENT-STATUS.md.
