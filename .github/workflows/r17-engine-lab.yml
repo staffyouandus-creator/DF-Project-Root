@@ -61,6 +61,15 @@ jobs:
           path: ${{ runner.temp }}/df-runtime-source-audit/
           if-no-files-found: error
           retention-days: 7
+      - name: Retain unified Next component package (not installable)
+        uses: actions/upload-artifact@v4
+        with:
+          name: dealfinder-v3.7.11-next-components
+          path: |
+            ${{ runner.temp }}/df-next-components/*.zip
+            ${{ runner.temp }}/df-next-components/*.sha256
+          if-no-files-found: error
+          retention-days: 7
       - name: Retain tested ProductCard browser artifact (not a deploy)
         uses: actions/upload-artifact@v4
         with:

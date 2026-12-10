@@ -150,3 +150,8 @@ DF_R17_NEXT_OUT="$GITHUB_WORKSPACE/engine/next/out" DF_R17_PLAYWRIGHT_PATH="$GIT
 # Standalone browser asset: build from the same React renderer as Next.
 node engine/tests/r17-build-product-runtime.cjs "$RUNNER_TEMP/r17-product-runtime"
 DF_R17_PLAYWRIGHT_PATH="$GITHUB_WORKSPACE/ci/node_modules/playwright" node engine/tests/r17-product-runtime-browser-test.cjs "$root" "$RUNNER_TEMP/r17-product-runtime/artifact/portal-product-react-r17.js"
+
+# Consolidate only tested components, never export demo pages to a public ROOT.
+python3 engine/tests/assemble-next-components.py "$RUNNER_TEMP" "$RUNNER_TEMP/df-next-components"
+php -l "$RUNNER_TEMP/df-next-components/qa-loader.php"
+php engine/tests/next-components-php-test.php "$RUNNER_TEMP/df-next-components" engine/next/app/render-lab/collection-model.generated.json
