@@ -80,6 +80,17 @@ jobs:
             engine/tests/r11-transfer/
           if-no-files-found: error
           retention-days: 7
+      - name: Retain R12 release alignment source and QA (not a deploy)
+        uses: actions/upload-artifact@v4
+        with:
+          name: r17-r12-version-alignment-lab
+          path: |
+            engine/patches/r17-r12-version-alignment/
+            engine/tests/r17-release-matrix-test.php
+            docs/RELEASE-MATRIX.md
+            docs/R17.12-PLAN.md
+          if-no-files-found: error
+          retention-days: 7
       - name: Retain sanitized R17 source root for audit (not a deploy)
         uses: actions/upload-artifact@v4
         with:

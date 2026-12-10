@@ -15,18 +15,17 @@ Ogni report e pacchetto mostra sempre FRONTEND e BACKEND separatamente. La conve
 - R7: CMS MySQL per Partner Tag e personalizzazioni del portale, attivazione confermata dall'utente.
 - R8: metadati SEO personalizzati MySQL, attivazione confermata dall'utente.
 - Le attivazioni R6, R7 e R8 sono state confermate dall'utente il 10 dicembre 2026. Non ripetere cutover o preflight già completati.
-- Blog, catalogo delle creatività personalizzate e credenziali/configurazioni protette restano domini distinti da completare; non presumere che siano già autorevoli su MySQL.
+- Blog e catalogo delle creatività HERO sono stati attivati dall'utente su MySQL il 10 dicembre 2026; il sito pubblico è stato verificato senza regressioni visibili. Il vault Creators resta da completare.
 
 ### Sviluppo
 - Branch operativo: work/r17-read-only-engine-lab.
-- R17 R10: CI di laboratorio superata, non installata.
-- Candidata cumulativa corrente: **R17 R11**.
-- FRONTEND R17 R11: Next.js Blog ancora in sviluppo; Next.js non è pubblicato su AlterVista.
-- BACKEND R17 R11: repository SQL Hero Campaigns e pannello Admin implementati localmente; PHP lint 7/7 e validazione statica superati; test MySQL R11 ancora pending.
-- Blog SQL R10 e Vault Creators devono ancora essere integrati/collaudati nella cumulativa.
-- Nessuna patch ROOT installabile, nessun deploy automatico o modifica live.
+- Release cumulativa installata: **R17 R11** (FRONTEND e BACKEND).
+- FRONTEND R17 R11: React ProductCard e Blog article-navigation progressivi; Next.js non è pubblicato come runtime completo su AlterVista.
+- BACKEND R17 R11: Blog SQL R10 e Hero Campaign SQL R11 attivati dall'utente; R6/R7/R8/R16 preservate.
+- Prossima candidata: **R17 R12**, registro unico release per tutte le estensioni, matrice FE/BE nell'Admin e correzione dei fallback/version markers.
+- Vault Creators e migrazione completa della route Blog a Next.js restano da completare.
 
-Per la matrice versioni e lo stato aggiornato vedere [R17.11 — stato](docs/R17.11-STATUS.md), [R17.11 — piano](docs/R17.11-PLAN.md) e [Release Versioning](docs/RELEASE-VERSIONING.md).
+Per lo stato installato vedere [R17.11 — stato](docs/R17.11-STATUS.md); per la candidata [R17.12 — piano](docs/R17.12-PLAN.md); per la matrice completa [Release Matrix](docs/RELEASE-MATRIX.md) e [Release Versioning](docs/RELEASE-VERSIONING.md).
 
 ## Architettura e direzione
 - Hosting di produzione: AlterVista, PHP 8.4 e MySQL/InnoDB.

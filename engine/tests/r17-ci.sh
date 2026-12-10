@@ -67,6 +67,13 @@ tar -xJf "$RUNNER_TEMP/r11-overlay.tar.xz" -C "$GITHUB_WORKSPACE"
 patch --batch --forward -p1 -d "$root" < engine/tests/r11/r11.patch
 find "$root/app/config" "$root/app/modules/admin" "$root/app/services" -name '*.php' -print0 | xargs -0 -n1 php -l
 php engine/tests/r11/hero-campaign-repository-test.php "$root"
+
+# R12 release registry: align FRONTEND and BACKEND across every first-party extension.
+php engine/patches/r17-r12-version-alignment/apply.php "$root"
+for file in app/config/Config.php app/config/release-manifest.php app/modules/admin/AdminScreen.php app/modules/admin/AdminSystem.php; do
+  php -l "$root/$file"
+done
+php engine/tests/r17-release-matrix-test.php "$root"
 php engine/tests/r9/navigation-fixtures.php "$root" > engine/next/app/blog-nav-lab/fixtures.generated.json
 cp ci/next-package.json ci/package.json
 cp ci/next-package-lock.json ci/package-lock.json

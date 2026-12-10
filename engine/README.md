@@ -13,9 +13,10 @@ Ogni report, checkpoint, changelog e pacchetto deve mostrare separatamente relea
 - R6: configurazioni tecniche MySQL autorevoli sui tre domini.
 - R7: CMS MySQL per Partner Tag e personalizzazioni del portale, attivazione live confermata dall'utente.
 - R8: repository MySQL dei metadati SEO, attivazione live confermata dall'utente.
-- R9/R10: repository Blog e collegamenti applicativi sviluppati e collaudati in laboratorio; nessuna attivazione Blog live è confermata.
-- Catalogo creatività personalizzate e credenziali/configurazioni protette: migrazione ancora da completare.
-- Non ripetere i cutover R6/R7/R8. Non cancellare file legacy finché ogni dominio non è migrato e verificato.
+- R10/R11: repository Blog e catalogo HERO attivati dall'utente su MySQL in produzione il 10 dicembre 2026; preflight ripetuti e pagine pubbliche verificate.
+- Partner Tag/Personalizzazione R7, SEO R8 e configurazioni tecniche R6 restano autorevoli; R16 commerciale preservata.
+- Vault Creators e completa centralizzazione dei segreti restano da completare.
+- Non ripetere i cutover R6/R7/R8/R10/R11. Non cancellare file legacy finché ogni dominio non è migrato e verificato.
 
 ## Architettura
 
@@ -41,15 +42,15 @@ Le credenziali devono essere cifrate; la chiave non deve essere serializzata nei
 - I test su fixture depurata non equivalgono a collaudo con ROOT completa, provider reali, flussi autenticati e runtime AlterVista.
 - Nessun output CI viene distribuito automaticamente.
 
-## CI e checkpoint R17.11
+## Release installata e candidata
 
-Il checkpoint R17.11 è in sviluppo. Il repository Hero Campaigns e il pannello Admin sono stati implementati nella copia locale e applicati al fixture CI esatto dopo R10; PHP lint 7/7 e validazione statica superati. Il test MySQL R11 non è ancora stato eseguito. R10 Blog resta collaudato in laboratorio ma non installato live; Vault Creators e la pagina Blog Next.js effettiva sono ancora da completare. Vedi [R17.11 status](../docs/R17.11-STATUS.md), [R17.11 plan](../docs/R17.11-PLAN.md) e [Release Versioning](../docs/RELEASE-VERSIONING.md).
+R17 R11 è installata su AlterVista: Blog SQL R10 e Hero Campaign SQL R11 sono stati attivati dall'utente e verificati live. La candidata R17 R12 allinea tutte le estensioni con un registro FE/BE e aggiorna la visualizzazione delle versioni nell'Admin; non esegue DDL o cambi di autorità. Vedi [R17.11 status](../docs/R17.11-STATUS.md), [R17.12 plan](../docs/R17.12-PLAN.md), [Release Matrix](../docs/RELEASE-MATRIX.md) e [Release Versioning](../docs/RELEASE-VERSIONING.md).
 
 ## CI e checkpoint R17.10
 
 Il branch operativo è work/r17-read-only-engine-lab. La CI R17 run 48513094429 è SUCCESS: 22 asserzioni API PHP, 20 MySQL R17, 23 repository impostazioni Offerte, 55 asserzioni SQL configurazioni, test Blog R10, 26 scenari di navigazione Blog, build Next.js e test browser/HTTP. Gli artefatti ProductCard, Blog e ROOT depurata sono materiali di laboratorio, non deploy. I dettagli e i limiti sono in docs/R17.10-CURRENT-STATUS.md.
 
-La verifica tipografica resta aperta: la fixture CI omette il CSS pubblico e il test non produce alcun esito sui font. Non modificare i font arbitrariamente.
+La verifica tipografica globale resta aperta: il fixture CI non sostituisce un confronto computed-style completo del sito live. Non modificare i font arbitrariamente.
 
 ## Sicurezza e rilasci
 
