@@ -43,12 +43,12 @@ final class DF_CreatorsVaultAdmin {
         if(count($found)===0)return ['schema'=>'missing','tables'=>0];
         if(count($found)!==count($tables))return ['schema'=>'partial','tables'=>count($found)];
         foreach($found as $engine)if(strtoupper((string)$engine)!=='INNODB')return ['schema'=>'incompatible','tables'=>count($found)];
-        $q=$this->repoPdo()->prepare('SELECT TABLE_NAME,COLUMN_NAME FROM information_schema.columns WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('.$marks.')');
+        $q=$this->pdo->prepare('SELECT TABLE_NAME,COLUMN_NAME FROM information_schema.columns WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('.$marks.')');
         $q->execute($names);$columns=[];
         foreach($q->fetchAll(PDO::FETCH_ASSOC) as $row)$columns[$row['TABLE_NAME']][]=$row['COLUMN_NAME'];
         $q->closeCursor();
         foreach($tables as $table=>$required)if(array_diff($required,$columns[$table]??[]))return ['schema'=>'incompatible','tables'=>count($found)];
-        try{$q=$this->repoPdo()->query('SELECT schema_version,authority,authority_revision FROM df_creators_vault_schema WHERE singleton_id=1');$row=$q->fetch(PDO::FETCH_ASSOC);$q->closeCursor();}
+        try{$q=$this->pdo->query('SELECT schema_version,authority,authority_revision FROM df_creators_vault_schema WHERE singleton_id=1');$row=$q->fetch(PDO::FETCH_ASSOC);$q->closeCursor();}
         catch(Throwable $e){return ['schema'=>'incompatible','tables'=>count($found)];}
         if(!$row||(int)$row['schema_version']!==1||!in_array($row['authority'],['file','mysql'],true))return ['schema'=>'incompatible','tables'=>count($found)];
         return ['schema'=>'ready','tables'=>count($found)];
