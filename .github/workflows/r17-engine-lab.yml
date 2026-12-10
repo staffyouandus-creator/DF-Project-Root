@@ -3,6 +3,7 @@ name: DealFinder v3.7.11 cumulative QA
 # Disposable SQL fixtures split statements on semicolons, so SQL comments stay semicolon-free.
 # Provider Load Balancer policy is covered as typed lb.* rows inside the provider revision.
 # The legacy projection validates provider scalars separately from the dedicated LB codec.
+# Provider domains containing only a Load Balancer policy remain valid.
 # R11 Hero campaign SQL repository patch is SHA-256 verified and applied in the isolated CI root.
 on:
   push:

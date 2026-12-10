@@ -42,8 +42,8 @@ final class DF_SettingsRepository {
         if($normalized&&in_array($domain,['offers','provider'],true)){
             $projectionValues=$normalized;
             if($domain==='provider')foreach(array_keys($projectionValues) as $key)if(str_starts_with($key,'lb.'))unset($projectionValues[$key]);
-            $projectionLocal=$local;if($domain==='provider'&&isset($projectionLocal['creators'])&&is_array($projectionLocal['creators'])){unset($projectionLocal['creators']['load_balancer']);if($projectionLocal['creators']===[])unset($projectionLocal['creators']);}$expected=DF_PortalOperationalConfigProjection::decode($domain,DF_PortalOperationalConfigProjection::project($domain,$projectionLocal));
-            if($projectionValues!==$expected)throw new RuntimeException('Settings ownership mismatch');
+            if($projectionValues){$projectionLocal=$local;if($domain==='provider'&&isset($projectionLocal['creators'])&&is_array($projectionLocal['creators'])){unset($projectionLocal['creators']['load_balancer']);if($projectionLocal['creators']===[])unset($projectionLocal['creators']);}$expected=DF_PortalOperationalConfigProjection::decode($domain,DF_PortalOperationalConfigProjection::project($domain,$projectionLocal));
+                if($projectionValues!==$expected)throw new RuntimeException('Settings ownership mismatch');}
         }
         return ['values'=>$normalized,'residual'=>$residual];
     }
@@ -95,9 +95,9 @@ final class DF_SettingsRepository {
             $lbRows=[];$baseValues=$values;
             foreach($values as $key=>$value)if(is_string($key)&&str_starts_with($key,'lb.')){$lbRows[$key]=$value;unset($baseValues[$key]);}
             if(array_diff_key($baseValues,array_fill_keys(self::OWNED['provider'],true)))throw new InvalidArgumentException('Unknown settings ownership');
-            $nested=self::expand($domain,$values);$projectionNested=$nested;if(isset($projectionNested['creators'])&&is_array($projectionNested['creators'])){unset($projectionNested['creators']['load_balancer']);if($projectionNested['creators']===[])unset($projectionNested['creators']);}
-            $out=DF_PortalOperationalConfigProjection::decode($domain,DF_PortalOperationalConfigProjection::project($domain,$projectionNested));
-            if(array_diff_key($baseValues,$out)||array_diff_key($out,$baseValues))throw new InvalidArgumentException('Unknown settings fields');
+            $out=[];if($baseValues){$nested=self::expand($domain,$values);$projectionNested=$nested;if(isset($projectionNested['creators'])&&is_array($projectionNested['creators'])){unset($projectionNested['creators']['load_balancer']);if($projectionNested['creators']===[])unset($projectionNested['creators']);}
+                $out=DF_PortalOperationalConfigProjection::decode($domain,DF_PortalOperationalConfigProjection::project($domain,$projectionNested));
+                if(array_diff_key($baseValues,$out)||array_diff_key($out,$baseValues))throw new InvalidArgumentException('Unknown settings fields');}
             if($lbRows)DF_SettingsLoadBalancer::decode($lbRows);
             $combined=$out+$lbRows;ksort($combined,SORT_STRING);return $combined;
         }
