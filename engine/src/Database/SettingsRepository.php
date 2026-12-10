@@ -59,8 +59,9 @@ final class DF_SettingsRepository {
         if(count($values)>128)throw new InvalidArgumentException('Settings limit');
         $out=[];$lbRows=[];
         foreach($values as $path=>$value){
-            if(!is_string($path)||strlen($path)>96||!preg_match('/^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*$/D',$path)||(!is_bool($value)&&!is_int($value)&&!is_float($value)&&!is_string($value)))throw new InvalidArgumentException('Invalid settings field');
+            if(!is_string($path)||strlen($path)>96||(!is_bool($value)&&!is_int($value)&&!is_float($value)&&!is_string($value)))throw new InvalidArgumentException('Invalid settings field');
             if($domain==='provider'&&str_starts_with($path,'lb.')){$lbRows[$path]=$value;continue;}
+            if(!preg_match('/^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*$/D',$path))throw new InvalidArgumentException('Invalid settings field');
             $parts=explode('.',$path);$last=array_pop($parts);$node=&$out;
             foreach($parts as $key){if(!array_key_exists($key,$node))$node[$key]=[];if(!is_array($node[$key]))throw new InvalidArgumentException('Overlapping fields');$node=&$node[$key];}
             if(array_key_exists($last,$node))throw new InvalidArgumentException('Overlapping fields');$node[$last]=$value;unset($node);

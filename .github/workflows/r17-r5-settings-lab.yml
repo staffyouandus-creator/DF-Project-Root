@@ -7,6 +7,7 @@ name: DealFinder MySQL settings integration lab
 # Hash manifest is recomputed from the current PHP 8.0 candidate source.
 # Emit domain-level preflight diagnostics without exposing raw settings.
 # Directly exercise source splitting to capture safe validation errors.
+# The Load Balancer codec owns its own hyphenated group-key grammar.
 on:
   push:
     branches: ['work/v3.7.11']
