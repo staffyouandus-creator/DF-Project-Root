@@ -69,18 +69,6 @@ find "$root/app/config" "$root/app/modules/admin" "$root/app/services" -name '*.
 php engine/tests/r11/hero-campaign-repository-test.php "$root"
 
 # R12 release registry: align FRONTEND and BACKEND across every first-party extension.
-echo '--- R12 disposable ROOT diagnostics ---'
-for rel in app/config/Config.php app/config/portal.php app/modules/admin/AdminScreen.php app/modules/admin/AdminSystem.php; do
-  if [ -f "$root/$rel" ]; then echo "PRESENT $rel"; else echo "MISSING $rel"; fi
-done
-find "$root/app" -maxdepth 3 -type f -print | sort | sed -n '1,180p'
-echo '--- R12 AdminScreen release anchors ---'
-grep -n -E 'DealFinder Administration|Versioni applicazioni|small>v|applicationVersions|Versione portale' "$root/app/modules/admin/AdminScreen.php" || true
-echo '--- R12 config loader and Search source ---'
-sed -n '1,90p' "$root/app/config/Config.php"
-sed -n '1,50p' "$root/app/config/search.php"
-echo '--- R12 fixture configs ---'
-cat "$root/app/config/portal.php" "$root/app/config/site.php"
 php engine/tests/r17-prepare-release-fixture.php "$root"
 php engine/patches/r17-r12-version-alignment/apply.php "$root"
 for file in app/config/Config.php app/config/release-manifest.php app/modules/admin/AdminScreen.php app/modules/admin/AdminSystem.php; do
