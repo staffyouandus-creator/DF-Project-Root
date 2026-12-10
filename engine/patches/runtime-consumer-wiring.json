@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "baseline_sha256": "abe2ff73167d92937b787eec21899cb5867853e50bb4969ac701da8c42008714",
+  "patch_sha256": "f0add26d1de00cef6091914339e16b9477534c74f485e2fe58baca9edb4f6a45",
+  "encoding": "base64+zlib",
+  "activation": false,
+  "files": [
+    {
+      "path": "app/modules/search-engine/services/ApiBudget.php",
+      "before": "0c8b3061ce8522c2baa8a17dc0f86696696ef1aa4a60e3c7dff32498d1b7ea03",
+      "after": "3f7e4fe1926cdd936fdb3844b77049483103b1b67e047f60f263b1224a816d17"
+    },
+    {
+      "path": "app/modules/search-engine/services/ApiCacheSnapshotReader.php",
+      "before": "caf5d8fac70bbc1d1f745c1e69edd4021de8f283813c5dbca6181fd7834ce0c5",
+      "after": "03ecbdb871ae9b01ec9e5b4f06c334d00db388c7db29aed884a8084b729da358"
+    },
+    {
+      "path": "app/modules/search-engine/services/CircuitBreaker.php",
+      "before": "03f4ff679b44e412cf6792cc3cc33f99f1ffd00edd1d4247b391fea77437fb32",
+      "after": "5285b429b14deff28be44d524a60f0536cb68dfb7be54edc92400417dbb1a4af"
+    },
+    {
+      "path": "app/modules/search-engine/services/EcbFxRateService.php",
+      "before": "8e22bb356041c0630800c8783fe09400d2808a9e6e88807d884f401aefdd59b0",
+      "after": "f91fc56a4b1503a7aa43d248099408d44cf17e326836eca1ed7e27e7a8536aed"
+    },
+    {
+      "path": "app/modules/search-engine/services/FileCache.php",
+      "before": "8039746749707b6ca29b6f56b7d9ae81bd4b05a0529d0dd0a6503d6e65e151d5",
+      "after": "8d33d1b1774e776039b67b07a462cb89c86cce8c3258ec25a08ca3d344e8483a"
+    },
+    {
+      "path": "app/modules/search-engine/services/RequestRateLimiter.php",
+      "before": "be92adf419bce4796afd9bbd61db79937795fcb321ad027fc88e6758a0a6b91b",
+      "after": "70782e2d08d7805a7ee511a007f16afb946cac91fdb04e6c01d045a7f23f91e0"
+    },
+    {
+      "path": "app/services/PortalCatalogRecovery.php",
+      "before": "057ea77809c169bee1a785bb456adfcf1ca23ebe5404800c9ca3e5f2fb5012c7",
+      "after": "9b51d90879dfa78c6f30adc5c195ee8a4a06461c0dc51e33149fc07cd076c0a8"
+    },
+    {
+      "path": "app/services/PortalOperationalShadowRepository.php",
+      "before": "56a99e24e00d5fd16813569f28b1bb117d496f8f02eecb936db42f04c08060f4",
+      "after": "8e7b5875cb54bf07903f22ebe698c3b56c436b022557b0b128f53ddab9d5e017"
+    },
+    {
+      "path": "app/services/PortalRuntimeDiagnostics.php",
+      "before": "cf587df3a5655df91bf41ffa307debc5c8ea2273410e1424306507a76d04d088",
+      "after": "d6bab03f390c54ab9471d3f0dc8cf61b3462e3c1611b547bd96dc30f3a6b20af"
+    }
+  ],
+  "local_tests": {
+    "php_lint": "9/9",
+    "exact_patch_hashes": "9/9",
+    "consumer_wiring": "26/26 (synthetic selector and SQL repositories; actual admission barrier)"
+  }
+}
