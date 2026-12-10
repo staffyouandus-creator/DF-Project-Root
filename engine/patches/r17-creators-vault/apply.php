@@ -126,14 +126,13 @@ $migrationMethod=<<<'METHOD'
             ];
         }
         $routes=[];$expected=[];$markets=['IT','DE','FR','ES','UK','NL','PL'];
-        $required=array_map('strtoupper',(array)($config['require_marketplace_profiles']??[]));
         foreach($markets as $market){
             $resolved=self::resolveMarketplace($config,$base,$raw,$market);
             $mapped=$raw['marketplace_profiles'][$market]??null;
             if(($resolved['source']??'')==='invalid_marketplace_profile'){
                 $target='disabled';
             }elseif($mapped===null||$mapped==='@default'){
-                $target=in_array($market,$required,true)?'disabled':'default';
+                $target='default';
             }elseif(is_string($mapped)&&in_array($mapped,$allowed,true)){
                 $target=$mapped;
                 if(!isset($profiles[$target]))$profiles[$target]=['credential_version'=>$defaultVersion,'client_id'=>null,'client_secret'=>null];
@@ -149,7 +148,7 @@ $migrationMethod=<<<'METHOD'
                 'source'=>(string)($resolved['source']??'invalid_marketplace_profile'),
             ];
         }
-        return ['profiles'=>$profiles,'marketplace_profiles'=>$routes,'expected_marketplaces'=>$expected,'source_files'=>['primary'=>is_file(DF_ConfigLocator::privatePath('creators.secrets.php')??''),'legacy'=>is_file(DF_ConfigLocator::privatePath('creators.marketplace.secrets.php')??'')]];
+        return ['profiles'=>$profiles,'marketplace_profiles'=>$routes,'expected_marketplaces'=>$expected,'default_source'=>(string)($base['source']??'none'),'source_files'=>['primary'=>is_file(DF_ConfigLocator::privatePath('creators.secrets.php')??''),'legacy'=>is_file(DF_ConfigLocator::privatePath('creators.marketplace.secrets.php')??'')]];
     }
 
 METHOD;
