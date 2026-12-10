@@ -296,6 +296,6 @@ PANEL;
 $cmsAnchor=<<<'ANCHOR'
     private function cmsPanel(array $report):string {
 ANCHOR;
-$vrep($cmsAnchor,$panel."\\n".$cmsAnchor);
+$vrep($cmsAnchor,$panel.$cmsAnchor);
 if(file_put_contents($rendererPath,$v,LOCK_EX)===false)throw new RuntimeException('AdminSettingsRenderer write failed');
 echo "PASS Creators credentials runtime now selects SQL authority without file fallback\n";
