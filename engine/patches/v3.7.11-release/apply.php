@@ -46,7 +46,13 @@ $methods=<<<'PHP'
 PHP;
 $admin=$root.'/app/modules/admin/AdminSystem.php';
 if(!is_file($admin)){
- $write('app/modules/admin/AdminSystem.php',"<?php\ndeclare(strict_types=1);\nfinal class DF_AdminSystem {\n".$methods."}\n");
+ $fallbackReport=<<<'PHP'
+    public static function report(array $member, PDO $pdo): array {
+        $manifest=self::releaseManifest();
+        return ['version'=>$manifest['version'],'release_label'=>self::releaseLabel()];
+    }
+PHP;
+ $write('app/modules/admin/AdminSystem.php',"<?php\ndeclare(strict_types=1);\nfinal class DF_AdminSystem {\n".$methods.$fallbackReport."}\n");
 }else{
  $s=file_get_contents($admin);
  $old="foreach (['portal','admin','site','search','ui'";$new="foreach (['portal','release','admin','site','search','ui'";
