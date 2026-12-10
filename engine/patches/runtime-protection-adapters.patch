@@ -1,0 +1,76 @@
+--- a/app/modules/search-engine/services/RequestRateLimiter.php
++++ b/app/modules/search-engine/services/RequestRateLimiter.php
+@@ -10,12 +10,15 @@
+     private $maxRequests;
+     private $windowSeconds;
+     private $maxClients;
++    private ?DF_SqlRequestProtection $sql;
+ 
+-    public function __construct(string $path, int $maxRequests, int $windowSeconds, int $maxClients = 2048) {
++    public function __construct(string $path, int $maxRequests, int $windowSeconds, int $maxClients = 2048, ?DF_SqlRequestProtection $sql = null) {
++        $this->sql = $sql;
+         $this->path = $path;
+         $this->maxRequests = max(1, $maxRequests);
+         $this->windowSeconds = max(1, $windowSeconds);
+         $this->maxClients = max(1, min(8192, $maxClients));
++        if ($this->sql !== null) return;
+         $dir = dirname($path);
+         if (!is_dir($dir)) {
+             @mkdir($dir, 0700, true);
+@@ -23,6 +26,13 @@
+     }
+ 
+     public function check(string $clientKey): array {
++        if ($this->sql !== null) {
++            try {
++                return $this->sql->check(basename($this->path), $clientKey, $this->maxRequests, $this->windowSeconds, $this->maxClients, time());
++            } catch (Throwable $e) {
++                return ['ok' => false, 'retry_after' => 5, 'reason' => 'rate_state_unavailable'];
++            }
++        }
+         $key = hash('sha256', $clientKey);
+         $fp = @fopen($this->path, 'c+');
+         if (!$fp) {
+--- a/app/modules/search-engine/services/CircuitBreaker.php
++++ b/app/modules/search-engine/services/CircuitBreaker.php
+@@ -7,9 +7,12 @@
+ 
+ final class DF_CircuitBreaker {
+     private $path;
++    private ?DF_SqlRequestProtection $sql;
+ 
+-    public function __construct(string $path) {
++    public function __construct(string $path, ?DF_SqlRequestProtection $sql = null) {
++        $this->sql = $sql;
+         $this->path = $path;
++        if ($this->sql !== null) return;
+         $dir = dirname($path);
+         if (!is_dir($dir)) {
+             @mkdir($dir, 0700, true);
+@@ -17,6 +20,10 @@
+     }
+ 
+     public function status(): array {
++        if ($this->sql !== null) {
++            try { return $this->sql->status(basename($this->path), time()); }
++            catch (Throwable $e) { return ['open' => true, 'reason' => 'state_unavailable', 'retry_after' => 5]; }
++        }
+         if (!is_file($this->path)) {
+             return ['open' => false, 'reason' => ''];
+         }
+@@ -38,6 +45,7 @@
+     }
+ 
+     public function open(string $reason, int $seconds): void {
++        if ($this->sql !== null) { $this->sql->open(basename($this->path), $reason, $seconds, time()); return; }
+         $seconds = max(1, $seconds);
+         $payload = json_encode([
+             'reason' => $reason,
+@@ -51,6 +59,7 @@
+     }
+ 
+     public function clear(): void {
++        if ($this->sql !== null) { $this->sql->clear(basename($this->path), time()); return; }
+         @unlink($this->path);
+     }
+ }

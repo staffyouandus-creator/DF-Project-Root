@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "source": "backup.zip",
+  "source_archive_sha256": "abe2ff73167d92937b787eec21899cb5867853e50bb4969ac701da8c42008714",
+  "activation": false,
+  "files": [
+    {
+      "path": "app/modules/search-engine/services/RequestRateLimiter.php",
+      "before": "be92adf419bce4796afd9bbd61db79937795fcb321ad027fc88e6758a0a6b91b",
+      "after": "8ee98446d97908a44e074205a938f9ca24616f1f97bb808852d0b6374168210c"
+    },
+    {
+      "path": "app/modules/search-engine/services/CircuitBreaker.php",
+      "before": "03f4ff679b44e412cf6792cc3cc33f99f1ffd00edd1d4247b391fea77437fb32",
+      "after": "86eeb370539df3cbb227910e03c55e57fbd7301ca6c5a20af0ce957a091603c2"
+    }
+  ],
+  "local_tests": {
+    "php_lint": "2/2",
+    "adapter_contract": "16/16",
+    "database": "pending CI",
+    "source": "actual ROOT, synthetic repository double"
+  },
+  "remaining": [
+    "explicit import of existing rate and circuit state",
+    "authority integration and maintenance",
+    "real MySQL adapter integration",
+    "cache, FX and budget/diagnostics runtime integration"
+  ]
+}
