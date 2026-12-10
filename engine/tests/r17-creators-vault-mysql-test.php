@@ -14,7 +14,7 @@ $repo=new DF_CreatorsVaultRepository($pdo,$key,$auth);
 $other=new DF_CreatorsVaultRepository(new PDO('mysql:host=127.0.0.1;port=3306;dbname=df_r17_ci;charset=utf8mb4',getenv('DF_R17_MYSQL_USER'),getenv('DF_R17_MYSQL_PASSWORD'),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false,PDO::ATTR_PERSISTENT=>false]),$key,$auth);
 $legacyProfiles=[
     'default'=>['credential_version'=>'3.2','client_id'=>'demo-client-default','client_secret'=>'demo-secret-default'],
-    'default'=>['credential_version'=>'3.2','client_id'=>'','client_secret'=>''],
+    'shared'=>['credential_version'=>'3.2','client_id'=>'','client_secret'=>''],
     'it'=>['credential_version'=>'3.2','client_id'=>'','client_secret'=>''],
     'de'=>['credential_version'=>'3.2','client_id'=>'demo-client-de','client_secret'=>'demo-secret-de'],
     'fr'=>['credential_version'=>'3.2','client_id'=>'','client_secret'=>''],
