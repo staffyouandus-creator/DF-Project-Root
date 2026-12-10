@@ -56,6 +56,15 @@ python3 engine/tests/r10/apply.py "$root" "$GITHUB_WORKSPACE/engine/patches/r10-
 python3 engine/tests/r10/patch-blog-audit.py "$root" "$GITHUB_WORKSPACE"
 find "$root/app/modules/admin" "$root/app/modules/search-engine/shared" "$root/app/services" -name '*.php' -print0 | xargs -0 -n1 php -l
 php engine/tests/r10/blog-repository-test.php "$root"
+
+# R11 custom HERO campaign catalog SQL authority and Admin migration controls.
+cat engine/tests/r11-transfer/source-*.b64 | base64 -d > "$RUNNER_TEMP/r11-overlay.tar.xz"
+read -r r11_expected_sha _ < engine/tests/r11-transfer/overlay.sha256
+printf '%s  %s\n' "$r11_expected_sha" "$RUNNER_TEMP/r11-overlay.tar.xz" | sha256sum -c -
+tar -xJf "$RUNNER_TEMP/r11-overlay.tar.xz" -C "$GITHUB_WORKSPACE"
+(cd "$GITHUB_WORKSPACE" && sha256sum -c engine/tests/r11/MANIFEST-SHA256.txt)
+find "$root/app/config" "$root/app/modules/admin" "$root/app/services" -name '*.php' -print0 | xargs -0 -n1 php -l
+php engine/tests/r11/hero-campaign-repository-test.php "$root"
 php engine/tests/r9/navigation-fixtures.php "$root" > engine/next/app/blog-nav-lab/fixtures.generated.json
 cp ci/next-package.json ci/package.json
 cp ci/next-package-lock.json ci/package-lock.json
