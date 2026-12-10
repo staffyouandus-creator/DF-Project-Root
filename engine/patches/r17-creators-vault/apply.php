@@ -12,9 +12,68 @@ $s=file_get_contents($path);
 $replace=static function(string $old,string $new,int $expected=1)use(&$s):void{$n=substr_count($s,$old);if($n!==$expected)throw new RuntimeException('CreatorsCredentials anchor mismatch: '.$n);$s=str_replace($old,$new,$s);};
 $replace("require_once dirname(__DIR__, 3) . '/config/ConfigLocator.php';",
 "require_once dirname(__DIR__, 3) . '/config/ConfigLocator.php';\nrequire_once dirname(__DIR__, 3) . '/services/CreatorsVaultRepository.php';");
-$replace("final class DF_CreatorsCredentials {\n    public static function load(array $config): array {",
-"final class DF_CreatorsCredentials {\n    private static ?DF_CreatorsVaultRepository $vaultRepository = null;\n\n    private static function vault(array $config): DF_CreatorsVaultRepository {\n        $test=$config['_test_creators_vault_repository']??null;\n        if($test instanceof DF_CreatorsVaultRepository)return $test;\n        if(self::$vaultRepository!==null)return self::$vaultRepository;\n        require_once dirname(__DIR__,3).'/services/PortalRuntimeState.php';\n        $adminPath=DF_ConfigLocator::privatePath('admin.local.php');\n        $admin=$adminPath!==null&&is_file($adminPath)?require $adminPath:null;\n        $hex=is_array($admin)?strtolower(trim((string)($admin['totp_key_hex']??''))):'';\n        if(!preg_match('/^[a-f0-9]{64}$/D',$hex))throw new RuntimeException('Creators vault key unavailable');\n        $master=hex2bin($hex);if(!is_string($master)||strlen($master)!==32)throw new RuntimeException('Creators vault key unavailable');\n        $key=hash_hkdf('sha256',$master,32,'DealFinder Creators Vault v1');\n        return self::$vaultRepository=new DF_CreatorsVaultRepository(DF_PortalRuntimeConnection::open(),$key,static fn(string $action,int $actorId):bool=>false);\n    }\n\n    private static function emptyVault(string $source): array {\n        return ['client_id'=>'','client_secret'=>'','credential_version'=>'','source'=>$source];\n    }\n\n    private static function fromVault(?array $row): array {\n        if($row===null)return self::emptyVault('invalid_mysql_vault');\n        return ['client_id'=>$row['client_id'],'client_secret'=>$row['client_secret'],'credential_version'=>$row['credential_version'],'source'=>'mysql_vault'];\n    }\n\n    public static function load(array $config): array {\n        if(!isset($config['_test_marketplace_credential_profiles'])){\n            try{$repo=self::vault($config);$state=$repo->authorityStatus();}\n            catch(Throwable $e){return self::emptyVault('mysql_vault_unavailable');}\n            if($state['authority']==='mysql'){try{return self::fromVault($repo->resolveProfile('default'));}catch(Throwable $e){return self::emptyVault('invalid_mysql_vault');}}\n        }\n        return self::loadLegacy($config);\n    }\n\n    private static function loadLegacy(array $config): array {");
-$replace("    public static function loadForMarketplace(array $config, string $marketCode): array {\n        $base = self::load($config);",
-"    public static function loadForMarketplace(array $config, string $marketCode): array {\n        $marketCode=strtoupper(trim($marketCode));\n        if(!preg_match('/^[A-Z]{2}$/D',$marketCode))return self::load($config);\n        if(!isset($config['_test_marketplace_credential_profiles'])){\n            try{$repo=self::vault($config);$state=$repo->authorityStatus();}\n            catch(Throwable $e){return self::emptyVault('mysql_vault_unavailable');}\n            if($state['authority']==='mysql'){try{return self::fromVault($repo->resolveForMarketplace($marketCode));}catch(Throwable $e){return self::emptyVault('invalid_mysql_vault');}}\n        }\n        return self::loadForMarketplaceLegacy($config,$marketCode);\n    }\n\n    private static function loadForMarketplaceLegacy(array $config,string $marketCode): array {\n        $base = self::loadLegacy($config);");
+$oldLoad=<<<'OLD'
+final class DF_CreatorsCredentials {
+    public static function load(array $config): array {
+OLD;
+$newLoad=<<<'NEW'
+final class DF_CreatorsCredentials {
+    private static ?DF_CreatorsVaultRepository $vaultRepository = null;
+
+    private static function vault(array $config): DF_CreatorsVaultRepository {
+        $test=$config['_test_creators_vault_repository']??null;
+        if($test instanceof DF_CreatorsVaultRepository)return $test;
+        if(self::$vaultRepository!==null)return self::$vaultRepository;
+        require_once dirname(__DIR__,3).'/services/PortalRuntimeState.php';
+        $adminPath=DF_ConfigLocator::privatePath('admin.local.php');
+        $admin=$adminPath!==null&&is_file($adminPath)?require $adminPath:null;
+        $hex=is_array($admin)?strtolower(trim((string)($admin['totp_key_hex']??''))):'';
+        if(!preg_match('/^[a-f0-9]{64}$/D',$hex))throw new RuntimeException('Creators vault key unavailable');
+        $master=hex2bin($hex);if(!is_string($master)||strlen($master)!==32)throw new RuntimeException('Creators vault key unavailable');
+        $key=hash_hkdf('sha256',$master,32,'DealFinder Creators Vault v1');
+        return self::$vaultRepository=new DF_CreatorsVaultRepository(DF_PortalRuntimeConnection::open(),$key,static fn(string $action,int $actorId):bool=>false);
+    }
+
+    private static function emptyVault(string $source): array {
+        return ['client_id'=>'','client_secret'=>'','credential_version'=>'','source'=>$source];
+    }
+
+    private static function fromVault(?array $row): array {
+        if($row===null)return self::emptyVault('invalid_mysql_vault');
+        return ['client_id'=>$row['client_id'],'client_secret'=>$row['client_secret'],'credential_version'=>$row['credential_version'],'source'=>'mysql_vault'];
+    }
+
+    public static function load(array $config): array {
+        if(!isset($config['_test_marketplace_credential_profiles'])){
+            try{$repo=self::vault($config);$state=$repo->authorityStatus();}
+            catch(Throwable $e){return self::emptyVault('mysql_vault_unavailable');}
+            if($state['authority']==='mysql'){try{return self::fromVault($repo->resolveProfile('default'));}catch(Throwable $e){return self::emptyVault('invalid_mysql_vault');}}
+        }
+        return self::loadLegacy($config);
+    }
+
+    private static function loadLegacy(array $config): array {
+NEW;
+$replace($oldLoad,$newLoad);
+$oldMarket=<<<'OLD'
+    public static function loadForMarketplace(array $config, string $marketCode): array {
+        $base = self::load($config);
+OLD;
+$newMarket=<<<'NEW'
+    public static function loadForMarketplace(array $config, string $marketCode): array {
+        $marketCode=strtoupper(trim($marketCode));
+        if(!preg_match('/^[A-Z]{2}$/D',$marketCode))return self::load($config);
+        if(!isset($config['_test_marketplace_credential_profiles'])){
+            try{$repo=self::vault($config);$state=$repo->authorityStatus();}
+            catch(Throwable $e){return self::emptyVault('mysql_vault_unavailable');}
+            if($state['authority']==='mysql'){try{return self::fromVault($repo->resolveForMarketplace($marketCode));}catch(Throwable $e){return self::emptyVault('invalid_mysql_vault');}}
+        }
+        return self::loadForMarketplaceLegacy($config,$marketCode);
+    }
+
+    private static function loadForMarketplaceLegacy(array $config,string $marketCode): array {
+        $base = self::loadLegacy($config);
+NEW;
+$replace($oldMarket,$newMarket);
 if(file_put_contents($path,$s,LOCK_EX)===false)throw new RuntimeException('CreatorsCredentials write failed');
 echo "PASS Creators credentials runtime now selects SQL authority without file fallback\n";
