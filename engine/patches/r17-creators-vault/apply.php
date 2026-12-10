@@ -52,7 +52,7 @@ final class DF_CreatorsCredentials {
 
     public static function load(array $config): array {
         if(!isset($config['_test_marketplace_credential_profiles'])&&!self::testBypass($config)){
-            try{$repo=self::vault($config);$state=$repo->authorityStatus();}
+            try{$repo=self::vault($config);if(!$repo->schemaExists())return self::loadLegacy($config);$state=$repo->authorityStatus();}
             catch(Throwable $e){return self::emptyVault('mysql_vault_unavailable');}
             if($state['authority']==='mysql'){try{return self::fromVault($repo->resolveProfile('default'));}catch(Throwable $e){return self::emptyVault('invalid_mysql_vault');}}
         }
@@ -71,7 +71,7 @@ $newMarket=<<<'NEW'
         $marketCode=strtoupper(trim($marketCode));
         if(!preg_match('/^[A-Z]{2}$/D',$marketCode))return self::load($config);
         if(!isset($config['_test_marketplace_credential_profiles'])&&!self::testBypass($config)){
-            try{$repo=self::vault($config);$state=$repo->authorityStatus();}
+            try{$repo=self::vault($config);if(!$repo->schemaExists())return self::loadForMarketplaceLegacy($config,$marketCode);$state=$repo->authorityStatus();}
             catch(Throwable $e){return self::emptyVault('mysql_vault_unavailable');}
             if($state['authority']==='mysql'){try{return self::fromVault($repo->resolveForMarketplace($marketCode));}catch(Throwable $e){return self::emptyVault('invalid_mysql_vault');}}
         }
