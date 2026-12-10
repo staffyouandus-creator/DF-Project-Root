@@ -1,6 +1,9 @@
 CREATE TABLE df_creators_vault_schema (
     singleton_id TINYINT UNSIGNED NOT NULL,
     schema_version SMALLINT UNSIGNED NOT NULL,
+    authority ENUM('file','mysql') NOT NULL DEFAULT 'file',
+    authority_revision BIGINT UNSIGNED NOT NULL DEFAULT 0,
+    updated_by BIGINT UNSIGNED NULL,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (singleton_id)
 ) ENGINE=InnoDB;
