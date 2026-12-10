@@ -288,7 +288,7 @@ $panel=<<<'PANEL'
         }else{
             $out.='<p class="small text-secondary mt-2">La verifica è in sola lettura. Il comando richiede password, MFA e conferma. Se lo schema non è presente, importa prima il file SQL incluso nel pacchetto di rilascio.</p>';
         }
-        $out.='<p class="small text-secondary mt-2">Cifratura AES-256-GCM. La chiave dedicata è derivata con HKDF-SHA256 dalla chiave amministrativa privata in admin.local.php e non viene memorizzata nel database. I file legacy non vengono cancellati; il rollback a file è bloccato dopo modifiche SQL.</p>';
+        $out.='<p class="small text-secondary mt-2">Cifratura AES-256-GCM con chiave derivata tramite HKDF-SHA256 dal segreto amministrativo privato in admin.local.php. Includere il file nei backup e non ruotare il segreto mentre il vault è attivo senza una procedura di ricifratura. I file legacy non vengono cancellati; il rollback a file è bloccato dopo modifiche SQL.</p>';
         return $out.'</aside></div></div></section>';
     }
 
