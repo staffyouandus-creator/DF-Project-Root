@@ -14,6 +14,17 @@ mkdir -p "$root/app/modules/admin"
 cp engine/src/Database/SettingsRepository.php "$root/app/services/"
 cp engine/patches/r17-settings-preview/app/modules/admin/AdminSettingsMigration.php "$root/app/modules/admin/"
 php engine/tests/r17-settings-mysql-test.php "$root"
+
+# R10 Blog archive authority, writer/reader integration and public typography guard.
+cat engine/tests/r10-transfer/source-*.b64 | base64 -d > "$RUNNER_TEMP/r10-overlay.tar.xz"
+printf '%s  %s\n' '9dd8f37a9cdb3284fe938284c5cc93f8e307d2740b6ce4285712e4a1b4b95d42' "$RUNNER_TEMP/r10-overlay.tar.xz" | sha256sum -c -
+tar -xJf "$RUNNER_TEMP/r10-overlay.tar.xz" -C "$GITHUB_WORKSPACE"
+(cd "$GITHUB_WORKSPACE" && sha256sum -c engine/tests/r10/MANIFEST-SHA256.txt)
+python3 engine/tests/r10/prepare.py "$root"
+python3 engine/tests/r10/apply.py "$root" "$GITHUB_WORKSPACE/engine/patches/r10-blog/app/services"
+php engine/tests/r10/typography-contract.php "$root"
+find "$root/app/modules/admin" "$root/app/modules/search-engine/shared" "$root/app/services" -name '*.php' -print0 | xargs -0 -n1 php -l
+php engine/tests/r10/blog-repository-test.php "$root"
 cp ci/next-package.json ci/package.json
 cp ci/next-package-lock.json ci/package-lock.json
 npm ci --prefix ci --no-audit --no-fund
