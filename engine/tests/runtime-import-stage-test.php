@@ -330,6 +330,24 @@ try{
  reject(fn()=>$secured->entry($ns,$identity,$now),'Existing repository rejects changed master');
  $tokenMaster=$master;
  ck($secured->entry($ns,$identity,$now)['value']===$secret,'Restored bootstrap key reads original ciphertext');
+ $legacyToken=$creators.'/creators-token-'.hash('sha256','token').'.json';
+ $ordinary=$creators.'/creators-search-'.hash('sha256','query').'.json';
+ $coalescence=$creators.'/request-coalescence.lock';
+ $ordinaryBefore=file_get_contents($ordinary);
+ reject(fn()=>$ta->purgeLegacy(1,static fn($a)=>$a===1,static fn()=>true),'Legacy token invalidation requires exclusive lease');
+ DF_PortalWriterBarrier::withExclusive($root,function()use($ta,$legacyToken,$ordinary,$ordinaryBefore,$coalescence,$creators,$pdo){
+    $auth=static fn($a)=>$a===1;$gate=static fn()=>true;
+    reject(fn()=>$ta->purgeLegacy(1,$auth,static fn()=>false),'Token invalidation requires release gate');
+    $bad=$creators.'/creators-token-'.hash('sha256','symlink').'.json';symlink($ordinary,$bad);
+    reject(fn()=>$ta->purgeLegacy(1,$auth,$gate),'Token invalidation rejects symlink before deleting');
+    ck(is_file($legacyToken),'Failed token preflight preserves old file');unlink($bad);
+    $res=$ta->purgeLegacy(1,$auth,$gate);
+    ck($res['removed']===1&&!$res['provider_revocation']&&!file_exists($legacyToken),'Local token invalidation without content import');
+    ck(file_get_contents($ordinary)===$ordinaryBefore&&file_get_contents($coalescence)==='keep','Ordinary cache and lock preserved');
+    ck($ta->purgeLegacy(1,$auth,$gate)['removed']===0,'Token invalidation idempotent');
+    ck((int)$pdo->query("SELECT COUNT(*) FROM df_users_audit_log WHERE event_type='runtime.token.legacy.invalidate'")->fetchColumn()===1,'Token invalidation audit count only');
+ });
+ ck($secured->entry($ns,$identity,$now)['value']===$secret,'Invalidation leaves encrypted tokens intact');
  unlink($guard);reject(fn()=>$ta->repository(),'Missing permanent guard fails closed');
  file_put_contents($guard,DF_CreatorsTokenAuthority::GUARD_BYTES);chmod($guard,0600);
  $pdo->exec('DROP TABLE df_creators_token_authority');$pdo->exec('DROP TABLE df_creators_token_cache');unlink($guard);

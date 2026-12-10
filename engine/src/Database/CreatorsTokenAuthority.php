@@ -106,6 +106,49 @@ final class DF_CreatorsTokenAuthority {
             throw new RuntimeException('Token activation unconfirmed; inspect authority before retry');
         }
     }
+    /** Explicit post-activation invalidation of legacy token cache files.
+     * Never reads token contents, never touches ordinary cache or lock files.
+     * A partial removal is safe only while the independent SQL authority stays
+     * active; repeat under a new authorized exclusive maintenance lease. */
+    public function purgeLegacy(int $actor,Closure $authorize,Closure $releaseGate):array{
+        $check=function()use($actor,$authorize,$releaseGate):void{
+            if($actor<1||$authorize($actor)!==true||$releaseGate()!==true)throw new LogicException('Token invalidation denied');
+            DF_PortalWriterBarrier::assertExclusive($this->root);
+            if($this->observe()!=='mysql')throw new RuntimeException('Encrypted token authority required');
+        };
+        $check();
+        $dir=$this->root.'/app/modules/search-engine/cache/creators';
+        if(realpath($dir)!==$dir||is_link($dir)||!is_readable($dir)||!is_writable($dir))throw new RuntimeException('Token cache directory unavailable');
+        $names=scandir($dir);if($names===false||count($names)>10000)throw new RuntimeException('Token inventory unavailable');
+        $files=[];
+        foreach($names as $name){
+            if(!str_starts_with($name,'creators-token-')||!str_ends_with($name,'.json'))continue;
+            if(!preg_match('/^creators-token-[a-f0-9]{64}\.json$/D',$name))throw new RuntimeException('Unknown token file identity');
+            $p=$dir.'/'.$name;clearstatcache(true,$p);$st=@lstat($p);
+            if(!$st||($st['mode']&0170000)!==0100000||$st['nlink']!==1||count($files)>=2000)throw new RuntimeException('Token file identity invalid');
+            $files[$p]=$st;
+        }
+        $removed=0;
+        foreach($files as $p=>$st){
+            $check();if(realpath($dir)!==$dir)throw new RuntimeException('Token directory changed');
+            clearstatcache(true,$p);$actual=@lstat($p);
+            if(!$actual)throw new RuntimeException('Token file changed');
+            foreach(['dev','ino','size','mtime','ctime','mode','nlink'] as $k)if($actual[$k]!==$st[$k])throw new RuntimeException('Token file changed');
+            if(!unlink($p))throw new RuntimeException('Token invalidation incomplete');
+            clearstatcache(true,$p);if(file_exists($p)||is_link($p))throw new RuntimeException('Token invalidation unconfirmed');
+            $removed++;
+        }
+        $check();$names=scandir($dir);
+        if($names===false)throw new RuntimeException('Token inventory unavailable');
+        foreach($names as $name)if(str_starts_with($name,'creators-token-')&&str_ends_with($name,'.json'))throw new RuntimeException('Legacy token inventory changed');
+        if($removed>0){
+            $pdo=$this->connection();
+            $q=$pdo->prepare('INSERT INTO df_users_audit_log(user_id,event_at,event_type,details_json) VALUES(?,?,?,?)');
+            if(!$q->execute([$actor,time(),'runtime.token.legacy.invalidate',json_encode(['removed'=>$removed],JSON_THROW_ON_ERROR)])||$q->rowCount()!==1)throw new RuntimeException('Token invalidation audit unconfirmed');
+            $q->closeCursor();
+        }
+        return ['status'=>'confirmed','removed'=>$removed,'provider_revocation'=>false];
+    }
     /** Request factory. Only explicit legacy mode returns null; no fallback
      * on connection error, key loss, partial provisioning or later rollback. */
     public function repository():?DF_SqlCreatorsTokenCache{

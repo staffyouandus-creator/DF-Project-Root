@@ -55,6 +55,7 @@ final class DF_RuntimeSqlAccess {
     private ?DF_SqlDiagnosticCounter $diagnostics=null;
     private ?DF_SqlRequestProtection $protection=null;
     private ?DF_SqlApiCache $cache=null;
+    private ?DF_CreatorsTokenAuthority $tokenAuthority=null;
     public function __construct(private DF_RuntimeAuthority $authority,private Closure $connect){}
     public function mode():string{return $this->authority->selected()['mode'];}
     private static function normalized(string $path):string{
@@ -119,6 +120,21 @@ final class DF_RuntimeSqlAccess {
         if(!$this->authority->mysql())return null;
         if(!class_exists('DF_SqlRequestProtection',false))require_once __DIR__.'/SqlRequestProtection.php';
         return $this->protection??=new DF_SqlRequestProtection(($this->connect)(),fn()=>$this->authority->mysql());
+    }
+    /** Independent from ordinary runtime SQL/legacy selection.
+     * Only the canonical Creators cache directory is eligible. */
+    public function tokensForCachePath(string $path):?DF_SqlCreatorsTokenCache{
+        $root=realpath(dirname(__DIR__,2));
+        if($root===false)throw new RuntimeException('Runtime root unavailable');
+        $path=self::normalized($path);
+        if($path===$root.'/app/modules/search-engine/cache/suggestions')return null;
+        if($path!==$root.'/app/modules/search-engine/cache/creators'){
+            if(PHP_SAPI==='cli'&&!str_starts_with($path,$root.'/'))return null;
+            throw new RuntimeException('Unexpected token cache path');
+        }
+        require_once __DIR__.'/CreatorsTokenAuthority.php';
+        $this->tokenAuthority??=new DF_CreatorsTokenAuthority($root,$this->connect,static fn()=>DF_PortalWriterAdmission::allowed(),static fn()=>DF_CreatorsTokenAuthority::bootstrapMaster());
+        return $this->tokenAuthority->repository();
     }
     public function cache():?DF_SqlApiCache {
         if(!$this->authority->mysql())return null;
