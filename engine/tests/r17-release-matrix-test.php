@@ -9,6 +9,7 @@ $checks=0;
 $check=static function(bool $ok,string $label)use(&$checks):void{if(!$ok)throw new RuntimeException('FAIL '.$label);$checks++;};
 $manifest=DF_AdminSystem::releaseManifest();$platform=$manifest['platform_release']??null;
 $check($platform==='R17 R12','platform release is R17 R12');
+$check(($manifest['release_status']??null)==='Release Candidate','release lifecycle status is visible');
 $rows=DF_AdminSystem::applicationVersions();$check(count($rows)===20,'20 first-party extensions registered');
 foreach($rows as $name=>$row){
  $check(($row['frontend_release']??null)===$platform,'frontend aligned: '.$name);
@@ -27,10 +28,11 @@ $check($rows['Creators API e credenziali']['application_version']==='4.3.16','Cr
 $screen=file_get_contents($root.'/app/modules/admin/AdminScreen.php');
 $check(str_contains($screen,'<th>Frontend</th><th>Backend</th>'),'Admin dashboard exposes FE/BE');
 $check(str_contains($screen,'platformRelease'),'Admin shell displays platform release');
+$check(str_contains($screen,'releaseStatus'),'Admin shell displays release lifecycle status');
 $cockpitPath=$root.'/app/modules/admin/AdminCockpitRenderer.php';
 if(is_file($cockpitPath)){$cockpit=file_get_contents($cockpitPath);$check(str_contains($cockpit,"'frontend_release'")&&str_contains($cockpit,"'backend_release'"),'Admin cockpit exposes FE/BE');}
 $systemPath=$root.'/app/modules/admin/AdminSystemRenderer.php';
-if(is_file($systemPath)){$system=file_get_contents($systemPath);$check(str_contains($system,"'Release piattaforma'"),'System diagnostics shows platform release');}
+if(is_file($systemPath)){$system=file_get_contents($systemPath);$check(str_contains($system,"'Release piattaforma'")&&str_contains($system,"'Stato release'"),'System diagnostics shows platform release and lifecycle status');}
 $optional=[
  ['search/assets/js/app.js',"BOOT.version||'4.3.16'"],
  ['compare/assets/js/compare.js','DealFinder Compare v4.3.16'],
