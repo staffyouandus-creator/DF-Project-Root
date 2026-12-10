@@ -53,3 +53,10 @@ jobs:
             engine/patches/r10-blog/
           if-no-files-found: error
           retention-days: 7
+      - name: Retain sanitized R17 source root for audit (not a deploy)
+        uses: actions/upload-artifact@v4
+        with:
+          name: r17-sanitized-root-lab
+          path: ${{ runner.temp }}/r17-root/
+          if-no-files-found: error
+          retention-days: 7
