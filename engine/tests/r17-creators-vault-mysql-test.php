@@ -15,6 +15,7 @@ ck($shared['revision']===1&&$de['revision']===1,'first profile revisions');
 ck($shared['has_client_id']&&$shared['has_client_secret'],'status reports presence only');
 ck(!array_key_exists('client_id',$shared)&&!array_key_exists('client_secret',$shared),'Admin status never returns credentials');
 $stored=$pdo->query("SELECT * FROM df_creators_vault_profiles WHERE profile_id='shared'")->fetch();
+$sharedEncryptedRow=$stored;
 ck($stored['client_id_cipher']!=='demo-client-shared'&&$stored['client_secret_cipher']!=='demo-secret-shared','database stores ciphertext');
 ck(strpos($stored['client_id_cipher'],'demo-client-shared')===false&&strpos($stored['client_secret_cipher'],'demo-secret-shared')===false,'plaintext absent from encrypted columns');
 ck(strlen($stored['client_id_nonce'])===12&&strlen($stored['client_id_tag'])===16,'GCM nonce and tag sizes');
@@ -42,7 +43,7 @@ ck($repo->resolveForMarketplace('IT')===null,'cleared profile has no OAuth crede
 $wrongKey=new DF_CreatorsVaultRepository($pdo,random_bytes(32));
 reject(fn()=>$wrongKey->resolveForMarketplace('DE'),'wrong external key fails authentication');
 $deRow=$pdo->query("SELECT * FROM df_creators_vault_profiles WHERE profile_id='de'")->fetch();
-$sharedRow=$pdo->query("SELECT * FROM df_creators_vault_profiles WHERE profile_id='shared'")->fetch();
+$sharedRow=$sharedEncryptedRow;
 $swap=$pdo->prepare("UPDATE df_creators_vault_profiles SET client_id_cipher=?,client_id_nonce=?,client_id_tag=?,client_secret_cipher=?,client_secret_nonce=?,client_secret_tag=? WHERE profile_id='de'");
 $swap->execute([$sharedRow['client_id_cipher'],$sharedRow['client_id_nonce'],$sharedRow['client_id_tag'],$sharedRow['client_secret_cipher'],$sharedRow['client_secret_nonce'],$sharedRow['client_secret_tag']]);
 reject(fn()=>$repo->resolveForMarketplace('DE'),'AAD prevents cross-profile ciphertext substitution');
