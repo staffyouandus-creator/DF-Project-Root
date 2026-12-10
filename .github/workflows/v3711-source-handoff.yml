@@ -1,0 +1,31 @@
+name: DealFinder v3.7.11 source handoff
+on:
+  push:
+    branches: ['work/v3.7.11']
+    paths:
+      - '.github/workflows/v3711-source-handoff.yml'
+      - 'engine/src/Database/**'
+      - 'engine/src/Admin/**'
+      - 'engine/patches/**'
+      - 'engine/migrations/mysql/**'
+      - 'engine/release/**'
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retain committed candidate source only, no ROOT, secrets or production data
+        run: |
+          git archive --format=zip --output="$RUNNER_TEMP/DealFinder-v3.7.11-source.zip" HEAD engine/src/Database engine/src/Admin engine/patches engine/migrations/mysql engine/release
+          cd "$RUNNER_TEMP"
+          sha256sum DealFinder-v3.7.11-source.zip > DealFinder-v3.7.11-source.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dealfinder-v3.7.11-source-handoff
+          path: |
+            ${{ runner.temp }}/DealFinder-v3.7.11-source.zip
+            ${{ runner.temp }}/DealFinder-v3.7.11-source.zip.sha256
+          if-no-files-found: error
+          retention-days: 7
