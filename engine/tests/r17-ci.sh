@@ -99,6 +99,9 @@ php -l engine/patches/r17-creators-vault/apply.php
 php engine/patches/r17-creators-vault/apply.php "$root"
 php -l "$root/app/services/CreatorsVaultRepository.php"
 php -l "$root/app/modules/search-engine/services/CreatorsCredentials.php"
+php -l "$root/app/modules/admin/CreatorsVaultAdmin.php"
+php -l "$root/app/modules/admin/AdminController.php"
+php -l "$root/app/modules/admin/AdminSettingsRenderer.php"
 php engine/tests/r17-creators-vault-mysql-test.php "$root"
 php engine/tests/r17-collection-model.php "$root" > engine/next/app/render-lab/collection-model.generated.json
 base64 -d engine/tests/fixtures/product-fixtures.json.gz.b64 | gzip -dc > engine/next/app/product-lab/product-fixtures.generated.json
