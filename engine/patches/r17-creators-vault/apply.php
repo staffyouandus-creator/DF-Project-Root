@@ -34,6 +34,13 @@ final class DF_CreatorsCredentials {
         return self::$vaultRepository=new DF_CreatorsVaultRepository(DF_PortalRuntimeConnection::open(),$key,static fn(string $action,int $actorId):bool=>false);
     }
 
+    private static function testBypass(array $config): bool {
+        return !isset($config['_test_creators_vault_repository'])
+            && !isset($config['_test_marketplace_credential_profiles'])
+            && in_array(PHP_SAPI,['cli','cli-server'],true)
+            && getenv('DF_R17_DISPOSABLE_MYSQL')==='YES';
+    }
+
     private static function emptyVault(string $source): array {
         return ['client_id'=>'','client_secret'=>'','credential_version'=>'','source'=>$source];
     }
@@ -44,7 +51,7 @@ final class DF_CreatorsCredentials {
     }
 
     public static function load(array $config): array {
-        if(!isset($config['_test_marketplace_credential_profiles'])){
+        if(!isset($config['_test_marketplace_credential_profiles'])&&!self::testBypass($config)){
             try{$repo=self::vault($config);$state=$repo->authorityStatus();}
             catch(Throwable $e){return self::emptyVault('mysql_vault_unavailable');}
             if($state['authority']==='mysql'){try{return self::fromVault($repo->resolveProfile('default'));}catch(Throwable $e){return self::emptyVault('invalid_mysql_vault');}}
