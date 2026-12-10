@@ -55,11 +55,8 @@ python3 engine/tests/r10/prepare.py "$root"
 python3 engine/tests/r10/apply.py "$root" "$GITHUB_WORKSPACE/engine/patches/r10-blog/app/services"
 python3 engine/tests/r10/patch-blog-audit.py "$root" "$GITHUB_WORKSPACE"
 find "$root/app/modules/admin" "$root/app/modules/search-engine/shared" "$root/app/services" -name '*.php' -print0 | xargs -0 -n1 php -l
-echo '--- R10 BlogArchiveRepository.php ---'
-sed -n '1,220p' engine/patches/r10-blog/app/services/BlogArchiveRepository.php
-echo '--- R10 blog-repository-test.php ---'
-sed -n '1,260p' engine/tests/r10/blog-repository-test.php
 php engine/tests/r10/blog-repository-test.php "$root"
+php engine/tests/r9/navigation-fixtures.php "$root" > engine/next/app/blog-nav-lab/fixtures.generated.json
 cp ci/next-package.json ci/package.json
 cp ci/next-package-lock.json ci/package-lock.json
 npm ci --prefix ci --no-audit --no-fund
@@ -77,6 +74,7 @@ php engine/tests/r17-collection-model.php "$root" > engine/next/app/render-lab/c
 base64 -d engine/tests/fixtures/product-fixtures.json.gz.b64 | gzip -dc > engine/next/app/product-lab/product-fixtures.generated.json
 echo '8c6dedc71945666a1a675c9a2eee0526691187b4caaf87741b47c4d4383796ae  engine/next/app/product-lab/product-fixtures.generated.json' | sha256sum -c -
 (cd engine/next && ../../ci/node_modules/.bin/tsc --noEmit && ../../ci/node_modules/.bin/next build)
+node engine/tests/r9/navigation-browser.cjs engine/next/app/blog-nav-lab/fixtures.generated.json engine/next/out/blog-nav-lab/index.html
 
 python3 engine/tests/r17-build-category-fragments.py engine/next/out/render-lab/index.html engine/next/app/render-lab/prepublication-grid-data.json "$RUNNER_TEMP/category-grid-v1.json"
 
