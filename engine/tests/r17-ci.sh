@@ -31,14 +31,11 @@ cp engine/patches/r17-settings-preview/app/modules/admin/AdminSettingsMigration.
 php engine/tests/r17-settings-mysql-test.php "$root"
 
 # R10 Blog archive authority, writer/reader integration and public typography guard.
-cat engine/tests/r10-transfer/source-*.b64 | base64 -d > "$RUNNER_TEMP/r10-overlay.tar.xz"
-printf '%s  %s\n' '9dd8f37a9cdb3284fe938284c5cc93f8e307d2740b6ce4285712e4a1b4b95d42' "$RUNNER_TEMP/r10-overlay.tar.xz" | sha256sum -c -
+cat engine/tests/r10-transfer/overlay-*.b64 | base64 -d > "$RUNNER_TEMP/r10-overlay.tar.xz"
+printf '%s  %s\n' '1d35ee4f3a6b6c1aeef4c4ee9c61496122361230ff8890cf0e73f199dcefcab1' "$RUNNER_TEMP/r10-overlay.tar.xz" | sha256sum -c -
 tar -xJf "$RUNNER_TEMP/r10-overlay.tar.xz" -C "$GITHUB_WORKSPACE"
 (cd "$GITHUB_WORKSPACE" && sha256sum -c engine/tests/r10/MANIFEST-SHA256.txt)
-cat engine/tests/r9-transfer/source-*.b64 | base64 -d > "$RUNNER_TEMP/r9-source.tar.xz"
-printf '%s  %s\n' 'e0916226d07a485daefabbd0f80fbae45bebbfdd5d8e3183d621300790fbf11e' "$RUNNER_TEMP/r9-source.tar.xz" | sha256sum -c -
-tar -xJf "$RUNNER_TEMP/r9-source.tar.xz" -C "$GITHUB_WORKSPACE"
-cp -a engine/tests/r9/fixture/. "$root/"
+cp -a engine/patches/r10-blog/fixture/. "$root/"
 python3 engine/tests/r10/prepare.py "$root"
 python3 engine/tests/r10/apply.py "$root" "$GITHUB_WORKSPACE/engine/patches/r10-blog/app/services"
 php engine/tests/r10/typography-contract.php "$root"
