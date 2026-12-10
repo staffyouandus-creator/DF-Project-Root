@@ -6,6 +6,7 @@ name: DealFinder MySQL settings integration lab
 # Cumulative QA verifies effective overlays do not read stale LB file copies.
 # Hash manifest is recomputed from the current PHP 8.0 candidate source.
 # Emit domain-level preflight diagnostics without exposing raw settings.
+# Directly exercise source splitting to capture safe validation errors.
 on:
   push:
     branches: ['work/v3.7.11']
