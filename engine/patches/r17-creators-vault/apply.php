@@ -155,4 +155,76 @@ METHOD;
 $replace($resolveAnchor,$migrationMethod.$resolveAnchor);
 
 if(file_put_contents($path,$s,LOCK_EX)===false)throw new RuntimeException('CreatorsCredentials write failed');
+
+$adminSource=__DIR__.'/../../src/Admin/CreatorsVaultAdmin.php';
+if(!is_file($adminSource))throw new RuntimeException('Creators Admin service source missing');
+$adminTarget=$root.'/app/modules/admin/CreatorsVaultAdmin.php';
+if(!is_dir(dirname($adminTarget))&&!mkdir(dirname($adminTarget),0755,true)&&!is_dir(dirname($adminTarget)))throw new RuntimeException('Admin module directory unavailable');
+if(!copy($adminSource,$adminTarget))throw new RuntimeException('Creators Admin service copy failed');
+
+$controllerPath=$root.'/app/modules/admin/AdminController.php';
+if(!is_file($controllerPath))throw new RuntimeException('AdminController missing');
+$a=file_get_contents($controllerPath);
+$arep=static function(string $old,string $new,int $expected=1)use(&$a):void{$n=substr_count($a,$old);if($n!==$expected)throw new RuntimeException('AdminController anchor mismatch: '.$n);$a=str_replace($old,$new,$a);};
+$arep("            if ($action==='settings_cms_authority') { $this->settingsCmsAuthority();return; }",
+"            if ($action==='settings_creators_vault_authority') { $this->settingsCreatorsVaultAuthority();return; }\n            if ($action==='settings_cms_authority') { $this->settingsCmsAuthority();return; }");
+$helper=<<<'HELPER'
+    private function creatorsVaultAdmin(): DF_CreatorsVaultAdmin {
+        require_once __DIR__.'/CreatorsVaultAdmin.php';
+        $authorize=function(string $action,int $actorId):bool{
+            $member=$this->settingsCandidateMember();
+            return $member!==null&&(int)$member['id']===$actorId
+                &&DF_AdminOperationalConfig::allows($member,$_SESSION['df_admin_proof']??[],$this->config,time(),'creators')
+                &&DF_AdminAccounts::epochMatches($this->pdo,$actorId,$this->auth->logoutEpoch());
+        };
+        return new DF_CreatorsVaultAdmin($this->pdo,$this->config['totp_key_hex'],$authorize);
+    }
+
+HELPER;
+$arep("    private function operationalAction(bool $rollback): void {",$helper."    private function operationalAction(bool $rollback): void {");
+$oldOperational="                if(in_array($kind,['tags','editorial'],true)&&DF_SettingsRuntime::cmsActive($this->pdo)){";
+$newOperational=<<<'NEW'
+                if($kind==='creators'&&$this->creatorsVaultAdmin()->authorityStatus()['authority']==='mysql'){
+                    if($rollback)throw new RuntimeException('Creators vault rollback requires an explicit authority transition');
+                    if(!is_array($input))throw new InvalidArgumentException();
+                    $this->creatorsVaultAdmin()->save($input,$this->input('revision',64),(int)$m['id']);
+                }elseif(in_array($kind,['tags','editorial'],true)&&DF_SettingsRuntime::cmsActive($this->pdo)){
+NEW;
+$arep($oldOperational,$newOperational);
+$authorityMethod=<<<'METHOD'
+    private function settingsCreatorsVaultAuthority():void {
+        $this->store->locked(function():void{
+            $m=$this->settingsCandidateMember();
+            if(!$m||!DF_AdminOperationalConfig::allows($m,$_SESSION['df_admin_proof']??[],$this->config,time(),'creators')){http_response_code(403);DF_AdminScreen::message('Accesso negato','La migrazione delle credenziali richiede amministratore e MFA valida.');return;}
+            $op=$this->input('creators_vault_operation',32);$token=$this->input('creators_vault_token',64);
+            if(!in_array($op,['import_activate','activate','deactivate'],true)||!preg_match('/^[a-f0-9]{64}$/D',$token)||$this->input('confirm_creators_vault',1)!=='1')throw new InvalidArgumentException();
+            $this->auth->reconfirmOwnPassword($this->input('creators_vault_password',256));$m=$this->settingsCandidateMember();if(!$m)throw new InvalidArgumentException();
+            try{
+                $this->creatorsVaultAdmin()->transition($op,$token,(int)$m['id'],DF_ConfigRegistry::load('search'));
+                $result=$op==='deactivate'?'deactivated':'activated';
+            }catch(Throwable $e){$result='error';}
+            $_SESSION['df_creators_vault_result']=$result;
+            header('Location: '.DF_AdminSecurity::ENTRY.'?section=settings&settings_preflight=1#df-creators-vault-migration',true,303);
+        });
+    }
+METHOD;
+$arep("    private function settingsCmsAuthority():void {",$authorityMethod."\n    private function settingsCmsAuthority():void {");
+$showAnchor="                if($section==='settings'&&$status!==null&&in_array('offers',$allowedKinds,true)&&in_array('provider',$allowedKinds,true)&&DF_AdminAccounts::epochMatches($this->pdo,(int)$m['id'],$this->auth->logoutEpoch())){";
+$showOverride=<<<'SHOW'
+                if($section==='settings'&&$status!==null&&in_array('creators',$allowedKinds,true)){
+                    try{$vault=$this->creatorsVaultAdmin();$authority=$vault->authorityStatus();if($authority['authority']==='mysql')$status['creators']=$vault->operationalStatus();}
+                    catch(Throwable $e){$status['creators']=['ready'=>false,'authority'=>'unavailable','revision'=>'','rollback'=>false];}
+                }
+SHOW;
+$arep($showAnchor,$showOverride."\n".$showAnchor);
+$heroMarker="                            $status['_hero_campaign_migration']['result']=$_SESSION['df_hero_campaign_authority_result']??null;unset($_SESSION['df_hero_campaign_authority_result']);";
+$preflight=<<<'PREFLIGHT'
+                        if(in_array('creators',$allowedKinds,true)){
+                            try{$status['_creators_vault_migration']=$this->store->locked(fn()=>$this->creatorsVaultAdmin()->preview(DF_ConfigRegistry::load('search')));}
+                            catch(Throwable $e){$status['_creators_vault_migration']=['requested'=>true,'schema'=>'unavailable','authority'=>'unavailable','profiles'=>[],'marketplaces'=>[],'operation'=>null,'token'=>'','reason'=>'Verifica del vault non disponibile.','source_files'=>[]];}
+                            $status['_creators_vault_migration']['result']=$_SESSION['df_creators_vault_result']??null;unset($_SESSION['df_creators_vault_result']);
+                        }
+PREFLIGHT;
+$arep($heroMarker,$heroMarker."\n".$preflight);
+if(file_put_contents($controllerPath,$a,LOCK_EX)===false)throw new RuntimeException('AdminController write failed');
 echo "PASS Creators credentials runtime now selects SQL authority without file fallback\n";
