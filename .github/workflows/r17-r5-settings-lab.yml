@@ -66,6 +66,8 @@ jobs:
           (cd "$root" && sha256sum -c "$GITHUB_WORKSPACE/engine/tests/r5/settings-source.sha256")
           while read -r hash path; do php -l "$root/$path"; done < engine/tests/r5/settings-source.sha256
           php engine/tests/r5/settings-integration.php "$root" engine/tests/r5/schema-disposable.sql
+          php -l engine/src/Database/SqlDiagnosticCounter.php
+          php engine/tests/sql-diagnostic-counter-test.php
           stage="$RUNNER_TEMP/r5-settings-artifact"
           mkdir -p "$stage"
           while read -r hash path; do mkdir -p "$stage/$(dirname "$path")"; cp "$root/$path" "$stage/$path"; done < engine/tests/r5/settings-source.sha256

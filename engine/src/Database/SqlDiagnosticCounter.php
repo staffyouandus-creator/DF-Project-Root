@@ -46,7 +46,7 @@ final class DF_SqlDiagnosticCounter {
             $status=(string)$this->scalar('SELECT GET_LOCK(?,0)',[$lock]);
             if($status==='0')throw new RuntimeException('Diagnostic lock busy');
             if($status!=='1')throw new RuntimeException('Diagnostic lock unavailable');
-            $held=true;$this->pdo->beginTransaction();$begun=true;
+            $held=true;if(!$this->pdo->beginTransaction())throw new RuntimeException('Diagnostic transaction unavailable');$begun=true;
             $q=$this->query('SELECT kind,CASE WHEN OCTET_LENGTH(payload)<=32768 THEN payload ELSE NULL END AS payload,payload_sha256,file_mtime,copied_at FROM df_cache_operational_state WHERE state_key=? FOR UPDATE',[self::KEY]);
             try{$row=$q->fetch(PDO::FETCH_ASSOC);}finally{$q->closeCursor();}
             $old=null;$mtime=$now;
@@ -63,10 +63,10 @@ final class DF_SqlDiagnosticCounter {
             $this->query('INSERT INTO df_cache_operational_state(state_key,kind,payload,payload_sha256,file_mtime,copied_at) VALUES (?,?,?,?,?,?) ON DUPLICATE KEY UPDATE payload=VALUES(payload),payload_sha256=VALUES(payload_sha256),file_mtime=VALUES(file_mtime),copied_at=VALUES(copied_at)',[self::KEY,'diagnostics',$raw,$hash,$mtime,max($mtime,$now)])->closeCursor();
             $readback=$this->scalar('SELECT payload FROM df_cache_operational_state WHERE state_key=?',[self::KEY]);
             if($readback!==$raw)throw new RuntimeException('Diagnostic readback failed');
-            $commitAttempted=true;$this->pdo->commit();$begun=false;
+            $commitAttempted=true;if(!$this->pdo->commit())throw new RuntimeException('Diagnostic outcome unknown');$begun=false;
         }catch(Throwable $e){
             $error=$commitAttempted?'Diagnostic outcome unknown':($e instanceof RuntimeException&&$e->getMessage()==='Diagnostic lock busy'?'Diagnostic lock busy':'Diagnostic write refused');
-            if($begun){try{if($this->pdo->inTransaction())$this->pdo->rollBack();}catch(Throwable){$error='Diagnostic outcome unknown';}}
+            if($begun){try{if($this->pdo->inTransaction()&&!$this->pdo->rollBack())$error='Diagnostic outcome unknown';}catch(Throwable){$error='Diagnostic outcome unknown';}}
         }finally{
             if($held){try{if((string)$this->scalar('SELECT RELEASE_LOCK(?)',[$lock])!=='1')$error='Diagnostic outcome unknown';}catch(Throwable){$error='Diagnostic outcome unknown';}}
         }
