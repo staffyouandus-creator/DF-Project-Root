@@ -304,7 +304,7 @@ final class DF_CreatorsVaultRepository
 
     /**
      * Atomic first import from the private legacy creators.secrets.php array.
-     * Requires all seven marketplace mappings; IT defaults to the legacy shared profile.
+     * Requires all seven marketplace mappings; IT defaults to the legacy default profile.
      * Returns only counts and presence flags. Never returns imported credential values.
      */
     public function importInitialSet(array $profiles, array $marketplaceProfiles, int $actorId): array
