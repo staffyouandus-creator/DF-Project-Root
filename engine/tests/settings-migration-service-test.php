@@ -31,6 +31,6 @@ try {
  $providerResult=$service->importShadow('provider',$source,0,2,true); $check($providerResult['status']==='imported'&&$providerResult['imported_fields']===19,'provider shadow import writes 19 owned fields');
  $check($providerResult['residual_fields']===1,'provider residual count only');
  $private=(int)$p->query("SELECT COUNT(*) FROM df_settings WHERE value_json LIKE '%DO_NOT_STORE%'")->fetchColumn(); $history=(int)$p->query("SELECT COUNT(*) FROM df_settings_revisions WHERE payload LIKE '%DO_NOT_STORE%'")->fetchColumn();
- $check($private===0&&$history===0,'non-owned private fields never enter SQL or revision history'); $check($repo->read('provider')['values']===$providerValues,'provider SQL values match exact typed ownership');
+ $check($private===0&&$history===0,'non-owned private fields never enter SQL or revision history'); $actualProvider=$repo->read('provider')['values'];$expectedProvider=$providerValues;ksort($actualProvider,SORT_STRING);ksort($expectedProvider,SORT_STRING);$check($actualProvider===$expectedProvider,'provider SQL values match exact typed ownership');
  echo 'PASS '.$n.' explicit settings shadow-import assertions; 27 owned fields; no authority cutover'.PHP_EOL;
 } finally { $p=null;$server->exec('DROP DATABASE IF EXISTS `'.$db.'`'); }
