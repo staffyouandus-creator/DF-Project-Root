@@ -124,7 +124,7 @@ $body.='<section class="card mt-3"><div class="card-header"><h2 class="card-titl
         $body.='</tbody></table></div></section>';
 OLD;
 $newTable=<<<'NEW'
-$body.='<section class="card mt-3"><div class="card-header"><h2 class="card-title">Versioni applicazioni — '.$platformRelease.' · '.$releaseStatus</h2></div><div class="table-responsive"><table class="table card-table table-vcenter"><thead><tr><th>Estensione</th><th>Frontend</th><th>Backend</th><th>Versione applicativa</th><th>Relazione e componenti</th></tr></thead><tbody>';
+$body.='<section class="card mt-3"><div class="card-header"><h2 class="card-title">Versioni applicazioni — '.$platformRelease.' · '.$releaseStatus.'</h2></div><div class="table-responsive"><table class="table card-table table-vcenter"><thead><tr><th>Estensione</th><th>Frontend</th><th>Backend</th><th>Versione applicativa</th><th>Relazione e componenti</th></tr></thead><tbody>';
         foreach(DF_AdminSystem::applicationVersions() as $name=>$row) {
             $details=$row['application_relation'].' · FE: '.$row['frontend_note'].' · BE: '.$row['backend_note'];
             $body.='<tr><th scope="row">'.self::e($name).'</th><td>'.self::e($row['frontend_release']).'</td><td>'.self::e($row['backend_release']).'</td><td>'.self::e($row['application_version']).'</td><td class="text-secondary small">'.self::e($details).'</td></tr>';
