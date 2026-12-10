@@ -8,28 +8,43 @@ foreach (explode(';',file_get_contents(__DIR__.'/r17-creators-vault-schema.sql')
 $n=0;
 function ck(bool $ok,string $label):void {global $n;if(!$ok)throw new RuntimeException('FAIL '.$label);$n++;}
 function reject(callable $fn,string $label):void {try{$fn();}catch(Throwable $e){ck(true,$label);return;}throw new RuntimeException('Expected rejection: '.$label);}
-$key=random_bytes(32);$repo=new DF_CreatorsVaultRepository($pdo,$key);$other=new DF_CreatorsVaultRepository(new PDO('mysql:host=127.0.0.1;port=3306;dbname=df_r17_ci;charset=utf8mb4',getenv('DF_R17_MYSQL_USER'),getenv('DF_R17_MYSQL_PASSWORD'),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false,PDO::ATTR_PERSISTENT=>false]),$key);
-$shared=$repo->saveProfile('shared','3.2','demo-client-shared','demo-secret-shared',0,1);
-$de=$repo->saveProfile('de','3.2','demo-client-de','demo-secret-de',0,1);
-ck($shared['revision']===1&&$de['revision']===1,'first profile revisions');
+$auth=static fn(string $action,int $actor):bool=>in_array($actor,[1,2],true);
+$key=random_bytes(32);
+$repo=new DF_CreatorsVaultRepository($pdo,$key,$auth);
+$other=new DF_CreatorsVaultRepository(new PDO('mysql:host=127.0.0.1;port=3306;dbname=df_r17_ci;charset=utf8mb4',getenv('DF_R17_MYSQL_USER'),getenv('DF_R17_MYSQL_PASSWORD'),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false,PDO::ATTR_PERSISTENT=>false]),$key,$auth);
+$legacyProfiles=[
+    'shared'=>['credential_version'=>'3.2','client_id'=>'demo-client-shared','client_secret'=>'demo-secret-shared'],
+    'de'=>['credential_version'=>'3.2','client_id'=>'demo-client-de','client_secret'=>'demo-secret-de'],
+    'fr'=>['credential_version'=>'3.2','client_id'=>'','client_secret'=>''],
+    'es'=>['credential_version'=>'3.2','client_id'=>'','client_secret'=>''],
+    'uk'=>['credential_version'=>'3.2','client_id'=>'','client_secret'=>''],
+    'nl'=>['credential_version'=>'3.2','client_id'=>'','client_secret'=>''],
+    'pl'=>['credential_version'=>'3.2','client_id'=>'','client_secret'=>''],
+];
+$legacyMappings=['IT'=>'shared','DE'=>'de','FR'=>'fr','ES'=>'es','UK'=>'uk','NL'=>'nl','PL'=>'pl'];
+$import=$repo->importInitialSet($legacyProfiles,$legacyMappings,1);
+ck($import['profiles_imported']===7&&$import['marketplaces_imported']===7,'atomic import covers all profiles and marketplaces');
+$shared=$repo->profileStatus('shared');$de=$repo->profileStatus('de');
+ck($shared['revision']===1&&$de['revision']===1,'first imported profile revisions');
 ck($shared['has_client_id']&&$shared['has_client_secret'],'status reports presence only');
 ck(!array_key_exists('client_id',$shared)&&!array_key_exists('client_secret',$shared),'Admin status never returns credentials');
+ck(!array_key_exists('client_secret',$import['profiles']['shared']),'migration summary never returns secrets');
 $stored=$pdo->query("SELECT * FROM df_creators_vault_profiles WHERE profile_id='shared'")->fetch();
 $sharedEncryptedRow=$stored;
 ck($stored['client_id_cipher']!=='demo-client-shared'&&$stored['client_secret_cipher']!=='demo-secret-shared','database stores ciphertext');
 ck(strpos($stored['client_id_cipher'],'demo-client-shared')===false&&strpos($stored['client_secret_cipher'],'demo-secret-shared')===false,'plaintext absent from encrypted columns');
 ck(strlen($stored['client_id_nonce'])===12&&strlen($stored['client_id_tag'])===16,'GCM nonce and tag sizes');
-$repo->assignMarketplace('IT','shared',0,1);
-$repo->assignMarketplace('DE','de',0,1);
 $it=$repo->resolveForMarketplace('IT');$deResolved=$other->resolveForMarketplace('DE');
 ck($it['client_id']==='demo-client-shared'&&$it['client_secret']==='demo-secret-shared','IT resolves shared profile');
 ck($deResolved['client_id']==='demo-client-de'&&$deResolved['client_secret']==='demo-secret-de','DE resolves independent profile');
 ck($it['credential_version']==='3.2'&&$it['revision']===1,'version and profile revision returned to server consumer');
-reject(fn()=>$repo->resolveForMarketplace('FR'),'missing mapping fails closed');
-reject(fn()=>$repo->assignMarketplace('FR','fr',0,1),'uninitialized profile cannot be assigned');
+ck($repo->resolveForMarketplace('FR')===null,'empty profile returns no credentials without file fallback');
+reject(fn()=>$repo->importInitialSet($legacyProfiles,$legacyMappings,1),'repeated initial import cannot overwrite SQL');
 reject(fn()=>$repo->saveProfile('xx','3.2','demo','demo',0,1),'unknown profile rejected');
 reject(fn()=>$repo->saveProfile('shared','bad','demo',null,1,1),'invalid credential version rejected');
 reject(fn()=>$repo->assignMarketplace('US','shared',0,1),'unknown marketplace rejected');
+$denied=new DF_CreatorsVaultRepository($pdo,$key,static fn()=>false);
+reject(fn()=>$denied->saveProfile('shared','3.2',null,'unauthorized',1,1),'repository enforces caller authorization');
 $preserved=$repo->saveProfile('shared','3.2',null,'demo-secret-shared-v2',1,2);
 ck($preserved['revision']===2,'profile update increments revision');
 $resolved=$repo->resolveForMarketplace('IT');
@@ -40,7 +55,7 @@ reject(fn()=>$repo->saveProfile('shared','3.2',null,'stale-write',1,2),'stale pr
 $cleared=$repo->saveProfile('shared','3.2','', '',2,2);
 ck($cleared['revision']===3&&!$cleared['has_client_secret']&&!$cleared['has_client_id'],'empty string explicitly clears both credentials');
 ck($repo->resolveForMarketplace('IT')===null,'cleared profile has no OAuth credentials');
-$wrongKey=new DF_CreatorsVaultRepository($pdo,random_bytes(32));
+$wrongKey=new DF_CreatorsVaultRepository($pdo,random_bytes(32),$auth);
 reject(fn()=>$wrongKey->resolveForMarketplace('DE'),'wrong external key fails authentication');
 $deRow=$pdo->query("SELECT * FROM df_creators_vault_profiles WHERE profile_id='de'")->fetch();
 $sharedRow=$sharedEncryptedRow;
