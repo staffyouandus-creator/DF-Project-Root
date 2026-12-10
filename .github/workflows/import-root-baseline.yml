@@ -1,0 +1,25 @@
+name: Import verified DealFinder source baseline
+on:
+  push:
+    branches: ['baseline/root-v3.7.10.6']
+    paths: ['baseline-inbox/ROOT-*.zip']
+permissions:
+  contents: write
+concurrency:
+  group: dealfinder-source-baseline-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and materialize reviewed baseline
+        run: python3 baseline-inbox/import_root.py
+      - name: Save source snapshot on baseline branch only
+        run: |
+          test "$GITHUB_REF" = refs/heads/baseline/root-v3.7.10.6
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f root/ baseline-inbox/ROOT-SHA256SUMS.txt
+          git commit -m "Import verified sanitized DealFinder v3.7.10.6 ROOT"
+          git push origin HEAD:refs/heads/baseline/root-v3.7.10.6

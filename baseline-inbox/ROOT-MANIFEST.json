@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "baseline": "v3.7.10.6",
+  "original_archive_sha256": "abe2ff73167d92937b787eec21899cb5867853e50bb4969ac701da8c42008714",
+  "sanitized": true,
+  "deployable": false,
+  "original_file_count": 7169,
+  "included_files": 1501,
+  "excluded_counts": {
+    "private_or_host_local": 23,
+    "mutable_directories": 5643,
+    "unreviewed_config_or_operational_state": 2
+  },
+  "inventory_sha256": "0e85b85a465d86f80e03faae3a967d9f80e71a31746111b212f4244d83314ea8",
+  "parts": [
+    {
+      "name": "ROOT-SORGENTI.zip",
+      "sha256": "762361cc8243692e3f23a30100f5ec5bbef3e6e87e49128ed8838a12386353ba",
+      "size": 2861558,
+      "files": 774
+    },
+    {
+      "name": "ROOT-ASSET-1.zip",
+      "sha256": "75d6585c609d8fad3065d262805e6f5dd595f61504e6668e615ac8f0cf8ccfd5",
+      "size": 15171912,
+      "files": 242
+    },
+    {
+      "name": "ROOT-ASSET-2.zip",
+      "sha256": "58fe3edfc490ccf44ef175f9f662c438021028ccc6e1ae3973e2e06cebc38d2c",
+      "size": 15171378,
+      "files": 243
+    },
+    {
+      "name": "ROOT-ASSET-3.zip",
+      "sha256": "55008714698b7b86bbd02294808c051a9078eee03d35872076415c48912b2fb5",
+      "size": 15171838,
+      "files": 242
+    }
+  ]
+}
