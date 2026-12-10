@@ -11,7 +11,7 @@ declare(strict_types=1);
 final class DF_CreatorsVaultRepository
 {
     private const SCHEMA_VERSION = 1;
-    private const PROFILES = ['shared','de','fr','es','uk','nl','pl'];
+    private const PROFILES = ['default','shared','it','de','fr','es','uk','nl','pl'];
     private const MARKETS = ['IT','DE','FR','ES','UK','NL','PL'];
 
     public function __construct(private PDO $pdo, private string $key, private Closure $authorizeWrite)
@@ -27,20 +27,17 @@ final class DF_CreatorsVaultRepository
         }
     }
 
-    private function ready(): void
+    private function ready(): array
     {
         if ($this->pdo->inTransaction()) {
             throw new LogicException('Creators vault connection is busy');
         }
-        $q = $this->pdo->query('SELECT schema_version FROM df_creators_vault_schema WHERE singleton_id=1');
-        try {
-            $version = $q->fetchColumn();
-        } finally {
-            $q->closeCursor();
-        }
-        if ($version === false || (int)$version !== self::SCHEMA_VERSION) {
+        $q = $this->pdo->query('SELECT schema_version,authority,authority_revision,updated_by FROM df_creators_vault_schema WHERE singleton_id=1');
+        try { $state = $q->fetch(PDO::FETCH_ASSOC); } finally { $q->closeCursor(); }
+        if (!$state || (int)$state['schema_version'] !== self::SCHEMA_VERSION || !in_array($state['authority'],['file','mysql'],true)) {
             throw new RuntimeException('Creators vault schema unavailable');
         }
+        return ['schema_version'=>(int)$state['schema_version'],'authority'=>(string)$state['authority'],'revision'=>(int)$state['authority_revision'],'updated_by'=>$state['updated_by']===null?null:(int)$state['updated_by']];
     }
 
     private function authorize(string $action, int $actorId): void
@@ -140,6 +137,94 @@ final class DF_CreatorsVaultRepository
         ];
     }
 
+    public function authorityStatus(): array
+    {
+        return $this->ready();
+    }
+
+    /** Explicit cutover only after the imported default profile and all market routes are verified. */
+    public function activateAuthority(int $expectedRevision, int $actorId): array
+    {
+        $this->authorize('authority_activate',$actorId);
+        if ($expectedRevision<0) throw new InvalidArgumentException('Invalid authority revision');
+        $state=$this->ready();
+        if ($state['authority']!=='file' || $state['revision']!==$expectedRevision) throw new RuntimeException('Stale Creators authority');
+        if (!$this->pdo->beginTransaction()) throw new RuntimeException('Creators authority transaction unavailable');
+        try {
+            $q=$this->query('SELECT schema_version,authority,authority_revision FROM df_creators_vault_schema WHERE singleton_id=1 FOR UPDATE');
+            try { $locked=$q->fetch(PDO::FETCH_ASSOC); } finally { $q->closeCursor(); }
+            if (!$locked || (int)$locked['schema_version']!==self::SCHEMA_VERSION || $locked['authority']!=='file' || (int)$locked['authority_revision']!==$expectedRevision) throw new RuntimeException('Stale Creators authority');
+            $q=$this->query('SELECT * FROM df_creators_vault_profiles WHERE profile_id=? FOR UPDATE',['default']);
+            try { $default=$q->fetch(PDO::FETCH_ASSOC); } finally { $q->closeCursor(); }
+            if (!$default) throw new RuntimeException('Default Creators profile missing');
+            $version=(string)$default['credential_version'];
+            if ($this->decrypt($default,'default','client_id',$version)===null || $this->decrypt($default,'default','client_secret',$version)===null) throw new RuntimeException('Default Creators credentials incomplete');
+            $q=$this->query('SELECT marketplace_code,profile_id FROM df_creators_marketplace_profiles ORDER BY marketplace_code FOR UPDATE');
+            try { $rows=$q->fetchAll(PDO::FETCH_ASSOC); } finally { $q->closeCursor(); }
+            $map=[];foreach($rows as $row)$map[$row['marketplace_code']]=$row['profile_id'];
+            foreach(self::MARKETS as $market)if(!isset($map[$market])||!in_array($map[$market],self::PROFILES,true))throw new RuntimeException('Creators marketplace map incomplete');
+            $next=$expectedRevision+1;
+            $u=$this->query("UPDATE df_creators_vault_schema SET authority='mysql',authority_revision=?,updated_by=? WHERE singleton_id=1 AND authority='file' AND authority_revision=?",[$next,$actorId,$expectedRevision]);
+            if($u->rowCount()!==1)throw new RuntimeException('Creators authority CAS failed');$u->closeCursor();
+            $this->query('INSERT INTO df_creators_vault_audit(actor_id,action,profile_id,revision,changed_fields) VALUES (?,?,?,?,?)',[$actorId,'authority_activated','default',$next,'authority'])->closeCursor();
+            $this->pdo->commit();
+            return ['schema_version'=>self::SCHEMA_VERSION,'authority'=>'mysql','revision'=>$next,'updated_by'=>$actorId];
+        } catch(Throwable $e) { if($this->pdo->inTransaction())$this->pdo->rollBack();throw $e; }
+    }
+
+    /** Roll back to the untouched legacy file only while no SQL profile or route has changed. */
+    public function restoreFileAuthority(int $expectedRevision, int $actorId, bool $confirmLegacyBackup): array
+    {
+        $this->authorize('authority_deactivate',$actorId);
+        if(!$confirmLegacyBackup || $expectedRevision<0)throw new InvalidArgumentException('Explicit legacy backup confirmation required');
+        $state=$this->ready();
+        if($state['authority']!=='mysql'||$state['revision']!==$expectedRevision)throw new RuntimeException('Stale Creators authority');
+        if(!$this->pdo->beginTransaction())throw new RuntimeException('Creators authority transaction unavailable');
+        try {
+            $q=$this->query('SELECT authority,authority_revision FROM df_creators_vault_schema WHERE singleton_id=1 FOR UPDATE');
+            try{$locked=$q->fetch(PDO::FETCH_ASSOC);}finally{$q->closeCursor();}
+            if(!$locked||$locked['authority']!=='mysql'||(int)$locked['authority_revision']!==$expectedRevision)throw new RuntimeException('Stale Creators authority');
+            $q=$this->pdo->query('SELECT COUNT(*) FROM df_creators_vault_profiles WHERE revision>1');
+            try{$changedProfiles=(int)$q->fetchColumn();}finally{$q->closeCursor();}
+            $q=$this->pdo->query('SELECT COUNT(*) FROM df_creators_marketplace_profiles WHERE revision>1');
+            try{$changedRoutes=(int)$q->fetchColumn();}finally{$q->closeCursor();}
+            if($changedProfiles!==0||$changedRoutes!==0)throw new RuntimeException('SQL settings changed; export before file rollback');
+            $next=$expectedRevision+1;
+            $u=$this->query("UPDATE df_creators_vault_schema SET authority='file',authority_revision=?,updated_by=? WHERE singleton_id=1 AND authority='mysql' AND authority_revision=?",[$next,$actorId,$expectedRevision]);
+            if($u->rowCount()!==1)throw new RuntimeException('Creators authority CAS failed');$u->closeCursor();
+            $this->query('INSERT INTO df_creators_vault_audit(actor_id,action,profile_id,revision,changed_fields) VALUES (?,?,?,?,?)',[$actorId,'authority_deactivated','default',$next,'authority'])->closeCursor();
+            $this->pdo->commit();
+            return ['schema_version'=>self::SCHEMA_VERSION,'authority'=>'file','revision'=>$next,'updated_by'=>$actorId];
+        } catch(Throwable $e){if($this->pdo->inTransaction())$this->pdo->rollBack();throw $e;}
+    }
+
+    public function marketplaceAssignments(): array
+    {
+        $this->ready();
+        $q=$this->pdo->query('SELECT marketplace_code,profile_id,revision FROM df_creators_marketplace_profiles ORDER BY marketplace_code');
+        try{$rows=$q->fetchAll(PDO::FETCH_ASSOC);}finally{$q->closeCursor();}
+        $out=[];foreach($rows as $row)$out[$row['marketplace_code']]=['profile_id'=>$row['profile_id'],'revision'=>(int)$row['revision']];
+        return $out;
+    }
+
+    /** Trusted server-side read only. Never return this structure to Admin JSON or HTML. */
+    public function readProfileForServer(string $profile): array
+    {
+        self::profile($profile);$this->ready();
+        $q=$this->query('SELECT * FROM df_creators_vault_profiles WHERE profile_id=?',[$profile]);
+        try{$row=$q->fetch(PDO::FETCH_ASSOC);}finally{$q->closeCursor();}
+        if(!$row)return ['profile_id'=>$profile,'credential_version'=>null,'revision'=>0,'client_id'=>null,'client_secret'=>null];
+        $version=(string)$row['credential_version'];
+        return ['profile_id'=>$profile,'credential_version'=>$version,'revision'=>(int)$row['revision'],'client_id'=>$this->decrypt($row,$profile,'client_id',$version),'client_secret'=>$this->decrypt($row,$profile,'client_secret',$version)];
+    }
+
+    public function resolveProfile(string $profile): ?array
+    {
+        $row=$this->readProfileForServer($profile);
+        if($row['client_id']===null||$row['client_secret']===null||!is_string($row['credential_version']))return null;
+        return $row;
+    }
+
     public function profileStatus(string $profile): array
     {
         self::profile($profile);
@@ -161,7 +246,8 @@ final class DF_CreatorsVaultRepository
         $clientSecret=self::plaintext($clientSecret,4096,'client_secret');
         if ($expectedRevision<0) throw new InvalidArgumentException('Invalid revision');
         $this->authorize('profile_save',$actorId);
-        $this->ready();
+        $state=$this->ready();
+        if ($state['authority']!=='mysql') throw new RuntimeException('Creators vault is not authoritative');
         if (!$this->pdo->beginTransaction()) throw new RuntimeException('Creators vault transaction unavailable');
         try {
             $q=$this->query('SELECT * FROM df_creators_vault_profiles WHERE profile_id=? FOR UPDATE',[$profile]);
@@ -224,8 +310,8 @@ final class DF_CreatorsVaultRepository
     public function importInitialSet(array $profiles, array $marketplaceProfiles, int $actorId): array
     {
         $this->authorize('initial_import',$actorId);
-        if (!isset($profiles['shared']) || !is_array($profiles['shared'])) {
-            throw new InvalidArgumentException('Shared Creators profile is required');
+        if (!isset($profiles['default']) || !is_array($profiles['default'])) {
+            throw new InvalidArgumentException('Default Creators profile is required');
         }
         if (count($profiles)>count(self::PROFILES)) throw new InvalidArgumentException('Too many Creators profiles');
         $normalized=[];
@@ -246,7 +332,7 @@ final class DF_CreatorsVaultRepository
                 'client_secret'=>$secret===''?null:$secret,
             ];
         }
-        if (!isset($marketplaceProfiles['IT'])) $marketplaceProfiles['IT']='shared';
+        if (!isset($marketplaceProfiles['IT'])) $marketplaceProfiles['IT']='default';
         if (count($marketplaceProfiles)!==count(self::MARKETS)
             || array_diff(array_keys($marketplaceProfiles),self::MARKETS)) {
             throw new InvalidArgumentException('All supported marketplace mappings are required');
@@ -261,7 +347,8 @@ final class DF_CreatorsVaultRepository
             }
         }
 
-        $this->ready();
+        $state=$this->ready();
+        if ($state['authority']!=='file') throw new RuntimeException('Creators vault import requires file authority');
         if (!$this->pdo->beginTransaction()) throw new RuntimeException('Creators import transaction unavailable');
         try {
             foreach (['df_creators_vault_profiles','df_creators_vault_profile_revisions','df_creators_marketplace_profiles','df_creators_marketplace_revisions','df_creators_vault_audit'] as $table) {
@@ -314,7 +401,8 @@ final class DF_CreatorsVaultRepository
         self::profile($profile);
         if ($expectedRevision<0) throw new InvalidArgumentException('Invalid mapping revision');
         $this->authorize('marketplace_assign',$actorId);
-        $this->ready();
+        $state=$this->ready();
+        if ($state['authority']!=='mysql') throw new RuntimeException('Creators vault is not authoritative');
         if (!$this->pdo->beginTransaction()) throw new RuntimeException('Creators mapping transaction unavailable');
         try {
             $q=$this->query('SELECT revision,profile_id FROM df_creators_marketplace_profiles WHERE marketplace_code=? FOR UPDATE',[$marketplace]);
@@ -357,18 +445,10 @@ final class DF_CreatorsVaultRepository
     {
         self::market($marketplace);
         $this->ready();
-        $q=$this->query('SELECT profile_id FROM df_creators_marketplace_profiles WHERE marketplace_code=?',[$marketplace]);
-        try { $profile=$q->fetchColumn(); } finally { $q->closeCursor(); }
-        if (!is_string($profile)) throw new RuntimeException('Creators marketplace mapping not initialized');
-        self::profile($profile);
-
-        $q=$this->query('SELECT * FROM df_creators_vault_profiles WHERE profile_id=?',[$profile]);
-        try { $row=$q->fetch(PDO::FETCH_ASSOC); } finally { $q->closeCursor(); }
-        if (!$row) throw new RuntimeException('Creators profile not initialized');
-        $version=(string)$row['credential_version'];
-        $id=$this->decrypt($row,$profile,'client_id',$version);
-        $secret=$this->decrypt($row,$profile,'client_secret',$version);
-        if ($id===null || $secret===null) return null;
-        return ['profile_id'=>$profile,'credential_version'=>$version,'client_id'=>$id,'client_secret'=>$secret,'revision'=>(int)$row['revision']];
+        $assignments=$this->marketplaceAssignments();
+        if(!isset($assignments[$marketplace]))throw new RuntimeException('Creators marketplace mapping not initialized');
+        $profile=$assignments[$marketplace]['profile_id'];
+        $resolved=$this->resolveProfile($profile);
+        return $resolved===null?null:['marketplace'=>$marketplace]+$resolved;
     }
 }
