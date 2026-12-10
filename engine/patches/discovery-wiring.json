@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "baseline_sha256": "abe2ff73167d92937b787eec21899cb5867853e50bb4969ac701da8c42008714",
+  "deployable": false,
+  "patch_sha256": "667c79307e85fc0a9e6a4f4041121449cec2404218788294133bbc9403f6bf65",
+  "encoding": "base64+zlib",
+  "files": [
+    {
+      "path": "app/modules/search-engine/services/BrowseNodeRegistry.php",
+      "before": "46c41b6ce55ecf80f07b43a1efdc4e7b42c0cd90473d8f0202273db37487b789",
+      "after": "0f2d8795d7fe4b3dae60a719385d9a29e155ba2f83d073945bbae6e9392349ea"
+    },
+    {
+      "path": "app/modules/search-engine/services/MarketplaceCapabilityRegistry.php",
+      "before": "06e5fa34e24c2724fb4f99913fbd75115024d75a6cf6f45b18df0df2b0af70c5",
+      "after": "c59b6f114f4e908068679f41b54fabd43ccbc1c273771e97e13b188da025b437"
+    },
+    {
+      "path": "app/modules/search-engine/services/PublicComparatorSources.php",
+      "before": "f4cf58c86ebb377458abf2905c293e2377e435282ef43cc53d144cb7c78d66f3",
+      "after": "43b544ee625b2387bfe27e8df4fa5937b728d580ef9bbd5859b64186873cca64"
+    }
+  ]
+}

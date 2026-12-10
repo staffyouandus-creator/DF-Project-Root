@@ -42,9 +42,10 @@ final class DF_SqlDiscoveryRegistry {
         if(strlen($raw)>self::MAX)throw new RuntimeException('Registry payload exceeds limit');
         return $raw;
     }
-    private function row(string $domain,bool $lock):array{
+    public static function canonical(string $domain,array $state):string{return self::encode($domain,$state);}
+    private function row(string $domain,bool $lock,bool $nonblocking=false):array{
         if(!isset(self::DOMAINS[$domain]))throw new InvalidArgumentException('Registry domain invalid');
-        $q=$this->query('SELECT revision,CASE WHEN OCTET_LENGTH(payload)<=2097152 THEN payload ELSE NULL END,payload_sha256 FROM df_discovery_registry WHERE domain=?'.($lock?' FOR UPDATE':''),[$domain]);
+        $q=$this->query('SELECT revision,CASE WHEN OCTET_LENGTH(payload)<=2097152 THEN payload ELSE NULL END,payload_sha256 FROM df_discovery_registry WHERE domain=?'.($lock?($nonblocking?' FOR UPDATE NOWAIT':' FOR UPDATE'):''),[$domain]);
         try{$r=$q->fetch(PDO::FETCH_NUM);}finally{$q->closeCursor();}
         if(!$r||!preg_match('/^[1-9][0-9]{0,17}$/D',(string)$r[0])||!is_string($r[1])||!is_string($r[2])||!hash_equals(hash('sha256',$r[1],true),$r[2]))throw new RuntimeException('Registry missing or corrupt');
         $state=json_decode($r[1],true,64,JSON_THROW_ON_ERROR);
@@ -72,7 +73,7 @@ final class DF_SqlDiscoveryRegistry {
         if($this->pdo->inTransaction()||!$this->pdo->beginTransaction())throw new RuntimeException('Registry transaction unavailable');
         $committing=false;
         try{
-            [$revision,$state,$previous]=$this->row($domain,true);
+            [$revision,$state,$previous]=$this->row($domain,true,$ownership!==null);
             if($ownership)$ownership();
             $next=$change($state);
             if(!is_array($next))throw new RuntimeException('Registry mutation invalid');
