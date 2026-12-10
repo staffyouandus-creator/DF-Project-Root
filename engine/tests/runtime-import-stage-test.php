@@ -17,11 +17,14 @@ foreach([$state,$creators,$suggestions,$portal,$root.'/app/config'] as $d)mkdir(
 function fixture(string $path,array $data,int $at):string{$raw=json_encode($data,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES);file_put_contents($path,$raw);touch($path,$at);return $raw;}
 try{
  $pdo=new PDO('mysql:host=127.0.0.1;port=3306;dbname='.$db,$u,$p,$o);
- foreach(['runtime-protection-candidate-NOT-FOR-DEPLOY.sql','api-cache-candidate-NOT-FOR-DEPLOY.sql'] as $name){
+ foreach(['runtime-protection-candidate-NOT-FOR-DEPLOY.sql','api-cache-candidate-NOT-FOR-DEPLOY.sql','runtime-authority-candidate-NOT-FOR-DEPLOY.sql'] as $name){
   $sql=preg_replace('/^--.*$/m','',file_get_contents(__DIR__.'/../migrations/mysql/'.$name));foreach(explode(';',$sql) as $s)if(trim($s)!=='')$pdo->exec($s);
  }
  $pdo->exec('CREATE TABLE df_cache_operational_state(state_key VARBINARY(255) PRIMARY KEY,kind VARCHAR(16) NOT NULL,payload MEDIUMBLOB NOT NULL,payload_sha256 BINARY(32) NOT NULL,file_mtime BIGINT UNSIGNED NOT NULL,copied_at BIGINT UNSIGNED NOT NULL) ENGINE=InnoDB');
  $pdo->exec('CREATE TABLE df_users_audit_log(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,user_id BIGINT UNSIGNED,event_at INT UNSIGNED,event_type VARCHAR(128),details_json TEXT) ENGINE=InnoDB');
+ require_once __DIR__.'/../src/Database/RuntimeSqlAccess.php';
+ $pdo->exec("INSERT INTO df_runtime_authority VALUES(1,1,'legacy',1)");
+ file_put_contents($root.'/app/config/'.DF_RuntimeAuthority::GUARD,DF_RuntimeAuthority::GUARD_BYTES);
  $budget=fixture($state.'/creators-budget.json',['day'=>gmdate('Y-m-d',$now),'day_count'=>3,'last_at'=>0,'updated_at'=>$now,'stats'=>['calls_consumed'=>3]],$now-1);
  $diag=fixture($portal.'/portal-runtime-diagnostics.json',['schema'=>1,'since'=>$now-10,'updated'=>$now,'events'=>['guard_acquired'=>['count'=>3,'at'=>$now]]],$now-1);
  $key=hash('sha256','synthetic client');
@@ -51,6 +54,25 @@ try{
     ck((int)$pdo->query("SELECT COUNT(*) FROM df_api_cache WHERE namespace='autocomplete'")->fetchColumn()===1,'Autocomplete imported');
     ck($import->stage(1,$preview['token'])['status']==='identical','Exact staging idempotent');
     ck((int)$pdo->query('SELECT COUNT(*) FROM df_users_audit_log')->fetchColumn()===1,'Audit once');
+    $gate=static fn()=>true;$deny=static fn()=>false;
+    reject(fn()=>$import->previewTransition(1,'mysql',$deny),'Release gate required');
+    $activate=$import->previewTransition(1,'mysql',$gate);
+    reject(fn()=>$import->transition(1,'mysql',str_repeat('0',64),$gate),'Invalid activation token');
+    ck($pdo->query('SELECT authority FROM df_runtime_authority')->fetchColumn()==='legacy','Activation refusal keeps legacy');
+    $pdo->exec('UPDATE df_runtime_rate_bucket SET requests=4');
+    reject(fn()=>$import->transition(1,'mysql',$activate['token'],$gate),'Divergent stage cannot activate');
+    $pdo->exec('UPDATE df_runtime_rate_bucket SET requests=3');
+    $res=$import->transition(1,'mysql',$activate['token'],$gate);
+    ck($res['mode']==='mysql'&&$res['revision']===2&&$res['authority_changed'],'Exact parity activation confirmed');
+    $rollback=$import->previewTransition(1,'legacy',$gate);
+    $pdo->exec('UPDATE df_runtime_rate_bucket SET requests=4');
+    reject(fn()=>$import->transition(1,'legacy',$rollback['token'],$gate),'Post-activation updates prevent stale rollback');
+    ck($pdo->query('SELECT authority FROM df_runtime_authority')->fetchColumn()==='mysql','Rejected rollback retains SQL authority');
+    $pdo->exec('UPDATE df_runtime_rate_bucket SET requests=3');
+    $res=$import->transition(1,'legacy',$rollback['token'],$gate);
+    ck($res['mode']==='legacy'&&$res['revision']===3,'Exact parity rollback confirmed');
+    reject(fn()=>$import->transition(1,'mysql',$activate['token'],$gate),'Old approval cannot replay after revision increment');
+    ck((int)$pdo->query("SELECT COUNT(*) FROM df_users_audit_log WHERE event_type LIKE 'runtime.authority.%'")->fetchColumn()===2,'Authority audit commits with ledger');
     fixture($state.'/endpoint-rate-limit.json',[$key=>['window_start'=>$now-10,'count'=>4]],$now-1);
     reject(fn()=>$import->stage(1,$preview['token']),'Changed source invalidates approval');
     reject(fn()=>$import->stage(1,$import->preview(1)['token']),'Existing differing stage never overwritten');

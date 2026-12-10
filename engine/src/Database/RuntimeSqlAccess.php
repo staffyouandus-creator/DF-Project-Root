@@ -20,6 +20,7 @@ final class DF_RuntimeAuthority {
             return true;
         }finally{fclose($fp);}
     }
+    public function assertProvisioned():void{if(!$this->guard())throw new RuntimeException('Runtime authority guard missing');}
     private static function rows(PDO $pdo,string $sql):array {
         $q=$pdo->query($sql);if(!$q)throw new RuntimeException('Runtime authority unavailable');try{return $q->fetchAll(PDO::FETCH_ASSOC);}finally{$q->closeCursor();}
     }

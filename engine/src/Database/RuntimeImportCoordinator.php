@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/RuntimeImportPlan.php';
-/** Stage-only coordinator for the exact existing ROOT. Reuses the cooperative
+/** Stage and exact-parity transition coordinator for the existing ROOT. Reuses the cooperative
  * exclusive writer barrier, authenticated actor callback and existing audit.
- * Does not perform DDL, change any authority, write/delete legacy files,
- * overwrite commercial snapshots, or activate incomplete runtime wiring. */
+ * No DDL, no legacy file mutations or commercial snapshot changes.
+ * Transition needs separate explicit release capability and exclusive lease. */
 final class DF_RuntimeImportCoordinator {
     private const TABLES=[
         'rate_scope'=>['df_runtime_rate_scope',['scope'],['scope']],
@@ -60,6 +60,88 @@ final class DF_RuntimeImportCoordinator {
         foreach($rows as [$key,$kind,$hash]){
             $r=$this->rows('SELECT kind,CASE WHEN OCTET_LENGTH(payload)<=65536 THEN payload ELSE NULL END,payload_sha256,file_mtime,copied_at FROM df_cache_operational_state WHERE state_key=? FOR UPDATE',[$key]);
             if(count($r)!==1||$r[0][0]!==$kind||!is_string($r[0][1])||!is_string($r[0][2])||!hash_equals($r[0][2],hash('sha256',$r[0][1],true))||!hash_equals($hash,hash('sha256',$r[0][1]))||(int)$r[0][3]<1||(int)$r[0][4]<1)throw new RuntimeException('Reconcile existing operational shadow before staging');
+        }
+    }
+    /** Separate release capability: absence disables all authority transitions.
+     * In production it must be supplied by the reviewed release entry point,
+     * never from a POST parameter or a user-editable setting. */
+    private function transitionGuard(int $actor,Closure $releaseGate,bool $exclusive):void{
+        if($actor<1||($this->authorize)($actor)!==true||$releaseGate()!==true)throw new LogicException('Runtime transition unauthorized');
+        if($exclusive)DF_PortalWriterBarrier::assertExclusive($this->root);
+    }
+    private function ledger(bool $lock):array{
+        $r=$this->rows('SELECT id,schema_version,authority,revision FROM df_runtime_authority ORDER BY id LIMIT 2'.($lock?' FOR UPDATE':''));
+        if(count($r)!==1||(int)$r[0][0]!==1||(int)$r[0][1]!==1||!in_array($r[0][2],['legacy','mysql'],true)||!preg_match('/^[1-9][0-9]{0,17}$/D',(string)$r[0][3]))throw new RuntimeException('Runtime ledger invalid');
+        return ['mode'=>$r[0][2],'revision'=>(int)$r[0][3]];
+    }
+    private function transitionToken(int $actor,string $target,int $revision,string $digest):string{
+        return hash_hmac('sha256','runtime-transition-v1:'.$actor.':'.$target.':'.$revision.':'.$digest,$this->key);
+    }
+    private function transitionSchema():void{
+        $this->schema();
+        if($this->rows("SELECT ENGINE,TABLE_TYPE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='df_runtime_authority'")!==[['InnoDB','BASE TABLE']])throw new RuntimeException('Transactional authority ledger unavailable');
+        if($this->rows("SELECT TRIGGER_NAME FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA=DATABASE() AND EVENT_OBJECT_TABLE='df_runtime_authority'"))throw new RuntimeException('Unexpected authority trigger');
+        $columns=$this->rows("SELECT COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='df_runtime_authority' ORDER BY ORDINAL_POSITION");
+        if($columns!==[['id','tinyint unsigned','NO'],['schema_version','smallint unsigned','NO'],['authority',"enum('legacy','mysql')",'NO'],['revision','bigint unsigned','NO']])throw new RuntimeException('Authority ledger schema differs');
+        $pk=$this->rows("SELECT COLUMN_NAME,SUB_PART,NON_UNIQUE FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='df_runtime_authority' AND INDEX_NAME='PRIMARY'");
+        if(count($pk)!==1||$pk[0][0]!=='id'||$pk[0][1]!==null||(int)$pk[0][2]!==0)throw new RuntimeException('Authority ledger key differs');
+    }
+    private function assertParity(array $plan):void{
+        $this->verifyShadow($plan['rows']['shadow']);
+        foreach(self::TABLES as $group=>[$table,$cols,$pk]){
+            $r=$this->rows('SELECT '.implode(',',$cols).' FROM '.$table.' ORDER BY '.implode(',',$pk).' LIMIT '.(count($plan['rows'][$group])+1).' FOR UPDATE');
+            if(array_map(static fn($v)=>self::normalize($group,$v),$r)!==$plan['rows'][$group])
+                throw new RuntimeException('Runtime SQL and legacy state differ');
+        }
+    }
+    /** Does not acquire the exclusive lease, provision tables or change modes. */
+    public function previewTransition(int $actor,string $target,Closure $releaseGate):array{
+        $this->transitionGuard($actor,$releaseGate,false);
+        if(!in_array($target,['legacy','mysql'],true))throw new InvalidArgumentException('Invalid runtime target');
+        require_once __DIR__.'/RuntimeSqlAccess.php';
+        $authority=new DF_RuntimeAuthority($this->root,fn()=>$this->pdo,static fn()=>false);
+        $current=$authority->observe();
+        if($current['revision']<1||$current['mode']===$target)throw new RuntimeException('Runtime transition not applicable');
+        $plan=DF_RuntimeImportPlan::capture($this->root,time());
+        return ['operation'=>$target==='mysql'?'activate':'rollback','revision'=>$current['revision'],'counts'=>array_map('count',$plan['rows']),'token'=>$this->transitionToken($actor,$target,$current['revision'],$plan['digest'])];
+    }
+    /** Only an already staged exact match may change authority.
+     * Rollback is intentionally limited to exact parity: never resurrect stale
+     * budgets or cache TTLs after SQL writes. No inverse replication here. */
+    public function transition(int $actor,string $target,string $token,Closure $releaseGate):array{
+        $this->transitionGuard($actor,$releaseGate,true);
+        if(!in_array($target,['legacy','mysql'],true))throw new InvalidArgumentException('Invalid runtime target');
+        require_once __DIR__.'/RuntimeSqlAccess.php';
+        $authority=new DF_RuntimeAuthority($this->root,fn()=>$this->pdo,static fn()=>false);
+        $before=$authority->observe();
+        if($before['revision']<1||$before['mode']===$target)throw new RuntimeException('Runtime transition not applicable');
+        $this->transitionSchema();
+        $plan=DF_RuntimeImportPlan::capture($this->root,time());
+        if(!hash_equals($this->transitionToken($actor,$target,$before['revision'],$plan['digest']),$token))throw new RuntimeException('Runtime transition approval stale');
+        if(!$this->pdo->beginTransaction())throw new RuntimeException('Runtime transition unavailable');
+        $committing=false;
+        try{
+            if($this->ledger(true)!==$before)throw new RuntimeException('Runtime authority changed');
+            $this->assertParity($plan);
+            $this->transitionGuard($actor,$releaseGate,true);
+            if(DF_RuntimeImportPlan::capture($this->root,time())['digest']!==$plan['digest'])throw new RuntimeException('Runtime source changed under fence');
+            $revision=$before['revision']+1;
+            $q=$this->query('UPDATE df_runtime_authority SET authority=?,revision=? WHERE id=1 AND schema_version=1 AND authority=? AND revision=?',[$target,$revision,$before['mode'],$before['revision']]);
+            if($q->rowCount()!==1)throw new RuntimeException('Runtime authority write unconfirmed');$q->closeCursor();
+            if($this->ledger(false)!==['mode'=>$target,'revision'=>$revision])throw new RuntimeException('Runtime authority readback differs');
+            $q=$this->query('INSERT INTO df_users_audit_log(user_id,event_at,event_type,details_json) VALUES(?,?,?,?)',[$actor,time(),$target==='mysql'?'runtime.authority.activate':'runtime.authority.rollback',json_encode(['from'=>$before['mode'],'to'=>$target,'revision'=>$revision,'counts'=>array_map('count',$plan['rows'])],JSON_THROW_ON_ERROR)]);
+            if($q->rowCount()!==1)throw new RuntimeException('Runtime authority audit unconfirmed');$q->closeCursor();
+            $this->transitionGuard($actor,$releaseGate,true);
+            $authority->assertProvisioned();
+            if(DF_RuntimeImportPlan::capture($this->root,time())['digest']!==$plan['digest'])throw new RuntimeException('Runtime source changed under fence');
+            $committing=true;
+            if(!$this->pdo->commit())throw new RuntimeException('Runtime transition outcome unknown');
+            if($authority->observe()!==['mode'=>$target,'revision'=>$revision])throw new RuntimeException('Runtime transition outcome unknown');
+            return ['status'=>'confirmed','mode'=>$target,'revision'=>$revision,'authority_changed'=>true];
+        }catch(Throwable $e){
+            try{if($this->pdo->inTransaction()&&!$this->pdo->rollBack())throw new RuntimeException('Rollback unconfirmed');}catch(Throwable){throw new RuntimeException('Runtime transition outcome unknown');}
+            if($committing)throw new RuntimeException('Runtime transition outcome unknown');
+            throw $e;
         }
     }
     public function stage(int $actor,string $token):array{
