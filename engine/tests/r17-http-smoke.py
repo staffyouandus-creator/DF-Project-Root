@@ -40,7 +40,7 @@ with tempfile.TemporaryDirectory(prefix='df-r17-http-') as tmp:
 
     with socket.socket() as sock:
         sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
-    env={k:v for k,v in os.environ.items() if not k.startswith('DF_')}
+    env={k:v for k,v in os.environ.items() if not k.startswith('DF_')};env['DF_R17_TEST_DIAGNOSTICS']='1'
     log=tempfile.TemporaryFile()
     proc=subprocess.Popen(['php','-d','display_errors=0','-d','allow_url_fopen=0','-d','disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client,mail,exec,shell_exec,system,passthru,popen,proc_open','-S',f'127.0.0.1:{port}','-t',str(root)],stdout=log,stderr=log,env=env)
     try:
@@ -54,7 +54,10 @@ with tempfile.TemporaryDirectory(prefix='df-r17-http-') as tmp:
                 c.request(method,'/api/v1/home/offers.php?'+query);r=c.getresponse();return r.status,dict((k.lower(),v) for k,v in r.getheaders()),r.read()
             finally:c.close()
         def files():return {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob('*') if p.is_file()}
-        before=files();status,h,b=req();ck(status==200,f'GET ready: HTTP {status}, body={b[:1200]!r}');data=json.loads(b);ck(data['status']=='ready' and data['count']==1,'ready envelope');ck('internal_token' not in b.decode(),'allowlist');ck(h.get('cache-control')=='no-store','no stale cache');ck(h.get('x-robots-tag')=='noindex, nofollow','no index');ck(h.get('x-content-type-options')=='nosniff','content type protection');ck(req('HEAD')[0]==200 and req('HEAD')[2]==b'','HEAD no body');ck(req('POST')[0]==405,'POST rejected');ck(req(query='market=US')[0]==400,'unsupported market');ck(req(query='market%5B%5D=IT')[0]==400,'array market rejected');ck(json.loads(req(query='market=DE')[2])['status']=='disabled','disabled distinct');ck(files()==before,'HTTP reads leave all fixture files unchanged');
+        before=files();status,h,b=req();
+        if status!=200:
+            log.flush();log.seek(0);print('PHP server diagnostic:\\n'+log.read().decode('utf-8','replace'));log.seek(0,2)
+        ck(status==200,f'GET ready: HTTP {status}, body={b[:1200]!r}');data=json.loads(b);ck(data['status']=='ready' and data['count']==1,'ready envelope');ck('internal_token' not in b.decode(),'allowlist');ck(h.get('cache-control')=='no-store','no stale cache');ck(h.get('x-robots-tag')=='noindex, nofollow','no index');ck(h.get('x-content-type-options')=='nosniff','content type protection');ck(req('HEAD')[0]==200 and req('HEAD')[2]==b'','HEAD no body');ck(req('POST')[0]==405,'POST rejected');ck(req(query='market=US')[0]==400,'unsupported market');ck(req(query='market%5B%5D=IT')[0]==400,'array market rejected');ck(json.loads(req(query='market=DE')[2])['status']=='disabled','disabled distinct');ck(files()==before,'HTTP reads leave all fixture files unchanged');
         def catalog(query):
             c=http.client.HTTPConnection('127.0.0.1',port,timeout=5)
             try:
