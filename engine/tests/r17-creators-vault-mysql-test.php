@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 if (PHP_SAPI!=='cli' || getenv('DF_R17_DISPOSABLE_MYSQL')!=='YES') throw new RuntimeException('Disposable MySQL opt-in required');
-require_once __DIR__.'/../src/Database/CreatorsVaultRepository.php';
 $root=realpath($argv[1]??'');
-if($root===false||!is_file($root.'/app/modules/search-engine/services/CreatorsCredentials.php'))throw new RuntimeException('Creators runtime fixture missing');
+if($root===false||!is_file($root.'/app/modules/search-engine/services/CreatorsCredentials.php')||!is_file($root.'/app/services/CreatorsVaultRepository.php'))throw new RuntimeException('Creators runtime fixture missing');
+require_once $root.'/app/services/CreatorsVaultRepository.php';
 if(!defined('DF_INTERNAL'))define('DF_INTERNAL',true);
 require_once $root.'/app/modules/search-engine/services/CreatorsCredentials.php';
 $pdo=new PDO('mysql:host=127.0.0.1;port=3306;dbname=df_r17_ci;charset=utf8mb4',getenv('DF_R17_MYSQL_USER'),getenv('DF_R17_MYSQL_PASSWORD'),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false,PDO::ATTR_PERSISTENT=>false,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
