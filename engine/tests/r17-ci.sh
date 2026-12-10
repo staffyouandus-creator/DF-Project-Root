@@ -28,7 +28,7 @@ php engine/tests/r17-offer-settings-mysql-test.php "$root"
 # R5 exact SQL settings candidate: offers, provider and forward (34 typed fields).
 # Apply the pinned source delta to the same disposable ROOT; never to production.
 base64 -d engine/tests/r5/settings-delta.xz.b64 > "$RUNNER_TEMP/r5-delta.xz"
-printf '%s  %s\\n' 'c63703a57c8671f30f50f4d3c94fa81e0906dd4a67c2b61d791e0d4d2d901432' "$RUNNER_TEMP/r5-delta.xz" | sha256sum -c -
+printf '%s  %s\n' 'c63703a57c8671f30f50f4d3c94fa81e0906dd4a67c2b61d791e0d4d2d901432' "$RUNNER_TEMP/r5-delta.xz" | sha256sum -c -
 xz -dc "$RUNNER_TEMP/r5-delta.xz" > "$RUNNER_TEMP/r5.patch"
 (cd "$root" && patch -p1 --batch --fuzz=0 < "$RUNNER_TEMP/r5.patch" && sha256sum -c "$GITHUB_WORKSPACE/engine/tests/r5/settings-source.sha256")
 while read -r hash path; do php -l "$root/$path"; done < engine/tests/r5/settings-source.sha256
