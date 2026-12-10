@@ -66,7 +66,7 @@ final class DF_CreatorsVaultRepository
 
     private static function plaintext(?string $value, int $max, string $field): ?string
     {
-        if ($value === null || $value === '') return null;
+        if ($value === null) return null;
         if (strlen($value) > $max || strpos($value, "\0") !== false) {
             throw new InvalidArgumentException('Invalid credential field: '.$field);
         }
@@ -164,8 +164,8 @@ final class DF_CreatorsVaultRepository
             $oldVersion=$oldRow ? (string)$oldRow['credential_version'] : $credentialVersion;
             $oldId=$oldRow ? $this->decrypt($oldRow,$profile,'client_id',$oldVersion) : null;
             $oldSecret=$oldRow ? $this->decrypt($oldRow,$profile,'client_secret',$oldVersion) : null;
-            $nextId=$clientId===null ? $oldId : $clientId;
-            $nextSecret=$clientSecret===null ? $oldSecret : $clientSecret;
+            $nextId=$clientId===null ? $oldId : ($clientId==='' ? null : $clientId);
+            $nextSecret=$clientSecret===null ? $oldSecret : ($clientSecret==='' ? null : $clientSecret);
             $changed=[];
             if (!$oldRow || $oldVersion!==$credentialVersion) $changed[]='credential_version';
             if ($oldId!==$nextId) $changed[]='client_id';
