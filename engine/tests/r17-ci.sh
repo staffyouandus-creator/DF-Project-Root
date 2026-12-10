@@ -98,6 +98,9 @@ else
   ci/node_modules/.bin/playwright install --with-deps chromium
 fi
 DF_R17_PLAYWRIGHT_PATH="$GITHUB_WORKSPACE/ci/node_modules/playwright" node engine/tests/r9/navigation-browser.cjs engine/next/app/blog-nav-lab/fixtures.generated.json engine/next/out/blog-nav-lab/index.html
+# Build the same R9 React navigation as a fail-safe progressive bundle for the PHP Blog.
+node engine/tests/r17-build-blog-navigation.cjs "$RUNNER_TEMP/r17-blog-navigation"
+DF_R17_PLAYWRIGHT_PATH="$GITHUB_WORKSPACE/ci/node_modules/playwright" node engine/tests/r17-blog-navigation-bundle-test.cjs engine/next/app/blog-nav-lab/fixtures.generated.json "$RUNNER_TEMP/r17-blog-navigation/artifact/portal-blog-react-r17.js"
 echo '--- Portal runtime connection source ---'
 sed -n '1,240p' "$root/app/services/PortalRuntimeState.php"
 echo '--- Portal config source ---'
