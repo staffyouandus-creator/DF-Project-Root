@@ -103,6 +103,8 @@ php -l "$root/app/modules/admin/CreatorsVaultAdmin.php"
 php -l "$root/app/modules/admin/AdminController.php"
 php -l "$root/app/modules/admin/AdminSettingsRenderer.php"
 php engine/tests/r17-creators-vault-mysql-test.php "$root"
+php -l engine/tests/r17-creators-vault-admin-test.php
+php engine/tests/r17-creators-vault-admin-test.php "$root"
 php engine/tests/r17-collection-model.php "$root" > engine/next/app/render-lab/collection-model.generated.json
 base64 -d engine/tests/fixtures/product-fixtures.json.gz.b64 | gzip -dc > engine/next/app/product-lab/product-fixtures.generated.json
 echo '8c6dedc71945666a1a675c9a2eee0526691187b4caaf87741b47c4d4383796ae  engine/next/app/product-lab/product-fixtures.generated.json' | sha256sum -c -
