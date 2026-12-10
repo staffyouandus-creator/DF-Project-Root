@@ -221,6 +221,40 @@ try{
     ck((int)$pdo->query("SELECT COUNT(*) FROM df_runtime_circuit WHERE scope='creators-circuit-custom.json'")->fetchColumn()===0,'Retired custom circuit replaced by legacy inventory');
     reject(fn()=>$import->transition(1,'mysql',$receipt['token'],$gate,false,true),'Reactivation approval cannot replay');
  });
+ // Existing Admin service seam, outside the earlier exclusive lease.
+ require_once __DIR__.'/../src/Database/RuntimeAdminActions.php';
+ $adminId=1;$release=true;$reauth=0;
+ $admin=new DF_RuntimeAdminActions($import,$root,
+    static function()use(&$adminId){return $adminId;},
+    static fn($csrf)=>$csrf==='fixture-csrf',
+    static function($actor,$password)use(&$reauth){$reauth++;return $actor===1&&$password==='fixture-password';},
+    static function()use(&$release){return $release;}
+ );
+ $form=['phase'=>'preview','operation'=>'publish-rollback','csrf'=>'fixture-csrf'];
+ ck($admin->dispatch('GET',$form)['status']==='denied','Admin action requires POST');
+ ck($admin->dispatch('POST',array_replace($form,['csrf'=>'wrong']))['status']==='denied','Admin action requires CSRF');
+ ck($admin->dispatch('POST',$form+['actor'=>1])['status']==='denied','Actor cannot be supplied by request');
+ ck($admin->dispatch('POST',$form+['release'=>true])['status']==='denied','Release capability cannot be supplied by request');
+ $adminId=0;ck($admin->dispatch('POST',$form)['status']==='denied','Unauthenticated actor refused');$adminId=1;
+ $release=false;ck($admin->dispatch('POST',$form)['status']==='denied','Release gate denies preview');$release=true;
+ $v=$admin->dispatch('POST',$form);
+ ck($v['status']==='preview'&&$v['operation']==='publish-rollback'&&$v['revision']===6&&isset($v['token']),'Protected Admin rollback preview');
+ ck(!str_contains(json_encode($v),'new legacy')&&!str_contains(json_encode($v),$key)&&$reauth===0,'Admin preview redacted and does not request password');
+ $submit=['phase'=>'execute','operation'=>'publish-rollback','csrf'=>'fixture-csrf','approval'=>$v['token'],'password'=>'wrong'];
+ ck($admin->dispatch('POST',$submit)['status']==='denied'&&$reauth===1,'Mutation requires reauthentication');
+ $submit['password']='fixture-password';
+ $bad=$admin->dispatch('POST',array_replace($submit,['operation'=>'rollback']));
+ ck($bad['status']==='outcome-unconfirmed'&&!isset($bad['authority_changed']),'Wrong operation token refused without false success');
+ $r=$admin->dispatch('POST',$submit);
+ ck($r['status']==='published'&&$r['authority_changed']===false&&!str_contains(json_encode($r),'fixture-password'),'Admin publication succeeds with redacted result');
+ ck($pdo->query('SELECT authority FROM df_runtime_authority')->fetchColumn()==='mysql','Admin publication retains SQL authority');
+ $v=$admin->dispatch('POST',array_replace($form,['operation'=>'rollback']));
+ $r=$admin->dispatch('POST',array_replace($submit,['operation'=>'rollback','approval'=>$v['token']]));
+ ck($r['status']==='confirmed'&&$r['mode']==='legacy'&&$r['revision']===7,'Admin protected rollback confirmed');
+ $v=$admin->dispatch('POST',array_replace($form,['operation'=>'reconcile-reactivate']));
+ $r=$admin->dispatch('POST',array_replace($submit,['operation'=>'reconcile-reactivate','approval'=>$v['token']]));
+ ck($r['status']==='confirmed'&&$r['mode']==='mysql'&&$r['revision']===8,'Admin protected reactivation confirmed');
+ ck(is_file($root.'/app/config/portal-writers.pause'),'Admin does not remove existing maintenance pause');
  echo "PASS $n runtime stage coordinator assertions\n";
 }finally{
  $server->exec('DROP DATABASE '.$db);
