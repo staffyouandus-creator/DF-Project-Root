@@ -36,6 +36,12 @@ read -r r10_expected_sha _ < engine/tests/r10-transfer/overlay.sha256
 printf '%s  %s\n' "$r10_expected_sha" "$RUNNER_TEMP/r10-overlay.tar.xz" | sha256sum -c -
 tar -xJf "$RUNNER_TEMP/r10-overlay.tar.xz" -C "$GITHUB_WORKSPACE"
 (cd "$GITHUB_WORKSPACE" && sha256sum -c engine/tests/r10/MANIFEST-SHA256.txt)
+echo '--- R10 archive paths ---'
+find engine/patches/r10-blog engine/tests/r10 -maxdepth 4 -print 2>/dev/null || true
+echo '--- R10 README ---'
+sed -n '1,180p' engine/tests/r10/README.md
+echo '--- R10 prepare.py ---'
+sed -n '1,220p' engine/tests/r10/prepare.py
 cp -a engine/patches/r10-blog/fixture/. "$root/"
 python3 engine/tests/r10/prepare.py "$root"
 python3 engine/tests/r10/apply.py "$root" "$GITHUB_WORKSPACE/engine/patches/r10-blog/app/services"
