@@ -105,14 +105,73 @@ final class DF_RuntimeImportCoordinator {
         foreach(DF_RuntimeImportPlan::CIRCUITS as $market)if(!isset($seen['creators-circuit-'.$market.'.json']))throw new RuntimeException('Required SQL circuit missing');
         return $out;
     }
-    private function assertParity(array $plan,bool $stageIfEmpty=false,bool $legacyRollback=false,?array &$closedMetadata=null):bool{
+    /** Snapshot digest of only the five dedicated runtime tables. The two
+     * operational shadow rows may legitimately track legacy writes later. */
+    private static function runtimeDigest(array $rows):string{return hash('sha256',serialize($rows));}
+    private function lockedRuntimeRows():array{
+        $rows=[];$limits=['rate_scope'=>6,'rate_bucket'=>49152,'circuit'=>32,'cache'=>2000,'maintenance'=>1];
+        foreach(self::TABLES as $group=>[$table,$cols,$pk]){
+            if($group==='cache'){
+                $size=$this->rows('SELECT COUNT(*),COALESCE(SUM(OCTET_LENGTH(payload)),0) FROM '.$table);
+                if(count($size)!==1||(int)$size[0][0]>2000||(int)$size[0][1]>16777216)throw new RuntimeException('Runtime cache inventory limit');
+                $cols[4]='CASE WHEN OCTET_LENGTH(payload)<=4194304 THEN payload ELSE NULL END';
+            }
+            $r=$this->rows('SELECT '.implode(',',$cols).' FROM '.$table.' ORDER BY '.implode(',',$pk).' LIMIT '.($limits[$group]+1).' FOR UPDATE');
+            if(count($r)>$limits[$group])throw new RuntimeException('Runtime inventory limit');
+            foreach($r as $v)if($group==='cache'&&!is_string($v[4]))throw new RuntimeException('Runtime cache payload limit');
+            $rows[$group]=array_map(static fn($v)=>self::normalize($group,$v),$r);
+        }
+        return $rows;
+    }
+    private function rollbackReceipt(int $revision,bool $lock):string{
+        $r=$this->rows("SELECT event_type,CASE WHEN OCTET_LENGTH(details_json)<=65536 THEN details_json ELSE NULL END FROM df_users_audit_log WHERE event_type IN ('runtime.authority.activate','runtime.authority.rollback') ORDER BY id DESC LIMIT 1".($lock?' FOR UPDATE':''));
+        if(count($r)!==1||$r[0][0]!=='runtime.authority.rollback'||!is_string($r[0][1]))throw new RuntimeException('Confirmed rollback receipt required');
+        $v=json_decode($r[0][1],true,64,JSON_THROW_ON_ERROR);
+        if(!is_array($v)||($v['revision']??null)!==$revision||($v['from']??null)!=='mysql'||($v['to']??null)!=='legacy'||!is_string($v['runtime_rollback_digest']??null)||!preg_match('/^[a-f0-9]{64}$/D',$v['runtime_rollback_digest']))throw new RuntimeException('Rollback receipt unavailable for this revision');
+        return $v['runtime_rollback_digest'];
+    }
+    private static function reactivationDigest(array $plan,string $receipt):string{
+        return hash('sha256',serialize([$plan['digest'],$plan['shadow_payloads'],$receipt]));
+    }
+    private function replaceAfterRollback(array $plan,string $receipt):void{
+        // Refuse unknown incoming foreign keys, including cross-schema references.
+        // No TRUNCATE (implicit commit); only these exact dedicated tables are replaced.
+        $names=array_column(self::TABLES,0);
+        $fk=$this->rows('SELECT TABLE_SCHEMA,TABLE_NAME,COLUMN_NAME,REFERENCED_TABLE_NAME,REFERENCED_COLUMN_NAME FROM information_schema.KEY_COLUMN_USAGE WHERE REFERENCED_TABLE_SCHEMA=DATABASE() AND REFERENCED_TABLE_NAME IN ('.implode(',',array_fill(0,count($names),'?')).') ORDER BY TABLE_SCHEMA,TABLE_NAME,COLUMN_NAME',$names);
+        $db=$this->rows('SELECT DATABASE()');
+        if(count($db)!==1||$fk!==[[$db[0][0],'df_runtime_rate_bucket','scope','df_runtime_rate_scope','scope']])throw new RuntimeException('Runtime foreign key inventory differs');
+        $old=$this->lockedRuntimeRows();
+        if(!hash_equals($receipt,self::runtimeDigest($old)))throw new RuntimeException('Retired SQL runtime changed after rollback');
+        // Validate existing shadows before replacing only the two known keys.
+        // Other operational/commercial state stays untouched.
+        foreach($plan['shadow_payloads'] as $key=>$f){
+            $r=$this->rows('SELECT kind,CASE WHEN OCTET_LENGTH(payload)<=65536 THEN payload ELSE NULL END,payload_sha256,file_mtime,copied_at FROM df_cache_operational_state WHERE state_key=? FOR UPDATE',[$key]);
+            if(count($r)!==1||$r[0][0]!==$f['kind']||!is_string($r[0][1])||!is_string($r[0][2])||!hash_equals($r[0][2],hash('sha256',$r[0][1],true))||!DF_PortalOperationalStateMigration::valid($key,$f['kind'],$r[0][1])||(int)$r[0][3]<1||(int)$r[0][4]<1)throw new RuntimeException('Retired operational shadow invalid');
+            if($r[0][1]!==$f['raw']||(int)$r[0][3]!==$f['mtime']){
+                $q=$this->query('UPDATE df_cache_operational_state SET payload=?,payload_sha256=?,file_mtime=?,copied_at=? WHERE state_key=? AND kind=?',[$f['raw'],hash('sha256',$f['raw'],true),$f['mtime'],time(),$key,$f['kind']]);
+                if($q->rowCount()!==1)throw new RuntimeException('Operational shadow replacement unconfirmed');$q->closeCursor();
+            }
+        }
+        foreach(array_reverse(self::TABLES) as [$table,$cols,$pk])$this->query('DELETE FROM '.$table)->closeCursor();
+        foreach(self::TABLES as $group=>[$table,$cols,$pk]){
+            $q=$this->pdo->prepare('INSERT INTO '.$table.' ('.implode(',',$cols).') VALUES ('.implode(',',array_fill(0,count($cols),'?')).')');
+            foreach($plan['rows'][$group] as $v)if(!$q->execute(self::binary($group,$v))||$q->rowCount()!==1)throw new RuntimeException('Runtime reactivation write failed');
+            $q->closeCursor();
+        }
+        $this->assertParity($plan);
+    }
+    private function assertParity(array $plan,bool $stageIfEmpty=false,bool $legacyRollback=false,?array &$closedMetadata=null,?string &$rollbackDigest=null):bool{
         $this->verifyShadow($plan['rows']['shadow']);
         $empty=true;$same=true;
+        $locked=$legacyRollback?$this->lockedRuntimeRows():null;
+        if($legacyRollback)$rollbackDigest=self::runtimeDigest($locked);
         foreach(self::TABLES as $group=>[$table,$cols,$pk]){
-            $limit=$legacyRollback&&$group==='circuit'?33:count($plan['rows'][$group])+1;
-            $r=$this->rows('SELECT '.implode(',',$cols).' FROM '.$table.' ORDER BY '.implode(',',$pk).' LIMIT '.$limit.' FOR UPDATE');
-            $empty=$empty&&!$r;
-            $actual=array_map(static fn($v)=>self::normalize($group,$v),$r);
+            if($locked!==null)$actual=$locked[$group];
+            else{
+                $r=$this->rows('SELECT '.implode(',',$cols).' FROM '.$table.' ORDER BY '.implode(',',$pk).' LIMIT '.(count($plan['rows'][$group])+1).' FOR UPDATE');
+                $actual=array_map(static fn($v)=>self::normalize($group,$v),$r);
+            }
+            $empty=$empty&&!$actual;
             if($legacyRollback&&$group==='circuit'){
                 $projected=self::legacyCircuitRows($actual,time());
                 // Record only metadata that legacy cannot express, without altering SQL.
@@ -134,53 +193,61 @@ final class DF_RuntimeImportCoordinator {
         return true;
     }
     /** Does not acquire the exclusive lease, provision tables or change modes. */
-    public function previewTransition(int $actor,string $target,Closure $releaseGate,bool $stageIfEmpty=false):array{
+    public function previewTransition(int $actor,string $target,Closure $releaseGate,bool $stageIfEmpty=false,bool $reconcileAfterRollback=false):array{
         $this->transitionGuard($actor,$releaseGate,false);
-        if(!in_array($target,['legacy','mysql'],true)||($stageIfEmpty&&$target!=='mysql'))throw new InvalidArgumentException('Invalid runtime target');
-        $operation=$stageIfEmpty?'mysql+stage':$target;
+        if(!in_array($target,['legacy','mysql'],true)||(($stageIfEmpty||$reconcileAfterRollback)&&$target!=='mysql')||($stageIfEmpty&&$reconcileAfterRollback))throw new InvalidArgumentException('Invalid runtime target');
+        $operation=$reconcileAfterRollback?'mysql+reactivate':($stageIfEmpty?'mysql+stage':$target);
         require_once __DIR__.'/RuntimeSqlAccess.php';
         $authority=new DF_RuntimeAuthority($this->root,fn()=>$this->pdo,static fn()=>false);
         $current=$authority->observe();
         if($current['revision']<1||$current['revision']>=999999999999999999||$current['mode']===$target)throw new RuntimeException('Runtime transition not applicable');
         $plan=DF_RuntimeImportPlan::capture($this->root,time());
-        return ['operation'=>$stageIfEmpty?'stage-activate':($target==='mysql'?'activate':'rollback'),'revision'=>$current['revision'],'counts'=>array_map('count',$plan['rows']),'token'=>$this->transitionToken($actor,$operation,$current['revision'],$plan['digest'])];
+        $digest=$reconcileAfterRollback?self::reactivationDigest($plan,$this->rollbackReceipt($current['revision'],false)):$plan['digest'];
+        return ['operation'=>$reconcileAfterRollback?'reconcile-reactivate':($stageIfEmpty?'stage-activate':($target==='mysql'?'activate':'rollback')),'revision'=>$current['revision'],'counts'=>array_map('count',$plan['rows']),'token'=>$this->transitionToken($actor,$operation,$current['revision'],$digest)];
     }
     /** Exact match or explicitly approved empty-target staging in the same transaction.
      * Rollback permits only the legacy representation of valid closed SQL circuits.
      * All other rows, including expired/open circuits, must match exactly.
      * Nonrepresentable metadata remains in SQL and the transition audit. */
-    public function transition(int $actor,string $target,string $token,Closure $releaseGate,bool $stageIfEmpty=false):array{
+    public function transition(int $actor,string $target,string $token,Closure $releaseGate,bool $stageIfEmpty=false,bool $reconcileAfterRollback=false):array{
         $this->transitionGuard($actor,$releaseGate,true);
-        if(!in_array($target,['legacy','mysql'],true)||($stageIfEmpty&&$target!=='mysql'))throw new InvalidArgumentException('Invalid runtime target');
-        $operation=$stageIfEmpty?'mysql+stage':$target;
+        if(!in_array($target,['legacy','mysql'],true)||(($stageIfEmpty||$reconcileAfterRollback)&&$target!=='mysql')||($stageIfEmpty&&$reconcileAfterRollback))throw new InvalidArgumentException('Invalid runtime target');
+        $operation=$reconcileAfterRollback?'mysql+reactivate':($stageIfEmpty?'mysql+stage':$target);
         require_once __DIR__.'/RuntimeSqlAccess.php';
         $authority=new DF_RuntimeAuthority($this->root,fn()=>$this->pdo,static fn()=>false);
         $before=$authority->observe();
         if($before['revision']<1||$before['revision']>=999999999999999999||$before['mode']===$target)throw new RuntimeException('Runtime transition not applicable');
         $this->transitionSchema();
         $plan=DF_RuntimeImportPlan::capture($this->root,time());
-        if(!hash_equals($this->transitionToken($actor,$operation,$before['revision'],$plan['digest']),$token))throw new RuntimeException('Runtime transition approval stale');
+        $receipt=$reconcileAfterRollback?$this->rollbackReceipt($before['revision'],false):null;
+        $digest=$reconcileAfterRollback?self::reactivationDigest($plan,$receipt):$plan['digest'];
+        if(!hash_equals($this->transitionToken($actor,$operation,$before['revision'],$digest),$token))throw new RuntimeException('Runtime transition approval stale');
         if(!$this->pdo->beginTransaction())throw new RuntimeException('Runtime transition unavailable');
         $committing=false;
         try{
             if($this->ledger(true)!==$before)throw new RuntimeException('Runtime authority changed');
-            $closedMetadata=[];
-            $staged=$this->assertParity($plan,$stageIfEmpty,$target==='legacy',$closedMetadata);
+            $closedMetadata=[];$rollbackDigest=null;
+            if($reconcileAfterRollback){
+                if(!hash_equals($receipt,$this->rollbackReceipt($before['revision'],true)))throw new RuntimeException('Rollback receipt changed');
+                $this->replaceAfterRollback($plan,$receipt);$staged=false;
+            }else $staged=$this->assertParity($plan,$stageIfEmpty,$target==='legacy',$closedMetadata,$rollbackDigest);
             $this->transitionGuard($actor,$releaseGate,true);
-            if(DF_RuntimeImportPlan::capture($this->root,time())['digest']!==$plan['digest'])throw new RuntimeException('Runtime source changed under fence');
+            $fresh=DF_RuntimeImportPlan::capture($this->root,time());
+            if($fresh['digest']!==$plan['digest']||($reconcileAfterRollback&&self::reactivationDigest($fresh,$receipt)!==$digest))throw new RuntimeException('Runtime source changed under fence');
             $revision=$before['revision']+1;
             $q=$this->query('UPDATE df_runtime_authority SET authority=?,revision=? WHERE id=1 AND schema_version=1 AND authority=? AND revision=?',[$target,$revision,$before['mode'],$before['revision']]);
             if($q->rowCount()!==1)throw new RuntimeException('Runtime authority write unconfirmed');$q->closeCursor();
             if($this->ledger(false)!==['mode'=>$target,'revision'=>$revision])throw new RuntimeException('Runtime authority readback differs');
-            $q=$this->query('INSERT INTO df_users_audit_log(user_id,event_at,event_type,details_json) VALUES(?,?,?,?)',[$actor,time(),$target==='mysql'?'runtime.authority.activate':'runtime.authority.rollback',json_encode(['from'=>$before['mode'],'to'=>$target,'revision'=>$revision,'staged_during_activation'=>$staged,'closed_circuit_metadata'=>$closedMetadata,'counts'=>array_map('count',$plan['rows'])],JSON_THROW_ON_ERROR)]);
+            $q=$this->query('INSERT INTO df_users_audit_log(user_id,event_at,event_type,details_json) VALUES(?,?,?,?)',[$actor,time(),$target==='mysql'?'runtime.authority.activate':'runtime.authority.rollback',json_encode(['from'=>$before['mode'],'to'=>$target,'revision'=>$revision,'staged_during_activation'=>$staged,'closed_circuit_metadata'=>$closedMetadata,'runtime_rollback_digest'=>$rollbackDigest,'reconciled_after_rollback'=>$reconcileAfterRollback,'counts'=>array_map('count',$plan['rows'])],JSON_THROW_ON_ERROR)]);
             if($q->rowCount()!==1)throw new RuntimeException('Runtime authority audit unconfirmed');$q->closeCursor();
             $this->transitionGuard($actor,$releaseGate,true);
             $authority->assertProvisioned();
-            if(DF_RuntimeImportPlan::capture($this->root,time())['digest']!==$plan['digest'])throw new RuntimeException('Runtime source changed under fence');
+            $fresh=DF_RuntimeImportPlan::capture($this->root,time());
+            if($fresh['digest']!==$plan['digest']||($reconcileAfterRollback&&self::reactivationDigest($fresh,$receipt)!==$digest))throw new RuntimeException('Runtime source changed under fence');
             $committing=true;
             if(!$this->pdo->commit())throw new RuntimeException('Runtime transition outcome unknown');
             if($authority->observe()!==['mode'=>$target,'revision'=>$revision])throw new RuntimeException('Runtime transition outcome unknown');
-            return ['status'=>'confirmed','mode'=>$target,'revision'=>$revision,'authority_changed'=>true,'staged_during_activation'=>$staged,'closed_circuit_metadata_preserved'=>count($closedMetadata)];
+            return ['status'=>'confirmed','mode'=>$target,'revision'=>$revision,'authority_changed'=>true,'staged_during_activation'=>$staged,'closed_circuit_metadata_preserved'=>count($closedMetadata),'reconciled_after_rollback'=>$reconcileAfterRollback];
         }catch(Throwable $e){
             try{if($this->pdo->inTransaction()&&!$this->pdo->rollBack())throw new RuntimeException('Rollback unconfirmed');}catch(Throwable){throw new RuntimeException('Runtime transition outcome unknown');}
             if($committing)throw new RuntimeException('Runtime transition outcome unknown');

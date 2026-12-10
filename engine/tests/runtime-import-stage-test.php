@@ -193,6 +193,33 @@ try{
     ck(!file_exists($state.'/creators-circuit-it.json'),'No invented legacy tombstone');
     $again=$import->previewTransition(1,'mysql',$gate);
     reject(fn()=>$import->transition(1,'mysql',$again['token'],$gate),'Reactivation remains exact and requires separate reconciliation');
+    // Simulate fresh writes while legacy is authoritative.
+    fixture($state.'/endpoint-rate-limit.json',[$key=>['window_start'=>$now-10,'count'=>11]],$now-1);
+    $latestBudget=fixture($state.'/creators-budget.json',['day'=>gmdate('Y-m-d',$now),'day_count'=>12,'last_at'=>0,'updated_at'=>$now,'stats'=>['calls_consumed'=>12]],$now-1);
+    $latestCache=fixture($creators.'/creators-search-'.hash('sha256','query').'.json',['expires_at'=>$now+300,'value'=>['items'=>['new legacy']]],$now-1);
+    $receipt=$import->previewTransition(1,'mysql',$gate,false,true);
+    ck($receipt['operation']==='reconcile-reactivate'&&$receipt['revision']===5,'Explicit reactivation approval');
+    reject(fn()=>$import->transition(1,'mysql',$receipt['token'],$gate),'Reactivation token cannot authorize ordinary activation');
+    reject(fn()=>$import->transition(1,'mysql',$again['token'],$gate,false,true),'Ordinary approval cannot replace retired SQL');
+    $pdo->exec('UPDATE df_runtime_rate_bucket SET requests=99');
+    reject(fn()=>$import->transition(1,'mysql',$receipt['token'],$gate,false,true),'Unexplained retired SQL drift refuses replacement');
+    ck((int)$pdo->query('SELECT requests FROM df_runtime_rate_bucket')->fetchColumn()===99,'Retired SQL drift not overwritten');
+    $pdo->exec('UPDATE df_runtime_rate_bucket SET requests=8');
+    fixture($state.'/endpoint-rate-limit.json',[$key=>['window_start'=>$now-10,'count'=>12]],$now-1);
+    reject(fn()=>$import->transition(1,'mysql',$receipt['token'],$gate,false,true),'Legacy write invalidates reactivation approval');
+    $receipt=$import->previewTransition(1,'mysql',$gate,false,true);
+    $calls=0;$revoked=static function()use(&$calls):bool{return ++$calls===1;};
+    reject(fn()=>$import->transition(1,'mysql',$receipt['token'],$revoked,false,true),'Gate revocation rolls back reactivation replacements');
+    ck((int)$pdo->query('SELECT requests FROM df_runtime_rate_bucket')->fetchColumn()===8,'Failed reactivation retains retired data');
+    ck($pdo->query("SELECT payload FROM df_cache_operational_state WHERE kind='budget'")->fetchColumn()===$budgetRaw,'Failed reactivation restores old shadow');
+    ck($pdo->query('SELECT authority FROM df_runtime_authority')->fetchColumn()==='legacy','Failed reactivation leaves legacy authoritative');
+    $res=$import->transition(1,'mysql',$receipt['token'],$gate,false,true);
+    ck($res['mode']==='mysql'&&$res['revision']===6&&$res['reconciled_after_rollback'],'Reactivation transaction confirmed');
+    ck((int)$pdo->query('SELECT requests FROM df_runtime_rate_bucket')->fetchColumn()===12,'Latest legacy protection preserved');
+    ck($pdo->query("SELECT payload FROM df_cache_operational_state WHERE kind='budget'")->fetchColumn()===$latestBudget,'Latest legacy budget preserved');
+    ck(json_decode($pdo->query("SELECT payload FROM df_api_cache WHERE namespace='creators-search'")->fetchColumn(),true)['value']['items']===['new legacy'],'Latest legacy cache preserved');
+    ck((int)$pdo->query("SELECT COUNT(*) FROM df_runtime_circuit WHERE scope='creators-circuit-custom.json'")->fetchColumn()===0,'Retired custom circuit replaced by legacy inventory');
+    reject(fn()=>$import->transition(1,'mysql',$receipt['token'],$gate,false,true),'Reactivation approval cannot replay');
  });
  echo "PASS $n runtime stage coordinator assertions\n";
 }finally{

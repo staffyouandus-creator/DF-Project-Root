@@ -113,13 +113,15 @@ final class DF_RuntimeImportPlan {
             $expires=$at+6*86400;$raw=self::encode(['expires_at'=>$expires,'value'=>$v]);
             $rows['cache'][]=['ecb-eur-rates',hash('sha256','daily'),$at,$expires,$raw,hash('sha256',$raw)];
         }
+        $shadowPayloads=[];
         foreach([['search:creators-budget.json','budget',$state,'creators-budget.json'],['portal-runtime-diagnostics.json','diagnostics',$portal,'portal-runtime-diagnostics.json']] as [$key,$kind,$dir,$name]){
             $f=$this->file($dir,$name,65536);
             if(!DF_PortalOperationalStateMigration::valid($key,$kind,$f['raw']))throw new RuntimeException('Operational shadow source invalid');
             $rows['shadow'][]=[$key,$kind,hash('sha256',$f['raw'])];
+            $shadowPayloads[$key]=['kind'=>$kind,'raw'=>$f['raw'],'mtime'=>$f['mtime']];
         }
         foreach($rows as &$group)usort($group,static fn($a,$b)=>strcmp($a[0],$b[0])?:strcmp((string)($a[1]??''),(string)($b[1]??'')));unset($group);
-        return ['rows'=>$rows,'tokens_excluded'=>$tokens,'digest'=>hash('sha256',self::encode([$rows,$tokens]))];
+        return ['rows'=>$rows,'tokens_excluded'=>$tokens,'digest'=>hash('sha256',self::encode([$rows,$tokens])),'shadow_payloads'=>$shadowPayloads];
     }
     public static function capture(string $root,int $now):array{
         if(realpath($root)!==$root||is_link($root)||$now<1||$now>PHP_INT_MAX-31536000)throw new RuntimeException('Invalid runtime source root');
