@@ -166,8 +166,14 @@ $controllerPath=$root.'/app/modules/admin/AdminController.php';
 if(!is_file($controllerPath))throw new RuntimeException('AdminController missing');
 $a=file_get_contents($controllerPath);
 $arep=static function(string $old,string $new,int $expected=1)use(&$a):void{$n=substr_count($a,$old);if($n!==$expected)throw new RuntimeException('AdminController anchor mismatch: '.$n);$a=str_replace($old,$new,$a);};
-$arep("            if ($action==='settings_cms_authority') { $this->settingsCmsAuthority();return; }",
-"            if ($action==='settings_creators_vault_authority') { $this->settingsCreatorsVaultAuthority();return; }\n            if ($action==='settings_cms_authority') { $this->settingsCmsAuthority();return; }");
+$dispatchAnchor=<<<'ANCHOR'
+            if ($action==='settings_cms_authority') { $this->settingsCmsAuthority();return; }
+ANCHOR;
+$dispatchNew=<<<'NEW'
+            if ($action==='settings_creators_vault_authority') { $this->settingsCreatorsVaultAuthority();return; }
+            if ($action==='settings_cms_authority') { $this->settingsCmsAuthority();return; }
+NEW;
+$arep($dispatchAnchor,$dispatchNew);
 $helper=<<<'HELPER'
     private function creatorsVaultAdmin(): DF_CreatorsVaultAdmin {
         require_once __DIR__.'/CreatorsVaultAdmin.php';
@@ -181,8 +187,13 @@ $helper=<<<'HELPER'
     }
 
 HELPER;
-$arep("    private function operationalAction(bool $rollback): void {",$helper."    private function operationalAction(bool $rollback): void {");
-$oldOperational="                if(in_array($kind,['tags','editorial'],true)&&DF_SettingsRuntime::cmsActive($this->pdo)){";
+$operationalMethodAnchor=<<<'ANCHOR'
+    private function operationalAction(bool $rollback): void {
+ANCHOR;
+$arep($operationalMethodAnchor,$helper.$operationalMethodAnchor);
+$oldOperational=<<<'ANCHOR'
+                if(in_array($kind,['tags','editorial'],true)&&DF_SettingsRuntime::cmsActive($this->pdo)){
+ANCHOR;
 $newOperational=<<<'NEW'
                 if($kind==='creators'&&$this->creatorsVaultAdmin()->authorityStatus()['authority']==='mysql'){
                     if($rollback)throw new RuntimeException('Creators vault rollback requires an explicit authority transition');
@@ -209,7 +220,9 @@ $authorityMethod=<<<'METHOD'
     }
 METHOD;
 $arep("    private function settingsCmsAuthority():void {",$authorityMethod."\n    private function settingsCmsAuthority():void {");
-$showAnchor="                if($section==='settings'&&$status!==null&&in_array('offers',$allowedKinds,true)&&in_array('provider',$allowedKinds,true)&&DF_AdminAccounts::epochMatches($this->pdo,(int)$m['id'],$this->auth->logoutEpoch())){";
+$showAnchor=<<<'ANCHOR'
+                if($section==='settings'&&$status!==null&&in_array('offers',$allowedKinds,true)&&in_array('provider',$allowedKinds,true)&&DF_AdminAccounts::epochMatches($this->pdo,(int)$m['id'],$this->auth->logoutEpoch())){
+ANCHOR;
 $showOverride=<<<'SHOW'
                 if($section==='settings'&&$status!==null&&in_array('creators',$allowedKinds,true)){
                     try{$vault=$this->creatorsVaultAdmin();$authority=$vault->authorityStatus();if($authority['authority']==='mysql')$status['creators']=$vault->operationalStatus();}
@@ -217,7 +230,9 @@ $showOverride=<<<'SHOW'
                 }
 SHOW;
 $arep($showAnchor,$showOverride."\n".$showAnchor);
-$heroMarker="                            $status['_hero_campaign_migration']['result']=$_SESSION['df_hero_campaign_authority_result']??null;unset($_SESSION['df_hero_campaign_authority_result']);";
+$heroMarker=<<<'ANCHOR'
+                            $status['_hero_campaign_migration']['result']=$_SESSION['df_hero_campaign_authority_result']??null;unset($_SESSION['df_hero_campaign_authority_result']);
+ANCHOR;
 $preflight=<<<'PREFLIGHT'
                         if(in_array('creators',$allowedKinds,true)){
                             try{$status['_creators_vault_migration']=$this->store->locked(fn()=>$this->creatorsVaultAdmin()->preview(DF_ConfigRegistry::load('search')));}
@@ -232,8 +247,14 @@ $rendererPath=$root.'/app/modules/admin/AdminSettingsRenderer.php';
 if(!is_file($rendererPath))throw new RuntimeException('AdminSettingsRenderer missing');
 $v=file_get_contents($rendererPath);
 $vrep=static function(string $old,string $new,int $expected=1)use(&$v):void{$n=substr_count($v,$old);if($n!==$expected)throw new RuntimeException('AdminSettingsRenderer anchor mismatch: '.$n);$v=str_replace($old,$new,$v);};
-$vrep("        if($section==='settings'&&isset($operational['_hero_campaign_migration']))$body.=$this->heroCampaignPanel($operational['_hero_campaign_migration']);",
-"        if($section==='settings'&&isset($operational['_hero_campaign_migration']))$body.=$this->heroCampaignPanel($operational['_hero_campaign_migration']);\n        if($section==='settings'&&isset($operational['_creators_vault_migration']))$body.=$this->creatorsVaultPanel($operational['_creators_vault_migration']);");
+$rendererAnchor=<<<'ANCHOR'
+        if($section==='settings'&&isset($operational['_hero_campaign_migration']))$body.=$this->heroCampaignPanel($operational['_hero_campaign_migration']);
+ANCHOR;
+$rendererNew=<<<'NEW'
+        if($section==='settings'&&isset($operational['_hero_campaign_migration']))$body.=$this->heroCampaignPanel($operational['_hero_campaign_migration']);
+        if($section==='settings'&&isset($operational['_creators_vault_migration']))$body.=$this->creatorsVaultPanel($operational['_creators_vault_migration']);
+NEW;
+$vrep($rendererAnchor,$rendererNew);
 $panel=<<<'PANEL'
     private function creatorsVaultPanel(array $report):string {
         $e=$this->helpers['e'];$requested=($report['requested']??false)===true;
