@@ -42,6 +42,8 @@ php -l engine/tests/cache-generation-mysql-test.php
 php engine/tests/cache-generation-mysql-test.php "$root"
 php -l engine/src/Database/SqlRequestProtection.php
 php engine/tests/runtime-protection-mysql-test.php
+php -l engine/src/Database/SqlApiCache.php
+php engine/tests/sql-api-cache-test.php
 
 # R10 Blog archive authority, writer/reader integration and public typography guard.
 cat engine/tests/r10-transfer/source-*.b64 | base64 -d > "$RUNNER_TEMP/r10-overlay.tar.xz"
