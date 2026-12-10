@@ -5,7 +5,7 @@ declare(strict_types=1);
  * and import original expiry/stored timestamps before selecting SQL authority.
  */
 final class DF_SqlApiCache {
-    private const NAMESPACES=['creators-search','creators-items','creators-browse-nodes','creators-search-hold','creators-search-empty','ecb-eur-rates'];
+    private const NAMESPACES=['creators-search','creators-items','creators-browse-nodes','creators-search-hold','creators-search-empty','autocomplete','ecb-eur-rates'];
     private const MAX=4194304;
     public function __construct(private PDO $pdo,private Closure $admit){
         if($pdo->getAttribute(PDO::ATTR_DRIVER_NAME)!=='mysql'||(int)$pdo->getAttribute(PDO::ATTR_ERRMODE)!==PDO::ERRMODE_EXCEPTION||$pdo->getAttribute(PDO::ATTR_PERSISTENT)||$pdo->getAttribute(PDO::ATTR_EMULATE_PREPARES)||!$pdo->getAttribute(PDO::ATTR_AUTOCOMMIT)||$pdo->inTransaction())throw new LogicException('Dedicated MySQL cache connection required');
