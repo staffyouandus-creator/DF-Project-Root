@@ -2,6 +2,7 @@ name: DealFinder MySQL settings integration lab
 # Coverage: 34 typed settings across offers, provider and forward using the existing Admin coordinator.
 # The current repository also emits canonical scalar rows for all persisted settings.
 # Load Balancer rows use the bounded codec and remain atomic with provider revisions.
+# Integration covers mixed provider/LB writes, stale forms and revision restore.
 on:
   push:
     branches: ['work/v3.7.11']
