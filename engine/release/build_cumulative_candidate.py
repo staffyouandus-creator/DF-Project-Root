@@ -70,7 +70,15 @@ def inventory(z):
     for s in SERVICES:
         if sum(1 for p,i in files.items() if p.startswith('app/') and p.rsplit('/',1)[-1]==s and i.file_size)>1:raise ValueError('Ambiguous runtime source')
         if not any(p.startswith('app/') and p.rsplit('/',1)[-1]==s and i.file_size for p,i in files.items()):raise ValueError('Runtime source missing')
-    if any(not any(p.startswith(r+'/') and p.endswith(('.php','.html')) and i.file_size for p,i in files.items()) for r in ROUTES):raise ValueError('Public route evidence missing')
+    # Actual AlterVista ROOT dispatches categorie and collezioni via index.php
+    # and the Apache fallback rather than physical directories. This is only
+    # static source evidence, never certification of HTTP route availability.
+    for r in ROUTES:
+        if any(p.startswith(r+'/') and p.endswith(('.php','.html')) and i.file_size for p,i in files.items()):continue
+        if r not in ('categorie','collezioni') or '.htaccess' not in files:raise ValueError('Public route evidence missing')
+        if files['index.php'].file_size>MAX_ENTRY or files['.htaccess'].file_size>MAX_ENTRY:raise ValueError('Router source limit')
+        router=z.read(files['index.php']);apache=z.read(files['.htaccess'])
+        if b'categorie|collezioni' not in router or b'RewriteRule ^ index.php [L,QSA]' not in apache:raise ValueError('Virtual public route evidence missing')
     if not any(not p.startswith('app/') and p.endswith('.css') and i.file_size for p,i in files.items()):raise ValueError('Public CSS missing')
     hashes={}
     for p,i in sorted(files.items()):

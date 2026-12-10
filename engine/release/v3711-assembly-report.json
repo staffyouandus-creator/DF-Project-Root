@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "version": "3.7.11",
+  "channel": "rc",
+  "rc_sequence": 11,
+  "source_commit": "8e0b0e4d67bf973ba57912d3d67d29d8f5d63d96",
+  "source_artifact": 16453579005,
+  "original_backup_sha256": "abe2ff73167d92937b787eec21899cb5867853e50bb4969ac701da8c42008714",
+  "sanitized_baseline_files": 1501,
+  "candidate_files": 1515,
+  "changed_existing": 18,
+  "added_services": 14,
+  "php_lint": {
+    "passed": 509,
+    "total": 509
+  },
+  "unchanged_outside_app_admin": 948,
+  "next_assets_equal": 4,
+  "rollback_exact_hash_roundtrip": true,
+  "rollback_scope": "code only, before activation; postactivation requires separately reviewed authority-compatible rollback",
+  "http": {
+    "compared": 291,
+    "hub_pass": 77,
+    "sitemap_pass": 1,
+    "sitemap_urls": 749,
+    "sitemap_exact_bytes": true,
+    "private_db_blocked": 50,
+    "blog_shell_blocked": 163,
+    "differences": 0
+  },
+  "browser": {
+    "status": "blocked",
+    "reason": "Chromium local navigation ERR_BLOCKED_BY_ADMINISTRATOR"
+  },
+  "archives": {
+    "DealFinder-v3.7.11-CANDIDATE-PATCH-ROOT-NON-INSTALLARE.zip": "1c93621a942ef599603e8e17ee23ecc258558a52a8e09cc63458b700c5262937",
+    "DealFinder-v3.7.11-CANDIDATE-ROLLBACK-ROOT-NON-INSTALLARE.zip": "abf6ebdcae46af339ab6fb715e61cb02d89c6466fb1082d75494c387af664d3d"
+  },
+  "release_certified": false,
+  "deployment_authorized": false
+}
