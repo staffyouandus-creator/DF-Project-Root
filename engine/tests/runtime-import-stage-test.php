@@ -170,9 +170,29 @@ try{
     clearstatcache(true,$tokenFile);
     ck(file_get_contents($tokenFile)===$tokenBefore&&fileinode($tokenFile)===$tokenInode&&file_get_contents($lock)==='keep','Token and coalescence lock untouched');
     ck($pdo->query('SELECT authority FROM df_runtime_authority')->fetchColumn()==='mysql','Publication keeps SQL authority');
+    // Real closed SQL timestamps remain present after rollback. An additional
+    // closed custom scope has no legacy file representation either.
+    $pdo->exec("UPDATE df_runtime_circuit SET updated_at=$now WHERE scope='creators-circuit-it.json'");
+    $pdo->exec("INSERT INTO df_runtime_circuit VALUES('creators-circuit-custom.json','',0,$now)");
     $rollbackNow=$import->previewTransition(1,'legacy',$gate);
+    $pdo->exec("UPDATE df_runtime_circuit SET reason='throttled',open_until=$now+120 WHERE scope='creators-circuit-it.json'");
+    reject(fn()=>$import->transition(1,'legacy',$rollbackNow['token'],$gate),'Active SQL cooldown cannot be normalized away');
+    $pdo->exec("UPDATE df_runtime_circuit SET reason='invalid',open_until=0 WHERE scope='creators-circuit-it.json'");
+    reject(fn()=>$import->transition(1,'legacy',$rollbackNow['token'],$gate),'Corrupt closed reason cannot be normalized away');
+    $pdo->exec("UPDATE df_runtime_circuit SET reason='',updated_at=$now+3600 WHERE scope='creators-circuit-it.json'");
+    reject(fn()=>$import->transition(1,'legacy',$rollbackNow['token'],$gate),'Future closed timestamp refused');
+    $pdo->exec("UPDATE df_runtime_circuit SET updated_at=$now WHERE scope='creators-circuit-it.json'");
+    $pdo->exec('UPDATE df_runtime_rate_bucket SET requests=9');
+    reject(fn()=>$import->transition(1,'legacy',$rollbackNow['token'],$gate),'Changed budget protection still blocks rollback');
+    $pdo->exec('UPDATE df_runtime_rate_bucket SET requests=8');
     $done=$import->transition(1,'legacy',$rollbackNow['token'],$gate);
-    ck($done['mode']==='legacy'&&$done['revision']===5,'Exact parity rollback after publication');
+    ck($done['mode']==='legacy'&&$done['revision']===5&&$done['closed_circuit_metadata_preserved']===2,'Semantic parity rollback after publication');
+    ck((int)$pdo->query("SELECT updated_at FROM df_runtime_circuit WHERE scope='creators-circuit-it.json'")->fetchColumn()===$now,'SQL close timestamp retained');
+    $audit=json_decode($pdo->query("SELECT details_json FROM df_users_audit_log WHERE event_type='runtime.authority.rollback' ORDER BY id DESC LIMIT 1")->fetchColumn(),true,64,JSON_THROW_ON_ERROR);
+    ck(count($audit['closed_circuit_metadata'])===2,'Unrepresentable metadata retained in audit');
+    ck(!file_exists($state.'/creators-circuit-it.json'),'No invented legacy tombstone');
+    $again=$import->previewTransition(1,'mysql',$gate);
+    reject(fn()=>$import->transition(1,'mysql',$again['token'],$gate),'Reactivation remains exact and requires separate reconciliation');
  });
  echo "PASS $n runtime stage coordinator assertions\n";
 }finally{

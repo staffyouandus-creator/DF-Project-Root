@@ -86,13 +86,41 @@ final class DF_RuntimeImportCoordinator {
         $pk=$this->rows("SELECT COLUMN_NAME,SUB_PART,NON_UNIQUE FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='df_runtime_authority' AND INDEX_NAME='PRIMARY'");
         if(count($pk)!==1||$pk[0][0]!=='id'||$pk[0][1]!==null||(int)$pk[0][2]!==0)throw new RuntimeException('Authority ledger key differs');
     }
-    private function assertParity(array $plan,bool $stageIfEmpty=false):bool{
+    /** Project only the explicitly unrepresentable closed-circuit metadata.
+     * Preserve open and expired (nonzero deadline) rows byte-for-byte.
+     * Validate every SQL row before dropping or normalizing any field. */
+    private static function legacyCircuitRows(array $rows,int $now):array{
+        if(count($rows)>32)throw new RuntimeException('Circuit inventory limit');
+        $out=[];$seen=[];
+        foreach($rows as $r){
+            [$scope,$reason,$until,$at]=$r;
+            if(!preg_match('/^creators-circuit-([a-z0-9_-]{1,12})\.json$/D',$scope,$m)||isset($seen[$scope])||$at<0||$at>$now||$until<0||($until===0&&$reason!=='')||($until>0&&(!in_array($reason,['throttled','auth_or_access','server_error','network_error','temporary_failure'],true)||$at<1||$until<=$at)))throw new RuntimeException('Invalid SQL circuit state');
+            $seen[$scope]=true;
+            if($until===0){
+                if(!in_array($m[1],DF_RuntimeImportPlan::CIRCUITS,true))continue;
+                $r[3]=0;
+            }
+            $out[]=$r;
+        }
+        foreach(DF_RuntimeImportPlan::CIRCUITS as $market)if(!isset($seen['creators-circuit-'.$market.'.json']))throw new RuntimeException('Required SQL circuit missing');
+        return $out;
+    }
+    private function assertParity(array $plan,bool $stageIfEmpty=false,bool $legacyRollback=false,?array &$closedMetadata=null):bool{
         $this->verifyShadow($plan['rows']['shadow']);
         $empty=true;$same=true;
         foreach(self::TABLES as $group=>[$table,$cols,$pk]){
-            $r=$this->rows('SELECT '.implode(',',$cols).' FROM '.$table.' ORDER BY '.implode(',',$pk).' LIMIT '.(count($plan['rows'][$group])+1).' FOR UPDATE');
+            $limit=$legacyRollback&&$group==='circuit'?33:count($plan['rows'][$group])+1;
+            $r=$this->rows('SELECT '.implode(',',$cols).' FROM '.$table.' ORDER BY '.implode(',',$pk).' LIMIT '.$limit.' FOR UPDATE');
             $empty=$empty&&!$r;
-            $same=$same&&array_map(static fn($v)=>self::normalize($group,$v),$r)===$plan['rows'][$group];
+            $actual=array_map(static fn($v)=>self::normalize($group,$v),$r);
+            if($legacyRollback&&$group==='circuit'){
+                $projected=self::legacyCircuitRows($actual,time());
+                // Record only metadata that legacy cannot express, without altering SQL.
+                $closedMetadata=[];
+                foreach($actual as $c)if($c[2]===0&&($c[3]!==0||!in_array(substr($c[0],17,-5),DF_RuntimeImportPlan::CIRCUITS,true)))$closedMetadata[]=['scope'=>$c[0],'closed_at'=>$c[3]];
+                $actual=$projected;
+            }
+            $same=$same&&$actual===$plan['rows'][$group];
         }
         if($same)return false;
         if(!$stageIfEmpty||!$empty)throw new RuntimeException('Runtime SQL and legacy state differ');
@@ -118,8 +146,9 @@ final class DF_RuntimeImportCoordinator {
         return ['operation'=>$stageIfEmpty?'stage-activate':($target==='mysql'?'activate':'rollback'),'revision'=>$current['revision'],'counts'=>array_map('count',$plan['rows']),'token'=>$this->transitionToken($actor,$operation,$current['revision'],$plan['digest'])];
     }
     /** Exact match or explicitly approved empty-target staging in the same transaction.
-     * Rollback is intentionally limited to exact parity: never resurrect stale
-     * budgets or cache TTLs after SQL writes. No inverse replication here. */
+     * Rollback permits only the legacy representation of valid closed SQL circuits.
+     * All other rows, including expired/open circuits, must match exactly.
+     * Nonrepresentable metadata remains in SQL and the transition audit. */
     public function transition(int $actor,string $target,string $token,Closure $releaseGate,bool $stageIfEmpty=false):array{
         $this->transitionGuard($actor,$releaseGate,true);
         if(!in_array($target,['legacy','mysql'],true)||($stageIfEmpty&&$target!=='mysql'))throw new InvalidArgumentException('Invalid runtime target');
@@ -135,14 +164,15 @@ final class DF_RuntimeImportCoordinator {
         $committing=false;
         try{
             if($this->ledger(true)!==$before)throw new RuntimeException('Runtime authority changed');
-            $staged=$this->assertParity($plan,$stageIfEmpty);
+            $closedMetadata=[];
+            $staged=$this->assertParity($plan,$stageIfEmpty,$target==='legacy',$closedMetadata);
             $this->transitionGuard($actor,$releaseGate,true);
             if(DF_RuntimeImportPlan::capture($this->root,time())['digest']!==$plan['digest'])throw new RuntimeException('Runtime source changed under fence');
             $revision=$before['revision']+1;
             $q=$this->query('UPDATE df_runtime_authority SET authority=?,revision=? WHERE id=1 AND schema_version=1 AND authority=? AND revision=?',[$target,$revision,$before['mode'],$before['revision']]);
             if($q->rowCount()!==1)throw new RuntimeException('Runtime authority write unconfirmed');$q->closeCursor();
             if($this->ledger(false)!==['mode'=>$target,'revision'=>$revision])throw new RuntimeException('Runtime authority readback differs');
-            $q=$this->query('INSERT INTO df_users_audit_log(user_id,event_at,event_type,details_json) VALUES(?,?,?,?)',[$actor,time(),$target==='mysql'?'runtime.authority.activate':'runtime.authority.rollback',json_encode(['from'=>$before['mode'],'to'=>$target,'revision'=>$revision,'staged_during_activation'=>$staged,'counts'=>array_map('count',$plan['rows'])],JSON_THROW_ON_ERROR)]);
+            $q=$this->query('INSERT INTO df_users_audit_log(user_id,event_at,event_type,details_json) VALUES(?,?,?,?)',[$actor,time(),$target==='mysql'?'runtime.authority.activate':'runtime.authority.rollback',json_encode(['from'=>$before['mode'],'to'=>$target,'revision'=>$revision,'staged_during_activation'=>$staged,'closed_circuit_metadata'=>$closedMetadata,'counts'=>array_map('count',$plan['rows'])],JSON_THROW_ON_ERROR)]);
             if($q->rowCount()!==1)throw new RuntimeException('Runtime authority audit unconfirmed');$q->closeCursor();
             $this->transitionGuard($actor,$releaseGate,true);
             $authority->assertProvisioned();
@@ -150,7 +180,7 @@ final class DF_RuntimeImportCoordinator {
             $committing=true;
             if(!$this->pdo->commit())throw new RuntimeException('Runtime transition outcome unknown');
             if($authority->observe()!==['mode'=>$target,'revision'=>$revision])throw new RuntimeException('Runtime transition outcome unknown');
-            return ['status'=>'confirmed','mode'=>$target,'revision'=>$revision,'authority_changed'=>true,'staged_during_activation'=>$staged];
+            return ['status'=>'confirmed','mode'=>$target,'revision'=>$revision,'authority_changed'=>true,'staged_during_activation'=>$staged,'closed_circuit_metadata_preserved'=>count($closedMetadata)];
         }catch(Throwable $e){
             try{if($this->pdo->inTransaction()&&!$this->pdo->rollBack())throw new RuntimeException('Rollback unconfirmed');}catch(Throwable){throw new RuntimeException('Runtime transition outcome unknown');}
             if($committing)throw new RuntimeException('Runtime transition outcome unknown');
@@ -206,10 +236,7 @@ final class DF_RuntimeImportCoordinator {
                 $plan=DF_RuntimeImportPlan::capture($this->root,time());
                 // Verify all representable fields; closed circuit metadata is separately reported.
                 foreach($rows as $group=>$expected){
-                    if($group==='circuit'){
-                        $expected=array_values(array_filter($expected,static fn($r)=>$r[2]!==0||in_array(substr($r[0],17,-5),DF_RuntimeImportPlan::CIRCUITS,true)));
-                        foreach($expected as &$c)if($c[2]===0)$c[3]=0;unset($c);
-                    }
+                    if($group==='circuit')$expected=self::legacyCircuitRows($expected,time());
                     if($plan['rows'][$group]!==$expected)throw new RuntimeException('Published runtime state differs');
                 }
                 $this->verifyShadow($plan['rows']['shadow']);
