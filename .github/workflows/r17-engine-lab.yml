@@ -1,4 +1,5 @@
 name: R17 read-only engine lab
+# R11 Hero campaign SQL repository patch is SHA-256 verified and applied in the isolated CI root.
 on:
   push:
     branches: ['work/r17-read-only-engine-lab']
