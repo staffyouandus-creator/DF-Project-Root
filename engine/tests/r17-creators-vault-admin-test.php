@@ -25,9 +25,8 @@ $sql=file_get_contents(__DIR__.'/r17-creators-vault-schema.sql');
 $sql=preg_replace('/^\\s*--.*$/m','',$sql)??$sql;
 foreach(preg_split('/;\\s*(?:\\r?\\n|$)/',$sql) as $statement){$statement=trim($statement);if($statement!==''&&!str_starts_with($statement,'--'))$pdo->exec($statement);}
 avck((int)$pdo->query('SELECT COUNT(*) FROM df_creators_vault_schema')->fetchColumn()===1,'isolated vault schema fixture ready');
-$primaryPath=DF_ConfigLocator::privatePath('creators.secrets.php');
-$legacyPath=DF_ConfigLocator::privatePath('creators.marketplace.secrets.php');
-if($primaryPath===null||$legacyPath===null)throw new RuntimeException('Private Creators paths unavailable');
+$primaryPath=$root.'/app/config/creators.secrets.php';
+$legacyPath=$root.'/app/config/creators.marketplace.secrets.php';
 $originals=[];
 foreach([$primaryPath,$legacyPath] as $p)$originals[$p]=is_file($p)?file_get_contents($p):null;
 try{
