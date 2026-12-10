@@ -69,6 +69,11 @@ find "$root/app/config" "$root/app/modules/admin" "$root/app/services" -name '*.
 php engine/tests/r11/hero-campaign-repository-test.php "$root"
 
 # R12 release registry: align FRONTEND and BACKEND across every first-party extension.
+echo '--- R12 disposable ROOT diagnostics ---'
+for rel in app/config/Config.php app/config/portal.php app/modules/admin/AdminScreen.php app/modules/admin/AdminSystem.php; do
+  if [ -f "$root/$rel" ]; then echo "PRESENT $rel"; else echo "MISSING $rel"; fi
+done
+find "$root/app" -maxdepth 3 -type f -print | sort | sed -n '1,180p'
 php engine/patches/r17-r12-version-alignment/apply.php "$root"
 for file in app/config/Config.php app/config/release-manifest.php app/modules/admin/AdminScreen.php app/modules/admin/AdminSystem.php; do
   php -l "$root/$file"
