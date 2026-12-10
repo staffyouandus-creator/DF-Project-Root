@@ -5,6 +5,21 @@ mkdir -p "$root"
 base64 -d engine/tests/fixtures/r16-dev03-source.tar.xz.b64 > "$RUNNER_TEMP/r17-source.tar.xz"
 echo '1d64fe1f648ac75e95d85f1166019ef19b0ebd31ec80748b19a8d2839a4f2030  '"$RUNNER_TEMP/r17-source.tar.xz" | sha256sum -c -
 tar -xJf "$RUNNER_TEMP/r17-source.tar.xz" -C "$root"
+# Reconstruct the same R6 -> R7 -> R8 source stack used by the authority integration labs.
+cat engine/tests/r6/source-*.b64 | base64 -d > "$RUNNER_TEMP/r6-overlay.xz"
+printf '%s  %s\n' '18ec282c57a1ee6ae364cad25fb65b8a45cb49b2eaf84e8579a02670b8ed4e56' "$RUNNER_TEMP/r6-overlay.xz" | sha256sum -c -
+tar -xJf "$RUNNER_TEMP/r6-overlay.xz" -C "$root"
+tar -tJf "$RUNNER_TEMP/r6-overlay.xz" | while read -r path; do php -l "$root/$path"; done
+cp engine/tests/r6/languages.php "$root/app/modules/search-engine/i18n/languages.php"
+printf '%s  %s\n' '22b6b93e7559db665f6113f02cbec7100b3155da7ca738d7ff0d1ede2e2e9e2a' "$root/app/modules/search-engine/i18n/languages.php" | sha256sum -c -
+cat engine/tests/r7/source-*.b64 | base64 -d > "$RUNNER_TEMP/r7-overlay.xz"
+printf '%s  %s\n' '83c464d39c0eddccf4a8426f18cae81d4c347b553f5f925491ed752fb5c3d31e' "$RUNNER_TEMP/r7-overlay.xz" | sha256sum -c -
+tar -xJf "$RUNNER_TEMP/r7-overlay.xz" -C "$root"
+tar -tJf "$RUNNER_TEMP/r7-overlay.xz" | while read -r path; do php -l "$root/$path"; done
+cat engine/tests/r8/source-*.b64 | base64 -d > "$RUNNER_TEMP/r8-overlay.xz"
+printf '%s  %s\n' '6cf46ac16f329098c2d4dea9cd25cb7e2b61e2275187342ca9b7397f39770782' "$RUNNER_TEMP/r8-overlay.xz" | sha256sum -c -
+tar -xJf "$RUNNER_TEMP/r8-overlay.xz" -C "$root"
+tar -tJf "$RUNNER_TEMP/r8-overlay.xz" | while read -r path; do php -l "$root/$path"; done
 cp engine/patches/r17-read-api/app/services/*.php "$root/app/services/"
 find engine/patches/r17-read-api -name '*.php' -print0 | xargs -0 -n1 php -l
 php engine/tests/r17-read-api-test.php "$root" "$RUNNER_TEMP/r17-wire.json"
