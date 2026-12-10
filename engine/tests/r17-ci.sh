@@ -74,7 +74,6 @@ php engine/tests/r17-collection-model.php "$root" > engine/next/app/render-lab/c
 base64 -d engine/tests/fixtures/product-fixtures.json.gz.b64 | gzip -dc > engine/next/app/product-lab/product-fixtures.generated.json
 echo '8c6dedc71945666a1a675c9a2eee0526691187b4caaf87741b47c4d4383796ae  engine/next/app/product-lab/product-fixtures.generated.json' | sha256sum -c -
 (cd engine/next && ../../ci/node_modules/.bin/tsc --noEmit && ../../ci/node_modules/.bin/next build)
-node engine/tests/r9/navigation-browser.cjs engine/next/app/blog-nav-lab/fixtures.generated.json engine/next/out/blog-nav-lab/index.html
 
 python3 engine/tests/r17-build-category-fragments.py engine/next/out/render-lab/index.html engine/next/app/render-lab/prepublication-grid-data.json "$RUNNER_TEMP/category-grid-v1.json"
 
@@ -87,6 +86,7 @@ if command -v google-chrome >/dev/null; then
 else
   ci/node_modules/.bin/playwright install --with-deps chromium
 fi
+DF_R17_PLAYWRIGHT_PATH="$GITHUB_WORKSPACE/ci/node_modules/playwright" node engine/tests/r9/navigation-browser.cjs engine/next/app/blog-nav-lab/fixtures.generated.json engine/next/out/blog-nav-lab/index.html
 DF_R17_NEXT_OUT="$GITHUB_WORKSPACE/engine/next/out" DF_R17_PLAYWRIGHT_PATH="$GITHUB_WORKSPACE/ci/node_modules/playwright" python3 engine/tests/r17-http-smoke.py "$root" engine/patches/r17-read-api
 
 # Standalone browser asset: build from the same React renderer as Next.
