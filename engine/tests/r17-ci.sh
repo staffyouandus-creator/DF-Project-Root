@@ -74,6 +74,8 @@ for rel in app/config/Config.php app/config/portal.php app/modules/admin/AdminSc
   if [ -f "$root/$rel" ]; then echo "PRESENT $rel"; else echo "MISSING $rel"; fi
 done
 find "$root/app" -maxdepth 3 -type f -print | sort | sed -n '1,180p'
+echo '--- R12 AdminScreen release anchors ---'
+grep -n -E 'DealFinder Administration|Versioni applicazioni|small>v|applicationVersions|Versione portale' "$root/app/modules/admin/AdminScreen.php" || true
 php engine/tests/r17-prepare-release-fixture.php "$root"
 php engine/patches/r17-r12-version-alignment/apply.php "$root"
 for file in app/config/Config.php app/config/release-manifest.php app/modules/admin/AdminScreen.php app/modules/admin/AdminSystem.php; do
