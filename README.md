@@ -2,6 +2,10 @@
 
 Repository privato per modernizzare il motore applicativo DealFinder e migrare progressivamente il rendering pubblico, preservando integralmente il sito esistente.
 
+## Release separate — obbligatorio
+
+Ogni report e pacchetto mostra sempre FRONTEND e BACKEND separatamente. La convenzione e la baseline verificata sono in [Release Versioning](docs/RELEASE-VERSIONING.md).
+
 ## Stato corrente — 10 dicembre 2026
 
 ### Produzione AlterVista
