@@ -1,7 +1,7 @@
 # DealFinder — matrice release di tutte le estensioni
 
 **Produzione verificata:** R17 R11 (10 dicembre 2026).  
-**Prossima candidata cumulativa:** R17 R12.  
+**Prossima candidata cumulativa:** R17 R12 — Release Candidate.  
 Ogni estensione first-party espone sempre una release FRONTEND e una BACKEND. La release di piattaforma espone anche lo stato del ciclo di vita (Development, Alpha, Beta, Release Candidate o Stable); le estensioni ereditate non duplicano lo stato dell'applicazione padre. Nella stessa distribuzione cumulativa entrambe condividono l'identificativo piattaforma; la versione applicativa resta autonoma, condivisa o ereditata.
 
 | Estensione / modulo | FRONTEND installato → candidato | BACKEND installato → candidato | Versione applicativa effettiva | Relazione / nota |
@@ -19,7 +19,7 @@ Ogni estensione first-party espone sempre una release FRONTEND e una BACKEND. La
 | CMS Catalogo HERO | R17 R11 → R17 R12 | R17 R11 → R17 R12 | 3.7.10.6 | Eredita Portale; media su filesystem |
 | API & Cache | R17 R11 → R17 R12 | R17 R11 → R17 R12 | 3.7.10.6 | Eredita Portale; persistenza per dominio |
 | Newsletter | R17 R11 → R17 R12 | R17 R11 → R17 R12 | 3.7.10.6 | Eredita Portale; connessione dati privata |
-| Creators API e credenziali | R17 R11 → R17 R12 | R17 R11 → R17 R12 | 4.3.16 | Condivisa con Search; credential schema 3.2 non è una release; vault cifrato ancora da sviluppare |
+| Creators API e credenziali | R17 R11 → R17 R12 | R17 R11 → R17 R12 | 4.3.16 | Condivisa con Search; R12 aggiunge vault SQL AES-256-GCM, ancora da attivare |
 | Dynamic Promotion Studio | R17 R11 → R17 R12 | R17 R11 → R17 R12 | 3.7.10.6 | Eredita Portale; UI component 2.2 non è release piattaforma |
 | Offerte e catalogo | R17 R11 → R17 R12 | R17 R11 → R17 R12 | 3.7.10.6 | Eredita Portale |
 | Categorie e Collezioni | R17 R11 → R17 R12 | R17 R11 → R17 R12 | 3.7.10.6 | Eredita Portale; PHP e React progressivo |
@@ -48,7 +48,7 @@ R12 non modifica questi tre numeri: allinea il release envelope FRONTEND/BACKEND
 
 ## Stato persistenza
 
-R17 R11 ha confermato live MySQL autorevole per Partner Tag, Personalizzazione, SEO, Blog e catalogo HERO; l'autorità commerciale R16 e le configurazioni tecniche R6 restano preservate. I preflight Blog/HERO mostravano 0 record nei rispettivi archivi, senza indicare che il Blog pubblico fosse vuoto: l'utente ha verificato 49 articoli e 6 pagine visibili. Il vault Creators e la centralizzazione completa dei segreti/configurazioni non sono ancora rilasciati.
+R17 R11 ha confermato live MySQL autorevole per Partner Tag, Personalizzazione, SEO, Blog e catalogo HERO; l'autorità commerciale R16 e le configurazioni tecniche R6 restano preservate. I preflight Blog/HERO mostravano 0 record nei rispettivi archivi, senza indicare che il Blog pubblico fosse vuoto: l'utente ha verificato 49 articoli e 6 pagine visibili. R12 introduce il vault Creators come candidato installabile, con schema SQL separato e attivazione esplicita. Fino alla migrazione l'autorità resta sui file legacy; la chiave derivata resta privata e va inclusa nei backup.
 
 ## Registro runtime R12
 

@@ -15,7 +15,8 @@ Ogni report, checkpoint, changelog e pacchetto deve mostrare separatamente relea
 - R8: repository MySQL dei metadati SEO, attivazione live confermata dall'utente.
 - R10/R11: repository Blog e catalogo HERO attivati dall'utente su MySQL in produzione il 10 dicembre 2026; preflight ripetuti e pagine pubbliche verificate.
 - Partner Tag/Personalizzazione R7, SEO R8 e configurazioni tecniche R6 restano autorevoli; R16 commerciale preservata.
-- Vault Creators e completa centralizzazione dei segreti restano da completare.
+- R17 R12 aggiunge la candidata Creators Vault AES-256-GCM con schema SQL separato, preflight Admin e cutover esplicito; non è attiva finché l'utente non importa lo schema e conferma la transizione.
+- La chiave vault deriva via HKDF-SHA256 dal segreto privato in admin.local.php; backup obbligatorio e rotazione solo con ricifratura.
 - Non ripetere i cutover R6/R7/R8/R10/R11. Non cancellare file legacy finché ogni dominio non è migrato e verificato.
 
 ## Architettura
@@ -44,7 +45,7 @@ Le credenziali devono essere cifrate; la chiave non deve essere serializzata nei
 
 ## Release installata e candidata
 
-R17 R11 è installata su AlterVista: Blog SQL R10 e Hero Campaign SQL R11 sono stati attivati dall'utente e verificati live. La candidata R17 R12 allinea tutte le estensioni con un registro FE/BE e aggiorna la visualizzazione delle versioni nell'Admin; non esegue DDL o cambi di autorità. Vedi [R17.11 status](../docs/R17.11-STATUS.md), [R17.12 plan](../docs/R17.12-PLAN.md), [Release Matrix](../docs/RELEASE-MATRIX.md) e [Release Versioning](../docs/RELEASE-VERSIONING.md).
+R17 R11 è installata su AlterVista: Blog SQL R10 e Hero Campaign SQL R11 sono stati attivati dall'utente e verificati live. La candidata R17 R12 allinea tutte le estensioni con un registro FE/BE e stato RC, aggiorna la visualizzazione Admin e aggiunge il vault Creators con DDL separato e attivazione esplicita. Non esegue DDL o cambi di autorità automaticamente. Vedi [R17.11 status](../docs/R17.11-STATUS.md), [R17.12 plan](../docs/R17.12-PLAN.md), [Release Matrix](../docs/RELEASE-MATRIX.md) e [Release Versioning](../docs/RELEASE-VERSIONING.md).
 
 ## CI e checkpoint R17.10
 
