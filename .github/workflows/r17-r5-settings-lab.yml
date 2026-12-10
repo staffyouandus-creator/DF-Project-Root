@@ -1,7 +1,7 @@
-name: R17 R5 settings integration lab
+name: DealFinder MySQL settings integration lab
 on:
   push:
-    branches: ['work/r17-read-only-engine-lab']
+    branches: ['work/v3.7.11']
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,47 +1,31 @@
-# DealFinder — matrice delle release delle estensioni
+# DealFinder — quadro unico della versione
 
-**Produzione verificata:** R17 R11 · Portale v3.7.10.6.  
-**Candidata cumulativa:** R17 R12 RC1 · non installata.  
-**Obiettivo stabile:** R17 R12 · Portale v3.7.10.7.
+**Produzione installata:** v3.7.10.6.  
+**Candidata in laboratorio:** v3.7.11 (RC11).  
+**Prossimo stabile previsto:** v3.7.11.
 
-La schermata Admin conserva i campi già presenti: Estensione, Frontend, Backend, versione applicativa e relazione. RC1 è un suffisso della release FE/BE, non un nuovo campo.
+## Un solo prodotto, una sola versione
+Portale, Search, Compare, Hub, Blog, Administration Center, Amazon Forward, CMS, API/Cache, Newsletter, Creators, Promotion Studio, Offerte, Categorie/Collezioni e componenti React fanno parte di DealFinder e seguono la stessa release del prodotto.
+La schermata Admin non deve più elencare versioni separate di piattaforma, frontend, backend o applicazioni. Mostra una sola riga:
 
-| Estensione / modulo | FRONTEND installato → candidato | BACKEND installato → candidato | Versione applicativa in produzione | Relazione / nota |
-|---|---|---|---:|---|
-| Portale | R17 R11 → R17 R12 RC1 | R17 R11 → R17 R12 RC1 | 3.7.10.6 | Autonoma |
-| Search | R17 R11 → R17 R12 RC1 | R17 R11 → R17 R12 RC1 | 4.3.16 | Autonoma |
-| Compare | R17 R11 → R17 R12 RC1 | R17 R11 → R17 R12 RC1 | 4.3.16 | Condivisa con Search |
-| Hub | R17 R11 → R17 R12 RC1 | R17 R11 → R17 R12 RC1 | 9.4.0 | Autonoma |
-| Blog | R17 R11 → R17 R12 RC1 | R17 R11 → R17 R12 RC1 | 3.7.10.6 | Eredita Portale; PHP SSR + navigazione React |
-| Administration Center | R17 R11 → R17 R12 RC1 | R17 R11 → R17 R12 RC1 | 3.7.10.6 | Eredita Portale; matrice FE/BE |
-| Amazon Forward | R17 R11 → R17 R12 RC1 | R17 R11 → R17 R12 RC1 | 3.7.10.6 | Eredita Portale |
-| CMS Partner Tag | R17 R11 → R17 R12 RC1 | R17 R11 → R17 R12 RC1 | 3.7.10.6 | Eredita Portale; MySQL autorevole |
-| CMS Personalizzazione | R17 R11 → R17 R12 RC1 | R17 R11 → R17 R12 RC1 | 3.7.10.6 | Eredita Portale; MySQL autorevole |
-| CMS Metadati SEO | R17 R11 → R17 R12 RC1 | R17 R11 → R17 R12 RC1 | 3.7.10.6 | Eredita Portale; MySQL autorevole |
-| CMS Catalogo HERO | R17 R11 → R17 R12 RC1 | R17 R11 → R17 R12 RC1 | 3.7.10.6 | Eredita Portale; media su filesystem |
-| API & Cache | R17 R11 → R17 R12 RC1 | R17 R11 → R17 R12 RC1 | 3.7.10.6 | Eredita Portale; persistenza SQL solo per i domini migrati |
-| Newsletter | R17 R11 → R17 R12 RC1 | R17 R11 → R17 R12 RC1 | 3.7.10.6 | Eredita Portale; completamento persistenza ancora in roadmap |
-| Creators API e credenziali | R17 R11 → R17 R12 RC1 | R17 R11 → R17 R12 RC1 | 4.3.16 | Condivisa con Search; vault AES-256-GCM integrato nel branch, autorità file fino alla migrazione esplicita |
-| Dynamic Promotion Studio | R17 R11 → R17 R12 RC1 | R17 R11 → R17 R12 RC1 | 3.7.10.6 | Eredita Portale; UI component 2.2 non è release piattaforma |
-| Offerte e catalogo | R17 R11 → R17 R12 RC1 | R17 R11 → R17 R12 RC1 | 3.7.10.6 | Eredita Portale |
-| Categorie e Collezioni | R17 R11 → R17 R12 RC1 | R17 R11 → R17 R12 RC1 | 3.7.10.6 | Eredita Portale; PHP e React progressivo |
-| React ProductCard | R17 R11 → R17 R12 RC1 | R17 R11 → R17 R12 RC1 | 3.7.10.6 | React 19.2.1 è versione libreria |
-| React Blog Navigation | R17 R11 → R17 R12 RC1 | R17 R11 → R17 R12 RC1 | 3.7.10.6 | React island R17 R11; payload PHP |
-| Hub — catalogo estensioni browser | R17 R11 → R17 R12 RC1 | R17 R11 → R17 R12 RC1 | 9.4.0 | Eredita Hub; schema catalogo 8.3; versioni publisher non riscritte |
+| Prodotto | Versione |
+|---|---|
+| DealFinder | v3.7.11 (RC11) |
 
-## Roadmap MySQL e Next.js
+Le versioni tecniche di librerie, schemi dati, estensioni browser e servizi esterni restano nei rispettivi manifest tecnici soltanto se necessarie alla compatibilità. Non sono versioni autonome di DealFinder e non compaiono nella schermata ordinaria.
 
-Già autorevoli e da preservare: R6 configurazioni tecniche, R7 Partner Tag/Personalizzazione, R8 SEO, R10 Blog, R11 HERO e R16 dati/stati commerciali. Non ripetere questi cutover.
+## Confini già migrati da preservare
+- Configurazioni tecniche e preferenze già migrate a MySQL.
+- Partner Tag e Personalizzazione.
+- SEO.
+- Blog e relative pubblicazioni.
+- Catalogo campagne HERO; file media binari conservati sul filesystem.
+- Dati commerciali e snapshot coperti dal passaggio SQL già verificato.
+Non ripetere migrazioni, DDL o cutover già completati. La matrice dei dettagli tecnici e dei test resta nel repository per gli sviluppatori, non nell'interfaccia utente.
 
-R15.2/R15.3 hanno introdotto mirror SQL per budget Creators e diagnostica, ma quei due domini restano file-authoritative e SQL shadow-only. Non considerarli già migrati. La roadmap R17.4 richiede di completare la persistenza MySQL di configurazioni, stati operativi, contatori, snapshot, lock metadata, recovery e audit, distinguendo il possesso fisico di lock/flock dai dati persistenti.
-
-La replatform Next.js procede progressivamente con build statiche CI, API PHP same-origin e fallback PHP. La parità richiesta riguarda tutte le pagine pubbliche, URL, SEO, lingue e interazioni.
-
-## Promozione stabile
-
-Al completamento dei gate e alla promozione:
-- FE/BE: **R17 R12** (senza RC1);
-- Portale: **v3.7.10.7**;
-- Search/Compare: 4.3.16;
-- Hub: 9.4.0.
-Nessun'altra colonna o campo viene aggiunto alla schermata Admin.
+## Lavori ancora aperti
+1. Persistenza MySQL delle configurazioni e stati operativi residui, contatori, snapshot non coperti, metadati di lock, recovery e audit.
+2. CMS/Newsletter: completare i domini non ancora SQL-authoritative e i processi programmati.
+3. Creators: migrazione live protetta al vault cifrato, dopo backup, preflight e approvazione esplicita.
+4. Next.js: completare la replatform statica con API PHP same-origin e fallback, mantenendo tutte le pagine pubbliche e la SEO.
+5. QA completa e pacchetto cumulativo stabile v3.7.11 con rollback e checksum.

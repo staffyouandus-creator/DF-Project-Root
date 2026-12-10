@@ -1,0 +1,30 @@
+<?php
+declare(strict_types=1);
+$root=realpath($argv[1]??'');if($root===false)throw new RuntimeException('ROOT test non disponibile');
+define('DF_INTERNAL',true);require_once $root.'/app/config/Config.php';require_once $root.'/app/modules/admin/AdminSystem.php';
+$checks=0;$check=static function(bool $ok,string $label)use(&$checks):void{if(!$ok)throw new RuntimeException('FAIL '.$label);$checks++;};
+$throws=static function(callable $fn,string $label)use($check):void{try{$fn();}catch(Throwable){$check(true,$label);return;}throw new RuntimeException('FAIL '.$label);};
+$manifest=DF_AdminSystem::releaseManifest();
+$check(($manifest['version']??null)==='3.7.11','single product version is v3.7.11');
+$check(($manifest['channel']??null)==='rc'&&($manifest['rc_sequence']??null)===11,'global RC sequence starts at RC11');
+$check(count($manifest['components']??[])===20,'all 20 components remain covered internally');
+$check(DF_AdminSystem::releaseLabel()==='v3.7.11 (RC11)','candidate display label');
+$check(DF_AdminSystem::formatReleaseLabel(['version'=>'3.7.11','channel'=>'rc','rc_sequence'=>12])==='v3.7.11 (RC12)','next RC increments without changing product version');
+$check(DF_AdminSystem::formatReleaseLabel(['version'=>'3.7.11','channel'=>'stable','rc_sequence'=>46])==='v3.7.11','stable promotion removes RC suffix and preserves global counter');
+$throws(static fn()=>DF_AdminSystem::formatReleaseLabel(['version'=>'3.7.11','channel'=>'rc','rc_sequence'=>0]),'RC sequence cannot reset to zero');
+$rows=DF_AdminSystem::applicationVersions();$check(count($rows)===1&&($rows['DealFinder']??null)==='v3.7.11 (RC11)','one DealFinder version only');
+$screen=file_get_contents($root.'/app/modules/admin/AdminScreen.php');
+$check(str_contains($screen,'Versione DealFinder'),'Admin labels the single product version');
+$check(str_contains($screen,'<th>Prodotto</th><th>Versione</th>'),'compact two-column presentation');
+$check(str_contains($screen,'$releaseLabel'),'Admin uses the single release label');
+$check(!str_contains($screen,'<th>Frontend</th>')&&!str_contains($screen,'<th>Backend</th>'),'no FE/BE version columns');
+$check(!str_contains($screen,'Versione applicativa')&&!str_contains($screen,'platformRelease'),'no application/platform version clutter');
+$check(!str_contains($screen,'R17 R12')&&!str_contains($screen,'Release Manager'),'no internal release identifiers in Admin');
+$system=file_get_contents($root.'/app/modules/admin/AdminSystem.php');
+$check(!str_contains($system,'frontend_release')&&!str_contains($system,'backend_release'),'runtime Admin model has no split release versions');
+$check(str_contains($system,'release_label'),'Admin diagnostics report the unified version label');
+$cockpitPath=$root.'/app/modules/admin/AdminCockpitRenderer.php';if(is_file($cockpitPath)){$cockpit=file_get_contents($cockpitPath);$check(!str_contains($cockpit,'frontend_release')&&!str_contains($cockpit,'backend_release'),'cockpit uses the unified version');}
+$portal=require $root.'/app/config/portal.php';$check(($portal['version']??null)==='3.7.10.6','installed Portal fallback remains untouched until stable promotion');
+$optional=[['search/assets/js/app.js',"BOOT.version||'4.3.16'"],['compare/assets/js/compare.js','DealFinder Compare v4.3.16'],['hub/assets/js/store-media-v9.1.0.js',"{version:'9.4.0'}"],['compare/index.php','v3711'],['blog/index.php',"?? '3.7.10.6'"],['app/modules/search-engine/helpers.php',"?? '3.7.10.6'"],['app/modules/hub/data/extensions.php',"schemaVersion' => '8.3'"],['app/modules/hub/data/extensions.php','DealFinder Hub v9.4.0 server-side data']];
+foreach($optional as [$rel,$needle])if(is_file($root.'/'.$rel))$check(str_contains(file_get_contents($root.'/'.$rel),$needle),'fallback/version marker: '.$rel);
+echo 'PASS '.$checks.' unified DealFinder versioning assertions; 20 internal components; one product version'.PHP_EOL;

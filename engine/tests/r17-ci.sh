@@ -29,6 +29,7 @@ mkdir -p "$root/app/modules/admin"
 cp engine/src/Database/SettingsRepository.php "$root/app/services/"
 cp engine/patches/r17-settings-preview/app/modules/admin/AdminSettingsMigration.php "$root/app/modules/admin/"
 php engine/tests/r17-settings-mysql-test.php "$root"
+php engine/tests/settings-migration-service-test.php "$root"
 
 # R10 Blog archive authority, writer/reader integration and public typography guard.
 cat engine/tests/r10-transfer/source-*.b64 | base64 -d > "$RUNNER_TEMP/r10-overlay.tar.xz"
@@ -68,13 +69,13 @@ patch --batch --forward -p1 -d "$root" < engine/tests/r11/r11.patch
 find "$root/app/config" "$root/app/modules/admin" "$root/app/services" -name '*.php' -print0 | xargs -0 -n1 php -l
 php engine/tests/r11/hero-campaign-repository-test.php "$root"
 
-# R12 release registry: align FRONTEND and BACKEND across every first-party extension.
-php engine/tests/r17-prepare-release-fixture.php "$root"
-php engine/patches/r17-r12-version-alignment/apply.php "$root"
+# DealFinder release registry: one product version and one global RC sequence.
+php engine/tests/prepare-release-fixture.php "$root"
+php engine/patches/v3.7.11-release/apply.php "$root"
 for file in app/config/Config.php app/config/portal.php app/config/release-manifest.php app/modules/admin/AdminScreen.php app/modules/admin/AdminSystem.php; do
   php -l "$root/$file"
 done
-php engine/tests/r17-release-matrix-test.php "$root"
+php engine/tests/release-versioning-test.php "$root"
 
 
 # Creators vault prototype: AES-256-GCM, AAD, routing and atomic MySQL contract (synthetic only).

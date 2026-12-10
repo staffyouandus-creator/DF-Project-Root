@@ -1,8 +1,8 @@
-name: R17 read-only engine lab
+name: DealFinder v3.7.11 cumulative QA
 # R11 Hero campaign SQL repository patch is SHA-256 verified and applied in the isolated CI root.
 on:
   push:
-    branches: ['work/r17-read-only-engine-lab']
+    branches: ['work/v3.7.11']
   workflow_dispatch:
 permissions:
   contents: read
@@ -80,15 +80,15 @@ jobs:
             engine/tests/r11-transfer/
           if-no-files-found: error
           retention-days: 7
-      - name: Retain R12 release alignment source and QA (not a deploy)
+      - name: Retain unified DealFinder release source and QA (not a deploy)
         uses: actions/upload-artifact@v4
         with:
-          name: r17-r12-version-alignment-lab
+          name: dealfinder-v3.7.11-release-lab
           path: |
-            engine/patches/r17-r12-version-alignment/
-            engine/tests/r17-release-matrix-test.php
+            engine/patches/v3.7.11-release/
+            engine/tests/release-versioning-test.php
             docs/RELEASE-MATRIX.md
-            docs/R17.12-PLAN.md
+            docs/V3.7.11-PLAN.md
           if-no-files-found: error
           retention-days: 7
       - name: Retain sanitized R17 source root for audit (not a deploy)

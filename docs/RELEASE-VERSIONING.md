@@ -1,44 +1,26 @@
-# DealFinder — convenzione versioni Frontend / Backend
+# DealFinder — versione unica del prodotto
 
-## Regola di visualizzazione
-Mantenere esclusivamente i campi e la struttura già presenti nella schermata Versioni applicazioni:
-- Estensione;
-- Frontend;
-- Backend;
-- Versione applicativa;
-- Relazione (autonoma, condivisa o ereditata).
+## Convenzione definitiva
+DealFinder ha una sola versione pubblica e un solo contatore RC globale. Il numero stabile ha tre segmenti: v3.7.11, v3.7.12, v3.7.13…
+Le revisioni di prova non incrementano la versione stabile. Si rappresentano con un suffisso RC progressivo globale:
+- v3.7.11 (RC11)
+- v3.7.11 (RC12)
+- v3.7.11 (RC13)
+- …
+- v3.7.11 (RC46)
+- versione stabile: v3.7.11
+- ciclo successivo: v3.7.12 (RC47).
+Il contatore RC non si azzera fra una versione stabile e la successiva. La prima candidata con la convenzione semplificata parte da RC11, come concordato. Ogni nuova candidata effettivamente pubblicata incrementa il contatore di uno; i normali commit interni che non costituiscono una nuova candidata non consumano un numero.
 
-Non aggiungere colonne, campi di stato, righe, registri Admin o una nuova sezione Release Manager.
+## Regole operative
+1. Un'unica versione DealFinder per frontend, backend, CMS, Search, Compare, Hub e moduli collegati.
+2. Nessun identificativo R17/R18, sotto-release o numero FE/BE nella schermata Admin.
+3. Nessuna versione applicativa autonoma esposta come release DealFinder. Le versioni di librerie, schemi DB, browser extension e dipendenze restano metadati tecnici interni, non versioni del prodotto.
+4. Admin mostra una sola riga: DealFinder | v3.7.11 (RC11). Alla promozione stabile: DealFinder | v3.7.11.
+5. Non aggiungere colonne, campi, registri, pannelli o Release Manager per gestire le RC.
+6. Il manifest interno mantiene version, channel, rc_sequence e l'elenco dei componenti coperti. La UI non espone campi tecnici aggiuntivi.
+7. La versione installata in produzione resta v3.7.10.6 finché l'utente non installa la patch stabile v3.7.11. Le candidate non modificano la produzione.
+8. La versione stabile successiva sarà v3.7.12; la prima RC avrà il progressivo globale successivo all'ultima RC utilizzata.
 
-Quando una release è candidata, il numero RC va aggiunto **direttamente al testo della release Frontend e Backend**. Esempio: R17 R12 RC1. Non creare un campo separato per RC o per lo stato.
-
-## RC: uso limitato
-- R17 R12 usa una sola candidata, **RC1**.
-- I commit e le correzioni interne restano sulla stessa RC1.
-- Non incrementare a RC2/RC3 per le normali iterazioni.
-- Solo in presenza di una nuova candidata sostanzialmente diversa, e se indispensabile, si rivaluta il numero; non è il flusso ordinario.
-- Alla promozione stabile si rimuove il suffisso RC1: FE/BE diventano **R17 R12**.
-
-## Versioni applicative
-Le versioni applicative sono indipendenti dalla release piattaforma e non vengono rinumerate artificialmente.
-
-| Applicazione | Produzione attuale | Obiettivo del prossimo stabile |
-|---|---:|---:|
-| Portale | 3.7.10.6 | **3.7.10.7** |
-| Search | 4.3.16 | 4.3.16 |
-| Compare | 4.3.16 | 4.3.16 |
-| Hub | 9.4.0 | 9.4.0 |
-
-Blog, Administration Center, Amazon Forward, CMS, API/Cache, Newsletter, Promotion Studio, Offerte, Categorie e Collezioni ereditano il semver del motore sorgente. Creators condivide Search. Il catalogo estensioni browser eredita Hub; le versioni publisher restano indipendenti.
-
-Durante la candidata R17 R12 RC1 il Portale continua a mostrare **v3.7.10.6**, perché è la versione stabile installata. La promozione finale aggiornerà il Portale a **v3.7.10.7** e rimuoverà RC1. Le versioni successive (.8, .9, …) si assegnano soltanto al completamento di blocchi funzionali stabili.
-
-## Stato installazione
-- Installata: confermata su AlterVista dall'utente.
-- Candidata: in sviluppo e non installata.
-- CI superata: evidenza automatizzata, non equivale a pacchetto installabile.
-- Patch pronta: solo dopo QA della ROOT completa, rollback e ZIP verificato.
-- Stable: solo dopo promozione e installazione manuale confermata.
-
-## Metadati di build
-Il manifest tecnico alimenta i valori mostrati nei campi già esistenti; non introduce ulteriori controlli visibili nell'Admin. Non modificare manualmente le versioni dichiarate dall'Admin: i valori provengono dal processo di build/rilascio.
+## Compatibilità storica
+La produzione corrente v3.7.10.6 è una versione storica a quattro segmenti. Non va rinominata retroattivamente e rimane valida come baseline installata. La nuova convenzione entra in vigore dalla prossima versione stabile v3.7.11.

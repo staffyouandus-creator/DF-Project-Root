@@ -16,4 +16,4 @@ foreach($fixtures as $relative=>$content){
     if(!is_dir(dirname($path))&&!mkdir(dirname($path),0755,true)&&!is_dir(dirname($path)))throw new RuntimeException('Cannot create fixture directory');
     if(file_put_contents($path,$content,LOCK_EX)===false)throw new RuntimeException('Cannot create test-only config');
 }
-echo "PASS R12 reduced-root config fixture prepared (test-only; never package)\n";
+echo "PASS DealFinder v3.7.11 reduced-root config fixture prepared (test-only; never package)\n";
