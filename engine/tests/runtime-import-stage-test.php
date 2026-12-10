@@ -296,6 +296,44 @@ try{
  ck($cache->entry($ns,$identity,$now)['value']===$secret,'Cleanup keeps valid token');
  $cache->delete($ns,$identity);
  ck((int)$pdo->query('SELECT COUNT(*) FROM df_creators_token_cache')->fetchColumn()===0,'Token deletion confirmed');
+ // Independent token authority lifecycle. Existing cache test table is
+ // empty; simulate explicit new schema and permanent private guard.
+ require_once __DIR__.'/../src/Database/CreatorsTokenAuthority.php';
+ $pdo->exec('DROP TABLE df_creators_token_cache');
+ $tokenMaster=$master;
+ $ta=new DF_CreatorsTokenAuthority($root,static fn()=>$pdo,static function()use(&$admitted){return $admitted;},static function()use(&$tokenMaster){return $tokenMaster;});
+ ck($ta->observe()==='legacy'&&$ta->repository()===null,'Confirmed unprovisioned token authority');
+ ck(DF_CreatorsTokenAuthority::masterFromConfig(['totp_key_hex'=>bin2hex($master)])===$master,'Existing vault bootstrap master format');
+ reject(fn()=>DF_CreatorsTokenAuthority::masterFromConfig(['totp_key_hex'=>'invalid']),'Invalid bootstrap key rejected');
+ $pdo->exec(trim($ddl));
+ $tokenDdl=preg_replace('/^--.*$/m','',file_get_contents(__DIR__.'/../migrations/mysql/creators-token-authority-candidate-NOT-FOR-DEPLOY.sql'));
+ $pdo->exec(trim($tokenDdl));
+ reject(fn()=>$ta->repository(),'Partial provisioning never falls back to files');
+ $guard=$root.'/app/config/'.DF_CreatorsTokenAuthority::GUARD;
+ file_put_contents($guard,DF_CreatorsTokenAuthority::GUARD_BYTES);chmod($guard,0600);
+ reject(fn()=>$ta->observe(),'Uninitialized token ledger refuses fallback');
+ reject(fn()=>$ta->initialize(1,static fn($a)=>$a===1,static fn()=>true),'Token provisioning requires exclusive fence');
+ DF_PortalWriterBarrier::withExclusive($root,function()use($ta,$pdo){
+    reject(fn()=>$ta->initialize(1,static fn($a)=>$a===1,static fn()=>false),'Token release capability required');
+    $r=$ta->initialize(1,static fn($a)=>$a===1,static fn()=>true);
+    ck($r['mode']==='mysql'&&$r['legacy_tokens_imported']===0,'Token authority separately activated without plaintext import');
+    reject(fn()=>$ta->initialize(1,static fn($a)=>$a===1,static fn()=>true),'Token activation cannot replay');
+ });
+ ck($ta->observe()==='mysql','Token authority verified');
+ $secured=$ta->repository();
+ ck($secured!==null&&$secured->set($ns,$identity,$secret,30,$now),'Authority selected encrypted token repository');
+ $pdo->exec("UPDATE df_runtime_authority SET authority='legacy'");
+ ck($ta->observe()==='mysql'&&$secured->entry($ns,$identity,$now)['value']===$secret,'Ordinary rollback never re-enables token files');
+ $pdo->exec("UPDATE df_runtime_authority SET authority='mysql'");
+ $tokenMaster=str_repeat('X',32);
+ reject(fn()=>$ta->repository(),'Changed bootstrap key refuses silent cache miss');
+ reject(fn()=>$secured->entry($ns,$identity,$now),'Existing repository rejects changed master');
+ $tokenMaster=$master;
+ ck($secured->entry($ns,$identity,$now)['value']===$secret,'Restored bootstrap key reads original ciphertext');
+ unlink($guard);reject(fn()=>$ta->repository(),'Missing permanent guard fails closed');
+ file_put_contents($guard,DF_CreatorsTokenAuthority::GUARD_BYTES);chmod($guard,0600);
+ $pdo->exec('DROP TABLE df_creators_token_authority');$pdo->exec('DROP TABLE df_creators_token_cache');unlink($guard);
+ reject(fn()=>$ta->repository(),'Activation audit prevents fallback if tables and guard disappear');
  echo "PASS $n runtime stage coordinator assertions\n";
 }finally{
  $server->exec('DROP DATABASE '.$db);
