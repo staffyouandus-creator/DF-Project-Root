@@ -75,6 +75,7 @@ for file in app/config/Config.php app/config/release-manifest.php app/modules/ad
   php -l "$root/$file"
 done
 php engine/tests/r17-release-matrix-test.php "$root"
+php engine/tests/r17-creators-source-audit.php "$root"
 
 # Creators vault prototype: AES-256-GCM, AAD, routing and atomic MySQL contract (synthetic only).
 php -l engine/src/Database/CreatorsVaultRepository.php
