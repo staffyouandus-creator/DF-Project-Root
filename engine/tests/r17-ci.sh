@@ -42,6 +42,10 @@ read -r r9_expected_sha _ < engine/tests/r9-transfer/overlay.sha256
 printf '%s  %s\n' "$r9_expected_sha" "$RUNNER_TEMP/r9-overlay.tar.xz" | sha256sum -c -
 tar -xJf "$RUNNER_TEMP/r9-overlay.tar.xz" -C "$GITHUB_WORKSPACE"
 cp -a engine/tests/r9/fixture/. "$root/"
+echo '--- R10 prepare.py source ---'
+cat engine/tests/r10/prepare.py
+echo '--- Root admin files ---'
+find "$root/app/modules/admin" -maxdepth 1 -type f -printf '%f\n' | sort
 # The DEV03 fixture is intentionally source-only and has no public CSS tree.
 # Run the full typography contract only when the exact public stylesheet exists.
 if [ -f "$root/search/assets/css/site.css" ]; then
