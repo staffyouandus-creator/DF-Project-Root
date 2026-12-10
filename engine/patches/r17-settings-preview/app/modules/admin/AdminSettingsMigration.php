@@ -56,7 +56,7 @@ final class DF_AdminSettingsMigration {
             $row=['capacity'=>$total,'source'=>'invalid','explicit'=>null,'residual'=>null,'sql'=>'not_checked','revision'=>null,'policy_rows'=>0];
             try{
                 $before=$readSource($domain);if(!is_array($before))throw new InvalidArgumentException();
-                $parts=DF_SettingsRepository::splitLocal($domain,$before);$count=count($parts['values']);$residual=self::leaves($parts['residual']);$groups=$parts['residual']['creators']['load_balancer']['groups']??[];$row['policy_rows']=is_array($groups)?count($groups):0;
+                $parts=DF_SettingsRepository::splitLocal($domain,$before);$policyKeys=array_filter(array_keys($parts['values']),static fn($key)=>is_string($key)&&str_starts_with($key,'lb.'));$row['policy_rows']=count($policyKeys);$count=count($parts['values'])-$row['policy_rows'];$residual=self::leaves($parts['residual']);
                 $row['source']='valid';$row['explicit']=$count;$row['residual']=$residual;
                 if($repo!==null){
                     try{$stored=$repo->read($domain);$row['revision']=$stored['revision'];$row['sql']=$stored['revision']===0?'uninitialized':($stored['values']===$parts['values']?'identical':'different');}catch(Throwable $e){$row['sql']='unavailable';}
