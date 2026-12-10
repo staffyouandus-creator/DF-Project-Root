@@ -2,7 +2,7 @@
 
 **Produzione verificata:** R17 R11 (10 dicembre 2026).  
 **Prossima candidata cumulativa:** R17 R12.  
-Ogni estensione first-party espone sempre una release FRONTEND e una BACKEND. Nella stessa distribuzione cumulativa entrambe condividono l'identificativo piattaforma; la versione applicativa resta autonoma, condivisa o ereditata.
+Ogni estensione first-party espone sempre una release FRONTEND e una BACKEND. La release di piattaforma espone anche lo stato del ciclo di vita (Development, Alpha, Beta, Release Candidate o Stable); le estensioni ereditate non duplicano lo stato dell'applicazione padre. Nella stessa distribuzione cumulativa entrambe condividono l'identificativo piattaforma; la versione applicativa resta autonoma, condivisa o ereditata.
 
 | Estensione / modulo | FRONTEND installato → candidato | BACKEND installato → candidato | Versione applicativa effettiva | Relazione / nota |
 |---|---|---|---|---|
