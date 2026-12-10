@@ -4,7 +4,8 @@ declare(strict_types=1);
  * operational-state budget validator, without enabling a runtime writer. */
 if(PHP_SAPI!=='cli'||getenv('DF_R17_DISPOSABLE_MYSQL')!=='YES')throw new RuntimeException('Disposable MySQL required');
 $root=realpath($argv[1]??'');
-if($root===false||!str_starts_with($root,realpath(sys_get_temp_dir()).DIRECTORY_SEPARATOR))throw new RuntimeException('Isolated ROOT required');
+$temp=realpath(getenv('RUNNER_TEMP')?:sys_get_temp_dir());
+if($root===false||$temp===false||!str_starts_with($root,$temp.DIRECTORY_SEPARATOR)||basename($root)!=='r17-root')throw new RuntimeException('Isolated CI ROOT required');
 $path=$root.'/app/services/PortalSqlOperationalStateRepository.php';
 $original=file_get_contents($path);
 if(!is_string($original))throw new RuntimeException('Repository missing');
