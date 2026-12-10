@@ -56,7 +56,10 @@ final class DF_RuntimeRollbackPublisher {
     }
     private static function verifyFile(string $path,array $file):void{
         $st=self::identity($path);
-        if($st===null||$st['size']!==strlen($file['raw'])||$st['mtime']!==$file['mtime'])throw new RuntimeException('Rollback file metadata differs');
+        // Physical mtime is no longer the logical state. The published cache
+        // envelope carries stored_at; other domains carry their time in bytes.
+        // Shadow bytes and SQL metadata remain unchanged by publication.
+        if($st===null||$st['size']!==strlen($file['raw'])||$st['mtime']<1||$st['mtime']>time())throw new RuntimeException('Rollback file metadata differs');
         $raw=file_get_contents($path);
         if($raw!==$file['raw']||!self::same($st,self::identity($path)))throw new RuntimeException('Rollback file content differs');
     }
@@ -85,7 +88,7 @@ final class DF_RuntimeRollbackPublisher {
                 while($off<$len){$n=fwrite($fp,substr($raw,$off));if($n===false||$n===0)throw new RuntimeException('Rollback temp write failed');$off+=$n;}
                 if(!fflush($fp)||(function_exists('fsync')&&!fsync($fp)))throw new RuntimeException('Rollback temp flush failed');
                 fclose($fp);$fp=null;
-                if(!touch($tmp,$file['mtime']))throw new RuntimeException('Rollback timestamp failed');
+                // No touch()/backdating dependency on shared hosting.
                 self::verifyFile($tmp,$file);
                 if($admit()!==true||!self::same($old[$rel]??null,self::identity($path)))throw new RuntimeException('Rollback publication changed');
                 if(!rename($tmp,$path))throw new RuntimeException('Rollback replacement failed');

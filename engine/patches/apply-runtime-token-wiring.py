@@ -40,13 +40,41 @@ replace('        $removedSql = $this->sql === null ? 0 : $this->sql->cleanupIfDu
 replace("            if ($this->sql !== null && !str_starts_with($name, 'creators-token-')) continue;",
 """            if ($this->tokens !== null && str_starts_with($name, 'creators-token-')) continue;
             if ($this->sql !== null && !str_starts_with($name, 'creators-token-')) continue;""")
+replace("            $at = (int)$stat['mtime'];", """            $at = (int)$stat['mtime'];
+            // Restored ordinary cache can carry an parity-checked logical
+            // timestamp. Older envelopes still use the same-inode physical mtime.
+            if ($namespace !== 'creators-token' && is_array($data) && array_key_exists('stored_at',$data)) {
+                if (!is_int($data['stored_at']) || !is_int($data['expires_at']??null) || $data['stored_at'] >= $data['expires_at']) return null;
+                $at = $data['stored_at'];
+            }""")
+replace("""        $path = $this->path($namespace, $key);
+        clearstatcache(true, $path);
+        $time = @filemtime($path);
+        return $time !== false && $time > 0 && $time <= time() ? (int)$time : null;""", """        $path = $this->path($namespace, $key);
+        if ($namespace !== 'creators-token') {
+            $fp=@fopen($path,'rb');if(!$fp)return null;
+            try {
+                $st=fstat($fp);if(!$st)return null;$time=(int)$st['mtime'];
+                if($st['size']<=4194304){
+                    $raw=stream_get_contents($fp,4194305);$data=is_string($raw)&&strlen($raw)<=4194304?json_decode($raw,true):null;
+                    if(is_array($data)&&array_key_exists('stored_at',$data)){
+                        if(!is_int($data['stored_at'])||!is_int($data['expires_at']??null)||$data['stored_at']>=$data['expires_at'])return null;
+                        $time=$data['stored_at'];
+                    }
+                }
+                return $time>0&&$time<=time()?$time:null;
+            }finally{fclose($fp);}
+        }
+        clearstatcache(true, $path);
+        $time = @filemtime($path);
+        return $time !== false && $time > 0 && $time <= time() ? (int)$time : null;""")
 # lint before replacing candidate source; preserve exact bytes of other files
 import tempfile,os
 with tempfile.NamedTemporaryFile(dir=p.parent,suffix='.php',delete=False) as tmp:
     tmp.write(s.encode('utf-8'));name=tmp.name
 try:
     subprocess.run(['php','-l',name],check=True)
-    if hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()!='85f78604a53fc27b7d1419cfd7203285cba9c76a7e8b269a6b188184fe439f83':
+    if hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()!='160d65d52ebbd3fa18549637671ea844602bc60faee38a9634b9fbe5ec2e6cde':
         raise SystemExit('Actual FileCache token overlay output mismatch')
     os.replace(name,p)
 finally:

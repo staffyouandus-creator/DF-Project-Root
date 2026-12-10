@@ -133,8 +133,11 @@ try{
     $scratch=dirname(dirname(dirname(dirname($state)))).'/projection-fixture';
     foreach([$scratch.'/'.$prefix.'runtime/state',$scratch.'/'.$prefix.'cache/creators',$scratch.'/'.$prefix.'cache/suggestions',$scratch.'/app/cache'] as $dir)mkdir($dir,0700,true);
     foreach($p['files'] as $path=>$file){
-        ck(file_put_contents($scratch.'/'.$path,$file['raw'])===strlen($file['raw'])&&touch($scratch.'/'.$path,$file['mtime']),'Projected fixture materialized');
+        ck(file_put_contents($scratch.'/'.$path,$file['raw'])===strlen($file['raw']),'Projected fixture materialized without physical timestamp restore');
     }
+    $cachePath=$scratch.'/'.$prefix.'cache/creators/creators-search-'.hash('sha256','query').'.json';
+    ck(filemtime($cachePath)!==$now-1,'No old physical mtime restored');
+    ck(json_decode(file_get_contents($cachePath),true)['stored_at']===$now-1,'Legacy projection stores logical timestamp');
     $round=DF_RuntimeImportPlan::capture($scratch,time());
     ck($round['rows']['rate_bucket']===[['endpoint-rate-limit.json',$key,$now-10,7]],'Inverse rate roundtrip');
     ck(count($round['rows']['cache'])===1&&$round['rows']['cache'][0][0]==='creators-search'&&$round['rows']['cache'][0][2]===$now-1&&$round['rows']['cache'][0][3]===$now+100,'Inverse cache identity and TTL roundtrip');

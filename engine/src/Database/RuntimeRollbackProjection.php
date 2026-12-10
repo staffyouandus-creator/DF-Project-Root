@@ -53,7 +53,10 @@ final class DF_RuntimeRollbackProjection {
             }else{
                 if(!in_array($ns,DF_RuntimeImportPlan::CACHE,true))self::fail();
                 $dir=$ns==='autocomplete'?'suggestions/':'creators/';
-                $add(self::CACHE.$dir.$ns.'-'.$key.'.json',$raw,$stored,4194304);
+                // AlterVista may not allow backdating files. Preserve the
+                // SQL response timestamp in the legacy envelope itself.
+                $legacy=self::encode(['expires_at'=>$expires,'value'=>$v['value'],'stored_at'=>$stored]);
+                $add(self::CACHE.$dir.$ns.'-'.$key.'.json',$legacy,$stored,4194304);
             }
         }
         if(count($rows['maintenance'])!==1||$rows['maintenance'][0][0]!=='1')self::fail();

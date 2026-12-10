@@ -91,11 +91,13 @@ final class DF_RuntimeImportPlan {
                 if(!preg_match('/^([a-z0-9_-]+)-([a-f0-9]{64})\.json$/D',$name,$m)||!in_array($m[1],self::CACHE,true)||($dirName==='suggestions')!==($m[1]==='autocomplete'))throw new RuntimeException('Unsupported cache identity');
                 $f=$this->file($dir,$name,4194304);
                 $v=self::json($f['raw']);
-                if(count($v)!==2||!array_key_exists('value',$v)||!is_int($v['expires_at']??null)||$v['expires_at']<=$f['mtime'])throw new RuntimeException('Cache envelope invalid');
+                $logical=array_key_exists('stored_at',$v);
+                $at=$logical?$v['stored_at']:$f['mtime'];
+                if(count($v)!==($logical?3:2)||!array_key_exists('value',$v)||!is_int($at)||$at<1||$at>$this->now||!is_int($v['expires_at']??null)||$v['expires_at']<=$at)throw new RuntimeException('Cache envelope invalid');
                 self::noSecrets($v['value']);
                 // Use existing SHA-256 filename, never hash the digest again.
                 $raw=self::encode(['expires_at'=>$v['expires_at'],'value'=>$v['value']]);
-                $rows['cache'][]=[$m[1],$m[2],$f['mtime'],$v['expires_at'],$raw,hash('sha256',$raw)];
+                $rows['cache'][]=[$m[1],$m[2],$at,$v['expires_at'],$raw,hash('sha256',$raw)];
             }
             $marker=$this->file($dir,'.cleanup-state',512,true);
             if($marker!==null&&trim($marker['raw'])!==''){
