@@ -4,6 +4,7 @@ name: DealFinder MySQL settings integration lab
 # Load Balancer rows use the bounded codec and remain atomic with provider revisions.
 # Integration covers mixed provider/LB writes, stale forms, LB-only policy normalization and revision restore.
 # Cumulative QA verifies effective overlays do not read stale LB file copies.
+# Hash manifest is recomputed from the current PHP 8.0 candidate source.
 on:
   push:
     branches: ['work/v3.7.11']

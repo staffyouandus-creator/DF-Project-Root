@@ -5,6 +5,7 @@ name: DealFinder v3.7.11 cumulative QA
 # The legacy projection validates provider scalars separately from the dedicated LB codec.
 # Provider domains containing only a Load Balancer policy remain valid.
 # Test fixture distinguishes scalar provider fields from the lb.* codec rows.
+# Provider effective-overlay test uses only non-owned file residuals.
 # R11 Hero campaign SQL repository patch is SHA-256 verified and applied in the isolated CI root.
 on:
   push:
