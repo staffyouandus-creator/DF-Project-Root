@@ -8,12 +8,21 @@ if(!defined('DF_INTERNAL'))define('DF_INTERNAL',true);
 require_once $root.'/app/modules/search-engine/services/CreatorsCredentials.php';
 $pdo=new PDO('mysql:host=127.0.0.1;port=3306;dbname=df_r17_ci;charset=utf8mb4',getenv('DF_R17_MYSQL_USER'),getenv('DF_R17_MYSQL_PASSWORD'),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false,PDO::ATTR_PERSISTENT=>false,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
 if ($pdo->query('SELECT DATABASE()')->fetchColumn()!=='df_r17_ci') throw new RuntimeException('Wrong disposable database');
-foreach (explode(';',file_get_contents(__DIR__.'/r17-creators-vault-schema.sql')) as $statement) if (trim($statement)!=='') $pdo->exec($statement);
 $n=0;
 function ck(bool $ok,string $label):void {global $n;if(!$ok)throw new RuntimeException('FAIL '.$label);$n++;}
 function reject(callable $fn,string $label):void {try{$fn();}catch(Throwable $e){ck(true,$label);return;}throw new RuntimeException('Expected rejection: '.$label);}
 $auth=static fn(string $action,int $actor):bool=>in_array($actor,[1,2],true);
 $key=random_bytes(32);
+$emptyRepo=new DF_CreatorsVaultRepository($pdo,$key,$auth);
+ck(!$emptyRepo->schemaExists(),'missing vault schema keeps legacy authority');
+putenv('DF_CREATORS_CLIENT_ID=fixture-env-client');
+putenv('DF_CREATORS_CLIENT_SECRET=fixture-env-secret');
+putenv('DF_CREATORS_CREDENTIAL_VERSION=3.2');
+$legacyBefore=DF_CreatorsCredentials::load(['_test_creators_vault_repository'=>$emptyRepo]);
+ck($legacyBefore['client_id']==='fixture-env-client'&&$legacyBefore['client_secret']==='fixture-env-secret'&&$legacyBefore['source']==='environment','runtime preserves file authority before SQL schema');
+putenv('DF_CREATORS_CLIENT_ID');putenv('DF_CREATORS_CLIENT_SECRET');putenv('DF_CREATORS_CREDENTIAL_VERSION');
+foreach (explode(';',file_get_contents(__DIR__.'/r17-creators-vault-schema.sql')) as $statement) if (trim($statement)!=='') $pdo->exec($statement);
+ck($emptyRepo->schemaExists(),'vault schema existence is detected');
 $repo=new DF_CreatorsVaultRepository($pdo,$key,$auth);
 $other=new DF_CreatorsVaultRepository(new PDO('mysql:host=127.0.0.1;port=3306;dbname=df_r17_ci;charset=utf8mb4',getenv('DF_R17_MYSQL_USER'),getenv('DF_R17_MYSQL_PASSWORD'),[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false,PDO::ATTR_PERSISTENT=>false]),$key,$auth);
 $legacyProfiles=[
