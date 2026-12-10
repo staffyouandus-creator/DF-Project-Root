@@ -998,3 +998,12 @@ final class DF_AdminController {
             require_once __DIR__.'/AdminCockpit.php';
             $readiness=DF_AdminReadiness::report($m,$proof,$this->config,$now);
             $cockpit=DF_AdminCockpit::collect($m,$proof,$this->config,$now,$this->pdo);
+            DF_AdminScreen::dashboard($m,false,DF_AdminNewsletterOperational::allows($m,$proof,$this->config,$now),$readiness,$cockpit);return;
+        }
+        if ($this->auth->userId()!==null || isset($_SESSION['df_admin_proof'])) { $this->reset();$this->redirect();return; }
+        $pending=$_SESSION['df_admin_pending']??null;
+        if ($this->auth->waitingForSecondFactor() && ($_SESSION['df_admin_pending_context']??null)===$this->context() && is_int($pending) && $pending<=time() && time()-$pending<300) { DF_AdminScreen::mfa();return; }
+        if (isset($_SESSION['df_admin_pending']) || $this->auth->waitingForSecondFactor()) { $this->reset();$this->redirect();return; }
+        DF_AdminScreen::login();
+    }
+}
