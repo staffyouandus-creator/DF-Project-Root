@@ -137,6 +137,14 @@ final class DF_CreatorsVaultRepository
         ];
     }
 
+    /** A missing schema means the legacy file is still authoritative. Database connection errors still fail closed. */
+    public function schemaExists(): bool
+    {
+        $q=$this->pdo->prepare("SELECT COUNT(*) FROM information_schema.tables WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='df_creators_vault_schema'");
+        $q->execute();
+        try { return (int)$q->fetchColumn()===1; } finally { $q->closeCursor(); }
+    }
+
     public function authorityStatus(): array
     {
         return $this->ready();
