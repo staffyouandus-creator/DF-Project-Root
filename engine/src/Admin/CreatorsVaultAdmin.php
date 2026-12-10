@@ -8,11 +8,13 @@ declare(strict_types=1);
  */
 final class DF_CreatorsVaultAdmin {
     private DF_CreatorsVaultRepository $repo;
+    private PDO $pdo;
     private string $tokenKey;
     private const PROFILES=['default','shared','it','de','fr','es','uk','nl','pl','disabled'];
     private const MARKETS=['IT','DE','FR','ES','UK','NL','PL'];
 
     public function __construct(PDO $pdo,string $totpKeyHex,Closure $authorizeWrite) {
+        $this->pdo=$pdo;
         require_once dirname(__DIR__,2).'/services/CreatorsVaultRepository.php';
         require_once dirname(__DIR__,2).'/modules/search-engine/services/CreatorsCredentials.php';
         $hex=strtolower(trim($totpKeyHex));
@@ -34,7 +36,7 @@ final class DF_CreatorsVaultAdmin {
             'df_creators_vault_audit'=>['audit_id','actor_id','action','profile_id','marketplace_code','revision','changed_fields'],
         ];
         $names=array_keys($tables);$marks=implode(',',array_fill(0,count($names),'?'));
-        $q=$this->repoPdo()->prepare("SELECT TABLE_NAME,ENGINE FROM information_schema.tables WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ($marks)");
+        $q=$this->pdo->prepare("SELECT TABLE_NAME,ENGINE FROM information_schema.tables WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ($marks)");
         $q->execute($names);$found=[];
         foreach($q->fetchAll(PDO::FETCH_ASSOC) as $row)$found[$row['TABLE_NAME']]=$row['ENGINE'];
         $q->closeCursor();
@@ -50,14 +52,6 @@ final class DF_CreatorsVaultAdmin {
         catch(Throwable $e){return ['schema'=>'incompatible','tables'=>count($found)];}
         if(!$row||(int)$row['schema_version']!==1||!in_array($row['authority'],['file','mysql'],true))return ['schema'=>'incompatible','tables'=>count($found)];
         return ['schema'=>'ready','tables'=>count($found)];
-    }
-
-    private function repoPdo(): PDO {
-        $r=new ReflectionProperty(DF_CreatorsVaultRepository::class,'pdo');
-        $r->setAccessible(true);
-        $pdo=$r->getValue($this->repo);
-        if(!$pdo instanceof PDO)throw new RuntimeException('Creators vault connection unavailable');
-        return $pdo;
     }
 
     private function state(): array {
@@ -154,7 +148,7 @@ final class DF_CreatorsVaultAdmin {
         foreach($state['marketplaces'] as $row)if((int)($row['revision']??0)>1)$pristine=false;
         $canImport=$authority==='file'&&$empty&&$defaultReady;
         $canActivate=$authority==='file'&&!$empty&&$matches&&$defaultReady;
-        $canDeactivate=$authority==='mysql'&&$pristine;
+        $canDeactivate=$authority==='mysql'&&$pristine&&$matches&&$defaultReady;
         $operation=$canImport?'import_activate':($canActivate?'activate':($canDeactivate?'deactivate':null));
         $profiles=[];
         foreach($snapshot['profiles'] as $name=>$entry){
