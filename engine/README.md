@@ -39,7 +39,7 @@ Le credenziali devono essere cifrate; la chiave non deve essere serializzata nei
 
 ## CI e checkpoint R17.10
 
-Il branch operativo è work/r17-read-only-engine-lab. La CI R17 run 48512366405 è SUCCESS: 22 asserzioni API PHP, 20 MySQL R17, 23 repository impostazioni Offerte, 55 asserzioni SQL configurazioni, test Blog R10, 26 scenari di navigazione Blog, build Next.js e test browser/HTTP. Gli artefatti ProductCard e Blog sono materiali di laboratorio, non deploy. I dettagli e i limiti sono in docs/R17.10-CURRENT-STATUS.md.
+Il branch operativo è work/r17-read-only-engine-lab. La CI R17 run 48513094429 è SUCCESS: 22 asserzioni API PHP, 20 MySQL R17, 23 repository impostazioni Offerte, 55 asserzioni SQL configurazioni, test Blog R10, 26 scenari di navigazione Blog, build Next.js e test browser/HTTP. Gli artefatti ProductCard, Blog e ROOT depurata sono materiali di laboratorio, non deploy. I dettagli e i limiti sono in docs/R17.10-CURRENT-STATUS.md.
 
 La verifica tipografica resta aperta: la fixture CI omette il CSS pubblico e il test non produce alcun esito sui font. Non modificare i font arbitrariamente.
 
