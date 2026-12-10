@@ -77,6 +77,29 @@ try{
     reject(fn()=>$import->stage(1,$preview['token']),'Changed source invalidates approval');
     reject(fn()=>$import->stage(1,$import->preview(1)['token']),'Existing differing stage never overwritten');
     ck((int)$pdo->query('SELECT requests FROM df_runtime_rate_bucket')->fetchColumn()===3,'Prior staged state preserved');
+    // Combined import and activation is allowed only from empty or exact staging.
+    $combined=$import->previewTransition(1,'mysql',$gate,true);
+    ck($combined['operation']==='stage-activate','Explicit combined operation');
+    reject(fn()=>$import->transition(1,'mysql',$combined['token'],$gate,true),'Combined activation refuses divergent staging');
+    ck((int)$pdo->query('SELECT requests FROM df_runtime_rate_bucket')->fetchColumn()===3,'Divergent staging unchanged');
+    // Test-only reset of the disposable DB, not a production reconciliation path.
+    foreach(['df_runtime_rate_bucket','df_runtime_rate_scope','df_runtime_circuit','df_api_cache','df_api_cache_maintenance'] as $table)$pdo->exec('DELETE FROM '.$table);
+    $plain=$import->previewTransition(1,'mysql',$gate);
+    reject(fn()=>$import->transition(1,'mysql',$plain['token'],$gate,true),'Ordinary approval cannot authorize combined staging');
+    reject(fn()=>$import->transition(1,'mysql',$combined['token'],$gate),'Combined approval cannot authorize different operation');
+    reject(fn()=>$import->transition(1,'mysql',$plain['token'],$gate),'Ordinary activation still refuses empty staging');
+    $calls=0;$revoked=static function()use(&$calls):bool{return ++$calls===1;};
+    reject(fn()=>$import->transition(1,'mysql',$combined['token'],$revoked,true),'Revoked gate rolls back in-transaction staging');
+    ck((int)$pdo->query('SELECT COUNT(*) FROM df_runtime_rate_scope')->fetchColumn()===0,'Failed activation leaves staging empty');
+    ck($pdo->query('SELECT authority FROM df_runtime_authority')->fetchColumn()==='legacy','Failed combined activation retains legacy');
+    ck((int)$pdo->query("SELECT COUNT(*) FROM df_users_audit_log WHERE event_type LIKE 'runtime.authority.%'")->fetchColumn()===2,'No audit for failed combined activation');
+    $pdo->exec('UPDATE df_runtime_authority SET revision=999999999999999999');
+    reject(fn()=>$import->previewTransition(1,'mysql',$gate,true),'Exhausted revision must not issue approval');
+    $pdo->exec('UPDATE df_runtime_authority SET revision=3');
+    $result=$import->transition(1,'mysql',$combined['token'],$gate,true);
+    ck($result['mode']==='mysql'&&$result['revision']===4&&$result['staged_during_activation']===true,'Atomic stage and activation confirmed');
+    ck((int)$pdo->query('SELECT requests FROM df_runtime_rate_bucket')->fetchColumn()===4,'Latest legacy count preserved at cutover');
+    reject(fn()=>$import->previewTransition(1,'legacy',$gate,true),'Combined staging cannot authorize rollback');
  });
  echo "PASS $n runtime stage coordinator assertions\n";
 }finally{

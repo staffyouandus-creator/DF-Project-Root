@@ -86,50 +86,63 @@ final class DF_RuntimeImportCoordinator {
         $pk=$this->rows("SELECT COLUMN_NAME,SUB_PART,NON_UNIQUE FROM information_schema.STATISTICS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='df_runtime_authority' AND INDEX_NAME='PRIMARY'");
         if(count($pk)!==1||$pk[0][0]!=='id'||$pk[0][1]!==null||(int)$pk[0][2]!==0)throw new RuntimeException('Authority ledger key differs');
     }
-    private function assertParity(array $plan):void{
+    private function assertParity(array $plan,bool $stageIfEmpty=false):bool{
         $this->verifyShadow($plan['rows']['shadow']);
+        $empty=true;$same=true;
         foreach(self::TABLES as $group=>[$table,$cols,$pk]){
             $r=$this->rows('SELECT '.implode(',',$cols).' FROM '.$table.' ORDER BY '.implode(',',$pk).' LIMIT '.(count($plan['rows'][$group])+1).' FOR UPDATE');
-            if(array_map(static fn($v)=>self::normalize($group,$v),$r)!==$plan['rows'][$group])
-                throw new RuntimeException('Runtime SQL and legacy state differ');
+            $empty=$empty&&!$r;
+            $same=$same&&array_map(static fn($v)=>self::normalize($group,$v),$r)===$plan['rows'][$group];
         }
+        if($same)return false;
+        if(!$stageIfEmpty||!$empty)throw new RuntimeException('Runtime SQL and legacy state differ');
+        // One transaction with the authority ledger and audit; never replace partial or divergent staging.
+        foreach(self::TABLES as $group=>[$table,$cols,$pk]){
+            $q=$this->pdo->prepare('INSERT INTO '.$table.' ('.implode(',',$cols).') VALUES ('.implode(',',array_fill(0,count($cols),'?')).')');
+            foreach($plan['rows'][$group] as $v)if(!$q->execute(self::binary($group,$v))||$q->rowCount()!==1)throw new RuntimeException('Runtime activation staging write failed');
+            $q->closeCursor();
+        }
+        $this->assertParity($plan);
+        return true;
     }
     /** Does not acquire the exclusive lease, provision tables or change modes. */
-    public function previewTransition(int $actor,string $target,Closure $releaseGate):array{
+    public function previewTransition(int $actor,string $target,Closure $releaseGate,bool $stageIfEmpty=false):array{
         $this->transitionGuard($actor,$releaseGate,false);
-        if(!in_array($target,['legacy','mysql'],true))throw new InvalidArgumentException('Invalid runtime target');
+        if(!in_array($target,['legacy','mysql'],true)||($stageIfEmpty&&$target!=='mysql'))throw new InvalidArgumentException('Invalid runtime target');
+        $operation=$stageIfEmpty?'mysql+stage':$target;
         require_once __DIR__.'/RuntimeSqlAccess.php';
         $authority=new DF_RuntimeAuthority($this->root,fn()=>$this->pdo,static fn()=>false);
         $current=$authority->observe();
-        if($current['revision']<1||$current['mode']===$target)throw new RuntimeException('Runtime transition not applicable');
+        if($current['revision']<1||$current['revision']>=999999999999999999||$current['mode']===$target)throw new RuntimeException('Runtime transition not applicable');
         $plan=DF_RuntimeImportPlan::capture($this->root,time());
-        return ['operation'=>$target==='mysql'?'activate':'rollback','revision'=>$current['revision'],'counts'=>array_map('count',$plan['rows']),'token'=>$this->transitionToken($actor,$target,$current['revision'],$plan['digest'])];
+        return ['operation'=>$stageIfEmpty?'stage-activate':($target==='mysql'?'activate':'rollback'),'revision'=>$current['revision'],'counts'=>array_map('count',$plan['rows']),'token'=>$this->transitionToken($actor,$operation,$current['revision'],$plan['digest'])];
     }
-    /** Only an already staged exact match may change authority.
+    /** Exact match or explicitly approved empty-target staging in the same transaction.
      * Rollback is intentionally limited to exact parity: never resurrect stale
      * budgets or cache TTLs after SQL writes. No inverse replication here. */
-    public function transition(int $actor,string $target,string $token,Closure $releaseGate):array{
+    public function transition(int $actor,string $target,string $token,Closure $releaseGate,bool $stageIfEmpty=false):array{
         $this->transitionGuard($actor,$releaseGate,true);
-        if(!in_array($target,['legacy','mysql'],true))throw new InvalidArgumentException('Invalid runtime target');
+        if(!in_array($target,['legacy','mysql'],true)||($stageIfEmpty&&$target!=='mysql'))throw new InvalidArgumentException('Invalid runtime target');
+        $operation=$stageIfEmpty?'mysql+stage':$target;
         require_once __DIR__.'/RuntimeSqlAccess.php';
         $authority=new DF_RuntimeAuthority($this->root,fn()=>$this->pdo,static fn()=>false);
         $before=$authority->observe();
-        if($before['revision']<1||$before['mode']===$target)throw new RuntimeException('Runtime transition not applicable');
+        if($before['revision']<1||$before['revision']>=999999999999999999||$before['mode']===$target)throw new RuntimeException('Runtime transition not applicable');
         $this->transitionSchema();
         $plan=DF_RuntimeImportPlan::capture($this->root,time());
-        if(!hash_equals($this->transitionToken($actor,$target,$before['revision'],$plan['digest']),$token))throw new RuntimeException('Runtime transition approval stale');
+        if(!hash_equals($this->transitionToken($actor,$operation,$before['revision'],$plan['digest']),$token))throw new RuntimeException('Runtime transition approval stale');
         if(!$this->pdo->beginTransaction())throw new RuntimeException('Runtime transition unavailable');
         $committing=false;
         try{
             if($this->ledger(true)!==$before)throw new RuntimeException('Runtime authority changed');
-            $this->assertParity($plan);
+            $staged=$this->assertParity($plan,$stageIfEmpty);
             $this->transitionGuard($actor,$releaseGate,true);
             if(DF_RuntimeImportPlan::capture($this->root,time())['digest']!==$plan['digest'])throw new RuntimeException('Runtime source changed under fence');
             $revision=$before['revision']+1;
             $q=$this->query('UPDATE df_runtime_authority SET authority=?,revision=? WHERE id=1 AND schema_version=1 AND authority=? AND revision=?',[$target,$revision,$before['mode'],$before['revision']]);
             if($q->rowCount()!==1)throw new RuntimeException('Runtime authority write unconfirmed');$q->closeCursor();
             if($this->ledger(false)!==['mode'=>$target,'revision'=>$revision])throw new RuntimeException('Runtime authority readback differs');
-            $q=$this->query('INSERT INTO df_users_audit_log(user_id,event_at,event_type,details_json) VALUES(?,?,?,?)',[$actor,time(),$target==='mysql'?'runtime.authority.activate':'runtime.authority.rollback',json_encode(['from'=>$before['mode'],'to'=>$target,'revision'=>$revision,'counts'=>array_map('count',$plan['rows'])],JSON_THROW_ON_ERROR)]);
+            $q=$this->query('INSERT INTO df_users_audit_log(user_id,event_at,event_type,details_json) VALUES(?,?,?,?)',[$actor,time(),$target==='mysql'?'runtime.authority.activate':'runtime.authority.rollback',json_encode(['from'=>$before['mode'],'to'=>$target,'revision'=>$revision,'staged_during_activation'=>$staged,'counts'=>array_map('count',$plan['rows'])],JSON_THROW_ON_ERROR)]);
             if($q->rowCount()!==1)throw new RuntimeException('Runtime authority audit unconfirmed');$q->closeCursor();
             $this->transitionGuard($actor,$releaseGate,true);
             $authority->assertProvisioned();
@@ -137,7 +150,7 @@ final class DF_RuntimeImportCoordinator {
             $committing=true;
             if(!$this->pdo->commit())throw new RuntimeException('Runtime transition outcome unknown');
             if($authority->observe()!==['mode'=>$target,'revision'=>$revision])throw new RuntimeException('Runtime transition outcome unknown');
-            return ['status'=>'confirmed','mode'=>$target,'revision'=>$revision,'authority_changed'=>true];
+            return ['status'=>'confirmed','mode'=>$target,'revision'=>$revision,'authority_changed'=>true,'staged_during_activation'=>$staged];
         }catch(Throwable $e){
             try{if($this->pdo->inTransaction()&&!$this->pdo->rollBack())throw new RuntimeException('Rollback unconfirmed');}catch(Throwable){throw new RuntimeException('Runtime transition outcome unknown');}
             if($committing)throw new RuntimeException('Runtime transition outcome unknown');
