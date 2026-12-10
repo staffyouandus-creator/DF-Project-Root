@@ -17,7 +17,7 @@ replace('$current=$this->fetch($pdo,$key,true);', '''$current=$this->fetch($pdo,
                 // The caller must additionally fence every legacy writer before enabling it.
                 if($key!=='search:creators-budget.json'||$this->budgetAuthority===null||($this->budgetAuthority)()!==true||$this->afterCommit!==null)
                     throw new DF_PortalSqlStateException('readonly');
-                if($current===null)throw new DF_PortalSqlStateException('unavailable');
+                if($current===null)throw new DF_PortalSqlStateException('missing');
                 $expected=$current;
                 $raw=$budgetMutation($current);
                 $now=time();
@@ -46,5 +46,6 @@ replace(anchor,'''    /** Atomic budget transition. A null payload represents a 
         return $decision;
     }
 '''+anchor)
+replace("!in_array($error,['busy','conflict'],true)","!in_array($error,['busy','conflict','missing','readonly'],true)")
 p.write_text(s)
 print('PASS budget atomic mutation source transform (explicit authority only)')
