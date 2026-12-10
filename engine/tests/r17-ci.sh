@@ -75,15 +75,11 @@ for file in app/config/Config.php app/config/release-manifest.php app/modules/ad
   php -l "$root/$file"
 done
 php engine/tests/r17-release-matrix-test.php "$root"
-php engine/tests/r17-creators-source-audit.php "$root"
-php -l engine/patches/r17-creators-vault/apply.php
-php engine/patches/r17-creators-vault/apply.php "$root"
-php -l "$root/app/services/CreatorsVaultRepository.php"
-php -l "$root/app/modules/search-engine/services/CreatorsCredentials.php"
+
 
 # Creators vault prototype: AES-256-GCM, AAD, routing and atomic MySQL contract (synthetic only).
 php -l engine/src/Database/CreatorsVaultRepository.php
-php engine/tests/r17-creators-vault-mysql-test.php "$root"
+
 php engine/tests/r9/navigation-fixtures.php "$root" > engine/next/app/blog-nav-lab/fixtures.generated.json
 cp ci/next-package.json ci/package.json
 cp ci/next-package-lock.json ci/package-lock.json
@@ -98,6 +94,12 @@ node engine/tests/catalog-client-test.cjs "$RUNNER_TEMP/r17-compiled/catalog-sna
 base64 -d engine/tests/fixtures/r17-http-source.tar.xz.b64 > "$RUNNER_TEMP/r17-http-source.tar.xz"
 printf '%s  %s\n' "$(cat engine/tests/fixtures/r17-http-source.sha256)" "$RUNNER_TEMP/r17-http-source.tar.xz" | sha256sum -c -
 tar -xJf "$RUNNER_TEMP/r17-http-source.tar.xz" -C "$root"
+php engine/tests/r17-creators-source-audit.php "$root"
+php -l engine/patches/r17-creators-vault/apply.php
+php engine/patches/r17-creators-vault/apply.php "$root"
+php -l "$root/app/services/CreatorsVaultRepository.php"
+php -l "$root/app/modules/search-engine/services/CreatorsCredentials.php"
+php engine/tests/r17-creators-vault-mysql-test.php "$root"
 php engine/tests/r17-collection-model.php "$root" > engine/next/app/render-lab/collection-model.generated.json
 base64 -d engine/tests/fixtures/product-fixtures.json.gz.b64 | gzip -dc > engine/next/app/product-lab/product-fixtures.generated.json
 echo '8c6dedc71945666a1a675c9a2eee0526691187b4caaf87741b47c4d4383796ae  engine/next/app/product-lab/product-fixtures.generated.json' | sha256sum -c -
