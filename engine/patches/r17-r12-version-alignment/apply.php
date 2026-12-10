@@ -104,9 +104,20 @@ NEW;
 $replace('app/modules/admin/AdminScreen.php',
  '$version=self::e((string)DF_ConfigRegistry::load(\'portal\')[\'version\']);',
  '$version=self::e((string)DF_ConfigRegistry::load(\'portal\')[\'version\']);'."\n        ".'$platformRelease=self::e((string)DF_ConfigRegistry::load(\'release\')[\'platform_release\']);');
-$replace('app/modules/admin/AdminScreen.php',"DealFinder Administration · v'.$version.' · '.$environment",
- "DealFinder Administration · '.$platformRelease.' · Portale v'.$version.' · '.$environment",2);
-$replace('app/modules/admin/AdminScreen.php',"<small>v'.$version.'</small>","<small>'.$platformRelease.'<br>Portale v'.$version.'</small>");
+$oldHeader=<<<'OLD'
+DealFinder Administration · v'.$version.' · '.$environment
+OLD;
+$newHeader=<<<'NEW'
+DealFinder Administration · '.$platformRelease.' · Portale v'.$version.' · '.$environment
+NEW;
+$replace('app/modules/admin/AdminScreen.php',$oldHeader,$newHeader,2);
+$oldFooter=<<<'OLD'
+<small>v'.$version.'</small>
+OLD;
+$newFooter=<<<'NEW'
+<small>'.$platformRelease.'<br>Portale v'.$version.'</small>
+NEW;
+$replace('app/modules/admin/AdminScreen.php',$oldFooter,$newFooter);
 $oldTable=<<<'OLD'
 $body.='<section class="card mt-3"><div class="card-header"><h2 class="card-title">Versioni applicazioni</h2></div><div class="table-responsive"><table class="table card-table table-vcenter"><thead><tr><th>Applicazione</th><th>Versione</th><th>Origine</th></tr></thead><tbody>';
         foreach(DF_AdminSystem::applicationVersions() as $name=>[$v,$source])$body.='<tr><th scope="row">'.self::e($name).'</th><td>'.self::e($v).'</td><td class="text-secondary small">'.self::e($source).'</td></tr>';
