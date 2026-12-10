@@ -2,6 +2,10 @@
 
 Il motore server-side di produzione resta PHP su AlterVista. La replatform del frontend procede progressivamente con Next.js, React e TypeScript, mantenendo invariati design, contenuti, SEO, URL e comportamenti pubblici.
 
+## Release FRONTEND / BACKEND — convenzione obbligatoria
+
+Ogni report, checkpoint, changelog e pacchetto deve mostrare separatamente release FRONTEND e release BACKEND, con versioni applicative effettive e stato installazione. Riferimento: [Release Versioning](../docs/RELEASE-VERSIONING.md).
+
 ## Stato e autorità
 
 - Produzione: PHP 8.4, MySQL 8.0/InnoDB, hosting AlterVista.
