@@ -62,6 +62,7 @@ try{
  $invalid=$data;$invalid['day']='2026-02-30';
  reject(fn()=>$a->compareAndSet($key,$saved,$encode($invalid),$now,$now),'invalid_payload');
  reject(fn()=>$a->compareAndSet('portal-runtime-diagnostics.json',null,'{}',$now,$now),'readonly');
+ require __DIR__."/budget-policy-parity.php";
  $p->exec("UPDATE df_cache_operational_state SET payload='{}' WHERE kind='budget'");
  reject(fn()=>$a->read($key),'corrupt');
  reject(fn()=>$a->read($key),'unavailable');
