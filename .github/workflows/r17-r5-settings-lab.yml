@@ -29,6 +29,8 @@ jobs:
           --health-retries=12
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.0'
@@ -43,6 +45,9 @@ jobs:
           base64 -d engine/tests/fixtures/r16-dev03-source.tar.xz.b64 > "$RUNNER_TEMP/r5-source.tar.xz"
           printf '%s  %s\n' '1d64fe1f648ac75e95d85f1166019ef19b0ebd31ec80748b19a8d2839a4f2030' "$RUNNER_TEMP/r5-source.tar.xz" | sha256sum -c -
           tar -xJf "$RUNNER_TEMP/r5-source.tar.xz" -C "$root"
+          # Recreate the exact pre-R5 source files expected by the historical delta.
+          git show e1dad30af3b763caf4efb2c72e97dd9d848bc217:engine/src/Database/SettingsRepository.php > "$root/app/services/SettingsRepository.php"
+          git show e1dad30af3b763caf4efb2c72e97dd9d848bc217:engine/patches/r17-settings-preview/app/modules/admin/AdminSettingsMigration.php > "$root/app/modules/admin/AdminSettingsMigration.php"
           base64 -d engine/tests/r5/settings-delta.xz.b64 > "$RUNNER_TEMP/r5-delta.xz"
           printf '%s  %s\n' 'c63703a57c8671f30f50f4d3c94fa81e0906dd4a67c2b61d791e0d4d2d901432' "$RUNNER_TEMP/r5-delta.xz" | sha256sum -c -
           xz -dc "$RUNNER_TEMP/r5-delta.xz" > "$RUNNER_TEMP/r5.patch"
