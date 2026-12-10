@@ -69,8 +69,10 @@ ck($after===$before,'profile data unchanged after transaction rollback');
 $audit=json_encode($pdo->query('SELECT action,changed_fields,profile_id,marketplace_code FROM df_creators_vault_audit')->fetchAll(),JSON_THROW_ON_ERROR);
 ck(strpos($audit,'demo-secret-shared')===false&&strpos($audit,'demo-secret-de')===false&&strpos($audit,'transaction-rollback-secret')===false,'audit excludes secret material');
 $revisionRows=$pdo->query('SELECT client_id_cipher,client_secret_cipher FROM df_creators_vault_profile_revisions')->fetchAll();
-$history=json_encode($revisionRows,JSON_THROW_ON_ERROR);
-ck(strpos($history,'demo-secret-shared')===false&&strpos($history,'demo-secret-de')===false,'revision history contains ciphertext only');
+foreach($revisionRows as $revisionRow) {
+    ck(strpos((string)$revisionRow['client_id_cipher'],'demo-client-')===false,'revision client ID is encrypted');
+    ck(strpos((string)$revisionRow['client_secret_cipher'],'demo-secret-')===false,'revision client secret is encrypted');
+}
 $pdo->exec('UPDATE df_creators_vault_schema SET schema_version=99 WHERE singleton_id=1');
 reject(fn()=>$repo->profileStatus('de'),'unknown schema version fails closed');
 echo "PASS $n Creators vault MySQL assertions (AES-256-GCM, AAD, profile isolation, marketplace routing, CAS, audit redaction, atomic rollback)\\n";
