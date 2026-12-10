@@ -17,6 +17,8 @@ $labPath=$root.'/app/services/.budget-cas-fixture.php';
 if(file_exists($labPath)||is_link($labPath))throw new RuntimeException('Fixture collision');
 if(file_put_contents($labPath,$testSource,LOCK_EX)!==strlen($testSource))throw new RuntimeException('Fixture write failed');
 register_shutdown_function(static fn()=>@unlink($labPath));
+$cmd='python3 '.escapeshellarg(__DIR__.'/extend-budget-atomic-repository.py').' '.escapeshellarg($labPath);
+passthru($cmd,$exit);if($exit!==0)throw new RuntimeException('Atomic budget overlay failed');
 require $labPath;
 if(!is_dir($root.'/app/cache'))mkdir($root.'/app/cache',0700,true);
 if(!DF_PortalWriterAdmission::admitCli($root))throw new RuntimeException('Writer admission missing');
@@ -32,7 +34,7 @@ try{
  $connect=static fn()=>new PDO('mysql:host=127.0.0.1;port=3306;dbname='.$db,$user,$password,$options);
  $p=$connect();$p->exec('CREATE TABLE df_cache_operational_state(state_key VARBINARY(255) PRIMARY KEY,kind VARCHAR(16) NOT NULL,payload MEDIUMBLOB NOT NULL,payload_sha256 BINARY(32) NOT NULL,file_mtime BIGINT UNSIGNED NOT NULL,copied_at BIGINT UNSIGNED NOT NULL) ENGINE=InnoDB');
  $a=new DF_PortalSqlOperationalStateRepository($connect);
- $b=new DF_PortalSqlOperationalStateRepository($connect);
+ $b=new DF_PortalSqlOperationalStateRepository($connect,null,static fn()=>true);
  $key='search:creators-budget.json';$now=time();
  $data=['day'=>gmdate('Y-m-d',$now),'day_count'=>320,'last_at'=>(float)$now-1.25,'updated_at'=>$now,'stats'=>['calls_consumed'=>320,'calls_succeeded'=>317,'calls_failed'=>3,'operations'=>['search'=>['calls_consumed'=>306],'comparison'=>['calls_consumed'=>14]]],'group_fingerprint'=>'synthetic','group_usage'=>['test'=>320],'group_hold_until'=>0,'history'=>[]];
  $encode=static fn(array $v):string=>json_encode($v,JSON_THROW_ON_ERROR|JSON_PRESERVE_ZERO_FRACTION);
@@ -62,6 +64,18 @@ try{
  $invalid=$data;$invalid['day']='2026-02-30';
  reject(fn()=>$a->compareAndSet($key,$saved,$encode($invalid),$now,$now),'invalid_payload');
  reject(fn()=>$a->compareAndSet('portal-runtime-diagnostics.json',null,'{}',$now,$now),'readonly');
+ // A live-capability-free repository cannot mutate the budget.
+ reject(fn()=>$a->mutateBudget(static fn($v)=>[null,true]),'readonly');
+ $called=0;
+ $q=$p->prepare('SELECT GET_LOCK(?,0)');$q->execute([$lock]);$q->closeCursor();
+ try{reject(fn()=>$b->mutateBudget(function($v)use(&$called){$called++;return [null,true];}),'busy');}
+ finally{$q=$p->prepare('SELECT RELEASE_LOCK(?)');$q->execute([$lock]);$q->closeCursor();}
+ ck($called===0,'Contended transition never evaluated');
+ $before=$b->read($key);
+ ck($b->mutateBudget(static fn($v)=>[null,'no-op'])==='no-op'&&$b->read($key)->equals($before),'Read-only decision keeps generation unchanged');
+ $cap=false;$gated=new DF_PortalSqlOperationalStateRepository($connect,null,static function()use(&$cap){return $cap;});
+ reject(fn()=>$gated->mutateBudget(static fn($v)=>[null,true]),'readonly');
+ ck($b->read($key)->equals($before),'Rejected authority leaves budget unchanged');
  require __DIR__."/budget-policy-parity.php";
  $p->exec("UPDATE df_cache_operational_state SET payload='{}' WHERE kind='budget'");
  reject(fn()=>$a->read($key),'corrupt');

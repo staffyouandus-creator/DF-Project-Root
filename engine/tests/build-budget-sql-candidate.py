@@ -38,10 +38,28 @@ replace('''        $fp = $this->openForWrite($created);
             }
             $state = $this->readFromHandle($fp, $created);
             if ($state === null) return ['ok'=>false, 'reason'=>'budget_state_invalid'];''','''        try {
-            [$version,$state]=$this->loadSqlState();''')
+            return $this->repository->mutateBudget(function(DF_PortalSqlStateValue $version)use($operation,$marketplace,$group,$profile){
+            $state=$this->decodeSqlState($version);''')
+replace('''            if (empty($decision['ok'])) {
+                return $decision;
+            }''','''            if (empty($decision['ok'])) {
+                return [null,$decision];
+            }''')
 replace('''            if (!$this->writeToHandle($fp, $state)) {
                 return ['ok' => false, 'reason' => 'budget_write_failed'];
-            }''','''            $this->saveSqlState($version,$state);''')
+            }''','''            $raw=$this->encodeSqlState($version,$state);''')
+replace('''            return [
+                'ok' => true,
+                'used_today' => $state['day_count'],
+                'soft_cap' => $this->softCap(),
+                'remaining' => $this->dailyCapDisabled ? null : max(0, $this->softCap() - (int)$state['day_count']),
+            ];''','''            return [$raw,[
+                'ok' => true,
+                'used_today' => $state['day_count'],
+                'soft_cap' => $this->softCap(),
+                'remaining' => $this->dailyCapDisabled ? null : max(0, $this->softCap() - (int)$state['day_count']),
+            ]];
+            });''')
 replace('''        } finally {
             @flock($fp, LOCK_UN);
             @fclose($fp);
@@ -58,10 +76,12 @@ replace('''        } finally {
     public function recordCache''')
 method('    private function recordStats(', '    private function incrementStat(', '''    private function recordStats(array $names, string $operation, string $marketplace): void {
         try {
-            [$version,$state]=$this->loadSqlState();
-            foreach ($names as $name) $this->incrementStat($state, $name, $operation, $marketplace);
-            $state['updated_at']=time();
-            $this->saveSqlState($version,$state);
+            $this->repository->mutateBudget(function(DF_PortalSqlStateValue $version)use($names,$operation,$marketplace){
+                $state=$this->decodeSqlState($version);
+                foreach ($names as $name) $this->incrementStat($state, $name, $operation, $marketplace);
+                $state['updated_at']=time();
+                return [$this->encodeSqlState($version,$state),null];
+            });
         } catch (Throwable $e) {
             error_log('DealFinder budget SQL statistics not confirmed: '.$this->sqlFailure($e));
         }
@@ -69,9 +89,11 @@ method('    private function recordStats(', '    private function incrementStat(
 method('    public function holdGroups(', '    private function softCap(', '''    public function holdGroups(int $seconds): void {
         if(!$this->groupEnabled())return;
         try{
-            [$version,$state]=$this->loadSqlState();
-            $state['group_hold_until']=max((int)($state['group_hold_until']??0),time()+max(1,$seconds));
-            $this->saveSqlState($version,$state);
+            $this->repository->mutateBudget(function(DF_PortalSqlStateValue $version)use($seconds){
+                $state=$this->decodeSqlState($version);
+                $state['group_hold_until']=max((int)($state['group_hold_until']??0),time()+max(1,$seconds));
+                return [$this->encodeSqlState($version,$state),null];
+            });
         }catch(Throwable $e){
             // A provider 429 must never be treated as a confirmed persisted hold.
             // Fail the caller explicitly until the runtime integration handles it.
@@ -100,13 +122,18 @@ method('    private function readState(',None,'''    private function sqlFailure
         return [$version,$this->normalizeState($state),$state['day']];
     }
 
-    private function saveSqlState(DF_PortalSqlStateValue $version,array $state): void {
+    private function decodeSqlState(DF_PortalSqlStateValue $version): array {
+        $state=json_decode($version->payload,true,64,JSON_THROW_ON_ERROR);
+        if(!$this->validState($state))throw new DF_PortalSqlStateException('corrupt');
+        return $this->normalizeState($state);
+    }
+
+    private function encodeSqlState(DF_PortalSqlStateValue $version,array $state): string {
         $now=time();
         // Reject clock rollback or a UTC day boundary during a mutation.
         if(!$this->validState($state)||$state['day']!==gmdate('Y-m-d',$now)||$version->mtime>$now)
             throw new DF_PortalSqlStateException('invalid_payload');
-        $raw=json_encode($state,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES|JSON_PRESERVE_ZERO_FRACTION);
-        $this->repository->compareAndSet(self::SQL_KEY,$version,$raw,$now,$now);
+        return json_encode($state,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES|JSON_PRESERVE_ZERO_FRACTION);
     }
 
     private function readState(?string &$status=null,bool $bounded=false): array {
