@@ -44,7 +44,7 @@ final class DF_RuntimeImportPlan {
         if(!is_array($v))throw new RuntimeException('Runtime JSON invalid');
         return $v;
     }
-    private static function noSecrets(mixed $v,int $depth=0):void{
+    public static function noSecrets(mixed $v,int $depth=0):void{
         if($depth>64)throw new RuntimeException('Cache depth limit');
         if(!is_array($v))return;
         foreach($v as $k=>$x){

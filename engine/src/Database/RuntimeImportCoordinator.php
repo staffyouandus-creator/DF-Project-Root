@@ -157,6 +157,58 @@ final class DF_RuntimeImportCoordinator {
             throw $e;
         }
     }
+    /** Read-only inverse projection. Requires the same exclusive fence as
+     * activation. No live file writes, no token reads, no authority changes.
+     * Internal callers only: the raw candidate is CLI-only, never an Admin response. */
+    private function captureRollbackProjection(int $actor,Closure $releaseGate):array{
+        $this->transitionGuard($actor,$releaseGate,true);
+        require_once __DIR__.'/RuntimeSqlAccess.php';
+        require_once __DIR__.'/RuntimeRollbackProjection.php';
+        $authority=new DF_RuntimeAuthority($this->root,fn()=>$this->pdo,static fn()=>false);
+        $before=$authority->observe();
+        if($before['mode']!=='mysql'||$before['revision']<1)throw new RuntimeException('SQL authority required for inverse projection');
+        $this->transitionSchema();
+        if(!$this->pdo->beginTransaction())throw new RuntimeException('Runtime rollback snapshot unavailable');
+        try{
+            if($this->ledger(true)!==$before)throw new RuntimeException('Runtime authority changed');
+            $rows=[];
+            $limits=['rate_scope'=>6,'rate_bucket'=>49152,'circuit'=>32,'cache'=>2000,'maintenance'=>1];
+            foreach(self::TABLES as $group=>[$table,$cols,$pk]){
+                if($group==='cache'){
+                    $size=$this->rows('SELECT COUNT(*),COALESCE(SUM(OCTET_LENGTH(payload)),0) FROM '.$table);
+                    if(count($size)!==1||(int)$size[0][0]>$limits[$group]||(int)$size[0][1]>16777216)throw new RuntimeException('Rollback cache inventory limit');
+                    $cols[4]='CASE WHEN OCTET_LENGTH(payload)<=4194304 THEN payload ELSE NULL END';
+                }
+                $r=$this->rows('SELECT '.implode(',',$cols).' FROM '.$table.' ORDER BY '.implode(',',$pk).' LIMIT '.($limits[$group]+1).' FOR UPDATE');
+                if(count($r)>$limits[$group])throw new RuntimeException('Rollback inventory limit');
+                $rows[$group]=array_map(static fn($v)=>self::normalize($group,$v),$r);
+            }
+            $shadow=[];
+            foreach(['search:creators-budget.json','portal-runtime-diagnostics.json'] as $key){
+                $r=$this->rows('SELECT kind,CASE WHEN OCTET_LENGTH(payload)<=65536 THEN payload ELSE NULL END,payload_sha256,file_mtime,copied_at FROM df_cache_operational_state WHERE state_key=? FOR UPDATE',[$key]);
+                if(count($r)!==1||!is_string($r[0][1])||!is_string($r[0][2])||(int)$r[0][3]<1||(int)$r[0][4]<1)throw new RuntimeException('Rollback operational state invalid');
+                $shadow[$key]=[$r[0][0],$r[0][1],bin2hex($r[0][2]),(int)$r[0][3]];
+            }
+            $projection=DF_RuntimeRollbackProjection::build($rows,$shadow,time());
+            $this->transitionGuard($actor,$releaseGate,true);$authority->assertProvisioned();
+            if($this->ledger(false)!==$before)throw new RuntimeException('Runtime authority changed');
+            if(!$this->pdo->commit())throw new RuntimeException('Runtime rollback snapshot unconfirmed');
+            if($authority->observe()!==$before)throw new RuntimeException('Runtime authority changed');
+            return $projection+['revision'=>$before['revision']];
+        }catch(Throwable $e){
+            if($this->pdo->inTransaction())$this->pdo->rollBack();
+            throw $e;
+        }
+    }
+    public function previewRollbackReconciliation(int $actor,Closure $releaseGate):array{
+        $p=$this->captureRollbackProjection($actor,$releaseGate);
+        return ['operation'=>'rollback-reconciliation-preview','revision'=>$p['revision'],'counts'=>$p['counts'],'files'=>count($p['files']),'bytes'=>$p['bytes'],'closed_circuit_parity_blockers'=>$p['closed_circuit_parity_blockers'],'authority_changed'=>false,'filesystem_changed'=>false];
+    }
+    /** QA seam for roundtrip on an isolated synthetic ROOT, not an export endpoint. */
+    public function inspectRollbackProjection(int $actor,Closure $releaseGate):array{
+        if(PHP_SAPI!=='cli')throw new LogicException('CLI rollback projection inspection only');
+        return $this->captureRollbackProjection($actor,$releaseGate);
+    }
     public function stage(int $actor,string $token):array{
         $this->guard($actor,true);$this->schema();$plan=DF_RuntimeImportPlan::capture($this->root,time());
         if(!hash_equals($this->token($actor,$plan['digest']),$token))throw new RuntimeException('Runtime staging approval stale');

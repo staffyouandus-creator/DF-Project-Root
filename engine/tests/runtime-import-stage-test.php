@@ -100,6 +100,47 @@ try{
     ck($result['mode']==='mysql'&&$result['revision']===4&&$result['staged_during_activation']===true,'Atomic stage and activation confirmed');
     ck((int)$pdo->query('SELECT requests FROM df_runtime_rate_bucket')->fetchColumn()===4,'Latest legacy count preserved at cutover');
     reject(fn()=>$import->previewTransition(1,'legacy',$gate,true),'Combined staging cannot authorize rollback');
+    // Simulate ordinary SQL-authoritative writes after activation.
+    $pdo->exec('UPDATE df_runtime_rate_bucket SET requests=7');
+    $newBudget=['day'=>gmdate('Y-m-d',$now),'day_count'=>9,'last_at'=>0,'updated_at'=>$now,'stats'=>['calls_consumed'=>9]];
+    $budgetRaw=json_encode($newBudget,JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES);
+    $stmt=$pdo->prepare("UPDATE df_cache_operational_state SET payload=?,payload_sha256=?,file_mtime=? WHERE kind='budget'");
+    $stmt->execute([$budgetRaw,hash('sha256',$budgetRaw,true),$now]);$stmt->closeCursor();
+    $pdo->exec("DELETE FROM df_api_cache WHERE namespace='autocomplete'");
+    $pdo->exec("UPDATE df_runtime_circuit SET reason='',open_until=0,updated_at=$now WHERE scope='creators-circuit-it.json'");
+    $previewRollback=$import->previewRollbackReconciliation(1,$gate);
+    ck($previewRollback['revision']===4&&$previewRollback['closed_circuit_parity_blockers']===1&&!$previewRollback['authority_changed']&&!$previewRollback['filesystem_changed'],'Inverse preview reports closed-circuit semantic blocker');
+    ck(!str_contains(json_encode($previewRollback),'synthetic')&&!str_contains(json_encode($previewRollback),$key),'Inverse preview discloses counts only');
+    reject(fn()=>$import->previewRollbackReconciliation(2,$gate),'Inverse projection requires authorization');
+    reject(fn()=>$import->previewRollbackReconciliation(1,$deny),'Inverse projection requires release gate');
+    $p=$import->inspectRollbackProjection(1,$gate);
+    $prefix='app/modules/search-engine/';
+    ck(json_decode($p['files'][$prefix.'runtime/state/endpoint-rate-limit.json']['raw'],true)[$key]['count']===7,'SQL rate bucket projected without rehash or reset');
+    ck($p['files'][$prefix.'runtime/state/creators-budget.json']['raw']===$budgetRaw,'Latest budget bytes preserved');
+    ck(!isset($p['files'][$prefix.'runtime/state/creators-circuit-it.json']),'Closed circuit projected as absent, not a tombstone');
+    ck(!isset($p['files'][$prefix.'cache/suggestions/autocomplete-'.hash('sha256','suggest').'.json']),'Deleted SQL cache not resurrected');
+    ck(!isset($p['files'][$prefix.'cache/creators/creators-token-'.hash('sha256','token').'.json']),'Sensitive token not projected');
+    ck(json_decode(file_get_contents($state.'/endpoint-rate-limit.json'),true)[$key]['count']===4,'Projection does not modify legacy files');
+    ck($pdo->query('SELECT authority FROM df_runtime_authority')->fetchColumn()==='mysql','Projection leaves SQL authority');
+    $pdo->exec("UPDATE df_api_cache SET payload_sha256=REPEAT('x',32)");
+    reject(fn()=>$import->inspectRollbackProjection(1,$gate),'Corrupt cache digest blocks inverse projection');
+    $pdo->exec("UPDATE df_api_cache SET payload_sha256=UNHEX(SHA2(payload,256))");
+    // Confirm an exact roundtrip on a second disposable ROOT only. A nonzero
+    // clear timestamp is not representable and remains a release blocker.
+    $pdo->exec("UPDATE df_runtime_circuit SET updated_at=0 WHERE scope='creators-circuit-it.json'");
+    $p=$import->inspectRollbackProjection(1,$gate);
+    ck($p['closed_circuit_parity_blockers']===0,'No unrepresentable circuit state in roundtrip fixture');
+    $scratch=dirname(dirname(dirname(dirname($state)))).'/projection-fixture';
+    foreach([$scratch.'/'.$prefix.'runtime/state',$scratch.'/'.$prefix.'cache/creators',$scratch.'/'.$prefix.'cache/suggestions',$scratch.'/app/cache'] as $dir)mkdir($dir,0700,true);
+    foreach($p['files'] as $path=>$file){
+        ck(file_put_contents($scratch.'/'.$path,$file['raw'])===strlen($file['raw'])&&touch($scratch.'/'.$path,$file['mtime']),'Projected fixture materialized');
+    }
+    $round=DF_RuntimeImportPlan::capture($scratch,time());
+    ck($round['rows']['rate_bucket']===[['endpoint-rate-limit.json',$key,$now-10,7]],'Inverse rate roundtrip');
+    ck(count($round['rows']['cache'])===1&&$round['rows']['cache'][0][0]==='creators-search'&&$round['rows']['cache'][0][2]===$now-1&&$round['rows']['cache'][0][3]===$now+100,'Inverse cache identity and TTL roundtrip');
+    ck($round['rows']['shadow'][0][2]===hash('sha256',$p['files']['app/cache/portal-runtime-diagnostics.json']['raw']),'Diagnostic roundtrip');
+    ck($round['rows']['shadow'][1][2]===hash('sha256',$budgetRaw),'Budget digest roundtrip');
+    ck($round['tokens_excluded']===0,'No token replicated into fixture');
  });
  echo "PASS $n runtime stage coordinator assertions\n";
 }finally{
