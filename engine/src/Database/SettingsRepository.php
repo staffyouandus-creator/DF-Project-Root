@@ -117,6 +117,16 @@ final class DF_SettingsRepository {
         $s=$this->readScope($domain);if($s['revision']===0)throw new RuntimeException('Settings not initialized');
         return DF_ConfigRegistry::mergeOverrides(DF_ConfigRegistry::mergeOverrides($defaults,$nonMigrated),self::expand($domain,$s['values']));
     }
+    /** Convert an already-normalized domain map into SQL-safe scalar rows. */
+    public static function scalarRows(array $values):array {
+        $rows=[];
+        foreach($values as $key=>$value){
+            if(!is_string($key)||$key===''||!is_scalar($value))throw new InvalidArgumentException('Settings rows must be scalar');
+            $type=match(gettype($value)){'boolean'=>'bool','integer'=>'int','double'=>'float','string'=>'string',default=>throw new InvalidArgumentException('Unsupported settings scalar')};
+            $rows[]=['setting_key'=>$key,'value_type'=>$type,'value_json'=>self::json($value)];
+        }
+        return $rows;
+    }
     public function replace(string $domain,int $expected,array $values,int $actor):array{
         $this->ready();self::domain($domain);
         if($expected<0||$actor<=0||($this->authorizeWrite)($domain,$actor)!==true)throw new LogicException('Settings write not authorized');
@@ -131,9 +141,8 @@ final class DF_SettingsRepository {
             if($expected>0&&$old['values']===$canonical){$commitAttempted=true;if(!$this->pdo->commit())throw new RuntimeException('Settings commit unconfirmed');return $old;}
             $next=$expected+1;
             $this->query('DELETE FROM df_settings WHERE domain=?',[$domain])->closeCursor();
-            foreach($canonical as $k=>$v){
-                $type=match(gettype($v)){'boolean'=>'bool','integer'=>'int','double'=>'float','string'=>'string'};
-                $this->query('INSERT INTO df_settings(domain,setting_key,value_type,value_json) VALUES (?,?,?,?)',[$domain,$k,$type,self::json($v)])->closeCursor();
+            foreach(self::scalarRows($canonical) as $row){
+                $this->query('INSERT INTO df_settings(domain,setting_key,value_type,value_json) VALUES (?,?,?,?)',[$domain,$row['setting_key'],$row['value_type'],$row['value_json']])->closeCursor();
             }
             $q=$this->query('UPDATE df_settings_scope SET revision=?,payload_sha256=? WHERE domain=? AND revision=?',[$next,$hash,$domain,$expected]);if($q->rowCount()!==1)throw new RuntimeException('Settings CAS failed');$q->closeCursor();
             $this->query('INSERT INTO df_settings_revisions(domain,revision,actor_id,payload,payload_sha256) VALUES (?,?,?,?,?)',[$domain,$next,$actor,$raw,$hash])->closeCursor();
