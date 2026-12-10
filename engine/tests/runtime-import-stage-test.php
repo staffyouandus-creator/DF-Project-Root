@@ -352,6 +352,30 @@ try{
  file_put_contents($guard,DF_CreatorsTokenAuthority::GUARD_BYTES);chmod($guard,0600);
  $pdo->exec('DROP TABLE df_creators_token_authority');$pdo->exec('DROP TABLE df_creators_token_cache');unlink($guard);
  reject(fn()=>$ta->repository(),'Activation audit prevents fallback if tables and guard disappear');
+ // Actual registry envelope contracts: existing TTL and policy algorithms
+ // remain in their consumers; this fixture tests persistence and rollback.
+ require_once __DIR__.'/../src/Database/SqlDiscoveryRegistry.php';
+ $registryDdl=preg_replace('/^--.*$/m','',file_get_contents(__DIR__.'/../migrations/mysql/discovery-registry-candidate-NOT-FOR-DEPLOY.sql'));
+ $pdo->exec(trim($registryDdl));$permit=true;
+ $reg=new DF_SqlDiscoveryRegistry($pdo,static function()use(&$permit){return $permit;});
+ $node=['id'=>'123','display_name'=>'Synthetic','context_free_name'=>'','is_root'=>true,'state'=>'verified','source'=>'get_browse_nodes','checked_at'=>$now,'expires_at'=>$now+3600];
+ $browse=['version'=>1,'markets'=>['IT'=>['123'=>$node]],'updated_at'=>$now];
+ reject(fn()=>$reg->read('browse_nodes'),'Unseeded registry is not empty');
+ reject(fn()=>$reg->seed('browse_nodes',$browse,static fn()=>false),'Explicit registry seed permission');
+ $reg->seed('browse_nodes',$browse,static fn()=>true);
+ $reg->seed('marketplace_capabilities',['version'=>1,'marketplaces'=>[]],static fn()=>true);
+ ck($reg->read('browse_nodes')===$browse,'Registry original envelope preserved');
+ reject(fn()=>$reg->seed('browse_nodes',$browse,static fn()=>true),'Registry seed cannot replace state');
+ $reg->mutate('marketplace_capabilities',static fn($s)=>['version'=>1,'marketplaces'=>['IT'=>['state'=>'not_authorized','reason'=>'invalid_partner_tag','checked_at'=>$now,'expires_at'=>$now+60]],'updated_at'=>$now]);
+ ck($reg->read('marketplace_capabilities')['marketplaces']['IT']['reason']==='invalid_partner_tag','Capability TTL and policy evidence preserved');
+ $calls=0;$ownership=static function()use(&$calls){if(++$calls===3)throw new RuntimeException('Ownership lost');};
+ reject(fn()=>$reg->mutate('browse_nodes',static function($s){$s['markets']['IT'][123]['display_name']='Lost';return $s;},$ownership),'Scoped ownership loss rolls back registry update');
+ ck($reg->read('browse_nodes')===$browse,'Rollback preserves verified node');
+ $reg->mutate('browse_nodes',static function($s){$s['markets']['IT'][123]['display_name']='Updated';return $s;});
+ ck($reg->read('browse_nodes')['markets']['IT'][123]['display_name']==='Updated','Registry transactional update');
+ $permit=false;reject(fn()=>$reg->read('browse_nodes'),'Registry admission denied');$permit=true;
+ $pdo->exec("UPDATE df_discovery_registry SET payload_sha256=REPEAT('x',32) WHERE domain='browse_nodes'");
+ reject(fn()=>$reg->read('browse_nodes'),'Registry corruption never becomes empty state');
  echo "PASS $n runtime stage coordinator assertions\n";
 }finally{
  $server->exec('DROP DATABASE '.$db);
