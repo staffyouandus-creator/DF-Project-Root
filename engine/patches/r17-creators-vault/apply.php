@@ -70,7 +70,7 @@ $newMarket=<<<'NEW'
     public static function loadForMarketplace(array $config, string $marketCode): array {
         $marketCode=strtoupper(trim($marketCode));
         if(!preg_match('/^[A-Z]{2}$/D',$marketCode))return self::load($config);
-        if(!isset($config['_test_marketplace_credential_profiles'])){
+        if(!isset($config['_test_marketplace_credential_profiles'])&&!self::testBypass($config)){
             try{$repo=self::vault($config);$state=$repo->authorityStatus();}
             catch(Throwable $e){return self::emptyVault('mysql_vault_unavailable');}
             if($state['authority']==='mysql'){try{return self::fromVault($repo->resolveForMarketplace($marketCode));}catch(Throwable $e){return self::emptyVault('invalid_mysql_vault');}}
