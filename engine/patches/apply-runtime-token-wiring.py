@@ -46,6 +46,8 @@ with tempfile.NamedTemporaryFile(dir=p.parent,suffix='.php',delete=False) as tmp
     tmp.write(s.encode('utf-8'));name=tmp.name
 try:
     subprocess.run(['php','-l',name],check=True)
+    if hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()!='85f78604a53fc27b7d1419cfd7203285cba9c76a7e8b269a6b188184fe439f83':
+        raise SystemExit('Actual FileCache token overlay output mismatch')
     os.replace(name,p)
 finally:
     if os.path.exists(name):os.unlink(name)

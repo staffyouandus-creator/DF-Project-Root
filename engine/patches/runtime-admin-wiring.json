@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "baseline_sha256": "abe2ff73167d92937b787eec21899cb5867853e50bb4969ac701da8c42008714",
+  "patch_sha256": "e30468f7f258607ebb1ed57212d7e0439983d9c691f2ab497c7ec6c07a349269",
+  "encoding": "base64+zlib",
+  "deployable": false,
+  "files": [
+    {
+      "path": "app/modules/admin/AdminController.php",
+      "before": "6dade0ce09dcc7a9e430ad8959ce280423486a9203242e5106c538da9f707cec",
+      "after": "1d3b72f08234e4dc2bfe7665b5315f929c97e56de97c702b119ef6b86437081a"
+    },
+    {
+      "path": "app/modules/admin/AdminScreen.php",
+      "before": "35e645fd55676eeb8fa2ed80508603a2bc62583fd9c9a55ed06cdcb1986685a6",
+      "after": "1b031e9e5f02c18f100122b757695c5fe549d3160bb5710d5e1fa41b9b547dd5"
+    }
+  ],
+  "gate": "disabled",
+  "order": "apply to exact original baseline before overlapping version overlay; verify all cumulative outputs"
+}

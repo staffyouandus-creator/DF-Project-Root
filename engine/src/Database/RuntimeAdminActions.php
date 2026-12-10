@@ -26,19 +26,25 @@ final class DF_RuntimeAdminActions {
         $phase=$post['phase']??null;$op=$post['operation']??null;
         $csrf=$post['csrf']??null;
         if($method!=='POST'||!in_array($phase,['preview','execute'],true)||!in_array($op,self::ACTIONS,true)||!is_string($csrf)||$csrf===''||strlen($csrf)>512)return self::denied();
-        $allowed=$phase==='execute'?['phase','operation','csrf','approval','password']:['phase','operation','csrf'];
+        // The real ROOT has a distinct authenticated HTTP exclusive entry point.
+        // It requires password/MFA before acquiring the lease, including preview.
+        $http=PHP_SAPI!=='cli';
+        $needsPassword=$phase==='execute'||$http;
+        $allowed=$phase==='execute'?['phase','operation','csrf','approval','password']:($http?['phase','operation','csrf','password']:['phase','operation','csrf']);
         if(array_diff(array_keys($post),$allowed))return self::denied();
-        if($phase==='execute'&&(!is_string($post['approval']??null)||!preg_match('/^[a-f0-9]{64}$/D',$post['approval'])||!is_string($post['password']??null)||$post['password']===''||strlen($post['password'])>4096))return self::denied();
+        if($phase==='execute'&&(!is_string($post['approval']??null)||!preg_match('/^[a-f0-9]{64}$/D',$post['approval'])))return self::denied();
+        if($needsPassword&&(!is_string($post['password']??null)||$post['password']===''||strlen($post['password'])>4096))return self::denied();
+        if($http&&(!defined('DF_INTERNAL')||DF_INTERNAL!==true))return self::denied();
         try{
             $actor=($this->currentAdmin)();
             if(!is_int($actor)||$actor<1||($this->csrf)($csrf)!==true||($this->releaseGate)()!==true)return self::denied();
-            if($phase==='execute'&&($this->reauthenticate)($actor,$post['password'])!==true)return self::denied();
+            if($needsPassword&&($this->reauthenticate)($actor,$post['password'])!==true)return self::denied();
             // The session must still be authorized whenever the coordinator
             // checks its capability. Never read a release flag or actor from POST.
             $gate=function()use($actor):bool{
                 return ($this->currentAdmin)()===$actor&&($this->releaseGate)()===true;
             };
-            return DF_PortalWriterBarrier::withExclusive($this->root,function()use($phase,$op,$post,$actor,$gate):array{
+            $work=function()use($phase,$op,$post,$actor,$gate):array{
                 if(!$gate())return self::denied();
                 if($phase==='preview'){
                     $result=match($op){
@@ -59,7 +65,8 @@ final class DF_RuntimeAdminActions {
                     'reconcile-reactivate'=>$this->coordinator->transition($actor,'mysql',$token,$gate,false,true)
                 };
                 return ['operation'=>$op]+array_intersect_key($result,array_flip(['status','mode','revision','publication','closed_circuit_parity_blockers','authority_changed','staged_during_activation','closed_circuit_metadata_preserved','reconciled_after_rollback']));
-            });
+            };
+            return $http?DF_PortalWriterBarrier::withExclusiveAdmin($this->root,$work):DF_PortalWriterBarrier::withExclusive($this->root,$work);
         }catch(Throwable $e){
             // A commit/readback or filesystem publication can have an unknown
             // outcome. Do not retry automatically or release the maintenance pause.
