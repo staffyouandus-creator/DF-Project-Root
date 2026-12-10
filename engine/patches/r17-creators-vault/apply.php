@@ -227,4 +227,51 @@ $preflight=<<<'PREFLIGHT'
 PREFLIGHT;
 $arep($heroMarker,$heroMarker."\n".$preflight);
 if(file_put_contents($controllerPath,$a,LOCK_EX)===false)throw new RuntimeException('AdminController write failed');
+
+$rendererPath=$root.'/app/modules/admin/AdminSettingsRenderer.php';
+if(!is_file($rendererPath))throw new RuntimeException('AdminSettingsRenderer missing');
+$v=file_get_contents($rendererPath);
+$vrep=static function(string $old,string $new,int $expected=1)use(&$v):void{$n=substr_count($v,$old);if($n!==$expected)throw new RuntimeException('AdminSettingsRenderer anchor mismatch: '.$n);$v=str_replace($old,$new,$v);};
+$vrep("        if($section==='settings'&&isset($operational['_hero_campaign_migration']))$body.=$this->heroCampaignPanel($operational['_hero_campaign_migration']);",
+"        if($section==='settings'&&isset($operational['_hero_campaign_migration']))$body.=$this->heroCampaignPanel($operational['_hero_campaign_migration']);\n        if($section==='settings'&&isset($operational['_creators_vault_migration']))$body.=$this->creatorsVaultPanel($operational['_creators_vault_migration']);");
+$panel=<<<'PANEL'
+    private function creatorsVaultPanel(array $report):string {
+        $e=$this->helpers['e'];$requested=($report['requested']??false)===true;
+        $schema=['missing'=>'Non installato','partial'=>'Parziale','incompatible'=>'Incompatibile','ready'=>'Verificato','unavailable'=>'Non disponibile'][$report['schema']??'']??'Non verificato';
+        $authority=['mysql'=>'MySQL autorevole','file'=>'File autorevoli','unavailable'=>'Non disponibile'][$report['authority']??'unavailable']??'Non disponibile';
+        $out='<section class="card mb-3 df-report-action-panel" id="df-creators-vault-migration"><div class="card-header"><h2 class="card-title">Creators API — Vault credenziali MySQL</h2></div><div class="card-body"><div class="df-report-action-grid"><div class="df-report-action-data"><p class="text-secondary mb-2">Migrazione delle credenziali OAuth e delle associazioni marketplace dal file privato al vault MySQL. Le credenziali non vengono mai mostrate in questa schermata.</p>';
+        if($requested){
+            $out.='<p><strong>Schema:</strong> '.$e($schema).' · <strong>Autorità:</strong> '.$e($authority).'</p>';
+            $files=$report['source_files']??[];
+            $out.='<p class="small text-secondary">Sorgente predefinita: '.$e((string)($report['default_source']??'non verificata')).' · creators.secrets.php: '.(!empty($files['primary'])?'presente':'assente').' · creators.marketplace.secrets.php: '.(!empty($files['legacy'])?'presente':'assente').'</p>';
+            if(!empty($report['profiles'])){
+                $out.='<div class="table-responsive"><table class="table table-sm table-vcenter"><thead><tr><th>Profilo</th><th>Versione</th><th>Client ID</th><th>Client Secret</th><th>Revisione SQL</th></tr></thead><tbody>';
+                foreach($report['profiles'] as $name=>$row)$out.='<tr><th>'.$e((string)$name).'</th><td>'.$e((string)($row['credential_version']??'—')).'</td><td>'.(!empty($row['has_client_id'])?'Presente':'Assente').'</td><td>'.(!empty($row['has_client_secret'])?'Presente':'Assente').'</td><td>'.$e((string)($row['revision']??0)).'</td></tr>';
+                $out.='</tbody></table></div>';
+            }
+            if(!empty($report['marketplaces'])){
+                $out.='<div class="table-responsive"><table class="table table-sm table-vcenter"><thead><tr><th>Marketplace</th><th>Profilo associato</th><th>Revisione</th></tr></thead><tbody>';
+                foreach($report['marketplaces'] as $market=>$row)$out.='<tr><th>'.$e((string)$market).'</th><td>'.$e((string)($row['profile_id']??'—')).'</td><td>'.$e((string)($row['revision']??0)).'</td></tr>';
+                $out.='</tbody></table></div>';
+            }
+            if(!empty($report['reason']))$out.='<p class="small text-secondary mb-0">'.$e((string)$report['reason']).'</p>';
+            if(isset($report['result']))$out.='<p role="status"><strong>'.$e(['activated'=>'Vault MySQL attivato.','deactivated'=>'Autorità file ripristinata; i file legacy sono rimasti invariati.','error'=>'Operazione non confermata: ripeti la verifica prima di riprovare.'][$report['result']]??'').'</strong></p>';
+        }
+        $out.='</div><aside class="df-report-action-side"><a class="btn btn-outline-primary" href="/admin/index.php?section=settings&amp;settings_preflight=1#df-creators-vault-migration">'.($requested?'Ripeti verifica':'Verifica vault Creators').'</a>';
+        $operation=$report['operation']??null;$token=$report['token']??'';
+        if($requested&&in_array($operation,['import_activate','activate','deactivate'],true)&&is_string($token)&&preg_match('/^[a-f0-9]{64}$/D',$token)){
+            $label=['import_activate'=>'Importa e attiva MySQL','activate'=>'Attiva autorità MySQL','deactivate'=>'Ripristina autorità file'][$operation];
+            $confirm=$operation==='deactivate'?'Confermo il ripristino ai file legacy invariati':'Confermo backup e passaggio esplicito al vault MySQL';
+            $fields='<input type="hidden" name="creators_vault_operation" value="'.$e($operation).'"><input type="hidden" name="creators_vault_token" value="'.$e($token).'"><label class="form-check mt-2"><input type="checkbox" class="form-check-input" name="confirm_creators_vault" value="1" required> '.$e($confirm).'</label><label class="form-label mt-2">Password<input class="form-control" type="password" name="creators_vault_password" autocomplete="current-password" required></label>';
+            $out.='<div class="mt-3">'.$this->settingsPost('creators_vault_authority',$fields,$label,'btn-primary').'</div>';
+        }else{
+            $out.='<p class="small text-secondary mt-2">La verifica è in sola lettura. Il comando richiede password, MFA e conferma. Se lo schema non è presente, importa prima il file SQL incluso nel pacchetto di rilascio.</p>';
+        }
+        $out.='<p class="small text-secondary mt-2">Cifratura AES-256-GCM. La chiave dedicata è derivata con HKDF-SHA256 dalla chiave amministrativa privata in admin.local.php e non viene memorizzata nel database. I file legacy non vengono cancellati; il rollback a file è bloccato dopo modifiche SQL.</p>';
+        return $out.'</aside></div></div></section>';
+    }
+
+PANEL;
+$vrep("    private function cmsPanel(array $report):string {",$panel."\n    private function cmsPanel(array $report):string {");
+if(file_put_contents($rendererPath,$v,LOCK_EX)===false)throw new RuntimeException('AdminSettingsRenderer write failed');
 echo "PASS Creators credentials runtime now selects SQL authority without file fallback\n";
