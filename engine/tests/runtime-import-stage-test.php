@@ -255,6 +255,47 @@ try{
  $r=$admin->dispatch('POST',array_replace($submit,['operation'=>'reconcile-reactivate','approval'=>$v['token']]));
  ck($r['status']==='confirmed'&&$r['mode']==='mysql'&&$r['revision']===8,'Admin protected reactivation confirmed');
  ck(is_file($root.'/app/config/portal-writers.pause'),'Admin does not remove existing maintenance pause');
+ // Encrypted token cache: use synthetic credentials only, independent of
+ // the five ordinary runtime tables and authority transition.
+ require_once __DIR__.'/../src/Database/SqlCreatorsTokenCache.php';
+ $ddl=preg_replace('/^--.*$/m','',file_get_contents(__DIR__.'/../migrations/mysql/creators-token-cache-candidate-NOT-FOR-DEPLOY.sql'));
+ $pdo->exec(trim($ddl));
+ $admitted=true;$master=str_repeat('T',32);$now=time();
+ $cache=new DF_SqlCreatorsTokenCache($pdo,static function()use(&$admitted){return $admitted;},$master);
+ $ns='creators-token';$identity='synthetic-key';$secret=['access_token'=>'synthetic-secret-never-live','token_type'=>'Bearer'];
+ ck($cache->entry($ns,$identity,$now)===null,'Encrypted token miss');
+ ck($cache->set($ns,$identity,$secret,30,$now),'Encrypted token write');
+ $row=$pdo->query('SELECT * FROM df_creators_token_cache')->fetch(PDO::FETCH_ASSOC);
+ ck(!str_contains($row['ciphertext'],$secret['access_token'])&&strlen($row['nonce'])===12&&strlen($row['auth_tag'])===16,'Token ciphertext and authenticated envelope');
+ ck($row['key_hash']!==hash('sha256',$identity,true),'Token identity uses separate keyed hash');
+ ck($cache->entry($ns,$identity,$now)===['value'=>$secret,'stored_at'=>$now],'Encrypted token read contract');
+ ck($cache->entry($ns,$identity,$now+30)===null&&$cache->storedAt($ns,$identity,$now+30)===$now,'Expiry and original storedAt preserved');
+ ck($cache->set($ns,$identity,$secret,30,$now),'Equal-second replacement');
+ $row2=$pdo->query('SELECT * FROM df_creators_token_cache')->fetch(PDO::FETCH_ASSOC);
+ ck($row2['nonce']!==$row['nonce']&&$row2['ciphertext']!==$row['ciphertext'],'Fresh nonce per write');
+ ck($cache->set($ns,$identity,['access_token'=>'older'],30,$now-1)&&$cache->entry($ns,$identity,$now)['value']===$secret,'Late older write cannot replace token');
+ reject(fn()=>$cache->set('creators-search',$identity,$secret,30,$now),'Token repository rejects other namespaces');
+ ck(!$cache->set($ns,$identity,$secret,0,$now)&&!$cache->set($ns,$identity,str_repeat('x',65537),30,$now),'Token TTL and payload bounds');
+ $admitted=false;reject(fn()=>$cache->entry($ns,$identity,$now),'Token read requires authority admission');reject(fn()=>$cache->delete($ns,$identity),'Token mutation requires authority admission');$admitted=true;
+ $pdo->exec('UPDATE df_creators_token_cache SET expires_at=expires_at+1');
+ reject(fn()=>$cache->entry($ns,$identity,$now),'Expiry metadata authentication');
+ $pdo->exec('UPDATE df_creators_token_cache SET expires_at=expires_at-1');
+ $pdo->exec('UPDATE df_creators_token_cache SET auth_tag=REPEAT(CHAR(0),16)');
+ reject(fn()=>$cache->entry($ns,$identity,$now),'Tag tampering rejected');
+ $cache->set($ns,$identity,$secret,30,$now);
+ $cache->set($ns,'other-identity',['access_token'=>'different'],30,$now);
+ $swap=$pdo->prepare('UPDATE df_creators_token_cache SET nonce=?,auth_tag=?,ciphertext=? WHERE key_hash<>?');
+ $row=$pdo->prepare('SELECT * FROM df_creators_token_cache WHERE key_hash=?');
+ $id=hash_hmac('sha256',$identity,hash_hkdf('sha256',$master,32,'DealFinder/CreatorsTokenCache/v1/identity'),true);
+ $row->execute([$id]);$r=$row->fetch(PDO::FETCH_ASSOC);$row->closeCursor();
+ $swap->execute([$r['nonce'],$r['auth_tag'],$r['ciphertext'],$id]);$swap->closeCursor();
+ reject(fn()=>$cache->entry($ns,'other-identity',$now),'Ciphertext bound to identity');
+ $cache->delete($ns,'other-identity');
+ $cache->set($ns,'expired',$secret,1,$now-2);
+ ck($cache->cleanupExpired(1,$now)===1&&$cache->entry($ns,'expired',$now)===null,'Bounded token cleanup');
+ ck($cache->entry($ns,$identity,$now)['value']===$secret,'Cleanup keeps valid token');
+ $cache->delete($ns,$identity);
+ ck((int)$pdo->query('SELECT COUNT(*) FROM df_creators_token_cache')->fetchColumn()===0,'Token deletion confirmed');
  echo "PASS $n runtime stage coordinator assertions\n";
 }finally{
  $server->exec('DROP DATABASE '.$db);
