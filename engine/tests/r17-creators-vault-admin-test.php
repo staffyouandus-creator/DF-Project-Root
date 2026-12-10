@@ -22,6 +22,7 @@ $bootstrap->exec('DROP DATABASE IF EXISTS df_creators_admin_ci');
 $bootstrap->exec('CREATE DATABASE df_creators_admin_ci CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci');
 $pdo=new PDO('mysql:host=127.0.0.1;port=3306;dbname=df_creators_admin_ci;charset=utf8mb4',$user,$password,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
 $sql=file_get_contents(__DIR__.'/r17-creators-vault-schema.sql');
+$sql=preg_replace('/^\\s*--.*$/m','',$sql)??$sql;
 foreach(preg_split('/;\\s*(?:\\r?\\n|$)/',$sql) as $statement){$statement=trim($statement);if($statement!==''&&!str_starts_with($statement,'--'))$pdo->exec($statement);}
 avck((int)$pdo->query('SELECT COUNT(*) FROM df_creators_vault_schema')->fetchColumn()===1,'isolated vault schema fixture ready');
 $primaryPath=DF_ConfigLocator::privatePath('creators.secrets.php');
