@@ -76,7 +76,10 @@ tar -xJf "$RUNNER_TEMP/r11-overlay.tar.xz" -C "$GITHUB_WORKSPACE"
 (cd "$GITHUB_WORKSPACE" && sha256sum -c engine/tests/r11/MANIFEST-SHA256.txt)
 patch --batch --forward -p1 -d "$root" < engine/tests/r11/r11.patch
 find "$root/app/config" "$root/app/modules/admin" "$root/app/services" -name '*.php' -print0 | xargs -0 -n1 php -l
+python3 engine/tests/apply-hero-coherent-read.py "$root"
+php -l "$root/app/services/HeroCampaignRepository.php"
 php engine/tests/r11/hero-campaign-repository-test.php "$root"
+php engine/tests/hero-coherent-read-test.php "$root"
 
 # DealFinder release registry: one product version and one global RC sequence.
 php engine/tests/prepare-release-fixture.php "$root"
