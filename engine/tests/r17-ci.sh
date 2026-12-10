@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 python3 engine/release/test_cumulative_candidate.py
+python3 engine/release/test_root_persistence.py
 root="${RUNNER_TEMP}/r17-root"
 mkdir -p "$root"
 base64 -d engine/tests/fixtures/r16-dev03-source.tar.xz.b64 > "$RUNNER_TEMP/r17-source.tar.xz"
