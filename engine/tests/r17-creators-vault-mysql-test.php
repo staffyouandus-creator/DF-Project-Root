@@ -116,4 +116,5 @@ foreach($revisionRows as $revisionRow) {
 }
 $pdo->exec('UPDATE df_creators_vault_schema SET schema_version=99 WHERE singleton_id=1');
 reject(fn()=>$repo->profileStatus('de'),'unknown schema version fails closed');
+$pdo->exec("UPDATE df_creators_vault_schema SET schema_version=1,authority='file',authority_revision=999,updated_by=1 WHERE singleton_id=1");
 echo "PASS $n Creators vault MySQL assertions (AES-256-GCM, AAD, profile isolation, marketplace routing, CAS, audit redaction, atomic rollback)\\n";
