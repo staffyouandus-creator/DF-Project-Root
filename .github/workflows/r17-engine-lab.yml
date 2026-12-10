@@ -54,6 +54,16 @@ jobs:
             engine/patches/r10-blog/
           if-no-files-found: error
           retention-days: 7
+      - name: Retain R9 Blog Next.js navigation source (not a deploy)
+        uses: actions/upload-artifact@v4
+        with:
+          name: r9-blog-navigation-source-lab
+          path: |
+            engine/next/app/blog-nav-lab/
+            engine/tests/r9/navigation-browser.cjs
+            engine/tests/r9/navigation-fixtures.php
+          if-no-files-found: error
+          retention-days: 7
       - name: Retain R11 Hero campaign source and QA (not a deploy)
         uses: actions/upload-artifact@v4
         with:
