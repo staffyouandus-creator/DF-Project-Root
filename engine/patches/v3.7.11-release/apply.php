@@ -16,10 +16,13 @@ $write=static function(string $rel,string $content)use($root):void{
  if(file_put_contents($p,$content,LOCK_EX)===false)throw new RuntimeException('Creazione fallita: '.$rel);
 };
 
-$components=["Portal","Search","Compare","Hub","Blog","Administration Center","Amazon Forward","CMS Partner Tag","CMS Personalizzazione","CMS Metadati SEO","CMS Catalogo HERO","API & Cache","Newsletter","Creators API e credenziali","Dynamic Promotion Studio","Offerte e catalogo","Categorie e Collezioni","React ProductCard","React Blog Navigation","Hub — catalogo estensioni browser"];
-$manifest="<?php\ndeclare(strict_types=1);\nreturn ".var_export([
- 'version'=>'3.7.11','channel'=>'rc','rc_sequence'=>11,'components'=>$components
-],true).";\n";
+$releasePath=dirname(__DIR__,2).'/release/manifest.json';
+if(!is_file($releasePath))throw new RuntimeException('Manifest DealFinder mancante');
+$releaseData=json_decode((string)file_get_contents($releasePath),true,16,JSON_THROW_ON_ERROR);
+$components=$releaseData['components']??null;
+if(!is_array($releaseData)||!is_string($releaseData['version']??null)||!preg_match('/^[0-9]+\\.[0-9]+\\.[0-9]+$/D',$releaseData['version'])||!in_array($releaseData['channel']??null,['rc','stable'],true)||!is_int($releaseData['rc_sequence']??null)||$releaseData['rc_sequence']<11||!is_array($components)||count($components)!==20||count(array_unique($components))!==20)throw new RuntimeException('Manifest DealFinder non valido');
+foreach($components as $component)if(!is_string($component)||$component==='')throw new RuntimeException('Componente release non valido');
+$manifest="<?php\ndeclare(strict_types=1);\nreturn ".var_export($releaseData,true).";\n";
 $write('app/config/release-manifest.php',$manifest);
 $replace('app/config/Config.php',"        'portal' => 'portal.php',\n","        'portal' => 'portal.php',\n        'release' => 'release-manifest.php',\n");
 

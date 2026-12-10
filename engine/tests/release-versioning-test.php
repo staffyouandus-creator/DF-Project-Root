@@ -4,6 +4,7 @@ $root=realpath($argv[1]??'');if($root===false)throw new RuntimeException('ROOT t
 define('DF_INTERNAL',true);require_once $root.'/app/config/Config.php';require_once $root.'/app/modules/admin/AdminSystem.php';
 $checks=0;$check=static function(bool $ok,string $label)use(&$checks):void{if(!$ok)throw new RuntimeException('FAIL '.$label);$checks++;};
 $throws=static function(callable $fn,string $label)use($check):void{try{$fn();}catch(Throwable){$check(true,$label);return;}throw new RuntimeException('FAIL '.$label);};
+$sourceManifest=json_decode((string)file_get_contents(__DIR__.'/../release/manifest.json'),true,16,JSON_THROW_ON_ERROR);$check($sourceManifest===$manifest,'single tracked release manifest drives the Admin');
 $manifest=DF_AdminSystem::releaseManifest();
 $check(($manifest['version']??null)==='3.7.11','single product version is v3.7.11');
 $check(($manifest['channel']??null)==='rc'&&($manifest['rc_sequence']??null)===11,'global RC sequence starts at RC11');

@@ -1,7 +1,7 @@
 # DealFinder v3.7.11 — overlay di versione unica
 
 Overlay applicato alla ROOT completa nella pipeline isolata. Non esegue DDL, scritture MySQL, importazioni, cambi di autorità, chiamate di rete o deploy.
-- Un solo manifest DealFinder: versione 3.7.11, canale RC, contatore globale 11.
+- La fonte di verità è engine/release/manifest.json: versione 3.7.11, canale RC, contatore globale 11. Il ROOT manifest PHP viene generato da questo file.
 - Etichetta mostrata: v3.7.11 (RC11). Le RC successive incrementano soltanto il contatore.
 - Il contatore globale non si azzera quando cambia la versione stabile.
 - Admin mostra una sola riga DealFinder e una sola versione; nessuna colonna, campo o schermata aggiuntiva.

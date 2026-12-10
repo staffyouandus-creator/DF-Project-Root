@@ -1,0 +1,27 @@
+{
+  "version": "3.7.11",
+  "channel": "rc",
+  "rc_sequence": 11,
+  "components": [
+    "Portal",
+    "Search",
+    "Compare",
+    "Hub",
+    "Blog",
+    "Administration Center",
+    "Amazon Forward",
+    "CMS Partner Tag",
+    "CMS Personalizzazione",
+    "CMS Metadati SEO",
+    "CMS Catalogo HERO",
+    "API & Cache",
+    "Newsletter",
+    "Creators API e credenziali",
+    "Dynamic Promotion Studio",
+    "Offerte e catalogo",
+    "Categorie e Collezioni",
+    "React ProductCard",
+    "React Blog Navigation",
+    "Hub — catalogo estensioni browser"
+  ]
+}
