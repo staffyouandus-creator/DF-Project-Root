@@ -21,6 +21,28 @@ const origin=process.argv[2];if(!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin))thro
   const pattern='**/api/v1/catalog/snapshot.php?market=IT&kind=category&slug=elettronica';
   await page.route(pattern,async route=>{arrive();await pending;await route.continue().catch(()=>{});});await read();await entered;
   await page.getByLabel('Slug').selectOption('moda');release();await page.unroute(pattern);await read();await page.getByText('empty · 0 offerte',{exact:true}).waitFor();ck(await list.count()===0&&await status.innerText()==='empty · 0 offerte','selection change cancels old read');
+  // Multi-offer response is synthesized from the actual validated PHP wire shape.
+  // Intercept this single loopback response only; all filters must stay local.
+  await page.getByLabel('Slug').selectOption('elettronica');
+  await page.route(pattern,async route=>{
+   const response=await route.fetch();const data=await response.json();
+   assert.equal(data.status,'ready');assert.equal(data.count,1);
+   const item=data.offers[0];
+   data.offers=Array.from({length:15},(_,i)=>{const asin='B'+String(i+1).padStart(9,'0');return {...item,id:asin,asin,rank:i+1,title:(i%2?'Caffè':'Tè')+' '+String(i+1).padStart(2,'0'),brand:i%2?'Acme':'Beta',price_amount:15-i,price:(15-i)+' EUR',discount:i%2?'-20%':'',discount_pct:i%2?20:0,review_rating:i%2?4.5:null,url:'https://www.amazon.it/dp/'+asin};});
+   data.count=data.offers.length;await route.fulfill({response,json:data});
+  });
+  await read();await page.getByText('ready · 15 offerte',{exact:true}).waitFor();
+  const projection=page.getByTestId('catalog-projection');const initialHits=hits.length;
+  ck(await list.locator('li').count()===12&&await projection.innerText()==='12 di 15 risultati filtrati · 15 offerte nel campione','Initial progressive view');
+  await page.getByRole('button',{name:'Mostra altri risultati'}).click();ck(await list.locator('li').count()===15,'Reveal remaining cached offers');
+  await page.getByLabel('Marca',{exact:true}).selectOption('acme');ck(await list.locator('li').count()===7,'Brand filter');
+  await page.getByLabel('Cerca nel campione').fill('CAFFE 02');ck(await list.locator('li').count()===1&&await list.locator('li').first().innerText().then(s=>s.includes('Caffè 02')),'Accent-insensitive search');
+  await page.getByLabel('Cerca nel campione').fill('not found');ck(await list.count()===0&&await page.getByText('Nessun risultato corrisponde ai filtri locali.').count()===1,'Filtered empty state');
+  await page.getByRole('button',{name:'Azzera filtri'}).click();ck(await list.locator('li').count()===12,'Reset filters and page');
+  await page.getByLabel('Ordina per').selectOption('price_asc');ck((await list.locator('li').first().innerText()).includes('Tè 15'),'Price sort');
+  await page.getByLabel('Solo sconti verificati').check();ck(await list.locator('li').count()===7,'Discount-only filter');
+  ck(hits.length===initialHits,'No API reads from projection controls');
+  await page.unroute(pattern);
   ck((await page.goto(origin+'/render-lab/',{waitUntil:'networkidle'})).status()===200,'render export');
   for(const [lang,html] of Object.entries(golden)){
    const result=await page.evaluate(({lang,html})=>{const actual=document.querySelector(`[data-fixture-locale="${lang}"] > .df-category-grid`);const expected=new DOMParser().parseFromString(html,'text/html').body.firstElementChild;
