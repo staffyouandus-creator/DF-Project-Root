@@ -43,6 +43,7 @@ cp -a "$root" "$RUNNER_TEMP/df-budget-actual-root"
 python3 engine/patches/apply-actual-budget-wiring.py "$RUNNER_TEMP/df-budget-actual-root"
 python3 engine/patches/apply-php80-compatibility.py "$RUNNER_TEMP/df-budget-actual-root"
 php engine/tests/php80-immutable-value-test.php "$RUNNER_TEMP/df-budget-actual-root"
+php engine/tests/php80-snapshot-list-test.php "$RUNNER_TEMP/df-budget-actual-root"
 php engine/tests/actual-budget-repository-test.php "$RUNNER_TEMP/df-budget-actual-root"
 php -l engine/tests/cache-generation-mysql-test.php
 php engine/tests/cache-generation-mysql-test.php "$root"

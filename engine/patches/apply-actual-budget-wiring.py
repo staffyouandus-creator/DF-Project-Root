@@ -53,5 +53,10 @@ rep('    /** Expected null is INSERT-if-absent, not an unconditional overwrite.'
 if sha(s.encode())!='380002bea1e70fd9aa300be81a39f53ccab62a92dc6af97ddab5ed52e9e6cfa0':
     raise ValueError('Actual budget repository output mismatch')
 p.write_bytes(s.encode())
-subprocess.run(['php','-l',str(p)],check=True)
+if len(sys.argv)==2:
+    subprocess.run(['php','-l',str(p)],check=True)
+elif sys.argv[2:]!=['--defer-lint-for-php80-compatibility'] or root.name!='df-budget-actual-root':
+    raise SystemExit('Invalid lint deferral')
+else:
+    print('Intermediate PHP 8.1 source: apply PHP 8.0 compatibility transform immediately')
 print('PASS exact actual budget repository overlay')

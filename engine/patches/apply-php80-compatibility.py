@@ -8,6 +8,7 @@ sha=lambda b:hashlib.sha256(b).hexdigest()
 files={
  'app/services/PortalSqlOperationalStateRepository.php':'380002bea1e70fd9aa300be81a39f53ccab62a92dc6af97ddab5ed52e9e6cfa0',
  'app/services/PortalCacheRepository.php':'c8057533128e2ae50ae7ee4a69fba6f06d47ca2669d78eecf1ebf2a655e2fc3f',
+ 'app/services/PortalSnapshotStorage.php':'bfdc741c58c572027c3822c208cec3087e56631702fac13ecd5cf23d8164e01c',
 }
 source={}
 for rel,h in files.items():
@@ -63,7 +64,10 @@ s=rep(s,'''    private function __construct(public readonly string $key,public r
 ''','''    private function __construct(private string $key,private string $kind,private string $market,private int $fetchedAt,private string $payload) {}
 '''+access(['key','kind','market','fetchedAt','payload']))
 source[p]=s
-expected={'app/services/PortalSqlOperationalStateRepository.php':'9f5f853bc85f6a366439422bfc7dfdd631399e0d5f0d6e7dd0504b3d68fb3f11','app/services/PortalCacheRepository.php':'80483e70de9e1ad3979107aba8b12d530b4f41f9f24529ce5a74b79120b85ee1'}
+p='app/services/PortalSnapshotStorage.php'
+source[p]=rep(source[p],"""        if(!array_is_list($entry['items']))throw new UnexpectedValueException('Snapshot corrupt');""","""        // PHP 8.0: verify the same consecutive zero-based keys without array_is_list().
+        $index=0;foreach($entry['items'] as $k=>$_)if($k!==$index++)throw new UnexpectedValueException('Snapshot corrupt');""")
+expected={'app/services/PortalSnapshotStorage.php':'873ce233c60f150630b1ecb6798aecffdc69db01963bf27330005954946d3c75','app/services/PortalSqlOperationalStateRepository.php':'9f5f853bc85f6a366439422bfc7dfdd631399e0d5f0d6e7dd0504b3d68fb3f11','app/services/PortalCacheRepository.php':'80483e70de9e1ad3979107aba8b12d530b4f41f9f24529ce5a74b79120b85ee1'}
 for rel,s in source.items():
  if sha(s.encode('utf-8'))!=expected[rel]:raise ValueError('PHP 8.0 output mismatch')
 for rel,s in source.items():
