@@ -1,0 +1,73 @@
+name: DealFinder full ROOT integrated QA
+on:
+  push:
+    branches: ['work/v3.7.11']
+    paths:
+      - '.github/workflows/v3711-full-root-qa.yml'
+      - 'engine/release/full-root-*'
+      - 'engine/release/assemble-verified-root.py'
+      - 'engine/patches/**'
+      - 'engine/src/Database/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  full-root:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      DF_FULL_ROOT_DISPOSABLE: 'YES'
+      DF_R17_DISPOSABLE_MYSQL: 'YES'
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: disposable-root
+          MYSQL_DATABASE: my_dealfinder
+          MYSQL_USER: dfqa
+          MYSQL_PASSWORD: dfqa-disposable-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pdisposable-root"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 21dc1b1b9596dd6ff0f3f438f457835ee01bdb74
+          path: baseline-input
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, mbstring, dom, openssl, curl
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Assemble exact reviewed ROOT
+        run: python3 engine/release/assemble-verified-root.py baseline-input/root "$RUNNER_TEMP/df-full-root"
+      - name: Prepare disposable existing SQL authorities
+        run: php engine/release/full-root-seed.php "$RUNNER_TEMP/df-full-root/baseline"
+      - name: Install pinned browser test tooling
+        run: |
+          cp ci/next-package.json ci/package.json
+          cp ci/next-package-lock.json ci/package-lock.json
+          npm ci --prefix ci --ignore-scripts
+          cd ci
+          npx playwright install --with-deps chromium
+      - name: Actual ROOT HTTP and desktop/mobile browser parity
+        run: python3 engine/release/full-root-http.py "$RUNNER_TEMP/df-full-root"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dealfinder-v3.7.11-full-root-qa
+          path: |
+            ${{ runner.temp }}/df-full-root/assembly.json
+            ${{ runner.temp }}/df-full-root/http-report.json
+            ${{ runner.temp }}/df-full-root/browser-report.json
+            ${{ runner.temp }}/df-full-root/http-*.log
+          if-no-files-found: warn
+          retention-days: 7

@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Full ROOT comparison. Synthetic MySQL only, no outbound HTTP or production data."""
+import contextlib,hashlib,http.client,json,os,pathlib,re,select,socket,socketserver,subprocess,sys,tempfile,threading,time,urllib.parse,xml.etree.ElementTree as ET
+if os.getenv('GITHUB_ACTIONS')!='true' or os.getenv('DF_FULL_ROOT_DISPOSABLE')!='YES':raise SystemExit('CI only')
+work=pathlib.Path(sys.argv[1]).resolve();repo=pathlib.Path(__file__).resolve().parents[2]
+base=work/'baseline';candidate=work/'df-runtime-wiring-candidate';roots=[base,candidate]
+sha=lambda b:hashlib.sha256(b).hexdigest()
+report={'schema':1,'synthetic_database':True,'all_source_hashes_verified':True,'new_runtime_authorities':'not provisioned','release_certified':False,'rows':[]}
+socketpath=str(work/'mysql.sock')
+class Handler(socketserver.BaseRequestHandler):
+    def handle(self):
+        with socket.create_connection(('127.0.0.1',3306),timeout=10) as upstream:
+            upstream.settimeout(None);self.request.settimeout(None)
+            peers={self.request:upstream,upstream:self.request}
+            while True:
+                ready,_,_=select.select(list(peers),[],[],30)
+                if not ready:return
+                for s in ready:
+                    b=s.recv(65536)
+                    if not b:return
+                    peers[s].sendall(b)
+class Proxy(socketserver.ThreadingUnixStreamServer):
+    daemon_threads=True
+router=work/'router.php'
+router.write_text("""<?php
+$p=parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH);
+if(!is_string($p)||preg_match('~^/(?:app|data|storage|vendor|tests|docs|backups)(?:/|$)~i',$p)||preg_match('~(?:^|/)\\\\.[^/]~',$p)){http_response_code(403);return true;}
+if($p==='/sitemap.xml'){require __DIR__.'/ROOT_PLACEHOLDER/search/sitemap.php';return true;}
+$root=$_SERVER['DOCUMENT_ROOT'];$file=$root.$p;
+if(is_dir($file)&&is_file(rtrim($file,'/').'/index.php')){require rtrim($file,'/').'/index.php';return true;}
+if(is_file($file))return false;
+if(preg_match('~^/(?:search|compare|blog|hub)/~',$p,$m)){require $root.$m[0].'index.php';return true;}
+require $root.'/index.php';return true;
+""".replace("__DIR__.'/ROOT_PLACEHOLDER/search/sitemap.php'","$_SERVER['DOCUMENT_ROOT'].'/search/sitemap.php'"))
+def setup(root):
+    for p in ['app/cache','app/modules/search-engine/runtime/state','app/modules/search-engine/cache/creators','app/modules/search-engine/cache/suggestions','app/modules/admin/runtime']:
+        (root/p).mkdir(parents=True,exist_ok=True)
+    (root/'app/config/admin.local.php').write_text("<?php return ['database'=>['host'=>'localhost','name'=>'my_dealfinder','user'=>'dfqa','password'=>'dfqa-disposable-only'],'totp_key_hex'=>'"+'a'*64+"'];")
+    (root/'app/config/portal-offers.local.php').write_text("<?php return ['enabled'=>false,'snapshot_storage'=>'mysql','operational_state_storage'=>'mysql'];")
+    (root/'app/config/portal-authority-r16.json').write_text(json.dumps({'schema':1,'mode':'mysql','scope':'commercial','generation':'a'*32,'at':int(time.time()),'actor':1}))
+    (root/'app/config/.df-r16-authority-initialized').touch()
+    (root/'app/config/providers.local.php').write_text("<?php return ['creators'=>['budget'=>['enabled'=>false]],'public_comparators'=>['enabled'=>false]];")
+def norm(raw):
+    # The only expected varying field in the public HTML is session CSRF.
+    return re.sub(rb'(name=["\']csrf["\']\s+value=["\'])[a-f0-9]{48,128}(["\'])',rb'\1CSRF\2',raw)
+def get(port,path):
+    c=http.client.HTTPConnection('127.0.0.1',port,timeout=12)
+    try:
+        c.request('GET',path,headers={'Host':'dealfinder.altervista.org','Accept-Encoding':'identity','Sec-Purpose':'prefetch'})
+        r=c.getresponse();data=r.read(8*1024*1024+1)
+        if len(data)>8*1024*1024:raise RuntimeError('Response limit')
+        return r.status,r.getheader('Location'),data
+    finally:c.close()
+with contextlib.ExitStack() as stack:
+    proxy=Proxy(socketpath,Handler);stack.callback(proxy.server_close);threading.Thread(target=proxy.serve_forever,daemon=True).start();stack.callback(proxy.shutdown)
+    procs=[];ports=[];logs=[]
+    try:
+        for i,root in enumerate(roots):
+            setup(root)
+            with socket.socket() as sock:sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
+            ports.append(port)
+            log=(work/f'http-{i}.log').open('w+b');logs.append(log)
+            args=['php','-d',f'pdo_mysql.default_socket={socketpath}','-d','display_errors=0','-d','log_errors=1','-d','allow_url_fopen=0','-d','disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client,mail,exec,shell_exec,system,passthru,popen,proc_open','-S',f'127.0.0.1:{port}','-t',str(root),str(router)]
+            proc=subprocess.Popen(args,stdout=log,stderr=log);procs.append(proc)
+            for _ in range(80):
+                try:
+                    with socket.create_connection(('127.0.0.1',port),timeout=.1):break
+                except OSError:time.sleep(.1)
+            else:raise RuntimeError('HTTP server not started')
+        a=get(ports[0],'/sitemap.xml');b=get(ports[1],'/sitemap.xml')
+        if a[0]!=200 or b[0]!=200 or a[2]!=b[2]:raise RuntimeError('Sitemap parity failed')
+        tree=ET.fromstring(a[2]);urls=[x.text for x in tree.findall('{*}url/{*}loc')]
+        if len(urls)<500 or len(urls)>2000:raise RuntimeError('Sitemap fixture unexpectedly empty or oversized')
+        paths=['/','/categorie/','/collezioni/','/offerte/','/natale/','/search/','/compare/','/blog/','/hub/','/blog/?article=che-cosa-e-asin','/categorie/elettronica/','/collezioni/offerte-top/']
+        for url in urls:
+            u=urllib.parse.urlsplit(url)
+            if u.scheme!='https' or u.netloc!='dealfinder.altervista.org':raise RuntimeError('Unexpected sitemap URL')
+            paths.append(u.path+('?' + u.query if u.query else ''))
+        paths=list(dict.fromkeys(paths))
+        report['sitemap_entries']=len(urls);report['sitemap_sha256']=sha(a[2]);report['sitemap_equal']=True
+        failures=[]
+        for path in paths:
+            a,b=(get(port,path) for port in ports)
+            aa,bb=norm(a[2]),norm(b[2])
+            complete=lambda raw:bool(re.search(rb'</html\s*>',raw,re.I)) and len(raw)>1000
+            ok=a[0]==b[0]==200 and complete(aa) and complete(bb) and aa==bb
+            # Aliases may redirect, but both must agree and their destination must be
+            # one of the tested sitemap/core routes. Never treat equal error pages as pass.
+            if a[0]==b[0] and a[0] in (301,302,307,308) and a[1] and a[1]==b[1]:
+                loc=urllib.parse.urlsplit(a[1]);target=loc.path+('?' + loc.query if loc.query else '')
+                ok=loc.netloc in ('','dealfinder.altervista.org') and target in paths
+            row={'path':path,'status':[a[0],b[0]],'equal':aa==bb,'complete':[complete(aa),complete(bb)],'passed':ok,'sha256':[sha(aa),sha(bb)]}
+            report['rows'].append(row)
+            if not ok:failures.append(path)
+        # Genuine article/archive assertions, not a 200 shell.
+        for port in ports:
+            article=get(port,'/blog/?article=che-cosa-e-asin')
+            archive=get(port,'/blog/')
+            if article[0]!=200 or b'dfg-editorial-footer' not in article[2] or archive[0]!=200 or b'id="blogGrid"' not in archive[2] or b'che-cosa-e-asin' not in archive[2]:failures.append('Blog content missing')
+        report['http_passed']=sum(x['passed'] for x in report['rows']);report['http_total']=len(paths);report['failed']=failures
+        (work/'http-report.json').write_text(json.dumps(report,indent=2)+'\n')
+        print('HTTP',report['http_passed'],'/',len(paths),'Sitemap',len(urls),flush=True)
+        if failures:raise RuntimeError('Full ROOT HTTP gate failed: '+str(failures[:15]))
+        subprocess.run(['node',str(repo/'engine/release/full-root-browser.cjs'),str(ports[0]),str(ports[1]),str(work)],check=True,timeout=300)
+    finally:
+        for p in procs:p.terminate()
+        for p in procs:
+            try:p.wait(timeout=5)
+            except subprocess.TimeoutExpired:p.kill()
+        for log in logs:log.close()
+        (work/'http-report.json').write_text(json.dumps(report,indent=2)+'\n')
