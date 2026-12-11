@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/v3711-cutover-qa.yml'
       - 'engine/release/full-root-cutover*'
+      - 'engine/release/test-admin-entry-admission.py'
       - 'engine/release/assemble-verified-root.py'
       - 'engine/src/Database/**'
       - 'engine/patches/**'
@@ -53,6 +54,8 @@ jobs:
           php-version: '8.0'
           extensions: pdo_mysql, mbstring, dom, openssl, curl
           coverage: none
+      - name: Test actual Admin entry under paused writer barrier
+        run: python3 engine/release/test-admin-entry-admission.py "$RUNNER_TEMP/df-cutover-root/df-runtime-wiring-candidate"
       - name: Actual ROOT cutover, installed consumers, rollback and reactivation on PHP 8.0
         run: python3 engine/release/full-root-cutover.py "$RUNNER_TEMP/df-cutover-root"
       - uses: actions/upload-artifact@v4

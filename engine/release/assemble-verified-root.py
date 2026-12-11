@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recreate the reviewed 35-file candidate from the pinned complete sanitized ROOT."""
+"""Recreate the reviewed 36-file candidate from the pinned complete sanitized ROOT."""
 import hashlib,json,pathlib,shutil,subprocess,sys
 repo=pathlib.Path(__file__).resolve().parents[2]
 src=pathlib.Path(sys.argv[1]).resolve(); work=pathlib.Path(sys.argv[2]).resolve()
@@ -25,16 +25,17 @@ residual=work/'df-residual-candidate';candidate.rename(residual)
 apply('apply-discovery-wiring.py',residual);residual.rename(candidate)
 apply('apply-actual-budget-wiring.py',candidate)
 apply('apply-php80-compatibility.py',candidate)
+apply('apply-actual-admin-entry-wiring.py',candidate)
 services=['CreatorsTokenAuthority','DiscoveryPersistence','RuntimeAdminActions','RuntimeImportCoordinator','RuntimeImportPlan','RuntimeRollbackProjection','RuntimeRollbackPublisher','RuntimeSqlAccess','SqlApiCache','SqlCreatorsTokenCache','SqlDiagnosticCounter','SqlDiscoveryRegistry','SqlPublicComparator','SqlRequestProtection']
 for name in services:
     dest=candidate/'app/services'/f'{name}.php'
     if dest.exists():raise RuntimeError('Unexpected existing service')
     shutil.copyfile(repo/'engine/src/Database'/f'{name}.php',dest)
 new=inv(candidate);delta={p:h for p,h in new.items() if old.get(p)!=h}
-assert not old.keys()-new.keys() and len(new)==1515 and len(delta)==35
-assert digest(new)=='60fd31901e9500d6075b536f66b5e3f00a61a77c217fc7a65b158c55150729c7','Candidate differs from the distributed conditional kit'
-assert digest(delta)=='592bc8566c11fef90312b02bb2f06b9d524ea7f5168b38a57419205808f9c920','Reviewed delta differs'
-assert all(p.startswith('app/') and p.endswith('.php') for p in delta)
+assert not old.keys()-new.keys() and len(new)==1515 and len(delta)==36
+assert digest(new)=='fe49515d29077d5f7280722beaddb59f1a33c0f38a5f1312cdc2b8c4cbba8de1','Candidate differs from the reviewed corrected inventory'
+assert digest(delta)=='9b7a6a94a9c4354a33dab792b32e2585ede532a622a8c8325d9c9271a4a5d679','Reviewed delta differs'
+assert all((p.startswith('app/') or p=='admin/index.php') and p.endswith('.php') for p in delta)
 for p in sorted(candidate.rglob('*.php')):
     subprocess.run(['php','-l',str(p)],check=True,stdout=subprocess.DEVNULL)
 assert 'private static function runtimeReleaseReady():bool {return false;}' in (candidate/'app/modules/admin/AdminController.php').read_text()

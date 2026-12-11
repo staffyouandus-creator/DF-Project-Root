@@ -2,7 +2,7 @@
 const fs=require('node:fs');const path=require('node:path');
 const {chromium}=require(path.join(process.cwd(),'ci/node_modules/playwright'));
 (async()=>{
- const ports=process.argv.slice(2,4).map(Number),out=process.argv[4],browser=await chromium.launch({headless:true});
+ const ports=process.argv.slice(2,4).map(Number),out=process.argv[4],browser=await chromium.launch({headless:true,args:['--disable-gpu','--disable-lcd-text','--font-render-hinting=none']});
  const routes=['/','/categorie/','/collezioni/','/offerte/','/search/','/compare/','/blog/','/blog/?article=che-cosa-e-asin','/hub/'];
  const rows=[],epoch=Date.now();
  const crypto=require('node:crypto');
@@ -65,7 +65,8 @@ const {chromium}=require(path.join(process.cwd(),'ci/node_modules/playwright'));
   for(const viewport of [{width:1365,height:900},{width:390,height:844}]){
    for(const route of routes){
     const snapshots=[];
-    for(const port of ports){
+    // Independent baseline repeat for every route: same test settings, fresh browser context.
+    for(const port of [...ports,ports[0]]){
      const context=await browser.newContext({viewport,locale:'it-IT',timezoneId:'Europe/Rome',reducedMotion:'reduce'});
      try{
       // Control only the test's random input, never production JavaScript.
@@ -86,8 +87,10 @@ const {chromium}=require(path.join(process.cwd(),'ci/node_modules/playwright'));
     const images=snapshots[0].pixels===snapshots[1].pixels;
     const stable=snapshots.every(x=>x.stable);
     const visual=snapshots[1].visual;
-    const passed=same&&visual.within_tolerance&&stable&&snapshots.every(x=>x.errors.length===0&&x.data.text.length>200);
-    const row={route,viewport,dom_equal:same,screenshot_equal:images,visual,png_equal:snapshots[0].hash===snapshots[1].hash,stable:snapshots.map(x=>x.stable),js_errors:snapshots.map(x=>x.errors),passed};
+    const baselineRepeat=snapshots[2].visual;
+    const baselineRepeatDom=JSON.stringify(snapshots[0].data)===JSON.stringify(snapshots[2].data);
+    const passed=same&&baselineRepeatDom&&visual.within_tolerance&&stable&&snapshots.every(x=>x.errors.length===0&&x.data.text.length>200);
+    const row={route,viewport,dom_equal:same,screenshot_equal:images,visual,baseline_repeat:baselineRepeat,baseline_repeat_dom_equal:baselineRepeatDom,png_equal:snapshots[0].hash===snapshots[1].hash,stable:snapshots.map(x=>x.stable),js_errors:snapshots.map(x=>x.errors),passed};
     if(!passed||!images){
      const dir=path.join(out,'visual-differences');fs.mkdirSync(dir,{recursive:true});
      const name=String(viewport.width)+'-'+String(rows.length).padStart(2,'0');
