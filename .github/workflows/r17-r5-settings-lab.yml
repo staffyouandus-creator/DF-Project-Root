@@ -68,6 +68,15 @@ jobs:
           php engine/tests/r5/settings-integration.php "$root" engine/tests/r5/schema-disposable.sql
           php -l engine/src/Database/SqlDiagnosticCounter.php
           php engine/tests/sql-diagnostic-counter-test.php
+          # Use an independently extracted historical source fixture; exact source hashes are required.
+          target="$RUNNER_TEMP/df-budget-actual-root"
+          mkdir -p "$target"
+          tar -xJf "$RUNNER_TEMP/r5-source.tar.xz" -C "$target"
+          python3 engine/patches/apply-actual-budget-wiring.py "$target"
+          python3 engine/patches/apply-php80-compatibility.py "$target"
+          php engine/tests/php80-immutable-value-test.php "$target"
+          php engine/tests/actual-budget-repository-test.php "$target"
+          for name in CreatorsTokenAuthority DiscoveryPersistence RuntimeAdminActions RuntimeImportCoordinator RuntimeImportPlan RuntimeRollbackProjection RuntimeRollbackPublisher RuntimeSqlAccess SqlApiCache SqlCreatorsTokenCache SqlDiagnosticCounter SqlDiscoveryRegistry SqlPublicComparator SqlRequestProtection; do php -l "engine/src/Database/$name.php"; done
           stage="$RUNNER_TEMP/r5-settings-artifact"
           mkdir -p "$stage"
           while read -r hash path; do mkdir -p "$stage/$(dirname "$path")"; cp "$root/$path" "$stage/$path"; done < engine/tests/r5/settings-source.sha256

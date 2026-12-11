@@ -41,6 +41,8 @@ php -l "$RUNNER_TEMP/df-budget-source-audit/ApiBudgetSqlCandidate.php"
 php engine/tests/budget-cas-lab-test.php "$root"
 cp -a "$root" "$RUNNER_TEMP/df-budget-actual-root"
 python3 engine/patches/apply-actual-budget-wiring.py "$RUNNER_TEMP/df-budget-actual-root"
+python3 engine/patches/apply-php80-compatibility.py "$RUNNER_TEMP/df-budget-actual-root"
+php engine/tests/php80-immutable-value-test.php "$RUNNER_TEMP/df-budget-actual-root"
 php engine/tests/actual-budget-repository-test.php "$RUNNER_TEMP/df-budget-actual-root"
 php -l engine/tests/cache-generation-mysql-test.php
 php engine/tests/cache-generation-mysql-test.php "$root"
