@@ -39,6 +39,9 @@ php -l "$RUNNER_TEMP/df-budget-source-audit/ApiBudget.php"
 python3 engine/tests/build-budget-sql-candidate.py "$RUNNER_TEMP/df-budget-source-audit/ApiBudget.php" "$RUNNER_TEMP/df-budget-source-audit/ApiBudgetSqlCandidate.php"
 php -l "$RUNNER_TEMP/df-budget-source-audit/ApiBudgetSqlCandidate.php"
 php engine/tests/budget-cas-lab-test.php "$root"
+cp -a "$root" "$RUNNER_TEMP/df-budget-actual-root"
+python3 engine/patches/apply-actual-budget-wiring.py "$RUNNER_TEMP/df-budget-actual-root"
+php engine/tests/actual-budget-repository-test.php "$RUNNER_TEMP/df-budget-actual-root"
 php -l engine/tests/cache-generation-mysql-test.php
 php engine/tests/cache-generation-mysql-test.php "$root"
 php -l engine/src/Database/SqlRequestProtection.php
