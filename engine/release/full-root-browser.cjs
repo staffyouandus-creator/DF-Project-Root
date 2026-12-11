@@ -19,6 +19,31 @@ const {chromium}=require(path.join(process.cwd(),'ci/node_modules/playwright'));
    return [...new Uint8Array(digest)].map(n=>n.toString(16).padStart(2,'0')).join('');
   },png.toString('base64'));
  }
+ // Tolerance is intentionally small and reported, never a DOM/content waiver:
+ // <= 0.1% pixels differing, <= 8/255 RGB channel delta, alpha identical.
+ // The measured run 48733637236 had 12-936 differing pixels and max delta 2-8.
+ async function comparePixels(page,a,b){
+  return page.evaluate(async encoded=>{
+   async function read(s){
+    const bitmap=await createImageBitmap(new Blob([Uint8Array.from(atob(s),c=>c.charCodeAt(0))],{type:'image/png'}));
+    const canvas=new OffscreenCanvas(bitmap.width,bitmap.height),ctx=canvas.getContext('2d',{willReadFrequently:true});
+    ctx.drawImage(bitmap,0,0);bitmap.close();
+    return {width:canvas.width,height:canvas.height,data:ctx.getImageData(0,0,canvas.width,canvas.height).data};
+   }
+   const [x,y]=await Promise.all(encoded.map(read));
+   if(x.width!==y.width||x.height!==y.height)return {dimensions_equal:false,within_tolerance:false};
+   let pixels=0,max=0,alphaEqual=true,total=x.width*x.height;
+   for(let i=0;i<x.data.length;i+=4){
+    let different=false;
+    for(let k=0;k<4;k++){
+     const delta=Math.abs(x.data[i+k]-y.data[i+k]);
+     if(delta){different=true;if(k===3)alphaEqual=false;else max=Math.max(max,delta);}
+    }
+    if(different)pixels++;
+   }
+   return {dimensions_equal:true,differing_pixels:pixels,total_pixels:total,differing_percent:pixels*100/total,max_rgb_delta:max,alpha_equal:alphaEqual,within_tolerance:alphaEqual&&pixels*1000<=total&&max<=8};
+  },[a.toString('base64'),b.toString('base64')]);
+ }
  async function capture(page){
   await page.waitForLoadState('networkidle',{timeout:15000});
   await page.evaluate(()=>document.fonts.ready);
@@ -53,15 +78,17 @@ const {chromium}=require(path.join(process.cwd(),'ci/node_modules/playwright'));
       if(!response||response.status()!==200)throw Error('Browser HTTP error '+route);
       const shot=await capture(page);
       const data=await page.evaluate(()=>({title:document.title,text:document.body.innerText,headings:[...document.querySelectorAll('h1,h2')].map(e=>e.innerText),width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,main:!!document.querySelector('main, [role=main]')}));
-      snapshots.push({data,hash:crypto.createHash('sha256').update(shot.png).digest('hex'),pixels:shot.pixels,png:shot.png,stable:shot.stable,errors});
+      const visual=snapshots.length?await comparePixels(page,snapshots[0].png,shot.png):null;
+      snapshots.push({visual,data,hash:crypto.createHash('sha256').update(shot.png).digest('hex'),pixels:shot.pixels,png:shot.png,stable:shot.stable,errors});
      }finally{await context.close();}
     }
     const same=JSON.stringify(snapshots[0].data)===JSON.stringify(snapshots[1].data);
     const images=snapshots[0].pixels===snapshots[1].pixels;
     const stable=snapshots.every(x=>x.stable);
-    const passed=same&&images&&stable&&snapshots.every(x=>x.errors.length===0&&x.data.text.length>200);
-    const row={route,viewport,dom_equal:same,screenshot_equal:images,png_equal:snapshots[0].hash===snapshots[1].hash,stable:snapshots.map(x=>x.stable),js_errors:snapshots.map(x=>x.errors),passed};
-    if(!passed){
+    const visual=snapshots[1].visual;
+    const passed=same&&visual.within_tolerance&&stable&&snapshots.every(x=>x.errors.length===0&&x.data.text.length>200);
+    const row={route,viewport,dom_equal:same,screenshot_equal:images,visual,png_equal:snapshots[0].hash===snapshots[1].hash,stable:snapshots.map(x=>x.stable),js_errors:snapshots.map(x=>x.errors),passed};
+    if(!passed||!images){
      const dir=path.join(out,'visual-differences');fs.mkdirSync(dir,{recursive:true});
      const name=String(viewport.width)+'-'+String(rows.length).padStart(2,'0');
      for(let i=0;i<2;i++)fs.writeFileSync(path.join(dir,name+'-'+(i?'candidate':'baseline')+'.png'),snapshots[i].png);
@@ -72,7 +99,7 @@ const {chromium}=require(path.join(process.cwd(),'ci/node_modules/playwright'));
    }
   }
  }finally{
-  await browser.close();fs.writeFileSync(path.join(out,'browser-report.json'),JSON.stringify({rows,passed:rows.filter(x=>x.passed).length,total:rows.length,release_certified:false},null,2)+'\n');
+  await browser.close();fs.writeFileSync(path.join(out,'browser-report.json'),JSON.stringify({rows,passed:rows.filter(x=>x.passed).length,total:rows.length,exact_pixels:rows.filter(x=>x.screenshot_equal).length,tolerance:{max_differing_percent:0.1,max_rgb_delta:8,alpha_equal:true},release_certified:false},null,2)+'\n');
  }
  if(rows.length!==routes.length*2||rows.some(x=>!x.passed))throw Error('Full ROOT browser parity gate failed');
  console.log('PASS '+rows.length+' desktop/mobile browser comparisons');

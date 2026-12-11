@@ -8,7 +8,6 @@ smoke='--smoke' in sys.argv[2:]
 report_name='smoke-http-report.json' if smoke else 'http-report.json'
 sha=lambda b:hashlib.sha256(b).hexdigest()
 report={'schema':1,'synthetic_database':True,'all_source_hashes_verified':True,'new_runtime_authorities':'not provisioned','release_certified':False,'rows':[]}
-socketpath=str(work/'mysql.sock')
 class Handler(socketserver.BaseRequestHandler):
     def handle(self):
         with socket.create_connection(('127.0.0.1',3306),timeout=10) as upstream:
@@ -59,6 +58,9 @@ def get(port,path):
         return r.status,r.getheader('Location'),data
     finally:c.close()
 with contextlib.ExitStack() as stack:
+    # Each invocation owns a short, fresh Unix socket path. Cleanup happens
+    # after proxy shutdown and close, including after failed browser checks.
+    socketpath=str(pathlib.Path(stack.enter_context(tempfile.TemporaryDirectory(prefix='dfsql-')))/'mysql.sock')
     proxy=Proxy(socketpath,Handler);stack.callback(proxy.server_close);threading.Thread(target=proxy.serve_forever,daemon=True).start();stack.callback(proxy.shutdown)
     procs=[];ports=[];logs=[]
     try:
