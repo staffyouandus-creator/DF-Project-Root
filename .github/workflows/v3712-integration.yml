@@ -1,0 +1,41 @@
+name: DealFinder v3.7.12 initial integration
+on:
+  push:
+    branches: ['work/v3.7.12']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    env:
+      DF_ASSEMBLE_STABLE: 'YES'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 21dc1b1b9596dd6ff0f3f438f457835ee01bdb74
+          path: baseline-input
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce reviewed stable and production recovery
+        run: |
+          python3 engine/release/assemble-verified-root.py baseline-input/root "$RUNNER_TEMP/df3712"
+          python3 engine/patches/apply-v3711-production-recovery.py "$RUNNER_TEMP/df3712/df-runtime-wiring-candidate"
+      - name: Apply Admin inventory and layout
+        run: python3 engine/patches/apply-v3712-admin-inventory.py "$RUNNER_TEMP/df3712/df-runtime-wiring-candidate"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+          coverage: none
+      - name: Read-only inventory regression on actual service
+        run: |
+          root="$RUNNER_TEMP/df3712/df-runtime-wiring-candidate"
+          mkdir "$RUNNER_TEMP/df-inventory-fixture"
+          php engine/tests/filesystem-inventory-test.php "$root" "$RUNNER_TEMP/df-inventory-fixture"
+          for file in app/services/FilesystemInventory.php app/modules/admin/AdminController.php app/modules/admin/AdminScreen.php app/modules/admin/AdminCockpitRenderer.php app/modules/admin/AdminSettingsRenderer.php; do php -l "$root/$file"; done

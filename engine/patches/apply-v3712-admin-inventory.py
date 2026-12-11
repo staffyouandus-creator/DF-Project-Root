@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Admin-only v3.7.12 source integration, starting with exact production recovery ROOT."""
+import hashlib,pathlib,re,shutil,subprocess,sys
+root=pathlib.Path(sys.argv[1]).resolve()
+repo=pathlib.Path(__file__).resolve().parents[2]
+if root.name!='df-runtime-wiring-candidate':raise SystemExit('Disposable assembled ROOT required')
+expected={
+'app/modules/admin/AdminController.php':'2c65b9b25ae299bef5242ffe681da03d26b49fc3b0f526845437ee3aa365c204',
+'app/modules/admin/AdminScreen.php':'4240c9df950622d3b81b0e1200b6bdf4601163e29ef35fb0b5f0d4d55a11db47',
+'app/modules/admin/AdminCockpitRenderer.php':'8b081d5efede0d59a2f03ada1dd5c861f3bc33194d62c02fb1ea32e563e82d14',
+'app/modules/admin/AdminSettingsRenderer.php':'fc79a024f4c871db2d5098088939d74b4ce496796777f0e59615f8e750bddd4e',
+'admin/assets/ui/admin-compact-v37080.js':'621ae3a24ff5507883f0d6d07eef2b24dca548345f3acc039b4f07709c39f6f0'}
+src={}
+for p,h in expected.items():
+ f=root/p
+ if f.is_symlink() or f.resolve()!=f or hashlib.sha256(f.read_bytes()).hexdigest()!=h:raise ValueError('Source mismatch: '+p)
+ src[p]=f.read_bytes().decode('utf-8')
+def rep(p,a,b):
+ if src[p].count(a)!=1:raise ValueError('Anchor mismatch: '+p)
+ src[p]=src[p].replace(a,b)
+p='app/modules/admin/AdminController.php'
+rep(p,"                if(($_GET['runtime_maintenance']??null)==='1'){",'''                if(($_GET['filesystem_inventory']??null)==='1'){
+                    if(!$this->cacheStateMember()){http_response_code(403);DF_AdminScreen::message('Accesso negato','Richiede amministratore e MFA recente.');return;}
+                    require_once dirname(__DIR__,2).'/services/FilesystemInventory.php';
+                    try{$inventory=DF_FilesystemInventory::scan(realpath(dirname(__DIR__,3))?:throw new RuntimeException());}
+                    catch(Throwable $e){$inventory=['complete'=>false,'files'=>0,'bytes'=>0,'categories'=>[]];}
+                    DF_AdminScreen::filesystemInventory($m,$inventory);return;
+                }
+                if(($_GET['runtime_maintenance']??null)==='1'){''')
+p='app/modules/admin/AdminScreen.php'
+rep(p,'admin-compact-v37080.js?v=375','admin-compact-v37080.js?v=3712')
+rep(p,'    public static function apiCache(array $m,array $r): void {','''    public static function filesystemInventory(array $m,array $r):void {
+        $body='<section class="card mb-3"><div class="card-header"><h2 class="card-title">Manutenzione filesystem</h2></div><div class="card-body"><div class="df-cache-operation-grid"><div class="df-cache-operation-data"><p>Inventario di sola lettura. Nessuna autorizzazione alla cancellazione.</p><p>'.(!empty($r['complete'])?'Rilevazione completata':'Rilevazione incompleta: nessuna conclusione sulla pulizia').'</p><p>File regolari: '.(int)$r['files'].' · Byte: '.(int)$r['bytes'].'</p><div class="table-responsive"><table class="table table-vcenter"><thead><tr><th>Tipo</th><th>Elementi</th><th>Byte</th></tr></thead><tbody>';
+        foreach(['ordinary_legacy_cache'=>'Cache API legacy (da riconciliare)','legacy_runtime_state'=>'Stati runtime legacy (da riconciliare)','legacy_discovery_state'=>'Registry legacy (da riconciliare)','token_files_protected'=>'Token locali protetti','coordination_protected'=>'Lock, retry, gate e marker protetti','other_protected'=>'Altri file conservati','unsafe_entries'=>'Identità non sicure / directory'] as $k=>$label){
+            $row=$r['categories'][$k]??null;
+            if(is_array($row))$body.='<tr><th>'.self::e($label).'</th><td>'.(int)$row['files'].'</td><td>'.(int)$row['bytes'].'</td></tr>';
+        }
+        $body.='</tbody></table></div></div><div class="df-cache-operation-actions"><a class="btn btn-outline-primary" href="/admin/index.php?section=api-cache&amp;dataset=real&amp;filesystem_inventory=1">Aggiorna inventario</a><p class="small text-secondary mt-2">La classificazione non dimostra equivalenza SQL. Nessuna pulizia automatica attiva.</p></div></div><a class="btn btn-outline-secondary btn-sm" href="/admin/index.php?section=api-cache&amp;dataset=real">Torna al dashboard</a></div></section>';
+        self::shell('API & Cache Dashboard',$body,$m,'api-cache');
+    }
+    public static function apiCache(array $m,array $r): void {''')
+rep(p,'Autorità runtime MySQL</a></div></div>','Autorità runtime MySQL</a> <a class="btn btn-outline-primary btn-sm" href="/admin/index.php?section=api-cache&amp;dataset=real&amp;filesystem_inventory=1">Manutenzione filesystem</a></div></div>')
+p='app/modules/admin/AdminCockpitRenderer.php'
+s=src[p];start=s.index('        $body.=\'<section class="card df-cockpit-card is-panel"><div class="card-body"><div class="df-cockpit-head"><h2>Versione DealFinder</h2>')
+end=s.index("        $body.='</div></div>';",start)
+src[p]=s[:start]+s[end:]
+p='admin/assets/ui/admin-compact-v37080.js'
+rep(p,"  main.classList.add('df80-compact','df81-workspace');","  main.classList.add('df80-compact','df81-workspace');\n  // Dashboard is a single cockpit, not a tabbed workspace.\n  if(section==='dashboard')return;")
+p='app/modules/admin/AdminSettingsRenderer.php'
+rep(p,"        if($section==='settings'&&isset($operational['_sql_settings_migration']))","        if($section==='settings')$body.=$this->operationalSettings($operational,$kinds,$section);\n        if($section==='settings'&&isset($operational['_sql_settings_migration']))")
+rep(p,"        }else $body.=$this->operationalSettings($operational,$kinds,$section);","        }elseif($section!=='settings')$body.=$this->operationalSettings($operational,$kinds,$section);")
+for p,s in src.items():
+ f=root/p;f.write_bytes(s.encode('utf-8'))
+ if p.endswith('.php'):subprocess.run(['php','-l',str(f)],check=True)
+ else:subprocess.run(['node','--check',str(f)],check=True)
+dest=root/'app/services/FilesystemInventory.php'
+if dest.exists():raise ValueError('Unexpected inventory service')
+shutil.copyfile(repo/'engine/src/Database/FilesystemInventory.php',dest)
+subprocess.run(['php','-l',str(dest)],check=True)
+print('PASS inventory and Admin layout overlay')

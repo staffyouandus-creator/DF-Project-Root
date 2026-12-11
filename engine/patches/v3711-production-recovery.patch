@@ -1,0 +1,93 @@
+--- a/admin/index.php
++++ b/admin/index.php
+@@ -11,7 +11,12 @@
+ // Only the two authenticated authority transition actions bypass the shared
+ // writer lease: their controllers validate actor, MFA, CSRF and password
+ // before obtaining EX. All other POST actions retain normal admission.
+-if (($_SERVER['REQUEST_METHOD']??'') === 'POST' && !in_array($_POST['action']??null,['authority_transition','runtime_authority_transition'],true)) {
++// During a paused migration only login/MFA may reach the controller's
++// separate exclusive authentication path. No other write gains admission.
++$pause=dirname(__DIR__).'/app/config/portal-writers.pause';
++clearstatcache(true,$pause);
++$maintenanceAuth=(file_exists($pause)||is_link($pause))&&in_array($_POST['action']??null,['login','mfa'],true);
++if (($_SERVER['REQUEST_METHOD']??'') === 'POST' && !$maintenanceAuth && !in_array($_POST['action']??null,['authority_transition','runtime_authority_transition'],true)) {
+     try {
+         require_once dirname(__DIR__).'/app/services/PortalWriterBarrier.php';
+         if (!DF_PortalWriterBarrier::admitHtml(dirname(__DIR__))) return;
+--- a/app/modules/admin/AdminController.php
++++ b/app/modules/admin/AdminController.php
+@@ -10,6 +10,7 @@
+     private DF_AdminStore $store;
+     private DF_AdminAuthGateway $auth;
+     private DF_AdminSeedCipher $cipher;
++    private bool $maintenanceAuthentication=false;
+     public function __construct(private array $config, private PDO $pdo) {
+         $this->store = new DF_AdminStore($pdo);
+         $this->cipher = new DF_AdminSeedCipher($config['totp_key_hex']);
+@@ -17,7 +18,15 @@
+         // PHP-Auth può impostare proprie intestazioni: ripristinare quelle restrittive.
+         DF_AdminSecurity::headers();
+     }
+-    private function redirect(): void { header('Location: '.DF_AdminSecurity::ENTRY,true,303); }
++    private static function maintenancePaused():bool {
++        $p=dirname(__DIR__,2).'/config/portal-writers.pause';
++        clearstatcache(true,$p);return file_exists($p)||is_link($p);
++    }
++    private function redirect(): void {
++        $target=DF_AdminSecurity::ENTRY;
++        if($this->config['mode']!=='setup'&&self::maintenancePaused()&&self::runtimeReleaseReady())$target.='?section=api-cache&dataset=real&runtime_maintenance=1';
++        header('Location: '.$target,true,303);
++    }
+     private function input(string $key, int $limit): string {
+         $v=$_POST[$key]??null;
+         if (!is_string($v)||strlen($v)>$limit) throw new InvalidArgumentException('Input non valido');
+@@ -65,10 +74,28 @@
+         if ($method==='HEAD') return;
+         if ($method==='GET') { $this->show(); return; }
+         if ($method!=='POST') { http_response_code(405); header('Allow: GET, HEAD, POST'); return; }
+-        if (!in_array($_POST['action']??null,['authority_transition','runtime_authority_transition'],true)&&!DF_PortalWriterAdmission::allowed()) { http_response_code(503); DF_AdminScreen::message('Servizio temporaneamente non disponibile','Le operazioni amministrative sono momentaneamente sospese. Riprova più tardi.'); return; }
++        $maintenanceAuth=self::maintenancePaused()&&in_array($_POST['action']??null,['login','mfa'],true);
++        if (!$maintenanceAuth&&!in_array($_POST['action']??null,['authority_transition','runtime_authority_transition'],true)&&!DF_PortalWriterAdmission::allowed()) { http_response_code(503); DF_AdminScreen::message('Servizio temporaneamente non disponibile','Le operazioni amministrative sono momentaneamente sospese. Riprova più tardi.'); return; }
+         if (!DF_AdminSecurity::csrfValid($_POST['csrf']??null)) { DF_AdminAccessDiagnostics::mark('csrf.rejected'); DF_AdminAccessDiagnostics::report('csrf_denied',403); http_response_code(403); DF_AdminScreen::message('Richiesta non valida','Ricarica la pagina e riprova.');return; }
+         try {
+             $action=$this->input('action',32);
++            // The public front controller admits no ordinary POST while paused.
++            // Authentication is the sole additional exception and remains
++            // protected by the existing host gate, CSRF, password/MFA, rate
++            // limits and auth store lock. Acquire EX in the same lock order
++            // as runtimeAuthorityTransition, and disable automatic purges.
++            if($maintenanceAuth){
++                if($this->config['mode']==='setup'||!self::runtimeReleaseReady()){
++                    http_response_code(403);DF_AdminScreen::message('Accesso non disponibile','Verifica il rilascio amministrativo.');return;
++                }
++                if(!defined('DF_INTERNAL'))define('DF_INTERNAL',true);
++                require_once dirname(__DIR__,2).'/services/PortalWriterBarrier.php';
++                $root=realpath(dirname(__DIR__,3));if($root===false)throw new RuntimeException();
++                $this->maintenanceAuthentication=true;
++                try{$this->store->locked(fn()=>DF_PortalWriterBarrier::withExclusiveAdmin($root,fn()=>$this->login($action)));}
++                finally{$this->maintenanceAuthentication=false;}
++                return;
++            }
+             if ($action==='login') DF_AdminAccessDiagnostics::mark('action.login');
+             elseif ($action==='mfa') DF_AdminAccessDiagnostics::mark('action.mfa');
+             else DF_AdminAccessDiagnostics::mark('action.other');
+@@ -195,7 +222,7 @@
+             $this->grant($m,'totp');
+             // Optional maintenance only after an administrator's successful authenticator login,
+             // inside the existing auth lock. Never block authentication on maintenance failure.
+-            if($factor==='totp'&&($m['role']??null)==='administrator'){
++            if(!$this->maintenanceAuthentication&&$factor==='totp'&&($m['role']??null)==='administrator'){
+                 try{if(DF_AdminDatabaseMaintenance::automaticEnabled())DF_AdminDatabaseMaintenance::purge($this->pdo,(int)$m['id'],time());}
+                 catch(Throwable $e){DF_AdminAccessDiagnostics::mark('db.maintenance_failed');}
+                 try{if(DF_AdminDatabaseMaintenance::automaticEnabled()){require_once dirname(__DIR__,2).'/services/PortalCacheMigration.php';DF_PortalCacheMigration::purgeOnLogin($this->pdo);}}
+@@ -934,6 +961,10 @@
+         $m=$this->proofMember();
+         if ($m && DF_AdminSecurity::permits($m['role'],'dashboard.read')) {
+             $section=$_GET['section']??'dashboard';
++            // The ordinary cockpit observes all authorities; provisioning is
++            // intentionally fail-closed until activation. Route to the
++            // existing protected maintenance screen instead during the pause.
++            if($section==='dashboard'&&self::maintenancePaused()&&self::runtimeReleaseReady()){$this->redirect();return;}
+             unset($_SESSION['df_admin_datasets'],$_SESSION['df_admin_newsletter_demo'],$_SESSION['df_admin_settings_demo'],$_SESSION['df_admin_advanced_settings_demo'],$_SESSION['df_admin_blog_demo']);
+             // Polling does not renew the application idle deadline.
+             if(!self::isPassiveApiRead($_GET))$_SESSION['df_admin_proof']['last']=time();
