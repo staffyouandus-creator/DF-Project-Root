@@ -1,0 +1,99 @@
+name: DealFinder v3.7.12 integrated QA
+on:
+  push:
+    branches: ['work/v3.7.12']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  next-contract:
+    uses: ./.github/workflows/r17-engine-lab.yml
+  full-root:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [public-parity, runtime-authorities]
+    env:
+      DF_FULL_ROOT_DISPOSABLE: 'YES'
+      DF_ASSEMBLE_STABLE: 'YES'
+      DF_R17_DISPOSABLE_MYSQL: 'YES'
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: disposable-root
+          MYSQL_DATABASE: my_dealfinder
+          MYSQL_USER: dfqa
+          MYSQL_PASSWORD: dfqa-disposable-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pdisposable-root"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 21dc1b1b9596dd6ff0f3f438f457835ee01bdb74
+          path: baseline-input
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, mbstring, dom, openssl, curl
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Assemble recovered baseline and actual v3.7.12 candidate
+        run: python3 engine/release/assemble-v3712-qa.py baseline-input/root "$RUNNER_TEMP/df-v3712-qa"
+      - name: Prepare disposable existing SQL authorities
+        run: php engine/release/full-root-seed.php "$RUNNER_TEMP/df-v3712-qa/baseline"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+          extensions: pdo_mysql, mbstring, dom, openssl, curl
+          coverage: none
+      - name: Lint exact complete candidate
+        run: python3 engine/release/lint-v3712-root.py "$RUNNER_TEMP/df-v3712-qa"
+      - name: Rehearse installed SQL consumers and authority transitions
+        if: matrix.suite == 'runtime-authorities'
+        run: python3 engine/release/full-root-cutover.py "$RUNNER_TEMP/df-v3712-qa"
+      - uses: shivammathur/setup-php@v2
+        if: matrix.suite == 'public-parity'
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, mbstring, dom, openssl, curl
+          coverage: none
+      - name: Install pinned browser tooling
+        if: matrix.suite == 'public-parity'
+        run: |
+          cp ci/next-package.json ci/package.json
+          cp ci/next-package-lock.json ci/package-lock.json
+          npm ci --prefix ci --ignore-scripts
+          cd ci
+          npx playwright install --with-deps chromium
+      - name: HTTP and desktop/mobile DOM and visual parity
+        if: matrix.suite == 'public-parity'
+        run: python3 engine/release/full-root-http.py "$RUNNER_TEMP/df-v3712-qa" --smoke
+      - name: Full sitemap HTTP comparison
+        if: matrix.suite == 'public-parity'
+        run: python3 engine/release/full-root-http.py "$RUNNER_TEMP/df-v3712-qa"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v3712-qa-${{ matrix.suite }}
+          path: |
+            ${{ runner.temp }}/df-v3712-qa/assembly.json
+            ${{ runner.temp }}/df-v3712-qa/php80-lint.json
+            ${{ runner.temp }}/df-v3712-qa/candidate-root.json
+            ${{ runner.temp }}/df-v3712-qa/cutover-report.json
+            ${{ runner.temp }}/df-v3712-qa/http-report.json
+            ${{ runner.temp }}/df-v3712-qa/smoke-http-report.json
+            ${{ runner.temp }}/df-v3712-qa/browser-report.json
+            ${{ runner.temp }}/df-v3712-qa/visual-differences/*.png
+          if-no-files-found: warn
+          retention-days: 7
