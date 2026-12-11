@@ -50,6 +50,7 @@ jobs:
       - name: Assemble exact reviewed ROOT
         run: python3 engine/release/assemble-verified-root.py baseline-input/root "$RUNNER_TEMP/df-full-root"
       - name: Prepare disposable existing SQL authorities
+        id: seed
         run: php engine/release/full-root-seed.php "$RUNNER_TEMP/df-full-root/baseline"
       - name: Install pinned browser test tooling
         run: |
@@ -59,6 +60,7 @@ jobs:
           cd ci
           npx playwright install --with-deps chromium
       - name: Nonempty SQL snapshots, critical routes and desktop/mobile browser parity
+        id: smoke
         run: python3 engine/release/full-root-http.py "$RUNNER_TEMP/df-full-root" --smoke
       - uses: actions/upload-artifact@v4
         if: always()
@@ -69,10 +71,14 @@ jobs:
             ${{ runner.temp }}/df-full-root/smoke-http-report.json
             ${{ runner.temp }}/df-full-root/browser-report.json
             ${{ runner.temp }}/df-full-root/smoke-http-*.log
+            ${{ runner.temp }}/df-full-root/visual-differences/*.png
           if-no-files-found: warn
           retention-days: 7
-      - name: All sitemap HTTP routes
-        run: python3 engine/release/full-root-http.py "$RUNNER_TEMP/df-full-root"
+      - name: All sitemap HTTP routes (independent of visual comparison)
+        if: always() && steps.seed.outcome == 'success'
+        run: |
+          python3 -c 'import json,sys; p=json.load(open(sys.argv[1])); assert p.get("http_passed")==p.get("http_total")==18 and p.get("server_errors_absent") and p.get("sql_render_checks")==6' "$RUNNER_TEMP/df-full-root/smoke-http-report.json"
+          python3 engine/release/full-root-http.py "$RUNNER_TEMP/df-full-root"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

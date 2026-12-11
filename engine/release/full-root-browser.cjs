@@ -4,7 +4,38 @@ const {chromium}=require(path.join(process.cwd(),'ci/node_modules/playwright'));
 (async()=>{
  const ports=process.argv.slice(2,4).map(Number),out=process.argv[4],browser=await chromium.launch({headless:true});
  const routes=['/','/categorie/','/collezioni/','/offerte/','/search/','/compare/','/blog/','/blog/?article=che-cosa-e-asin','/hub/'];
- const rows=[];
+ const rows=[],epoch=Date.now();
+ const crypto=require('node:crypto');
+ // Compare decoded RGBA pixels, not PNG compression/metadata. Preserve PNGs
+ // for any real visual difference so a reviewer can see the precise regression.
+ async function pixelHash(page,png){
+  return page.evaluate(async encoded=>{
+   const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+   const bitmap=await createImageBitmap(new Blob([bytes],{type:'image/png'}));
+   const canvas=new OffscreenCanvas(bitmap.width,bitmap.height),ctx=canvas.getContext('2d',{willReadFrequently:true});
+   ctx.drawImage(bitmap,0,0);bitmap.close();
+   const rgba=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+   const digest=await crypto.subtle.digest('SHA-256',rgba);
+   return [...new Uint8Array(digest)].map(n=>n.toString(16).padStart(2,'0')).join('');
+  },png.toString('base64'));
+ }
+ async function capture(page){
+  await page.waitForLoadState('networkidle',{timeout:15000});
+  await page.evaluate(()=>document.fonts.ready);
+  // Only wait on images intersecting the initial viewport, never force-load
+  // lazy below-fold content. Failed external images are complete too.
+  await page.waitForFunction(()=>[...document.images].filter(img=>{const r=img.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.right>0&&r.top<innerHeight&&r.left<innerWidth}).every(img=>img.complete),{},{timeout:12000});
+  await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  let prev=null;
+  for(let i=0;i<5;i++){
+   const png=await page.screenshot({animations:'disabled',caret:'hide',timeout:15000});
+   const pixels=await pixelHash(page,png);
+   if(prev&&prev.pixels===pixels)return {png,pixels,stable:true};
+   prev={png,pixels,stable:false};
+   await page.waitForTimeout(150);
+  }
+  return prev;
+ }
  try{
   for(const viewport of [{width:1365,height:900},{width:390,height:844}]){
    for(const route of routes){
@@ -16,19 +47,28 @@ const {chromium}=require(path.join(process.cwd(),'ci/node_modules/playwright'));
       await context.addInitScript(()=>{let s=3711;Math.random=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};});
       await context.route('**/*',r=>{const u=new URL(r.request().url());return u.hostname==='127.0.0.1'&&Number(u.port)===port?r.continue():r.abort();});
       const page=await context.newPage();const errors=[];
+      await page.clock.setFixedTime(new Date(epoch));
       page.on('pageerror',e=>errors.push(String(e.message).slice(0,200)));
       const response=await page.goto('http://127.0.0.1:'+port+route,{waitUntil:'domcontentloaded',timeout:20000});
       if(!response||response.status()!==200)throw Error('Browser HTTP error '+route);
-      await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(300);
+      const shot=await capture(page);
       const data=await page.evaluate(()=>({title:document.title,text:document.body.innerText,headings:[...document.querySelectorAll('h1,h2')].map(e=>e.innerText),width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,main:!!document.querySelector('main, [role=main]')}));
-      const png=await page.screenshot({animations:'disabled',timeout:15000});
-      snapshots.push({data,hash:require('node:crypto').createHash('sha256').update(png).digest('hex'),errors});
+      snapshots.push({data,hash:crypto.createHash('sha256').update(shot.png).digest('hex'),pixels:shot.pixels,png:shot.png,stable:shot.stable,errors});
      }finally{await context.close();}
     }
     const same=JSON.stringify(snapshots[0].data)===JSON.stringify(snapshots[1].data);
-    const images=snapshots[0].hash===snapshots[1].hash;
-    const passed=same&&images&&snapshots.every(x=>x.errors.length===0&&x.data.text.length>200);
-    rows.push({route,viewport,dom_equal:same,screenshot_equal:images,js_errors:snapshots.map(x=>x.errors),passed});
+    const images=snapshots[0].pixels===snapshots[1].pixels;
+    const stable=snapshots.every(x=>x.stable);
+    const passed=same&&images&&stable&&snapshots.every(x=>x.errors.length===0&&x.data.text.length>200);
+    const row={route,viewport,dom_equal:same,screenshot_equal:images,png_equal:snapshots[0].hash===snapshots[1].hash,stable:snapshots.map(x=>x.stable),js_errors:snapshots.map(x=>x.errors),passed};
+    if(!passed){
+     const dir=path.join(out,'visual-differences');fs.mkdirSync(dir,{recursive:true});
+     const name=String(viewport.width)+'-'+String(rows.length).padStart(2,'0');
+     for(let i=0;i<2;i++)fs.writeFileSync(path.join(dir,name+'-'+(i?'candidate':'baseline')+'.png'),snapshots[i].png);
+     row.images=[name+'-baseline.png',name+'-candidate.png'];
+     row.pixel_hashes=snapshots.map(x=>x.pixels);
+    }
+    rows.push(row);
    }
   }
  }finally{
