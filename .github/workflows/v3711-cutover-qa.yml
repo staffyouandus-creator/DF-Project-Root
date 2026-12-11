@@ -1,0 +1,66 @@
+name: DealFinder full ROOT cutover rehearsal
+on:
+  push:
+    branches: ['work/v3.7.11']
+    paths:
+      - '.github/workflows/v3711-cutover-qa.yml'
+      - 'engine/release/full-root-cutover*'
+      - 'engine/release/assemble-verified-root.py'
+      - 'engine/src/Database/**'
+      - 'engine/patches/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cutover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      DF_FULL_ROOT_DISPOSABLE: 'YES'
+      DF_R17_DISPOSABLE_MYSQL: 'YES'
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: disposable-root
+          MYSQL_DATABASE: my_dealfinder
+          MYSQL_USER: dfqa
+          MYSQL_PASSWORD: dfqa-disposable-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pdisposable-root"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 21dc1b1b9596dd6ff0f3f438f457835ee01bdb74
+          path: baseline-input
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, mbstring, dom, openssl, curl
+          coverage: none
+      - name: Assemble pinned candidate ROOT
+        run: python3 engine/release/assemble-verified-root.py baseline-input/root "$RUNNER_TEMP/df-cutover-root"
+      - name: Seed existing authority fixtures only
+        run: php engine/release/full-root-seed.php "$RUNNER_TEMP/df-cutover-root/baseline"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+          extensions: pdo_mysql, mbstring, dom, openssl, curl
+          coverage: none
+      - name: Actual ROOT cutover, installed consumers, rollback and reactivation on PHP 8.0
+        run: python3 engine/release/full-root-cutover.py "$RUNNER_TEMP/df-cutover-root"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dealfinder-v3.7.11-cutover-report
+          path: |
+            ${{ runner.temp }}/df-cutover-root/assembly.json
+            ${{ runner.temp }}/df-cutover-root/cutover-report.json
+          if-no-files-found: warn
+          retention-days: 7
