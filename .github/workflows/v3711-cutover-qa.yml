@@ -7,6 +7,7 @@ on:
       - 'engine/release/full-root-cutover*'
       - 'engine/release/test-admin-entry-admission.py'
       - 'engine/release/assemble-verified-root.py'
+      - 'engine/release/lint-verified-root-php80.py'
       - 'engine/src/Database/**'
       - 'engine/patches/**'
   workflow_dispatch:
@@ -54,6 +55,8 @@ jobs:
           php-version: '8.0'
           extensions: pdo_mysql, mbstring, dom, openssl, curl
           coverage: none
+      - name: Lint assembled PHP sources with PHP 8.0
+        run: python3 engine/release/lint-verified-root-php80.py "$RUNNER_TEMP/df-cutover-root"
       - name: Test actual Admin entry under paused writer barrier
         run: python3 engine/release/test-admin-entry-admission.py "$RUNNER_TEMP/df-cutover-root/df-runtime-wiring-candidate"
       - name: Actual ROOT cutover, installed consumers, rollback and reactivation on PHP 8.0
@@ -65,5 +68,7 @@ jobs:
           path: |
             ${{ runner.temp }}/df-cutover-root/assembly.json
             ${{ runner.temp }}/df-cutover-root/cutover-report.json
+            ${{ runner.temp }}/df-cutover-root/php80-lint.json
+            ${{ runner.temp }}/df-cutover-root/php-source-manifest.json
           if-no-files-found: warn
           retention-days: 7

@@ -41,5 +41,10 @@ for p in sorted(candidate.rglob('*.php')):
     subprocess.run(['php','-l',str(p)],check=True,stdout=subprocess.DEVNULL)
 assert 'private static function runtimeReleaseReady():bool {return false;}' in (candidate/'app/modules/admin/AdminController.php').read_text()
 report={'schema':1,'baseline_commit':'21dc1b1b9596dd6ff0f3f438f457835ee01bdb74','baseline_files':len(old),'candidate_files':len(new),'delta_files':len(delta),'baseline_digest':digest(old),'candidate_digest':digest(new),'delta_digest':digest(delta),'php_lint':len(list(candidate.rglob('*.php'))),'new_sql_authority_activation':False,'release_certified':False}
+php_sources={p:h for p,h in sorted(new.items()) if p.endswith('.php')}
+assert len(php_sources)==510==report['php_lint']
+php_manifest=json.dumps(php_sources,indent=2,sort_keys=True)+'\n'
+(work/'php-source-manifest.json').write_text(php_manifest)
+report['php_source_manifest_sha256']=sha(php_manifest.encode('utf-8'))
 (work/'assembly.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report))
