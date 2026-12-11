@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recreate the reviewed 37-file candidate from the pinned complete sanitized ROOT."""
+"""Recreate the reviewed 38-file candidate from the pinned complete sanitized ROOT."""
 import hashlib,json,pathlib,shutil,subprocess,sys
 repo=pathlib.Path(__file__).resolve().parents[2]
 src=pathlib.Path(sys.argv[1]).resolve(); work=pathlib.Path(sys.argv[2]).resolve()
@@ -32,10 +32,11 @@ for name in services:
     if dest.exists():raise RuntimeError('Unexpected existing service')
     shutil.copyfile(repo/'engine/src/Database'/f'{name}.php',dest)
 apply('apply-actual-setup-wiring.py',candidate)
+apply('apply-php80-callables.py',candidate)
 new=inv(candidate);delta={p:h for p,h in new.items() if old.get(p)!=h}
-assert not old.keys()-new.keys() and len(new)==1516 and len(delta)==37
-assert digest(new)=='7bcaa8135b2daedb5c5ba86382241a9837011298ddb9ea39a4f1bf1c2c4df34a','Candidate differs from the reviewed corrected inventory'
-assert digest(delta)=='e071e5cbfb8e911e6615e0199c43521b1c27eef1990ca83d640c95ce24782502','Reviewed delta differs'
+assert not old.keys()-new.keys() and len(new)==1516 and len(delta)==38
+assert digest(new)=='cf1eb33bf976e0b852094e863c21f5455109ce1bab0646b0ed33bded7b5518b5','Candidate differs from the reviewed corrected inventory'
+assert digest(delta)=='4b55640ff97710f044efb732612e8e55aff3dace7cf47e2510ed9da3539fc7db','Reviewed delta differs'
 assert all((p.startswith('app/') or p=='admin/index.php') and p.endswith('.php') for p in delta)
 for p in sorted(candidate.rglob('*.php')):
     subprocess.run(['php','-l',str(p)],check=True,stdout=subprocess.DEVNULL)
