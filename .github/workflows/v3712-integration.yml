@@ -10,6 +10,21 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DF_ASSEMBLE_STABLE: 'YES'
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: disposable-root
+          MYSQL_DATABASE: dfreconcile
+          MYSQL_USER: dfqa
+          MYSQL_PASSWORD: dfqa-disposable-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pdisposable-root"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -32,6 +47,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.0'
+          extensions: pdo_mysql
           coverage: none
       - name: Read-only inventory regression on actual service
         run: |
@@ -39,3 +55,10 @@ jobs:
           mkdir "$RUNNER_TEMP/df-inventory-fixture"
           php engine/tests/filesystem-inventory-test.php "$root" "$RUNNER_TEMP/df-inventory-fixture"
           for file in app/services/FilesystemInventory.php app/modules/admin/AdminController.php app/modules/admin/AdminScreen.php app/modules/admin/AdminCockpitRenderer.php app/modules/admin/AdminSettingsRenderer.php; do php -l "$root/$file"; done
+      - name: Read-only reconciliation against disposable MySQL
+        run: |
+          root="$RUNNER_TEMP/df3712/df-runtime-wiring-candidate"
+          cp engine/src/Database/LegacyCacheReconciliation.php "$root/app/services/"
+          php -l "$root/app/services/LegacyCacheReconciliation.php"
+          mkdir "$RUNNER_TEMP/df-reconcile-fixture"
+          php engine/tests/legacy-cache-reconciliation-test.php "$root" "$RUNNER_TEMP/df-reconcile-fixture"
