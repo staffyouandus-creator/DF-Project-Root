@@ -10,14 +10,20 @@ on:
       - 'engine/patches/**'
       - 'engine/src/Database/**'
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      stable:
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   full-root:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 30
     env:
       DF_FULL_ROOT_DISPOSABLE: 'YES'
+      DF_ASSEMBLE_STABLE: ${{ inputs.stable && 'YES' || 'NO' }}
       DF_R17_DISPOSABLE_MYSQL: 'YES'
     services:
       mysql:
