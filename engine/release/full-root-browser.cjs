@@ -12,6 +12,8 @@ const {chromium}=require(path.join(process.cwd(),'ci/node_modules/playwright'));
     for(const port of ports){
      const context=await browser.newContext({viewport,locale:'it-IT',timezoneId:'Europe/Rome',reducedMotion:'reduce'});
      try{
+      // Control only the test's random input, never production JavaScript.
+      await context.addInitScript(()=>{let s=3711;Math.random=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};});
       await context.route('**/*',r=>{const u=new URL(r.request().url());return u.hostname==='127.0.0.1'&&Number(u.port)===port?r.continue():r.abort();});
       const page=await context.newPage();const errors=[];
       page.on('pageerror',e=>errors.push(String(e.message).slice(0,200)));

@@ -58,7 +58,20 @@ jobs:
           npm ci --prefix ci --ignore-scripts
           cd ci
           npx playwright install --with-deps chromium
-      - name: Actual ROOT HTTP and desktop/mobile browser parity
+      - name: Nonempty SQL snapshots, critical routes and desktop/mobile browser parity
+        run: python3 engine/release/full-root-http.py "$RUNNER_TEMP/df-full-root" --smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dealfinder-v3.7.11-full-root-smoke
+          path: |
+            ${{ runner.temp }}/df-full-root/assembly.json
+            ${{ runner.temp }}/df-full-root/smoke-http-report.json
+            ${{ runner.temp }}/df-full-root/browser-report.json
+            ${{ runner.temp }}/df-full-root/smoke-http-*.log
+          if-no-files-found: warn
+          retention-days: 7
+      - name: All sitemap HTTP routes
         run: python3 engine/release/full-root-http.py "$RUNNER_TEMP/df-full-root"
       - uses: actions/upload-artifact@v4
         if: always()
