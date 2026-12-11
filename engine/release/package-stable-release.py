@@ -77,7 +77,7 @@ CASE WHEN (SELECT COUNT(*) FROM df_users_audit_log WHERE event_type IN ('runtime
 """
 (out/'PRECHECK.sql').write_text(pre,encoding='utf-8')
 post=f"""-- SOLA LETTURA, DOPO le tre attivazioni Admin, durante la pausa.
-SELECT CASE WHEN (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND ENGINE='InnoDB' AND TABLE_TYPE='BASE TABLE' AND TABLE_NAME IN ({quoted}))=12 THEN 'PASS' ELSE 'BLOCK' END AS schema;
+SELECT CASE WHEN (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND ENGINE='InnoDB' AND TABLE_TYPE='BASE TABLE' AND TABLE_NAME IN ({quoted}))=12 THEN 'PASS' ELSE 'BLOCK' END AS tabelle_verificate;
 SELECT id,schema_version,authority,revision FROM df_runtime_authority;
 SELECT COUNT(*) AS token_authority_rows FROM df_creators_token_authority;
 SELECT COUNT(*) AS discovery_domains FROM df_discovery_registry;
