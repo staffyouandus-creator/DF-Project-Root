@@ -72,6 +72,8 @@ jobs:
           target="$RUNNER_TEMP/df-budget-actual-root"
           mkdir -p "$target"
           tar -xJf "$RUNNER_TEMP/r5-source.tar.xz" -C "$target"
+          # Same actual read-only snapshot contract used in cumulative QA.
+          cp engine/patches/r17-read-api/app/services/PortalSnapshotStorage.php "$target/app/services/PortalSnapshotStorage.php"
           python3 engine/patches/apply-actual-budget-wiring.py "$target" --defer-lint-for-php80-compatibility
           python3 engine/patches/apply-php80-compatibility.py "$target"
           php engine/tests/php80-immutable-value-test.php "$target"
