@@ -61,3 +61,8 @@ jobs:
           php -l "$root/app/services/LegacyCacheReconciliation.php"
           mkdir "$RUNNER_TEMP/df-reconcile-fixture"
           php engine/tests/legacy-cache-reconciliation-test.php "$root" "$RUNNER_TEMP/df-reconcile-fixture"
+      - name: Validate authentication throttle notices without altering protections
+        run: |
+          root="$RUNNER_TEMP/df3712/df-runtime-wiring-candidate"
+          php -l "$root/app/modules/admin/AdminThrottleNotice.php"
+          php engine/tests/admin-throttle-notice-test.php "$root"

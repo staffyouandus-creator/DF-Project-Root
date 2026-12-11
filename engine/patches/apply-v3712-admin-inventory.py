@@ -90,6 +90,16 @@ rep(p,"        if(!$ready)$body.='<p class=\"alert alert-secondary\">Operazioni 
             }
         }""")
 rep(p,"Aggiorna inventario</a><p class=\"small text-secondary mt-2\">","Aggiorna inventario</a><p class=\"mt-2\"><a class=\"btn btn-outline-primary btn-sm\" href=\"/admin/index.php?section=api-cache&amp;dataset=real&amp;runtime_maintenance=1\">Riconciliazione SQL</a></p><p class=\"small text-secondary mt-2\">Per la riconciliazione usa la manutenzione protetta, con pausa e writer esterni sospesi. ")
+p='app/modules/admin/AdminController.php'
+rep(p,"            DF_AdminScreen::message('Accesso temporaneamente sospeso',$retry===null?'Attendi prima di riprovare.':'Attendi almeno '.$retry.' secondi prima di riprovare.');",'''            require_once __DIR__.'/AdminThrottleNotice.php';
+            $notice=DF_AdminThrottleNotice::describe($_POST['action']??null,$retry,$_SESSION['df_admin_pending']??null,time(),self::maintenancePaused());
+            DF_AdminScreen::throttleNotice($notice);''')
+p='app/modules/admin/AdminScreen.php'
+rep(p,'    public static function mfaRecoveryError(string $reason): void {','''    public static function throttleNotice(array $notice):void {
+        $body='<div class="alert alert-warning" role="alert">'.self::e($notice['message']).'</div><a class="btn btn-outline-secondary" href="'.self::e($notice['return']).'">'.self::e($notice['label']).'</a>';
+        self::shell($notice['title'],$body);
+    }
+    public static function mfaRecoveryError(string $reason): void {''')
 for p,s in src.items():
  f=root/p;f.write_bytes(s.encode('utf-8'))
  if p.endswith('.php'):subprocess.run(['php','-l',str(f)],check=True)
@@ -102,4 +112,8 @@ dest=root/'app/services/LegacyCacheReconciliation.php'
 if dest.exists():raise ValueError('Unexpected reconciliation service')
 shutil.copyfile(repo/'engine/src/Database/LegacyCacheReconciliation.php',dest)
 subprocess.run(['php','-l',str(dest)],check=True)
-print('PASS inventory, Admin layout and read-only reconciliation overlay')
+dest=root/'app/modules/admin/AdminThrottleNotice.php'
+if dest.exists():raise ValueError('Unexpected notice service')
+shutil.copyfile(repo/'engine/src/Admin/AdminThrottleNotice.php',dest)
+subprocess.run(['php','-l',str(dest)],check=True)
+print('PASS inventory, Admin layout, read-only reconciliation and throttle notice overlay')
