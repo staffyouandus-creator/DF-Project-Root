@@ -122,7 +122,7 @@ try:
         sock=str(pathlib.Path(stack.enter_context(tempfile.TemporaryDirectory(prefix='dfadmsql-')))/'mysql.sock')
         proxy=Proxy(sock,Handler);stack.callback(proxy.server_close);threading.Thread(target=proxy.serve_forever,daemon=True).start();stack.callback(proxy.shutdown)
         with socket.socket() as s:s.bind(('127.0.0.1',0));port=s.getsockname()[1]
-        args=['php','-d',f'pdo_mysql.default_socket={sock}','-d','display_errors=0','-d','log_errors=1','-d','allow_url_fopen=0','-d','disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client,mail,exec,shell_exec,system,passthru,popen,proc_open','-S',f'127.0.0.1:{port}','-t',str(root),str(router)]
+        args=['php','-d','opcache.enable_cli=0','-d',f'pdo_mysql.default_socket={sock}','-d','display_errors=0','-d','log_errors=1','-d','allow_url_fopen=0','-d','disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client,mail,exec,shell_exec,system,passthru,popen,proc_open','-S',f'127.0.0.1:{port}','-t',str(root),str(router)]
         # Keep server output private; never publish session or credential material.
         log=stack.enter_context((work/'admin-http-private.log').open('w+b'))
         proc=subprocess.Popen(args,stdout=log,stderr=log)
@@ -148,12 +148,24 @@ try:
         status,_,body=c.form('totp_enable',code=totp(secret,step))
         ck(status==200 and 'TOTP configurato' in body,'Real TOTP enrollment and session closure')
         config.update(mode='permanent',access_until=0)
+        # Restart the disposable PHP server after the explicit configuration
+        # mode transition: do not rely on process-local file/accelerator state.
+        # No auth state, database counters or session files are altered.
         write_config()
+        stop()
+        proc=subprocess.Popen(args,stdout=log,stderr=log)
+        for _ in range(80):
+            try:
+                with socket.create_connection(('127.0.0.1',port),timeout=.1):break
+            except OSError:time.sleep(.1)
+        else:raise RuntimeError('Local PHP server unavailable after mode transition')
         c=Client(port)
         inventory=entry+'?section=api-cache&dataset=real&filesystem_inventory=1'
         maintenance=entry+'?section=api-cache&dataset=real&runtime_maintenance=1'
-        status,_,body=c.request(inventory)
-        ck(status==200 and 'Manutenzione filesystem</h2>' not in body and 'Accesso amministrativo' in body,'Unauthenticated inventory not exposed')
+        status,loc,body=c.request(inventory)
+        flags={'http_status':status,'login_screen':'Accesso amministrativo' in body,'inventory_visible':'Manutenzione filesystem</h2>' in body,'setup_screen':'Configurazione iniziale' in body,'mfa_screen':'Verifica a due fattori' in body,'redirect_present':loc is not None}
+        report['anonymous_inventory_observation']=flags
+        ck(status==200 and not flags['inventory_visible'] and flags['login_screen'],'Unauthenticated inventory not exposed: '+json.dumps(flags,sort_keys=True))
         ck(c.form('login',email=email,password=password)[0]==303,'Real password login')
         status,_,body=c.request()
         ck(status==200 and 'Verifica a due fattori' in body,'Real pending MFA challenge')

@@ -1,8 +1,9 @@
 'use client';
-import {useState} from 'react';
+import {useId,useState} from 'react';
 import type {CatalogSnapshot} from '../../../contracts/catalog-snapshot';
 import {CATALOG_PAGE_SIZE,DEFAULT_CATALOG_VIEW,isCatalogSort,projectCatalog,type CatalogViewOptions} from '../../../contracts/catalog-view';
 export default function CatalogResults({snapshot}:{snapshot:CatalogSnapshot}){
+ const id=useId();
  const [options,setOptions]=useState<CatalogViewOptions>({...DEFAULT_CATALOG_VIEW});
  const view=projectCatalog(snapshot,options);
  function update(patch:Partial<CatalogViewOptions>){setOptions(prev=>({...prev,...patch,visible:CATALOG_PAGE_SIZE}));}
@@ -10,8 +11,8 @@ export default function CatalogResults({snapshot}:{snapshot:CatalogSnapshot}){
   <p>Filtri locali sul campione primario già validato. Non rappresentano l'intero catalogo e non richiedono altre chiamate API.</p>
   <div>
    <label>Cerca nel campione <input type="search" maxLength={120} value={options.query} onChange={e=>update({query:e.target.value})}/></label>
-   <label>Marca <select value={options.brand} onChange={e=>update({brand:e.target.value})}><option value="">Tutte le marche</option>{view.brands.map(b=><option key={b.key} value={b.key}>{b.label} ({b.count})</option>)}</select></label>
-   <label>Ordina per <select value={options.sort} onChange={e=>{if(isCatalogSort(e.target.value))update({sort:e.target.value});}}><option value="recommended">Ordine originale</option><option value="price_asc">Prezzo crescente</option><option value="price_desc">Prezzo decrescente</option><option value="discount_desc">Sconto maggiore</option><option value="rating_desc">Valutazione maggiore</option></select></label>
+   <label htmlFor={id+'-brand'}>Marca</label><select id={id+'-brand'} value={options.brand} onChange={e=>update({brand:e.target.value})}><option value="">Tutte le marche</option>{view.brands.map(b=><option key={b.key} value={b.key}>{b.label} ({b.count})</option>)}</select>
+   <label htmlFor={id+'-sort'}>Ordina per</label><select id={id+'-sort'} value={options.sort} onChange={e=>{if(isCatalogSort(e.target.value))update({sort:e.target.value});}}><option value="recommended">Ordine originale</option><option value="price_asc">Prezzo crescente</option><option value="price_desc">Prezzo decrescente</option><option value="discount_desc">Sconto maggiore</option><option value="rating_desc">Valutazione maggiore</option></select>
    <label><input type="checkbox" checked={options.discountOnly} onChange={e=>update({discountOnly:e.target.checked})}/> Solo sconti verificati</label>
    <button type="button" onClick={()=>setOptions({...DEFAULT_CATALOG_VIEW})}>Azzera filtri</button>
   </div>
