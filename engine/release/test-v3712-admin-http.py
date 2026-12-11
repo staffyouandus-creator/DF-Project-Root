@@ -172,7 +172,7 @@ try:
         step=fresh_step(step)
         ck(c.form('mfa',factor='totp',code=totp(secret,step))[0]==303,'Real successful TOTP')
         status,_,body=c.request()
-        ck(status==200 and 'Stato operativo e autorizzazioni' in body and '<h2>Versione DealFinder</h2>' not in body,'Authenticated single-screen cockpit')
+        ck(status==200 and 'v3.7.12' in body and 'Stato operativo e autorizzazioni' in body and '<h2>Versione DealFinder</h2>' not in body,'Authenticated single-screen cockpit')
         status,_,body=c.request(inventory)
         ck(status==200 and 'Manutenzione filesystem</h2>' in body and 'File regolari:' in body,'Authenticated metadata inventory')
         ck(c.form('logout')[0] in (200,303),'Normal session logout')

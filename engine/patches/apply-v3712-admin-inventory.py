@@ -5,6 +5,7 @@ root=pathlib.Path(sys.argv[1]).resolve()
 repo=pathlib.Path(__file__).resolve().parents[2]
 if root.name!='df-runtime-wiring-candidate':raise SystemExit('Disposable assembled ROOT required')
 expected={
+'app/config/release-manifest.php':'69aba703063d4d818080af8e1c85a9dfd63b14ef96c1761b9af1eb9fcea05a77',
 'app/services/RuntimeSetupActions.php':'4afa2a0977c38588532bc478c245093c1239b79eb71a0b5ac39caccc4948c819',
 'app/services/RuntimeAdminActions.php':'e12c7aa329ce3e8c1930ff29ef77ef6d43f91b22e35b5d2e0d754669d450e789',
 'app/modules/admin/AdminController.php':'2c65b9b25ae299bef5242ffe681da03d26b49fc3b0f526845437ee3aa365c204',
@@ -100,6 +101,11 @@ rep(p,'    public static function mfaRecoveryError(string $reason): void {',''' 
         self::shell($notice['title'],$body);
     }
     public static function mfaRecoveryError(string $reason): void {''')
+# Release identity only. Existing authenticated authority gates remain unchanged.
+p='app/config/release-manifest.php'
+rep(p,"'version'=>'3.7.11'","'version'=>'3.7.12'")
+p='app/modules/admin/AdminController.php'
+rep(p,"$m['version']==='3.7.11'&&$m['channel']==='stable'","$m['version']==='3.7.12'&&$m['channel']==='stable'")
 for p,s in src.items():
  f=root/p;f.write_bytes(s.encode('utf-8'))
  if p.endswith('.php'):subprocess.run(['php','-l',str(f)],check=True)

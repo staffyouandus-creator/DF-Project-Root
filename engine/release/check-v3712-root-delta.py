@@ -2,6 +2,7 @@
 """Verify exact allowed v3.7.12 ROOT delta against recovered production sources."""
 import hashlib,json,pathlib,sys
 MODIFIED={
+ 'app/config/release-manifest.php',
  'app/modules/admin/AdminController.php',
  'app/modules/admin/AdminScreen.php',
  'app/modules/admin/AdminCockpitRenderer.php',
