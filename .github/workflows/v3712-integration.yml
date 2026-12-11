@@ -54,11 +54,10 @@ jobs:
           root="$RUNNER_TEMP/df3712/df-runtime-wiring-candidate"
           mkdir "$RUNNER_TEMP/df-inventory-fixture"
           php engine/tests/filesystem-inventory-test.php "$root" "$RUNNER_TEMP/df-inventory-fixture"
-          for file in app/services/FilesystemInventory.php app/modules/admin/AdminController.php app/modules/admin/AdminScreen.php app/modules/admin/AdminCockpitRenderer.php app/modules/admin/AdminSettingsRenderer.php; do php -l "$root/$file"; done
+          for file in app/services/FilesystemInventory.php app/modules/admin/AdminController.php app/modules/admin/AdminScreen.php app/modules/admin/AdminCockpitRenderer.php app/modules/admin/AdminSettingsRenderer.php app/services/RuntimeSetupActions.php app/services/RuntimeAdminActions.php; do php -l "$root/$file"; done
       - name: Read-only reconciliation against disposable MySQL
         run: |
           root="$RUNNER_TEMP/df3712/df-runtime-wiring-candidate"
-          cp engine/src/Database/LegacyCacheReconciliation.php "$root/app/services/"
           php -l "$root/app/services/LegacyCacheReconciliation.php"
           mkdir "$RUNNER_TEMP/df-reconcile-fixture"
           php engine/tests/legacy-cache-reconciliation-test.php "$root" "$RUNNER_TEMP/df-reconcile-fixture"

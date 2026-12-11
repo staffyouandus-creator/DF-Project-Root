@@ -4,6 +4,8 @@ if(PHP_SAPI!=='cli'||getenv('GITHUB_ACTIONS')!=='true')throw new RuntimeExceptio
 $src=$argv[1];$root=realpath($argv[2]);
 if(!$root||basename($root)!=='df-reconcile-fixture'||!str_starts_with($root,realpath(getenv('RUNNER_TEMP')).'/'))throw new RuntimeException('Fixture invalid');
 require $src.'/app/services/LegacyCacheReconciliation.php';
+require $src.'/app/services/RuntimeSetupActions.php';
+require $src.'/app/services/RuntimeAdminActions.php';
 foreach(['app/config','app/cache','app/modules/search-engine/cache/creators','app/modules/search-engine/cache/suggestions'] as $d)mkdir($root.'/'.$d,0700,true);
 $dir=$root.'/app/modules/search-engine/cache/creators';
 $connect=static fn()=>new PDO('mysql:host=127.0.0.1;port=3306;dbname=dfreconcile','dfqa','dfqa-disposable-only',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_PERSISTENT=>false,PDO::ATTR_EMULATE_PREPARES=>false,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
@@ -36,6 +38,21 @@ $link=$dir.'/creators-search-'.hash('sha256','link').'.json';symlink(array_key_f
 $a=new DF_RuntimeAuthority($root,$connect,static fn()=>false);
 $s=new DF_LegacyCacheReconciliation($root,$p,$a);
 refused(fn()=>$s->observe());
+$auth=static fn(int $id):bool=>$id===1;
+$coordinator=new DF_RuntimeImportCoordinator($p,$root,$auth,static fn()=>false,str_repeat('k',32));
+$setup=new DF_RuntimeSetupActions($root,$connect,$auth,str_repeat('s',32));
+$actor=1;$release=true;
+$handler=new DF_RuntimeAdminActions($coordinator,$root,static function()use(&$actor):int{return $actor;},static fn($csrf)=>$csrf==='fixture-csrf',static fn($id,$password)=>$id===1&&$password==='fixture-password',static function()use(&$release):bool{return $release;},$setup);
+$post=['phase'=>'preview','operation'=>'inspect-legacy-cache','csrf'=>'fixture-csrf'];
+$actor=0;ck($handler->dispatch('POST',$post)['status']==='denied','Unauthenticated refused');$actor=1;
+$release=false;ck($handler->dispatch('POST',$post)['status']==='denied','Release capability required');$release=true;
+ck($handler->dispatch('GET',$post)['status']==='denied','POST required');
+ck($handler->dispatch('POST',array_replace($post,['csrf'=>'invalid']))['status']==='denied','CSRF required');
+$observation=$handler->dispatch('POST',$post);
+ck($observation['status']==='preview'&&$observation['revision']===2&&$observation['reconciliation']['equal']['files']===1&&$observation['reconciliation']['newer_sql']['files']===1,'Actual Admin adapter observes');
+ck(!isset($observation['token'])&&$observation['deletion_authorized']===false,'No execute capability');
+ck($handler->dispatch('POST',array_replace($post,['phase'=>'execute','approval'=>str_repeat('a',64),'password'=>'fixture-password']))['status']==='denied','Execute refused');
+ck($handler->dispatch('POST',$post+['path'=>'unknown'])['status']==='denied','Unexpected fields refused');
 DF_PortalWriterBarrier::withExclusive($root,function()use($s,$p,$files,$link){
  $r=$s->observe();$c=$r['counts'];
  ck($r['revision']===2&&$r['deletion_authorized']===false,'Observation only');

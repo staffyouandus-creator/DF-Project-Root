@@ -5,6 +5,8 @@ root=pathlib.Path(sys.argv[1]).resolve()
 repo=pathlib.Path(__file__).resolve().parents[2]
 if root.name!='df-runtime-wiring-candidate':raise SystemExit('Disposable assembled ROOT required')
 expected={
+'app/services/RuntimeSetupActions.php':'4afa2a0977c38588532bc478c245093c1239b79eb71a0b5ac39caccc4948c819',
+'app/services/RuntimeAdminActions.php':'e12c7aa329ce3e8c1930ff29ef77ef6d43f91b22e35b5d2e0d754669d450e789',
 'app/modules/admin/AdminController.php':'2c65b9b25ae299bef5242ffe681da03d26b49fc3b0f526845437ee3aa365c204',
 'app/modules/admin/AdminScreen.php':'4240c9df950622d3b81b0e1200b6bdf4601163e29ef35fb0b5f0d4d55a11db47',
 'app/modules/admin/AdminCockpitRenderer.php':'8b081d5efede0d59a2f03ada1dd5c861f3bc33194d62c02fb1ea32e563e82d14',
@@ -49,6 +51,43 @@ rep(p,"  main.classList.add('df80-compact','df81-workspace');","  main.classList
 p='app/modules/admin/AdminSettingsRenderer.php'
 rep(p,"        if($section==='settings'&&isset($operational['_sql_settings_migration']))","        if($section==='settings')$body.=$this->operationalSettings($operational,$kinds,$section);\n        if($section==='settings'&&isset($operational['_sql_settings_migration']))")
 rep(p,"        }else $body.=$this->operationalSettings($operational,$kinds,$section);","        }elseif($section!=='settings')$body.=$this->operationalSettings($operational,$kinds,$section);")
+p='app/services/RuntimeSetupActions.php'
+rep(p,"'purge-legacy-tokens'];","'purge-legacy-tokens','inspect-legacy-cache'];")
+rep(p,"        if($op==='preflight-runtime')return",'''        if($op==='inspect-legacy-cache'){
+            require_once __DIR__.'/LegacyCacheReconciliation.php';
+            $a=new DF_RuntimeAuthority($this->root,$this->connect,static fn()=>false);
+            $observation=new DF_LegacyCacheReconciliation($this->root,$this->pdo(),$a);
+            try{$r=$observation->observe();}
+            catch(Throwable $e){return ['status'=>'preview-unavailable','operation'=>$op,'diagnostic'=>'reconciliation_unconfirmed'];}
+            $this->guard($actor,$gate);
+            return ['status'=>'preview','operation'=>$op,'revision'=>$r['revision'],'reconciliation'=>$r['counts'],'expired_local'=>$r['expired_local'],'deletion_authorized'=>false];
+        }
+        if($op==='preflight-runtime')return''')
+rep(p,"    public function execute(string $op,int $actor,string $approval,Closure $gate):array{","    public function execute(string $op,int $actor,string $approval,Closure $gate):array{\n        if($op==='inspect-legacy-cache')throw new LogicException('Read-only operation');")
+p='app/services/RuntimeAdminActions.php'
+rep(p,"        // The real ROOT has a distinct authenticated HTTP exclusive entry point.","        if($op==='inspect-legacy-cache'&&$phase!=='preview')return self::denied();\n        // The real ROOT has a distinct authenticated HTTP exclusive entry point.")
+rep(p,"            return ['status'=>$phase==='preview'?'preview-unavailable':'outcome-unconfirmed','operation'=>$op,'requires_fresh_observation'=>true];",'''            if($op==='inspect-legacy-cache'){
+                $diagnostic='reconciliation_unconfirmed';
+                try{$state=DF_PortalWriterBarrier::status($this->root);$diagnostic=match($state){'open','open_unverified'=>'pause_required','draining'=>'writers_draining','unavailable'=>'barrier_unavailable',default=>'reconciliation_unconfirmed'};}catch(Throwable $ignored){}
+                return ['status'=>'preview-unavailable','operation'=>$op,'diagnostic'=>$diagnostic,'requires_fresh_observation'=>true];
+            }
+            return ['status'=>$phase==='preview'?'preview-unavailable':'outcome-unconfirmed','operation'=>$op,'requires_fresh_observation'=>true];''')
+p='app/modules/admin/AdminScreen.php'
+rep(p,"'preflight-runtime'=>'Verifica preparazione SQL',","'preflight-runtime'=>'Verifica preparazione SQL','inspect-legacy-cache'=>'Riconcilia cache legacy (sola lettura)',")
+rep(p,"        if(!$ready)$body.='<p class=\"alert alert-secondary\">Operazioni sospese: rilascio non ancora certificato.</p>';","""        if(!$ready)$body.='<p class="alert alert-secondary">Operazioni sospese: rilascio non ancora certificato.</p>';
+        if(($result['operation']??null)==='inspect-legacy-cache'){
+            $messages=['pause_required'=>'Attiva la pausa di manutenzione prima della riconciliazione.','writers_draining'=>'La barriera segnala writer ancora in corso.','barrier_unavailable'=>'Barriera di manutenzione non disponibile.','reconciliation_unconfirmed'=>'Riconciliazione non confermata: verificare autorità SQL, integrità e limiti di ispezione.'];
+            if(isset($messages[$result['diagnostic']??'']))$body.='<p class="alert alert-warning">'.self::e($messages[$result['diagnostic']]).'</p>';
+            if(($result['status']??null)==='preview'&&($result['deletion_authorized']??null)===false&&is_array($result['reconciliation']??null)){
+                $body.='<p><strong>Riconciliazione di sola lettura</strong> &mdash; nessuna cancellazione eseguita o autorizzata.</p><div class="table-responsive"><table class="table table-vcenter"><thead><tr><th>Classificazione</th><th>File</th><th>Byte osservati</th></tr></thead><tbody>';
+                foreach(['equal'=>'SQL identico','newer_sql'=>'SQL più recente','missing_sql'=>'Record SQL assente','conflict'=>'Divergenza','recent'=>'File recenti','invalid_local'=>'File non validi','protected'=>'Esclusi e protetti'] as $k=>$label){
+                    $r=$result['reconciliation'][$k]??null;
+                    if(is_array($r)&&is_int($r['files']??null)&&is_int($r['bytes']??null))$body.='<tr><th>'.self::e($label).'</th><td>'.(int)$r['files'].'</td><td>'.(int)$r['bytes'].'</td></tr>';
+                }
+                $body.='</tbody></table></div><p>File locali scaduti osservati: '.(int)($result['expired_local']??0).'. Le dimensioni dei file esclusi non vengono rilevate dalla riconciliazione.</p>';
+            }
+        }""")
+rep(p,"Aggiorna inventario</a><p class=\"small text-secondary mt-2\">","Aggiorna inventario</a><p class=\"mt-2\"><a class=\"btn btn-outline-primary btn-sm\" href=\"/admin/index.php?section=api-cache&amp;dataset=real&amp;runtime_maintenance=1\">Riconciliazione SQL</a></p><p class=\"small text-secondary mt-2\">Per la riconciliazione usa la manutenzione protetta, con pausa e writer esterni sospesi. ")
 for p,s in src.items():
  f=root/p;f.write_bytes(s.encode('utf-8'))
  if p.endswith('.php'):subprocess.run(['php','-l',str(f)],check=True)
@@ -57,4 +96,8 @@ dest=root/'app/services/FilesystemInventory.php'
 if dest.exists():raise ValueError('Unexpected inventory service')
 shutil.copyfile(repo/'engine/src/Database/FilesystemInventory.php',dest)
 subprocess.run(['php','-l',str(dest)],check=True)
-print('PASS inventory and Admin layout overlay')
+dest=root/'app/services/LegacyCacheReconciliation.php'
+if dest.exists():raise ValueError('Unexpected reconciliation service')
+shutil.copyfile(repo/'engine/src/Database/LegacyCacheReconciliation.php',dest)
+subprocess.run(['php','-l',str(dest)],check=True)
+print('PASS inventory, Admin layout and read-only reconciliation overlay')
