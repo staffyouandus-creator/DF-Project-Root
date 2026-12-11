@@ -86,7 +86,6 @@ if($phase==='activate'){
     $nodes=new DF_BrowseNodeRegistry($nodePath);
     $caps=new DF_MarketplaceCapabilityRegistry($capPath);
     $fx=new DF_EcbFxRateService($fxPath,static fn()=>throw new RuntimeException('Network forbidden'));
-    $cmp=new DF_PublicComparatorSources(['enabled'=>true,'sources'=>['komparzon'=>true]],['IT'=>true],static fn()=>throw new RuntimeException('Network forbidden'));
     $managed=[$budgetPath,$diagPath,$ratePath,$circuitPath,$cachePath,$newCachePath,$nodePath,$capPath,$fxPath,$tokenPath];
     $before=array_map('hashOrAbsent',$managed);
     ck($fx->rates()['rates']['GBP']===0.85,'Actual FX cache consumer');
@@ -104,7 +103,11 @@ if($phase==='activate'){
         ck(DF_PortalRuntimeDiagnostics::persist($portal,['guard_acquired'=>['count'=>1,'at'=>time()]]),'Real diagnostic write');
         ck(DF_PortalRuntimeDiagnostics::read($portal)['data']['events']['guard_acquired']['count']===4,'Real diagnostic readback');
         $repository=DF_DiscoveryPersistence::forPath('public_comparator',$state.'/public-comparators')->comparator();
-        $repository->store('page:komparzon:B000000001',['offers'=>['IT'=>['amount'=>12.5,'currency'=>'EUR','time'=>time(),'timestampBasis'=>'source_observed']]],time());
+        // Match the request-local comparator clock to the cache write time.
+        // Future-dated responses must continue to be rejected by the product.
+        $cmpNow=time();
+        $repository->store('page:komparzon:B000000001',['offers'=>['IT'=>['amount'=>12.5,'currency'=>'EUR','time'=>$cmpNow,'timestampBasis'=>'source_observed']]],$cmpNow);
+        $cmp=new DF_PublicComparatorSources(['enabled'=>true,'sources'=>['komparzon'=>true]],['IT'=>true],static fn()=>throw new RuntimeException('Network forbidden'),null,$cmpNow);
         $output=['ok'=>true,'countries'=>[['market'=>'IT','items'=>['B000000001'=>['title'=>'Synthetic','amountEur'=>null]]]]];
         ck($cmp->enrich($output,['B000000001'])['countries'][0]['items']['B000000001']['amountEur']===12.5,'Real comparator consumes SQL cache without network');
         ck(array_map('hashOrAbsent',$managed)===$before,'No legacy managed file changes under SQL authority');
