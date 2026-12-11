@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "deployable": false,
+  "patch_sha256": "ce68a56a720293edac47657e76146cec6fed3f4fec95ab7970c846f093dd4fd7",
+  "encoding": "base64+zlib",
+  "files": [
+    {
+      "path": "app/services/CreatorsTokenAuthority.php",
+      "before": "594207895a75b8cd5590bee3525cd9b6017737688d0e5a12d8ecb2d0b25829c4",
+      "after": "3b4724ef1c9d11bd8f79a25302ae1774a0a332d2227c859ac36e2b3ce3e7ea8b"
+    },
+    {
+      "path": "app/services/DiscoveryPersistence.php",
+      "before": "a807b5512995850da1497356e6525a294892a8e0dbaa11e1800ce6476de6a454",
+      "after": "689ac0f994404a241f3d5658724e57bc4d897a7801f48edb98c89e63e817f337"
+    },
+    {
+      "path": "app/services/RuntimeAdminActions.php",
+      "before": "8ca3d01c3941475c64990481e00ccfdae2106d341b3492e155dbe44c83767dcc",
+      "after": "e12c7aa329ce3e8c1930ff29ef77ef6d43f91b22e35b5d2e0d754669d450e789"
+    },
+    {
+      "path": "app/services/RuntimeSetupActions.php",
+      "before": null,
+      "after": "4afa2a0977c38588532bc478c245093c1239b79eb71a0b5ac39caccc4948c819"
+    },
+    {
+      "path": "app/modules/admin/AdminController.php",
+      "before": "1d3b72f08234e4dc2bfe7665b5315f929c97e56de97c702b119ef6b86437081a",
+      "after": "ea457635f0a07ecfb000d28c1d3778461c2cff69051a4303c4eeb49f84598f42"
+    },
+    {
+      "path": "app/modules/admin/AdminScreen.php",
+      "before": "9b7486e6ce59262ea526983fb977771badfd2ceb8389a8563734d635c3b06a7b",
+      "after": "4240c9df950622d3b81b0e1200b6bdf4601163e29ef35fb0b5f0d4d55a11db47"
+    }
+  ]
+}

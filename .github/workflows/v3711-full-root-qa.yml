@@ -90,7 +90,7 @@ jobs:
         if: always() && steps.assembly.outcome == 'success'
         run: |
           php -v
-          python3 -c 'import json,pathlib,subprocess,sys; r=pathlib.Path(sys.argv[1]); files=sorted(r.rglob("*.php")); assert len(files)==509; results=[(str(p.relative_to(r)),subprocess.run(["php","-l",str(p)],capture_output=True).returncode) for p in files]; failed=[p for p,c in results if c!=0]; (r.parent/"php80-lint.json").write_text(json.dumps({"total":len(results),"passed":len(results)-len(failed),"failed":failed},indent=2)); print("PHP 8.0 lint:",len(results)-len(failed),"/",len(results)); assert not failed,failed' "$RUNNER_TEMP/df-full-root/df-runtime-wiring-candidate"
+          python3 -c 'import json,pathlib,subprocess,sys; r=pathlib.Path(sys.argv[1]); files=sorted(r.rglob("*.php")); assert len(files)==510; results=[(str(p.relative_to(r)),subprocess.run(["php","-l",str(p)],capture_output=True).returncode) for p in files]; failed=[p for p,c in results if c!=0]; (r.parent/"php80-lint.json").write_text(json.dumps({"total":len(results),"passed":len(results)-len(failed),"failed":failed},indent=2)); print("PHP 8.0 lint:",len(results)-len(failed),"/",len(results)); assert not failed,failed' "$RUNNER_TEMP/df-full-root/df-runtime-wiring-candidate"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

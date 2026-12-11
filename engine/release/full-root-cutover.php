@@ -9,6 +9,7 @@ $svc=$root.'/app/services';$search=$root.'/app/modules/search-engine';$state=$se
 require_once $cfg.'/Config.php';
 require_once $svc.'/PortalRuntimeState.php';
 require_once $svc.'/RuntimeAdminActions.php';
+require_once $svc.'/RuntimeSetupActions.php';
 require_once $svc.'/RuntimeSqlAccess.php';
 require_once $svc.'/DiscoveryPersistence.php';
 require_once $svc.'/CreatorsTokenAuthority.php';
@@ -29,7 +30,8 @@ $discovery=new DF_DiscoveryPersistence($root,$connect,static fn()=>DF_PortalWrit
 $coordinator=new DF_RuntimeImportCoordinator($p,$root,$authorize,static fn()=>$authority->observe()['mode']==='legacy',str_repeat('k',32));
 // The deployed adapter is exercised with synthetic CLI callbacks, not with a
 // bypass of the live HTTP release gate or an assertion of real session/MFA QA.
-$admin=new DF_RuntimeAdminActions($coordinator,$root,static fn()=>1,static fn($s)=>$s==='fixture-csrf',static fn($actor,$password)=>$actor===1&&$password==='fixture-password',$gate);
+$setup=new DF_RuntimeSetupActions($root,$connect,$authorize,str_repeat('s',32));
+$admin=new DF_RuntimeAdminActions($coordinator,$root,static fn()=>1,static fn($s)=>$s==='fixture-csrf',static fn($actor,$password)=>$actor===1&&$password==='fixture-password',$gate,$setup);
 $transition=static function(string $op)use($admin):array{
     $post=['phase'=>'preview','operation'=>$op,'csrf'=>'fixture-csrf'];
     $preview=$admin->dispatch('POST',$post);
@@ -56,6 +58,9 @@ if($phase==='activate'){
     $q=$p->prepare('INSERT INTO df_cache_operational_state(state_key,kind,payload,payload_sha256,file_mtime,copied_at) VALUES(?,?,?,?,?,?)');
     foreach([['search:creators-budget.json','budget',$b],['portal-runtime-diagnostics.json','diagnostics',$d]] as [$k,$kind,$raw])$q->execute([$k,$kind,$raw,hash('sha256',$raw,true),$now-1,$now]);$q->closeCursor();
     touch($portal.'/portal-writer-barrier.lock');touch($pause);
+    $pre=$admin->dispatch('POST',['phase'=>'preview','operation'=>'preflight-runtime','csrf'=>'fixture-csrf']);
+    ck($pre['status']==='preview'&&!isset($pre['token'])&&$pre['counts']['browse_nodes']===1&&$pre['counts']['tokens_excluded']===1&&$pre['counts']['rate_scope']===6,'Actual read-only setup preflight');
+    ck($admin->dispatch('POST',['phase'=>'execute','operation'=>'preflight-runtime','csrf'=>'fixture-csrf','password'=>'fixture-password','approval'=>str_repeat('a',64)])['status']==='outcome-unconfirmed','Preflight cannot execute a mutation');
     // Only the fresh isolated DB, under the exclusive existing barrier.
     DF_PortalWriterBarrier::withExclusive($root,function()use($p,$cfg,$root){
         foreach(['runtime-protection-candidate-NOT-FOR-DEPLOY.sql','api-cache-candidate-NOT-FOR-DEPLOY.sql','runtime-authority-candidate-NOT-FOR-DEPLOY.sql','creators-token-cache-candidate-NOT-FOR-DEPLOY.sql','creators-token-authority-candidate-NOT-FOR-DEPLOY.sql','discovery-registry-candidate-NOT-FOR-DEPLOY.sql','public-comparator-candidate-NOT-FOR-DEPLOY.sql'] as $name){
@@ -68,12 +73,11 @@ if($phase==='activate'){
         }
     });
     ck($transition('stage-activate')['mode']==='mysql','Runtime import/activation');
-    DF_PortalWriterBarrier::withExclusive($root,function()use($token,$discovery,$authorize,$gate,$p){
-        $token->initialize(1,$authorize,$gate);
-        ck($token->observe()==='mysql'&&(int)$p->query('SELECT COUNT(*) FROM df_creators_token_cache')->fetchColumn()===0,'Token activated with zero imported plaintext');
-        $plan=$discovery->preview(1,$authorize,$gate);ck($plan['browse_nodes']===1&&$plan['capabilities']===0,'Actual discovery source preview');
-        ck($discovery->initialize(1,$plan['digest'],$authorize,$gate)['mode']==='mysql','Discovery activation');
-    });
+    ck($transition('activate-tokens')['mode']==='mysql','Actual Admin token activation');
+    ck($token->observe()==='mysql'&&(int)$p->query('SELECT COUNT(*) FROM df_creators_token_cache')->fetchColumn()===0,'Token activated with zero imported plaintext');
+    $plan=$admin->dispatch('POST',['phase'=>'preview','operation'=>'activate-discovery','csrf'=>'fixture-csrf']);
+    ck($plan['status']==='preview'&&$plan['counts']['browse_nodes']===1&&$plan['counts']['capabilities']===0,'Actual discovery source preview');
+    ck($transition('activate-discovery')['mode']==='mysql','Actual Admin discovery activation');
     unlink($pause);
 }elseif($phase==='mysql-consumers'||$phase==='legacy-consumers'||$phase==='reactivated'){
     $isSql=$phase!=='legacy-consumers';ck($authority->observe()['mode']===($isSql?'mysql':'legacy'),'Expected actual authority');
@@ -124,9 +128,8 @@ if($phase==='activate'){
     }
 }elseif($phase==='rollback'){
     ck($authority->observe()['mode']==='mysql','Rollback source authority');touch($pause);
-    DF_PortalWriterBarrier::withExclusive($root,function()use($token,$authorize,$gate,$tokenPath){
-        ck($token->purgeLegacy(1,$authorize,$gate)['removed']===1&&!file_exists($tokenPath),'Old plaintext token invalidated, not provider revoked');
-    });
+    $purge=$transition('purge-legacy-tokens');
+    ck($purge['removed']===1&&$purge['provider_revocation']===false&&!file_exists($tokenPath),'Actual Admin old plaintext token invalidation');
     ck(($transition('publish-rollback')['status']??'')==='published','Actual Admin inverse publication');
     ck($authority->observe()['mode']==='mysql','Publication alone does not switch authority');
     ck(($transition('rollback')['mode']??'')==='legacy','Actual Admin runtime rollback');
