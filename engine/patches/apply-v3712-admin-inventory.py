@@ -65,10 +65,12 @@ rep(p,"        if($op==='preflight-runtime')return",'''        if($op==='inspect
         if($op==='preflight-runtime')return''')
 rep(p,"    public function execute(string $op,int $actor,string $approval,Closure $gate):array{","    public function execute(string $op,int $actor,string $approval,Closure $gate):array{\n        if($op==='inspect-legacy-cache')throw new LogicException('Read-only operation');")
 p='app/services/RuntimeAdminActions.php'
+rep(p,"        try{\n            $actor=($this->currentAdmin)();","        $barrierAttempted=false;\n        try{\n            $actor=($this->currentAdmin)();")
+rep(p,"            return $http?DF_PortalWriterBarrier::withExclusiveAdmin($this->root,$work):DF_PortalWriterBarrier::withExclusive($this->root,$work);","            $barrierAttempted=true;\n            return $http?DF_PortalWriterBarrier::withExclusiveAdmin($this->root,$work):DF_PortalWriterBarrier::withExclusive($this->root,$work);")
 rep(p,"        // The real ROOT has a distinct authenticated HTTP exclusive entry point.","        if($op==='inspect-legacy-cache'&&$phase!=='preview')return self::denied();\n        // The real ROOT has a distinct authenticated HTTP exclusive entry point.")
 rep(p,"            return ['status'=>$phase==='preview'?'preview-unavailable':'outcome-unconfirmed','operation'=>$op,'requires_fresh_observation'=>true];",'''            if($op==='inspect-legacy-cache'){
-                $diagnostic='reconciliation_unconfirmed';
-                try{$state=DF_PortalWriterBarrier::status($this->root);$diagnostic=match($state){'open','open_unverified'=>'pause_required','draining'=>'writers_draining','unavailable'=>'barrier_unavailable',default=>'reconciliation_unconfirmed'};}catch(Throwable $ignored){}
+                $diagnostic=$barrierAttempted?'reconciliation_unconfirmed':'authorization_unconfirmed';
+                try{if($barrierAttempted){$state=DF_PortalWriterBarrier::status($this->root);$diagnostic=match($state){'open','open_unverified'=>'pause_required','draining'=>'writers_draining','unavailable'=>'barrier_unavailable',default=>'reconciliation_unconfirmed'};}}catch(Throwable $ignored){}
                 return ['status'=>'preview-unavailable','operation'=>$op,'diagnostic'=>$diagnostic,'requires_fresh_observation'=>true];
             }
             return ['status'=>$phase==='preview'?'preview-unavailable':'outcome-unconfirmed','operation'=>$op,'requires_fresh_observation'=>true];''')
@@ -76,7 +78,7 @@ p='app/modules/admin/AdminScreen.php'
 rep(p,"'preflight-runtime'=>'Verifica preparazione SQL',","'preflight-runtime'=>'Verifica preparazione SQL','inspect-legacy-cache'=>'Riconcilia cache legacy (sola lettura)',")
 rep(p,"        if(!$ready)$body.='<p class=\"alert alert-secondary\">Operazioni sospese: rilascio non ancora certificato.</p>';","""        if(!$ready)$body.='<p class="alert alert-secondary">Operazioni sospese: rilascio non ancora certificato.</p>';
         if(($result['operation']??null)==='inspect-legacy-cache'){
-            $messages=['pause_required'=>'Attiva la pausa di manutenzione prima della riconciliazione.','writers_draining'=>'La barriera segnala writer ancora in corso.','barrier_unavailable'=>'Barriera di manutenzione non disponibile.','reconciliation_unconfirmed'=>'Riconciliazione non confermata: verificare autorità SQL, integrità e limiti di ispezione.'];
+            $messages=['authorization_unconfirmed'=>'Autorizzazione non confermata: verifica sessione e credenziali senza ripetere tentativi inutili.','pause_required'=>'Attiva la pausa di manutenzione prima della riconciliazione.','writers_draining'=>'La barriera segnala writer ancora in corso.','barrier_unavailable'=>'Barriera di manutenzione non disponibile.','reconciliation_unconfirmed'=>'Riconciliazione non confermata: verificare autorità SQL, integrità e limiti di ispezione.'];
             if(isset($messages[$result['diagnostic']??'']))$body.='<p class="alert alert-warning">'.self::e($messages[$result['diagnostic']]).'</p>';
             if(($result['status']??null)==='preview'&&($result['deletion_authorized']??null)===false&&is_array($result['reconciliation']??null)){
                 $body.='<p><strong>Riconciliazione di sola lettura</strong> &mdash; nessuna cancellazione eseguita o autorizzata.</p><div class="table-responsive"><table class="table table-vcenter"><thead><tr><th>Classificazione</th><th>File</th><th>Byte osservati</th></tr></thead><tbody>';

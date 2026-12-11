@@ -53,6 +53,9 @@ ck($observation['status']==='preview'&&$observation['revision']===2&&$observatio
 ck(!isset($observation['token'])&&$observation['deletion_authorized']===false,'No execute capability');
 ck($handler->dispatch('POST',array_replace($post,['phase'=>'execute','approval'=>str_repeat('a',64),'password'=>'fixture-password']))['status']==='denied','Execute refused');
 ck($handler->dispatch('POST',$post+['path'=>'unknown'])['status']==='denied','Unexpected fields refused');
+$brokenAuth=new DF_RuntimeAdminActions($coordinator,$root,static fn()=>throw new RuntimeException('SYNTHETIC PRIVATE ERROR'),static fn()=>true,static fn()=>true,static fn()=>true,$setup);
+$unconfirmed=$brokenAuth->dispatch('POST',$post);
+ck($unconfirmed['status']==='preview-unavailable'&&$unconfirmed['diagnostic']==='authorization_unconfirmed'&&!str_contains(json_encode($unconfirmed),'SYNTHETIC'),'Authentication failure not mislabelled as barrier failure');
 DF_PortalWriterBarrier::withExclusive($root,function()use($s,$p,$files,$link){
  $r=$s->observe();$c=$r['counts'];
  ck($r['revision']===2&&$r['deletion_authorized']===false,'Observation only');
