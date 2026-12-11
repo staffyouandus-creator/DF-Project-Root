@@ -1,0 +1,23 @@
+/* DealFinder v3.7.10.2 — API & Cache presentation only. */
+.df-section-api-cache{--df-cache-shadow:0 2px 5px rgba(15,23,42,.08),0 8px 20px rgba(15,23,42,.06)}
+[data-bs-theme="dark"] .df-section-api-cache{--df-cache-shadow:0 3px 8px rgba(0,0,0,.24),0 8px 20px rgba(0,0,0,.16)}
+.df-section-api-cache .df-admin-title{font-size:clamp(1.45rem,2vw,1.9rem);line-height:1.25}
+.df-section-api-cache .card-title{font-size:1.12rem;font-weight:700;line-height:1.35}
+.df-section-api-cache .card:not(.df-admin-form){box-shadow:var(--df-cache-shadow)}
+.df-section-api-cache .df84-report-bundle>section[data-df84-report]{box-shadow:none}
+.df-section-api-cache #df-cache-maintenance>h3{font-size:1.3rem;font-weight:700;margin-bottom:.65rem}
+.df-section-api-cache .df-cache-operational-card{border:1px solid var(--tblr-border-color);border-radius:.65rem;padding:1rem;margin:1.05rem 0;background:var(--tblr-bg-surface);box-shadow:var(--df-cache-shadow);min-width:0;container:df-cache-operation / inline-size}
+.df-section-api-cache .df-cache-operational-card>h4{font-size:1.13rem;line-height:1.35;font-weight:700;margin:0 0 .85rem;padding:0 0 .65rem;border-bottom:1px solid var(--tblr-border-color)}
+.df-section-api-cache .df-cache-operation-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;align-items:start}
+.df-section-api-cache .df-cache-operation-data,.df-section-api-cache .df-cache-operation-actions{min-width:0;overflow-wrap:anywhere}
+.df-section-api-cache .df-cache-operation-actions:empty{display:none}
+.df-section-api-cache .df-cache-operation-actions>.df-admin-form{width:100%;max-width:none;box-shadow:none;background:var(--tblr-bg-surface-secondary,var(--tblr-bg-surface));border:1px solid var(--tblr-border-color);margin:0}
+.df-section-api-cache .df-cache-operation-actions .df-admin-form>.card-body{padding:.85rem!important}
+.df-section-api-cache .df-cache-operation-actions .df-admin-form .form-check{line-height:1.45}
+.df-section-api-cache .df-cache-operation-actions .df-admin-form button{width:100%;white-space:normal;min-height:40px}
+.df-section-api-cache .df-cache-operation-actions .form-control{min-height:40px}
+.df-section-api-cache [data-df-state-job] h5{font-size:1rem;font-weight:650}
+.df-section-api-cache [data-job-parity]{overflow-wrap:anywhere}
+@container df-cache-operation (min-width:760px){.df-section-api-cache .df-cache-operation-grid:has(>.df-cache-operation-actions:not(:empty)){grid-template-columns:minmax(0,7fr) minmax(240px,3fr)}}
+@media (max-width:575px){.df-section-api-cache .df-cache-operational-card{padding:.75rem}.df-section-api-cache .df-cache-operational-card>h4{font-size:1.05rem}}
+@media print{.df-section-api-cache .card,.df-section-api-cache .df-cache-operational-card{box-shadow:none!important}.df-section-api-cache .df-cache-operational-card>h4{break-after:avoid}.df-section-api-cache .df-cache-operation-actions>.df-admin-form{break-inside:avoid}.df-section-api-cache .df-cache-operation-grid{display:block}.df-section-api-cache .df-cache-operation-actions:not(:empty){margin-top:.7rem}.df-section-api-cache .df-cache-operational-card{break-inside:auto}}

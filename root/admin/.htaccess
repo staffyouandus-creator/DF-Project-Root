@@ -1,0 +1,37 @@
+Options -Indexes
+DirectoryIndex index.php
+<IfModule mod_rewrite.c>
+ RewriteEngine On
+ RewriteRule ^assets/ui/(?:admin\-statistics\-hf8\.css|admin\-tables\-hf9\.css|admin\-tables\-hf9\.js|admin\-ui\-v3412\.css|admin\-ui\-v3412\.js|admin\-ui\-v3416\.css|admin\-ui\-v3417\.css|newsletter\-selection\-v3415\.js|newsletter\-selection\-v3416\.js)$ - [G,L]
+ RewriteRule ^assets/tabler/(?:tabler\.min\.css|tabler\.min\.js)$ - [L]
+ RewriteRule ^assets/ui/admin-ui-v3417\.js$ - [L]
+ RewriteRule ^assets/ui/admin-ui-v3420\.css$ - [L]
+ RewriteRule ^assets/ui/art/(?:server|database|mail|document|shield|globe|gauge|search|settings|history|storage)\.svg$ - [L]
+ RewriteRule ^assets/ui/settings-help-v3424\.js$ - [L]
+ RewriteRule ^assets/ui/settings-manager-v356hf4\.css$ - [L]
+ RewriteRule ^assets/ui/seo-intelligence-v356hf5\.css$ - [L]
+ RewriteRule ^assets/ui/api-refresh-v351\.js$ - [L]
+ RewriteRule ^assets/ui/cache-state-job-v3710\.js$ - [L]
+ RewriteRule ^assets/ui/mfa-recovery-hf3\.js$ - [L]
+ RewriteRule ^assets/ui/dashboard-cockpit-v356\.css$ - [L]
+ RewriteRule ^assets/ui/newsletter-real-v356\.(?:css|js)$ - [L]
+ RewriteRule ^assets/ui/admin-navigation-v356hf3\.(?:css|js)$ - [L]
+ RewriteRule ^assets/ui/admin-premium-v356hf8\.css$ - [L]
+ RewriteRule ^assets/ui/editorial-v362\.js$ - [L]
+ RewriteRule ^assets/ui/admin-compact-v37080\.(?:css|js)$ - [L]
+ RewriteRule ^index\.php$ - [L]
+ RewriteRule ^ index.php [L]
+</IfModule>
+<IfModule mod_headers.c>
+ Header always set X-Frame-Options "DENY"
+ Header always set Referrer-Policy "no-referrer"
+</IfModule>
+
+# av:Auth
+AuthType Basic
+AuthName reserved_area
+AuthUserFile "/membri/dealfinder/admin/.htpasswd"
+<Limit GET POST>
+require valid-user
+</Limit> 
+# Auth

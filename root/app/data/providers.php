@@ -1,0 +1,4 @@
+<?php
+declare(strict_types=1);
+/* DealFinder v9.0 server-side data; not directly web-accessible. */
+return ['schemaVersion' => 2, 'updated' => '2026-09-28', 'languageDirectory' => '/lang/', 'providers' => ['amazon' => ['vertical' => 'shopping', 'enabled' => true, 'status' => 'active', 'channels' => ['browser_extensions' => ['enabled' => true, 'source' => '/app/data/extensions.php'], 'creators_api' => ['enabled' => false, 'status' => 'reserved_optional']]], 'booking' => ['vertical' => 'travel', 'enabled' => true, 'status' => 'active', 'channels' => ['browser_extensions' => ['enabled' => true, 'source' => '/app/data/extensions.php']], 'notes' => 'TripRadar 2.0.4 browser extension. Stay monitoring is active; flight search is a search entry point, not flight monitoring. No Booking.com API integration is claimed.']], 'languageRoutes' => ['it' => '/lang/it/', 'en' => '/lang/en/', 'de' => '/lang/de/', 'es' => '/lang/es/', 'fr' => '/lang/fr/']];

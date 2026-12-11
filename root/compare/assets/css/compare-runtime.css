@@ -1,0 +1,5 @@
+/* Compatibilità: il bundle storico è ora composto dai CSS condivisi e locali.
+   Conservare l’ordine; le pagine correnti caricano direttamente i singoli file. */
+@import url("/search/assets/vendor/bootstrap/bootstrap.min.css?v=a31a97d0b41c");
+@import url("/compare/assets/css/compare-runtime-local.css?v=cbf0e9bd143f");
+@import url("/search/assets/css/contact-hub.css?v=5d1c8a87d498");

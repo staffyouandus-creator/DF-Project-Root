@@ -1,0 +1,100 @@
+/* DealFinder 2.9.16 — Compare in the same shared portal shell as Search.
+   Solo integrazione visuale: runtime UI canonico /compare/assets/js/compare.js;
+   regole pure condivise /search/assets/js/compare-logic.js; API invariata. */
+body.df-compare-portal{overflow-x:clip;overflow-y:visible}
+body.df-compare-portal main.df-compare-main{
+  width:min(1296px,calc(100% - 44px));max-width:1296px;
+  margin:0 auto;padding:19px 0 38px;min-width:0;
+  color:#24364a;font-family:Roboto,Arial,Helvetica,sans-serif;
+}
+body.df-compare-portal main.df-compare-main .head{padding:22px 0 19px}
+body.df-compare-portal main.df-compare-main .head .overline{color:#e7580a;font-weight:700;letter-spacing:.09em}
+body.df-compare-portal main.df-compare-main .head h1{color:#15263c;font-family:Roboto,Arial,sans-serif;font-size:clamp(26px,3vw,36px);font-weight:750;line-height:1.2}
+body.df-compare-portal main.df-compare-main .head p{max-width:78ch;font-size:14px;line-height:1.65}
+body.df-compare-portal main.df-compare-main > .panel{
+  border:1px solid #e4e8ef;border-radius:14px;
+  box-shadow:0 2px 13px rgba(18,31,49,.05);background:#fff;
+}
+body.df-compare-portal main.df-compare-main .df-compare-market-picker{
+  display:flex;align-items:center;justify-content:flex-start;gap:9px;
+  width:100%;height:49px;min-width:0;padding:7px 10px;
+  border:1px solid #bcc8d5;border-radius:9px;
+  background:#fff;color:#24364a;font-size:15px;text-align:left;cursor:pointer;
+}
+body.df-compare-portal main.df-compare-main .df-compare-market-picker img{width:24px;height:16px;object-fit:cover;flex-shrink:0}
+body.df-compare-portal main.df-compare-main .df-compare-market-picker span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.df-compare-portal main.df-compare-main .df-compare-market-picker .df-chevron{
+  display:block;width:8px;height:8px;flex:0 0 8px;border-right:1.5px solid #536478;border-bottom:1.5px solid #536478;
+  transform:rotate(45deg);margin-right:4px;
+}
+body.df-compare-portal main.df-compare-main .df-compare-market-picker[aria-expanded=true] .df-chevron{transform:rotate(225deg)}
+body.df-compare-portal main.df-compare-main a:not(.df-brand){text-decoration:revert-layer}
+body.df-compare-portal main.df-compare-main .df-main-search-btn{background:#ff5b0b;border-color:#eb5008;color:#fff}
+body.df-compare-portal main.df-compare-main .df-main-search-btn:hover{background:#ec4b00}
+body.df-compare-portal main.df-compare-main .df-search-mark svg{width:19px;height:19px}
+body.df-compare-portal main.df-compare-main .df-submit-icon svg{width:23px;height:23px}
+body.df-compare-portal .df-policy-footer{width:min(1296px,calc(100% - 44px));max-width:1296px;margin-inline:auto}
+body.df-compare-portal .df-footer{font-family:Roboto,Arial,Helvetica,sans-serif}
+body.df-compare-portal .df-footer .df-footer-column a,
+body.df-compare-portal .df-footer .df-footer-brand p,
+body.df-compare-portal .df-footer .df-footer-newsletter p,
+body.df-compare-portal .df-footer .df-footer-bottom small{font-weight:400}
+@media(max-width:760px){
+ body.df-compare-portal main.df-compare-main,
+ body.df-compare-portal .df-policy-footer{width:calc(100% - 28px);max-width:100%}
+ body.df-compare-portal main.df-compare-main{padding:12px 0 28px}
+ body.df-compare-portal main.df-compare-main .head{padding:14px 0}
+ body.df-compare-portal main.df-compare-main .head h1{font-size:clamp(24px,5.2vw,30px)}
+ body.df-compare-portal main.df-compare-main .df-compare-market-picker,
+ body.df-compare-portal main.df-compare-main #compareInput{font-size:16px!important}
+ body.df-compare-portal main.df-compare-main > .panel #compareForm{padding:14px!important}
+}
+
+/* DealFinder 2.9.17: restore Compare's original visual language while keeping
+   the shared portal chrome. Avoid Bootstrap / portal font-weight bleed. */
+body.df-compare-portal{background:#f4f6fa;}
+body.df-compare-portal main.df-compare-main{
+  font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  font-weight:400;line-height:1.55;
+}
+body.df-compare-portal main.df-compare-main .head h1{
+  font-family:inherit;font-weight:560;letter-spacing:-.012em;
+}
+body.df-compare-portal main.df-compare-main .head p{
+  max-width:1100px;font-weight:400;font-size:15px;
+}
+body.df-compare-portal main.df-compare-main .head .overline{font-weight:650;}
+body.df-compare-portal main.df-compare-main .df-main-search-btn{
+  background:linear-gradient(180deg,#f7dda0 0%,#f0c14b 100%);
+  border:1px solid #c99412;color:#263243;font-weight:550;font-size:17px;
+  box-shadow:none;
+}
+body.df-compare-portal main.df-compare-main .df-main-search-btn:hover,
+body.df-compare-portal main.df-compare-main .df-main-search-btn:focus-visible{
+  background:linear-gradient(180deg,#f6d78b 0%,#ecb93e 100%);
+  border-color:#b7840c;color:#263243;
+}
+/* Keep the common portal header and footer white, excluding the comparison surface. */
+body.df-compare-portal .df-header,
+body.df-compare-portal .df-hub-contact{background:#fff;}
+
+/* V2.9.18 — comparison surface continues through the contact section, footer remains dark. */
+body.df-compare-portal .df-hub-contact,body.df-compare-portal .df-policy-footer{background:#f4f6fa}
+body.df-compare-portal .df-footer{margin-top:0}
+body.df-compare-portal main.df-compare-main .head .overline{font-size:12px;font-weight:600}
+body.df-compare-portal main.df-compare-main .head p{font-size:16px;line-height:1.65}
+body.df-compare-portal main.df-compare-main .df-form-label{font-weight:400;font-size:14px}
+body.df-compare-portal main.df-compare-main p,body.df-compare-portal main.df-compare-main .df-card-caption{line-height:1.65}
+body.df-compare-portal main.df-compare-main .df-item-title,
+body.df-compare-portal main.df-compare-main .df-title-button{font-weight:500}
+body.df-compare-portal main.df-compare-main .df-item .df-card-table thead th{font-weight:550}
+body.df-compare-portal main.df-compare-main .df-item .df-card-table .df-market-link{font-weight:550}
+body.df-compare-portal main.df-compare-main .df-item .df-card-table .df-price{font-weight:600}
+/* Defensive separation from the portal's product badge class. */
+body.df-compare-portal main.df-compare-main .df-card-table tbody td.df-discount{display:table-cell;border-radius:0;min-height:0;margin:0}
+
+/* V2.9.19: compare-only CSS must not reshape common header/footer. */
+body.df-compare-portal .df-footer{padding:0;border:0;color:#eaf0f7;font-size:inherit;text-align:left}
+body.df-compare-portal .df-footer .df-footer-main{align-items:start}
+body.df-compare-portal .df-footer .df-footer-column,body.df-compare-portal .df-footer .df-footer-newsletter,body.df-compare-portal .df-footer .df-footer-brand{text-align:left}
+body.df-compare-portal .df-footer .df-footer-column a,body.df-compare-portal .df-footer .df-footer-brand p,body.df-compare-portal .df-footer .df-footer-newsletter p{font-weight:400}

@@ -1,0 +1,46 @@
+/* HF2 — Newsletter workspace. All rules scoped to the real dataset. */
+.df-nlr {--nl-border:var(--tblr-border-color,#dce1e7);--nl-surface:var(--tblr-bg-surface,#fff);--nl-soft:var(--tblr-bg-surface-secondary,#f6f8fb);--nl-muted:var(--tblr-secondary,#667085);--nl-radius:10px;min-width:0}
+.df-nlr-stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}
+.df-nlr-kpi {min-width:0;display:flex;flex-direction:column;gap:.2rem;border:1px solid var(--nl-border);border-radius:var(--nl-radius);background:var(--nl-surface);padding:.75rem .9rem;border-inline-start:3px solid var(--tblr-secondary);box-shadow:0 2px 5px rgba(15,23,42,.04)}
+.df-nlr-kpi-total {border-inline-start-color:var(--tblr-primary)}
+.df-nlr-kpi-active {border-inline-start-color:#2fb344}
+.df-nlr-kpi-unsubscribed {border-inline-start-color:#f59f00}
+.df-nlr-kpi span {color:var(--nl-muted);font-size:.78rem;font-weight:600}
+.df-nlr-kpi strong {font-size:1.6rem;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.df-nlr-utilities {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;align-items:start;margin-bottom:.8rem}
+.df-nlr-utilities > :only-child {grid-column:1/-1}
+.df-nlr .card {border-radius:var(--nl-radius);min-width:0}
+.df-nlr details > summary {cursor:pointer;font-weight:600;padding:.7rem .85rem;list-style-position:inside;overflow-wrap:anywhere}
+.df-nlr details[open] > summary {border-bottom:1px solid var(--nl-border);margin-bottom:.65rem}
+.df-nlr-summary-hint {font-size:.72rem;font-weight:400;color:var(--nl-muted);margin-inline-start:.35rem}
+.df-nlr-locale-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:.35rem;padding:0 .8rem .8rem}
+.df-nlr-locale-grid span {display:flex;justify-content:space-between;gap:.3rem;padding:.3rem .45rem;background:var(--nl-soft);border:1px solid var(--nl-border);border-radius:6px;font-size:.78rem}
+.df-nlr-import .card-body,#nl-real-audit .card-body {padding:.7rem .85rem}
+.df-nlr .form-label {font-size:.78rem;margin-bottom:.25rem;font-weight:600}
+.df-nlr-filters {display:grid;grid-template-columns:minmax(160px,2fr) minmax(100px,1fr) minmax(80px,.75fr) auto;gap:.6rem;align-items:end}
+.df-nlr-filters > div,.df-nlr-action-grid > div {min-width:0}
+.df-nlr-filters :is(.form-control,.form-select),.df-nlr-actions .form-select {min-height:34px;font-size:.84rem;padding-block:.3rem}
+.df-nlr .btn {min-height:34px}
+.df-nlr-list .card-header {padding:.55rem .85rem!important;min-height:0}
+.df-nlr-list .card-header .df-admin-card-art {width:36px;height:27px}
+.df-nlr-list .card-body {padding:.65rem .85rem!important}
+.df-nlr-actions {padding:.65rem .75rem;border:1px solid var(--nl-border);border-radius:8px;background:var(--nl-soft)}
+.df-nlr-action-grid {display:grid;grid-template-columns:minmax(140px,1fr) minmax(140px,1fr) auto auto;gap:.5rem;align-items:end}
+.df-nlr-selection-info {display:flex;gap:.4rem .85rem;align-items:baseline;flex-wrap:wrap;margin-top:.5rem;font-size:.76rem;color:var(--nl-muted)}
+#nl-real-count {font-weight:700;color:var(--tblr-body-color)}
+.df-nlr .table {margin-bottom:0}
+.df-nlr .table td,.df-nlr .table th {padding:.5rem .7rem;vertical-align:middle;overflow-wrap:anywhere}
+.df-nlr .table thead th {background:var(--nl-soft);font-size:.72rem;letter-spacing:.025em}
+.df-nlr-list .table tbody tr:nth-child(even) {background:var(--nl-soft)}
+.df-nlr-list .table tbody tr:has(input:checked) {background:var(--tblr-primary-lt,var(--nl-soft))}
+.df-nlr-list .table td:first-child:has(input),.df-nlr-list .table th:first-child:has(input) {width:2.6rem;text-align:center}
+.df-nlr .form-check-input {cursor:pointer}
+.df-nlr .form-check-input:disabled {cursor:default}
+.df-nlr-status {display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:600;white-space:nowrap}
+.df-nlr-status::before {content:'';width:.48rem;height:.48rem;border-radius:50%;background:var(--nl-muted)}
+.df-nlr-status.is-active::before {background:#2fb344}
+.df-nlr-status.is-unsubscribed::before {background:#f59f00}
+.df-nlr [hidden] {display:none!important}
+@media(max-width:850px){.df-nlr-action-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.df-nlr-filters{grid-template-columns:minmax(0,2fr) minmax(0,1fr)} }
+@media(max-width:575px){.df-nlr-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.df-nlr-utilities{grid-template-columns:minmax(0,1fr)}.df-nlr-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.df-nlr-filter-email{grid-column:1/-1}.df-nlr-action-grid{grid-template-columns:minmax(0,1fr)}.df-nlr .table{min-width:620px}.df-nlr-kpi strong{font-size:1.35rem}}
+@media print{.df-nlr .card{break-inside:auto}.df-nlr-stats{grid-template-columns:repeat(4,minmax(0,1fr))}.df-nlr .table{min-width:0}.df-nlr .table-responsive{overflow:visible}.df-nlr-kpi{box-shadow:none}}

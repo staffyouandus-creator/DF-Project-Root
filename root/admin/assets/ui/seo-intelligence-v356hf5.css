@@ -1,0 +1,24 @@
+/* Scoped SEO cockpit. Local Tabler tokens; no external resources. */
+.df-seo-nav{display:flex;flex-wrap:wrap;gap:.35rem;padding:.45rem;border:1px solid var(--tblr-border-color);border-radius:.65rem;background:var(--tblr-bg-surface)}
+.df-seo-nav a{padding:.4rem .7rem;border-radius:.35rem;font-weight:600;font-size:.85rem;text-decoration:none;color:var(--tblr-body-color)}
+.df-seo-nav a:hover,.df-seo-nav a:focus-visible{background:var(--tblr-bg-surface-secondary);color:var(--tblr-primary)}
+[id^="seo-"]{scroll-margin-top:5rem}
+.df-seo-header,.df-seo-tools{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.df-seo-tools .form-select{width:auto;max-width:100%}
+.df-seo-kpis,.df-seo-charts,.df-seo-breakdowns{display:grid;gap:.65rem;grid-template-columns:repeat(4,minmax(0,1fr))}
+.df-seo-kpi,.df-seo-chart,.df-seo-breakdown{border:1px solid var(--tblr-border-color);border-radius:.65rem;background:var(--tblr-bg-surface);padding:.75rem;min-width:0}
+.df-seo-number{font-size:1.55rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3;overflow-wrap:anywhere}
+.df-seo-charts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.df-seo-breakdowns{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.df-seo-breakdown[open]{grid-column:1/-1}
+.df-seo-breakdown summary{font-weight:600;cursor:pointer}
+.df-seo-breakdown[open] summary{margin-bottom:.65rem}
+.df-seo-trend{display:block;width:100%;max-height:150px;color:var(--tblr-primary);margin:.4rem 0}
+.df-seo-gridline{opacity:.15}
+.df-seo-metrics td{font-variant-numeric:tabular-nums;text-align:right}
+#seo-inventory td{font-variant-numeric:tabular-nums}
+#seo-inventory td:first-child{min-width:13rem;max-width:30rem}
+@media(max-width:1100px){.df-seo-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.df-seo-breakdowns{grid-template-columns:1fr}}
+@media(max-width:575px){.df-seo-charts{grid-template-columns:1fr}.df-seo-kpi{padding:.6rem}.df-seo-number{font-size:1.3rem}}
+@media(max-width:350px){.df-seo-kpis{grid-template-columns:1fr}}
+@media print{.df-seo-nav,.df-seo-tools{display:none!important}.df-seo-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}

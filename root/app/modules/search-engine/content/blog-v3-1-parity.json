@@ -1,0 +1,330 @@
+{
+  "en": {
+    "varianti-identiche": {
+      "title": "Same model or just a similar name? How to check product variants",
+      "summary": "Capacity, colour, manufacturer part number, bundles and regional differences.",
+      "intro": "Two Amazon listings may show the same name, the same photograph and even similar reviews. Yet when you open the box, you might discover a different item. This happens with smartphones, laptops, home appliances and seemingly ordinary accessories: capacity, revision number or included equipment can change without being obvious from the title.\n\nThis guide helps you identify product variants before comparing prices. The goal is to distinguish cosmetic differences from technical ones and verify the details that actually matter when shopping on Amazon marketplaces in different countries.",
+      "sections": [
+        [
+          "A commercial product name is not proof",
+          "Two offers with the same product name may refer to different items. Manufacturers sell different capacities, technical revisions, market-specific packaging or bundles with extra accessories. A translated description may omit some of those differences. A reliable comparison therefore starts with the model number and, where available, the EAN, GTIN or manufacturer's part number. Check these details in the original listings rather than guessing from similar titles.\n\nTo make the check repeatable, look for the manufacturer's part number, often marked MPN, item number or model. The EAN/GTIN is another useful clue, but verify it against the selected variant: a marketplace sometimes groups several versions under a single listing. If the image is identical but the quantity or accessories differ, you need to compare again from the beginning. Even the keyboard language or plug type can outweigh an apparent price advantage."
+        ],
+        [
+          "Compare the specifications that matter",
+          "For electronics and computers, check storage and memory, network standards, plug and voltage, keyboard layout and the exact SKU. For household products, check dimensions, quantity included, version and power supply. With cameras and accessories, the included lens may substantially change the value of a bundle. Comparing a camera kit against a body-only offer is misleading even if the main name matches. Make a note of the key details before ordering."
+        ],
+        [
+          "When to exclude a price from the comparison",
+          "If a marketplace does not provide a verifiable product identity, the responsible approach is not to present its price as an equivalent alternative. DealFinder may suggest a manual search on that marketplace, but it cannot independently confirm that a result is identical. A blank row is not necessarily an error to fill at all costs: it protects you from comparing different variants. When in doubt, open both Amazon listings and compare the part numbers and selected configurations directly.\n\nWhen a listing omits the full model number, consult the manufacturer's official documentation to match the SKU with its specifications. Pay attention to capacity, colour and package selectors on Amazon: they may change the ASIN and price while you remain on the same webpage. If an essential detail cannot be verified, do not treat the variant as equivalent merely because the pictures look alike."
+        ],
+        [
+          "Meaningful comparisons for electronics and clothing",
+          "For a laptop, verify the processor, keyboard layout, RAM, storage and power adapter; for a camera, distinguish the body alone from a kit with a lens. In clothing, a nominal size does not guarantee identical measurements, and the manufacturer's size charts may differ by market. Such details can affect satisfaction after purchase just as much as price. A comparison is useful only when it describes the same configuration: a different item does not become a bargain simply because the listing uses similar words."
+        ],
+        [
+          "Your own product verification checklist",
+          "Before opening several stores, write down your non-negotiable requirements: brand, exact model number, dimensions, compatibility and accessories. Check each listing against this list. If a key specification is missing, mark the offer as needing verification. This simple discipline reduces the risk of comparing a basic version with a premium one or European packaging with a package intended for another market."
+        ]
+      ]
+    },
+    "cambi-bce": {
+      "title": "Pounds, zloty, kroner and dollars: understanding ECB exchange rates",
+      "summary": "Indicative euro conversions and how they differ from your card exchange rate.",
+      "intro": "You have found a price in pounds or zloty that looks lower than the Italian one: how many euros will you actually spend? A currency converter gives you an initial answer, but not necessarily the amount you will see on your statement. Reference rates, bank charges and the timing of payment all create differences that matter when the potential saving is small.\n\nHere we explain how to read ECB exchange rates when comparing Amazon offers internationally, why converted prices are indicative and how to avoid mistaking a currency movement for a saving that might disappear when you are charged.",
+      "sections": [
+        [
+          "The original price stays in the local currency",
+          "Amazon.co.uk may list prices in pounds, Amazon.pl in zloty and Amazon.com in US dollars. To make offers easier to compare, DealFinder can convert amounts into euros using European Central Bank reference rates. This puts figures expressed in different currencies on the same scale, but it is not a quotation from your bank and does not turn a foreign purchase into a payment automatically made in euros.\n\nECB reference rates are published for information; they need not match the commercial rate charged to your card. For example, an amount may be multiplied or divided using the published exchange rate, while your bank applies a different payment network, date or spread. Always keep the original currency next to the euro equivalent. The local-currency figure tells you whether the offer actually changed or only the exchange rate moved."
+        ],
+        [
+          "Why the amount charged may differ",
+          "Your card, bank, payment network or marketplace may apply a different exchange rate and additional fees. Conversion may take place on a different date from the ECB reference rate used for comparison. On larger purchases even a small percentage difference changes the real cost. Furthermore, a euro total calculated from the item price alone does not necessarily include delivery, taxes or potential international return costs."
+        ],
+        [
+          "How to make a cautious decision",
+          "Use the converted amount to identify offers worth checking, not to promise an exact saving. Check which currency is selected at checkout and any fees charged by your card. If comparing the United Kingdom, Poland and Italy, keep currency differences separate from shipping costs and seller conditions. If a reference rate is unavailable, showing no conversion is better than using an arbitrary figure.\n\nIf two offers differ by only a small percentage, consider the result uncertain until you know the total charged at checkout. You do not need to predict foreign exchange markets: you need to distinguish the product price, the illustrative ECB rate and the amount actually charged by your payment method. For a significant international purchase, consult your card's fee schedule and any conversion option offered during checkout."
+        ],
+        [
+          "Indicative rate versus the actual charge",
+          "The European Central Bank reference exchange rate provides a common basis for comparing pounds, zloty and other currencies with the euro. It does not necessarily equal the rate used by the card issuer, the bank or a checkout currency-conversion option. Additional fees may apply. Therefore, a converted price in a comparison table is a decision aid, not a guarantee of the final charge."
+        ],
+        [
+          "How to interpret a small price difference",
+          "If two offers differ by only a few euros after conversion, account for exchange-rate movements, fees and delivery costs. The reference rate may have been published on a business day other than the purchase date. Keep the original currency as the primary figure and use euros for an initial like-for-like comparison, without inferring a guaranteed saving from a tiny difference."
+        ]
+      ]
+    },
+    "acquisti-extra-ue": {
+      "title": "Buying on Amazon from outside the EU: costs to check before ordering",
+      "summary": "VAT, customs charges and international delivery without misleading estimates.",
+      "intro": "An offer on Amazon.co.uk or Amazon.com may look attractive, but before clicking Buy you need to ask where the goods will ship from and which charges appear at checkout. VAT, customs duties and handling fees are not the same thing; above all, the website's domain alone does not reveal the shipment route.\n\nThis guide explains what to look for when goods are shipped to Italy from outside the EU, without relying on arbitrary estimates. The goal is not to predict a customs bill but to identify the relevant charges, preserve useful information and recognise when an offer cannot yet be judged a bargain.",
+      "sections": [
+        [
+          "The actual shipping origin matters",
+          "An Amazon domain does not tell the whole story of an order's journey. An item on Amazon.co.uk or Amazon.com may be sold and dispatched by different parties, and the goods may be held in different warehouses. Seeing “UK” or “USA” is therefore not enough to calculate taxes. The destination in Italy, the actual point of dispatch, the declared value and the sale conditions can all affect the cost. Even some orders within the EU may involve particular conditions.\n\nCheck carefully where the goods are coming from and who is selling them. A merchant established in one country does not necessarily ship from that country. Advance import charges may appear as a separate line item: read the terms and any stated process for adjustments or refunds. Do not confuse the delivery fee with the full cost of customs formalities, which may also depend on the type of goods."
+        ],
+        [
+          "VAT, customs duties and fees are different charges",
+          "Import VAT, any applicable customs duties and the carrier's handling fees are separate items. In some situations Amazon displays an import-fees deposit; in others the costs are determined later according to the carrier and the applicable procedure. Rules may change, so an informational guide should not invent a universal amount or promise that an order below a certain threshold will always be free of all charges."
+        ],
+        [
+          "A final check in three steps",
+          "Open the product page on the chosen marketplace, set the delivery destination to Italy and check both the seller and payment summary. Look for explicit information about import charges and the party responsible for delivery. If the total has not been calculated or the terms remain unclear, do not assume the offer is definitely cheaper. DealFinder deliberately avoids estimating unverified customs charges on its own.\n\nBefore paying, compare the checkout total with the amount shown by the comparison tool and ask whether it really includes every known charge. For electronics, also consider warranty, power supply and international support; for bulky products, returning the item may cost as much as the initial discount. If reliable details are missing, the right response is not to invent a number but to read the sale terms and request clarification from the seller."
+        ],
+        [
+          "The EU, origin of goods and place of dispatch",
+          "A website's country-code domain does not necessarily show where the parcel will start its journey. An item listed on a European marketplace may come from another warehouse, while an order on a non-EU website may already include arrangements for import charges. To evaluate duties and taxes, consider the true origin, value and import arrangements rather than merely the website address."
+        ],
+        [
+          "Three questions before you pay",
+          "Who sells and ships the product? Are import charges and handling fees stated explicitly? Does the final summary show a complete price for delivery to Italy? Checking these items is especially important for larger purchases. DealFinder cannot infer taxes or charges that the source does not provide. An honest notice about missing data is more useful than a generic, invented estimate."
+        ]
+      ]
+    },
+    "nuovo-usato-renewed": {
+      "title": "New, used and refurbished: compare products in equivalent condition",
+      "summary": "How to read item condition and understand warranty differences.",
+      "intro": "A refurbished phone costs much less than a new one. Is it a bargain, or are you comparing two fundamentally different purchases? The answer goes beyond the word “Renewed”: cosmetic condition, battery, accessories, seller and return terms all matter.\n\nBefore comparing Amazon offers, this guide helps you read item-condition descriptions correctly and interpret the price in relation to what you will actually receive. It is especially useful for electronics, consoles, second-hand devices and returned products.",
+      "sections": [
+        [
+          "Why condition changes the meaning of a price",
+          "A new and a used device may share the same model and ASIN but have legitimately different values. Amazon marketplaces contain offers for new, used, opened and refurbished items, each with its own condition description. A price comparison that ignores those distinctions risks favouring the wrong offer. A badge or commercial label does not replace a careful reading of the seller's details.\n\nIn practice, assess separate categories: factory-sealed new, used with a described condition, and refurbished under the specific programme stated. A device may arrive in different packaging, with compatible rather than original accessories, or with battery performance that the brief listing does not document. Check the exact terms of the individual offer: the programme name cannot replace details about that particular item."
+        ],
+        [
+          "What to inspect in every listing",
+          "Check condition, wear marks, included accessories, packaging, return policy, warranty duration and who provides that warranty. “Refurbished” does not automatically guarantee all the features of a new item, just as “used – like new” is not the same as brand-new. Also check whether the seller is Amazon or a third party, and where the product would have to be returned."
+        ],
+        [
+          "The right principle for a comparison tool",
+          "Offers displayed by DealFinder as comparable prices are intended to refer to new items when the data source allows that status to be verified. If the condition is uncertain, the amount should not automatically become a reference price. To look specifically for used or refurbished products, use the marketplace filters and examine each listing. The best choice also depends on return risk and the item's actual state, not only its price. For opened products, explicitly check that all essential parts are included and whether the manufacturer's stated support arrangements still apply.\n\nFor a smartphone, check network unlocking, capacity, battery health when disclosed, accessories and the policy for defects discovered after delivery. For a camera, look for information about wear and included equipment; for an e-reader, verify generation, capacity and screen condition. When decisive information is missing, a more expensive new product with clearer terms may be the more reasonable choice."
+        ],
+        [
+          "Battery, accessories and wear in devices",
+          "For a refurbished smartphone, battery condition matters as much as outward appearance. For headphones and small appliances, hygiene-related accessories, filters and spare parts may be important. Check whether the listing describes testing, any replacement parts and support arrangements. These features affect the offer's economic value and cannot be inferred from the main photograph."
+        ],
+        [
+          "Compare items in comparable condition",
+          "If you are shopping for a new item, compare new-item prices first. Make a separate comparison for refurbished or used products rather than mixing conditions. A very large price difference may indicate a different condition, not a discount. Always check the seller's description, included accessories and return process before using one offer as a reference point for another purchase."
+        ]
+      ]
+    },
+    "coupon-sconti": {
+      "title": "Coupons, discounts and reference prices: three different things",
+      "summary": "How to avoid counting a promotion twice or including an inapplicable discount.",
+      "intro": "You have spotted a coupon to activate, a crossed-out price and a promotional badge on the same Amazon page: how much are you really saving? Adding up all the percentages is an easy way to get the wrong answer. Some promotions are alternatives, some require specific eligibility and others change when you reach the basket.\n\nHere is how to distinguish Amazon coupons, an already-reduced price and a reference price. The goal is to recognise a discount you can actually use now, without mistaking promotional wording for the final amount to pay.",
+      "sections": [
+        [
+          "A displayed discount is not always a coupon",
+          "A savings percentage may express a difference from a reference price displayed by the marketplace. A coupon, by contrast, often has specific conditions and may need to be activated on the product page. Other discounts depend on purchase quantity, subscriptions, product categories or a limited-time promotion. Treating all these as equivalent easily leads to mistakes about the final price.\n\nWhen a page offers a coupon checkbox, verify that it is actually selected and that the order summary reflects the reduction. Conditions may relate to a seller, specific variant, per-account limit or validity period. A struck-through price is a reference to interpret according to its label; it does not necessarily represent the average price over the past year. Do not include a discount in a comparison until you know how it applies."
+        ],
+        [
+          "Checks before relying on a promotion",
+          "Read the coupon's validity date and eligibility requirements, verify that it applies to the chosen variant and seller, and confirm that it has not already been included in the displayed price. If the promotion ends while you compare markets, it is wrong to continue advertising an unchanged saving. Distinguish automatic discounts from promotions requiring an explicit action in the basket."
+        ],
+        [
+          "How to avoid counting a discount twice",
+          "DealFinder includes a coupon in the total only when the data source provides a verifiable amount; it does not infer the coupon from a generic discount percentage. Similarly, it does not automatically add an “Amazon saving” to a reduction already reflected in the product price. When you buy, check the basket summary: that is where you can confirm whether the benefit really applies. If the information is incomplete, the total remains unverified. Checking again a few hours later is better than promising a saving that a promotion may not actually provide.\n\nWhen assessing a promotion on two national Amazon marketplaces, note the pre-discount price, the requirements for the coupon and the final amount displayed on each site. Do not assume a coupon on Amazon Italy also works in Germany. Lightning deals can change availability while you compare, too: the verified checkout price always takes precedence over an earlier promotional message."
+        ],
+        [
+          "The useful question is not how big the discount looks",
+          "A percentage next to a product may refer to a struck-through reference price, a promotion or a condition available only to certain buyers. The most useful figure is the actual amount after all reductions applicable to your order. To avoid unrealistic expectations, distinguish an already-reduced price, a coupon requiring activation and any benefit reserved for programme members."
+        ],
+        [
+          "A simple way to verify the offer",
+          "Open the exact same variant, read the coupon conditions and check the expiry date, seller and compatibility with other promotions. In the order summary, verify that the reduction has actually been deducted and whether any additional charges have appeared. Do not rely on an older screenshot: promotions can end and their value can change without warning."
+        ]
+      ]
+    },
+    "resi-garanzia": {
+      "title": "Returns and warranties when shopping on Amazon across countries",
+      "summary": "Useful checks on returns, support and product compatibility.",
+      "intro": "Buying a smartphone from a European Amazon marketplace outside Italy might be cheaper, but what happens if it arrives defective? The answer depends on the seller's location, applicable terms and consumer rights. A voluntary return, withdrawal from a purchase and a legal guarantee are not the same procedure.\n\nThis guide offers a practical way to check timeframes, responsibilities and possible support costs before ordering internationally. The goal is to account for what happens after purchase, not just the amount shown in the basket.",
+      "sections": [
+        [
+          "Before buying across borders",
+          "A product page may show an attractive price, but the value of an offer also depends on how a potential problem will be handled. Clearly identify the contractual seller, the country to which returns must be sent, refund times and procedures. Amazon's conditions and the seller's terms can vary by marketplace, product type and shipping origin. Do not assume that every international purchase follows the same process as an order on Amazon.it.\n\nIn consumer sales covered by EU protections, certain rights must not be confused with optional commercial warranties offered by manufacturers. Nevertheless, verify who your contractual seller is and what terms apply to the transaction. For a change-of-mind return, check the process, the return address and who pays shipping where relevant. It is sensible to save a copy of the terms you consulted before ordering."
+        ],
+        [
+          "Legal guarantees and commercial warranties",
+          "Rights under applicable law, manufacturer support and any extra commercial warranty are different concepts. The seller and the country of purchase may affect how support is provided. Some products may be technically compatible yet have different manuals, chargers or other components. Before buying an expensive device, check its documentation, power supply, network compatibility and support arrangements available for Italy."
+        ],
+        [
+          "Include risk in the real cost",
+          "A modest saving might not justify longer delivery times, paid returns or difficulties obtaining after-sales support. Compare those factors separately from the product price. DealFinder helps identify offers and their limitations, but cannot promise a particular seller's warranty duration or return terms. The most reliable check is to read the conditions on the relevant Amazon page at the time of purchase.\n\nIf you are buying a device with a built-in battery, fragile parts or bulky packaging, consider the complexity of shipping it back. A warranty repair may require a different channel from an ordinary return. Before choosing a marketplace, consult official EU consumer-rights information and the seller's page. Where there is a conflict, commercial terms do not automatically override mandatory legal protections that apply."
+        ],
+        [
+          "Practical checks for technology products",
+          "Before buying a device from another country, verify the market-specific model number, power supply, keyboard or manual, compatibility with local networks and standards, and the service procedure. A lower price does not necessarily compensate for a missing essential accessory or a difficult return. Keep your proof of purchase and establish who is contractually responsible for the sale."
+        ],
+        [
+          "Returning an item and repairing it are different processes",
+          "Change-of-mind withdrawal rights, protection against defects and manufacturer commercial warranties are based on different rules. Procedures and responsible parties vary according to the transaction. Before buying, consult the terms that apply to the specific offer, especially when the seller is based in another country. Never assume that an international return will always be free or that the same option is available on every marketplace."
+        ]
+      ]
+    }
+  },
+  "es": {
+    "varianti-identiche": {
+      "title": "¿El mismo modelo o solo un nombre parecido? Cómo comprobar las variantes",
+      "summary": "Capacidad, color, referencia del fabricante, paquetes y diferencias regionales.",
+      "intro": "Dos fichas de Amazon pueden mostrar el mismo nombre, la misma fotografía e incluso opiniones similares. Sin embargo, al abrir la caja podrías descubrir un artículo diferente. Sucede con móviles, portátiles, electrodomésticos y accesorios aparentemente sencillos: la capacidad, el número de revisión o el equipamiento incluido pueden cambiar sin que se note en el título.\n\nEsta guía te ayuda a identificar las variantes de un producto antes de comparar precios. El objetivo es separar las diferencias estéticas de las técnicas y verificar los datos que realmente importan al comprar en Amazon de distintos países.",
+      "sections": [
+        [
+          "El nombre comercial no es una prueba",
+          "Dos ofertas con el mismo nombre pueden esconder productos distintos. Los fabricantes venden diferentes capacidades, revisiones técnicas, embalajes para mercados concretos o paquetes con accesorios adicionales. Una descripción traducida puede omitir algunas diferencias. Por eso, una comparación fiable empieza por el código de modelo y, cuando están disponibles, el EAN, GTIN o número de pieza del fabricante. Comprueba estos datos en las fichas originales en lugar de deducirlos por la similitud de los títulos.\n\nPara repetir la comprobación, busca la referencia del fabricante, que puede figurar como MPN, número de artículo o modelo. El EAN/GTIN es otra pista, pero hay que verificarlo para la variante seleccionada: a veces la plataforma agrupa varias versiones en una misma ficha. Si la foto es idéntica pero cambian las cantidades o los accesorios, toca empezar la comparación de nuevo. Incluso el idioma del teclado o el tipo de enchufe pueden hacer que una diferencia de precio pierda interés."
+        ],
+        [
+          "Compara las características importantes",
+          "En electrónica e informática, revisa memoria y almacenamiento, estándares de red, enchufe y tensión, distribución del teclado y código SKU. En productos domésticos comprueba dimensiones, cantidad incluida, versión y alimentación. En cámaras y accesorios, el objetivo incluido puede modificar de forma considerable el valor de un paquete. Comparar un kit con una cámara sin objetivo es engañoso aunque coincida el nombre principal. Anota los detalles esenciales antes de pedir."
+        ],
+        [
+          "Cuándo excluir un precio de la comparación",
+          "Si un mercado no permite verificar la identidad del producto, lo correcto es no presentar su precio como alternativa equivalente. DealFinder puede proponer una búsqueda manual en ese mercado, pero no puede confirmar por sí solo que el resultado sea idéntico. Una fila vacía no es un defecto que haya que rellenar a toda costa: protege frente a comparaciones entre variantes diferentes. Si tienes dudas, abre las dos fichas de Amazon y contrasta directamente el número de pieza y la configuración elegida.\n\nCuando una ficha no indica el código completo, consulta la documentación oficial del fabricante para relacionar el SKU con sus características. En Amazon presta atención a los selectores de capacidad, color y embalaje: pueden cambiar el ASIN y el precio aunque sigas en la misma página. Si no puedes confirmar un elemento esencial, no consideres equivalente la variante solo porque la imagen se parezca."
+        ],
+        [
+          "Comparaciones útiles en electrónica y ropa",
+          "En un portátil, verifica procesador, distribución del teclado, RAM, almacenamiento y cargador; en una cámara distingue el cuerpo solo del kit con objetivo. En ropa, la talla nominal no garantiza medidas idénticas y las tablas del fabricante pueden variar entre mercados. Estos detalles influyen en la satisfacción después de la compra tanto como el precio. La comparación solo sirve cuando describe exactamente la misma configuración: un producto diferente no se convierte en una ganga porque su ficha use palabras parecidas."
+        ],
+        [
+          "Una lista personal de verificación",
+          "Antes de abrir varias tiendas, anota las características imprescindibles: marca, código exacto, dimensiones, compatibilidad y accesorios. Comprueba cada oferta con esa lista. Si falta una característica esencial, marca la oferta como pendiente de verificar. Es un hábito sencillo que reduce el riesgo de comparar una versión básica con otra prémium o un paquete europeo con uno destinado a otros mercados."
+        ]
+      ]
+    },
+    "cambi-bce": {
+      "title": "Libras, eslotis, coronas y dólares: cómo interpretar el cambio del BCE",
+      "summary": "Conversiones orientativas a euros y diferencias con el cambio de la tarjeta.",
+      "intro": "Has encontrado un precio en libras o eslotis que parece más bajo que el italiano: ¿cuántos euros pagarás realmente? El conversor ofrece una primera respuesta, pero no necesariamente la que aparecerá en tu extracto bancario. Entre el tipo de referencia, las comisiones bancarias y el momento del pago hay diferencias importantes cuando el margen de ahorro es pequeño.\n\nAquí explicamos cómo interpretar los tipos del BCE al comparar Amazon de distintos países, por qué un precio convertido es orientativo y cómo evitar atribuir a una moneda un ahorro que podría desaparecer cuando se realice el cargo.",
+      "sections": [
+        [
+          "El precio original permanece en moneda local",
+          "Amazon.co.uk puede mostrar libras, Amazon.pl eslotis y Amazon.com dólares estadounidenses. Para facilitar la lectura de las ofertas, DealFinder puede convertir los importes a euros utilizando los tipos de referencia del Banco Central Europeo. El resultado permite comparar cifras expresadas en distintas monedas, pero no es un presupuesto bancario ni convierte automáticamente una venta extranjera en un pago en euros.\n\nLos tipos de referencia del BCE se publican con fines informativos y no tienen por qué coincidir con el tipo comercial de tu tarjeta. Puedes multiplicar o dividir una cantidad según la cotización publicada, pero el banco puede aplicar otro circuito de pago, una fecha diferente o un margen añadido. Conserva siempre la moneda original junto al equivalente en euros: es el importe local el que permite comprobar si cambió la oferta o únicamente el tipo de cambio."
+        ],
+        [
+          "Por qué puede variar el total cobrado",
+          "La tarjeta, el banco, la red de pago o el mercado pueden aplicar otro tipo de cambio y comisiones adicionales. La conversión puede realizarse en una fecha distinta a la del tipo de referencia del BCE. En compras elevadas, incluso una variación porcentual pequeña altera el coste real. Además, un total en euros calculado únicamente a partir del producto no incluye necesariamente envío, impuestos ni posibles devoluciones internacionales."
+        ],
+        [
+          "Cómo decidir con prudencia",
+          "Utiliza la cantidad convertida para detectar ofertas que merecen comprobarse, no para prometer un ahorro exacto. Revisa la moneda elegida en el momento de pagar y las posibles comisiones de tu tarjeta. Si comparas Reino Unido, Polonia e Italia, separa el efecto del cambio de los gastos de envío y las condiciones del vendedor. Si no hay un tipo de referencia disponible, es preferible no mostrar una conversión que usar una cifra arbitraria.\n\nSi dos ofertas se diferencian en un porcentaje mínimo, considera incierto el resultado hasta conocer el total del pago. No hace falta pronosticar los mercados de divisas: hay que distinguir el precio del producto, el cambio orientativo del BCE y el coste efectivo del medio de pago. Para una compra internacional importante, consulta también las tarifas de tu tarjeta y las opciones de conversión que se ofrezcan durante el pedido."
+        ],
+        [
+          "Tipo orientativo frente al importe cargado",
+          "El tipo de referencia del Banco Central Europeo ofrece una base común para comparar libras, eslotis y otras monedas frente al euro. No coincide necesariamente con el tipo aplicado por la entidad emisora de la tarjeta, el banco o la opción de conversión ofrecida al pagar. Puede haber comisiones adicionales. Por ello, el precio convertido en una tabla ayuda a decidir, pero no garantiza el importe final del cargo."
+        ],
+        [
+          "Cómo interpretar una diferencia pequeña",
+          "Si dos ofertas se diferencian solo en unos euros tras la conversión, ten en cuenta la fluctuación del cambio, las comisiones y el envío. El tipo de referencia puede haberse publicado en un día laborable distinto al de la compra. Conviene conservar la moneda de origen como dato principal y utilizar el euro para una primera comparación homogénea, sin dar por seguro un ahorro basado en diferencias mínimas."
+        ]
+      ]
+    },
+    "acquisti-extra-ue": {
+      "title": "Compras en Amazon fuera de la UE: costes que debes revisar antes de pedir",
+      "summary": "IVA, cargos aduaneros y envíos internacionales sin estimaciones engañosas.",
+      "intro": "Una oferta en Amazon.co.uk o Amazon.com puede resultar atractiva por el precio, pero antes de pulsar Comprar conviene saber desde dónde sale la mercancía y qué cargos aparecen al finalizar el pedido. El IVA, los aranceles y los gastos de gestión no son lo mismo; además, el dominio de la web no identifica por sí solo la ruta logística.\n\nEsta guía explica cómo orientarse cuando se envían artículos desde fuera de la UE hacia Italia sin recurrir a cálculos arbitrarios. No se trata de predecir los costes de aduana, sino de saber qué conceptos buscar, qué datos guardar y cuándo una oferta aún no puede considerarse ventajosa.",
+      "sections": [
+        [
+          "Importa el origen real del envío",
+          "El dominio de Amazon no cuenta todo el recorrido del pedido. Un producto en Amazon.co.uk o Amazon.com puede estar vendido y enviado por empresas diferentes y almacenarse en depósitos distintos. Por eso no basta con leer «UK» o «USA» para calcular los impuestos. El destino italiano, el lugar real de salida, el valor declarado y las condiciones de venta influyen en el coste. Incluso algunos pedidos dentro de la UE pueden tener condiciones especiales.\n\nComprueba cuidadosamente de dónde procede la mercancía y quién vende el artículo. Una empresa establecida en un país no tiene por qué enviar desde allí. Los gastos de importación cobrados por adelantado pueden aparecer como concepto separado: lee las condiciones y el procedimiento para posibles ajustes o reembolsos, si se indican. No confundas el transporte con el coste total de los trámites aduaneros, que también puede depender de la clase de mercancía."
+        ],
+        [
+          "El IVA, los aranceles y las comisiones no son sinónimos",
+          "El IVA de importación, los posibles derechos arancelarios y los gastos de gestión del transportista son conceptos distintos. En algunos casos Amazon muestra un depósito para gastos de importación; en otros se determinan después según el transportista y el régimen aplicable. Las normas pueden cambiar, por lo que una guía informativa no debería inventar una cifra universal ni prometer que comprar por debajo de cierto umbral elimina siempre cualquier cargo."
+        ],
+        [
+          "La comprobación final en tres pasos",
+          "Abre la ficha del producto en el mercado elegido, establece Italia como destino y revisa tanto el vendedor como el resumen del pago. Busca información explícita sobre los gastos de importación y la empresa responsable de entregar el paquete. Si el total no está calculado o las condiciones siguen siendo poco claras, no des por hecho que la oferta es más barata. DealFinder evita deliberadamente estimar por su cuenta cargos aduaneros no verificados.\n\nAntes de pagar, compara el total del pedido con la cifra mostrada en el comparador y pregúntate si realmente incluye todos los cargos conocidos. En productos electrónicos valora también garantía, alimentación y asistencia internacional; en artículos voluminosos, una devolución puede costar tanto como el descuento inicial. Cuando faltan datos fiables, lo adecuado no es inventar una cifra, sino consultar las condiciones de venta y pedir aclaraciones al vendedor."
+        ],
+        [
+          "UE, origen de la mercancía y procedencia del envío",
+          "La extensión del sitio web no indica necesariamente desde dónde saldrá el paquete. Un artículo vendido en un mercado europeo puede proceder de otro almacén, mientras que una compra en una web extracomunitaria puede incluir ya los trámites de importación. Para evaluar derechos e impuestos hay que considerar procedencia efectiva, valor y modalidad de importación, no solo el dominio de Internet."
+        ],
+        [
+          "Tres preguntas antes de pagar",
+          "¿Quién vende y envía el producto? ¿Se indican los cargos de importación y las comisiones de gestión? ¿El resumen final muestra un importe completo para entregar en Italia? Revisar estos datos evita sorpresas, especialmente en compras de valor elevado. DealFinder no puede deducir impuestos ni cargos ausentes en la fuente. Avisar con claridad de que faltan datos es más útil que presentar una estimación genérica e inventada."
+        ]
+      ]
+    },
+    "nuovo-usato-renewed": {
+      "title": "Nuevo, usado y reacondicionado: compara solo estados equivalentes",
+      "summary": "Cómo interpretar el estado del artículo y las diferencias de garantía.",
+      "intro": "Un teléfono reacondicionado cuesta mucho menos que su versión nueva. ¿Es una oportunidad o estás comparando compras muy diferentes? La respuesta no depende solo de la palabra «Renewed»: importan el estado estético, la batería, los accesorios, el vendedor y las condiciones de devolución.\n\nAntes de comparar ofertas en Amazon, esta guía te ayuda a interpretar las descripciones del estado de los artículos y el precio en relación con lo que vas a recibir. Es especialmente útil para electrónica, consolas, dispositivos de segunda mano y productos devueltos.",
+      "sections": [
+        [
+          "Por qué el estado cambia el significado del precio",
+          "Un dispositivo nuevo y otro usado pueden tener el mismo modelo y ASIN, pero valores diferentes por razones legítimas. En los mercados Amazon hay ofertas nuevas, usadas, abiertas o reacondicionadas, con descripciones específicas de su estado. Una comparación de precios que ignore esas diferencias puede favorecer la oferta equivocada. Una insignia o etiqueta comercial no sustituye la lectura atenta de los detalles del vendedor.\n\nEn la práctica, crea categorías separadas: nuevo y precintado, usado con descripción de estado y reacondicionado según el programa específico indicado. Un dispositivo puede llegar con otro embalaje, accesorios compatibles en lugar de originales o una batería cuyo rendimiento no figura en la ficha resumida. Comprueba las condiciones concretas de cada oferta: el nombre del programa no sustituye los detalles del artículo individual."
+        ],
+        [
+          "Qué debes comprobar en cada ficha",
+          "Revisa el estado, los posibles signos de uso, los accesorios incluidos, el embalaje, la política de devolución, la duración de la garantía y quién la ofrece. «Reacondicionado» no garantiza automáticamente todas las características de un artículo nuevo, al igual que «usado como nuevo» no equivale a nuevo. Comprueba también si vende Amazon o un tercero y dónde habría que devolver el producto."
+        ],
+        [
+          "El criterio correcto del comparador",
+          "Las ofertas que DealFinder presenta como precios comparables están pensadas para artículos nuevos cuando la fuente permite verificarlo. Si el estado es incierto, un importe no debería convertirse automáticamente en precio de referencia. Para buscar específicamente artículos usados o reacondicionados, utiliza los filtros del mercado y revisa cada ficha. La mejor elección depende también del riesgo de devolución y del estado real del artículo, no solo de su precio. En productos abiertos comprueba expresamente que estén todas las piezas esenciales y si el fabricante mantiene las condiciones de asistencia anunciadas.\n\nEn un móvil, comprueba si está liberado, su capacidad, el estado de la batería cuando se indique, los accesorios y la política de defectos detectados tras la entrega. En una cámara busca información sobre desgaste y equipamiento; en un lector electrónico verifica generación, capacidad y pantalla. Si faltan datos decisivos, quizá sea más razonable elegir uno nuevo a mayor precio pero con condiciones más claras."
+        ],
+        [
+          "Batería, accesorios y desgaste de los dispositivos",
+          "En un móvil reacondicionado importa el estado de la batería, no solo la apariencia exterior. En auriculares y pequeños electrodomésticos pueden ser esenciales los accesorios higiénicos, filtros y recambios. Comprueba si la ficha describe las pruebas realizadas, las posibles sustituciones y las condiciones de asistencia. Estos factores modifican el valor económico de la oferta y no pueden deducirse de la fotografía principal."
+        ],
+        [
+          "Compara artículos en condiciones comparables",
+          "Si buscas un artículo nuevo, utiliza primero precios de artículos nuevos. Haz una comparación independiente para productos usados o reacondicionados, sin mezclar estados. Una diferencia muy grande puede indicar condiciones distintas y no un descuento. Comprueba siempre la descripción del vendedor, los accesorios y el proceso de devolución antes de utilizar un precio como referencia para otra compra."
+        ]
+      ]
+    },
+    "coupon-sconti": {
+      "title": "Cupones, descuentos y precios de referencia: tres cosas distintas",
+      "summary": "Cómo evitar contar dos veces una promoción o aplicar descuentos no válidos.",
+      "intro": "Has visto un cupón para activar, un precio tachado y una etiqueta promocional en la misma página de Amazon: ¿cuánto ahorras de verdad? Sumar todos los porcentajes es una forma rápida de equivocarse. Algunas promociones son alternativas entre sí, otras exigen requisitos concretos y otras cambian al llegar a la cesta.\n\nVeamos cómo distinguir los cupones de Amazon, una rebaja ya incluida y un precio de referencia. El objetivo es reconocer un descuento que puedas utilizar ahora, sin confundir mensajes publicitarios con el importe final que pagarás.",
+      "sections": [
+        [
+          "Un descuento visible no siempre es un cupón",
+          "El porcentaje de ahorro puede expresar una diferencia respecto a un precio de referencia mostrado por el mercado. Un cupón, en cambio, suele tener condiciones específicas y a veces hay que activarlo en la página del producto. Otros descuentos dependen de la cantidad comprada, una suscripción, una categoría o una promoción limitada en el tiempo. Tratar estos elementos como equivalentes provoca errores con facilidad al calcular el precio final.\n\nCuando una página muestra una casilla para activar un cupón, comprueba que esté seleccionada y que el resumen del pedido incluya la rebaja. Las condiciones pueden depender del vendedor, una variante específica, un límite por cuenta o un período. Un precio tachado es una referencia que debe interpretarse según su etiqueta; no equivale necesariamente al precio medio del último año. No incluyas un descuento en la comparación hasta saber cómo se aplica."
+        ],
+        [
+          "Comprobaciones antes de confiar en una promoción",
+          "Lee la fecha de vigencia y los requisitos del cupón, verifica que se aplique exactamente a la variante y al vendedor elegidos y asegúrate de que no esté incluido ya en el precio mostrado. Si la oferta termina mientras comparas mercados, no es correcto seguir anunciando el mismo ahorro. Conviene distinguir los descuentos automáticos de las promociones que requieren una acción explícita en la cesta."
+        ],
+        [
+          "Cómo evitar contabilizar dos veces el descuento",
+          "DealFinder incluye un cupón en el total únicamente cuando la fuente proporciona el importe y permite verificarlo; no lo deduce de un porcentaje de descuento genérico. Tampoco suma automáticamente un «ahorro Amazon» a una rebaja que ya forma parte del precio. Al comprar, revisa el resumen de la cesta: ahí puedes comprobar si el beneficio se aplica realmente. Si los datos son incompletos, el total queda sin verificar. Una comprobación unas horas más tarde es preferible a prometer un ahorro que quizá no esté respaldado por una promoción válida.\n\nSi comparas promociones en dos Amazon nacionales, anota el precio antes del descuento, el requisito del cupón y la cifra final de cada web. No utilices un cupón del mercado italiano como si fuera válido también en Alemania. La disponibilidad de las ofertas relámpago también puede cambiar mientras comparas: el precio comprobado al pagar siempre prevalece sobre un mensaje promocional anterior."
+        ],
+        [
+          "La pregunta útil no es cuánto descuento aparece",
+          "El porcentaje junto a un producto puede referirse a un precio de referencia tachado, una promoción o una condición reservada a algunos compradores. Lo más útil es el importe efectivo tras todas las rebajas aplicables a tu pedido. Para evitar expectativas equivocadas, distingue el precio ya rebajado, el cupón que debes activar y las posibles ventajas reservadas a miembros de un programa."
+        ],
+        [
+          "Un método sencillo para verificar",
+          "Abre exactamente la misma variante, lee las condiciones del cupón y revisa caducidad, vendedor y compatibilidad con otras promociones. En el resumen del pedido comprueba que la rebaja se haya descontado y si han aparecido gastos adicionales. No te fíes de una captura anterior: las promociones pueden terminar y su valor puede cambiar sin aviso."
+        ]
+      ]
+    },
+    "resi-garanzia": {
+      "title": "Devoluciones y garantías al comprar en Amazon de distintos países",
+      "summary": "Comprobaciones útiles sobre devoluciones, asistencia y compatibilidad.",
+      "intro": "Comprar un móvil en otro mercado europeo de Amazon puede salir más barato, pero ¿qué ocurre si llega defectuoso? La respuesta depende de dónde esté establecido el vendedor, de las condiciones aplicables y de los derechos del consumidor. La devolución voluntaria, el desistimiento y la garantía legal no son el mismo procedimiento.\n\nEsta guía presenta un método para comprobar plazos, responsabilidades y posibles costes de asistencia antes de pedir al extranjero. El objetivo es valorar también lo que ocurre después de comprar, no solo el importe de la cesta.",
+      "sections": [
+        [
+          "Antes de comprar en otro país",
+          "Una página de producto puede mostrar un precio atractivo, pero la conveniencia depende también de cómo se gestiona un problema. Identifica claramente al vendedor contractual, el país al que se devuelve el producto, los plazos y el procedimiento de reembolso. Las condiciones de Amazon y las del vendedor pueden variar según el mercado, el tipo de producto y el origen del envío. No conviene asumir que toda compra internacional sigue el mismo proceso que un pedido en Amazon.it.\n\nEn las ventas a consumidores sujetas a las protecciones de la UE existen derechos que no deben confundirse con garantías comerciales adicionales ofrecidas por el fabricante. Aun así, comprueba quién es el vendedor contractual y qué términos rigen esa operación. Para una devolución por cambio de opinión, revisa el procedimiento, la dirección de retorno y quién paga el transporte cuando corresponda. Es prudente guardar las condiciones consultadas antes de pedir."
+        ],
+        [
+          "Garantía legal y garantía comercial",
+          "Los derechos previstos por la normativa aplicable, la asistencia del fabricante y una garantía comercial adicional son conceptos distintos. El vendedor y el país de compra pueden influir en el procedimiento de atención. Algunos productos pueden ser técnicamente compatibles, pero incluir manuales, cargadores o componentes diferentes. Antes de pedir un dispositivo caro, comprueba su documentación, alimentación, redes y opciones de asistencia disponibles para Italia."
+        ],
+        [
+          "Incluye el riesgo en el coste real",
+          "Un ahorro modesto podría no compensar plazos de entrega mayores, devoluciones de pago o dificultades con el servicio posventa. Compara estos factores por separado del precio del producto. DealFinder ayuda a localizar ofertas y entender sus límites, pero no puede prometer la duración de la garantía ni las condiciones de devolución de un vendedor concreto. La comprobación más fiable es consultar los términos publicados en la página de Amazon en el momento de comprar.\n\nSi compras un dispositivo con batería integrada, componentes frágiles o un embalaje voluminoso, piensa también en lo difícil que podría ser enviarlo de vuelta. Una reparación en garantía quizá requiera un canal diferente del de una simple devolución. Antes de escoger el mercado, consulta la información oficial sobre derechos de los consumidores de la UE y la página del vendedor. En caso de conflicto, las condiciones comerciales no anulan automáticamente las protecciones legales imperativas aplicables."
+        ],
+        [
+          "Comprobación práctica para artículos tecnológicos",
+          "Antes de comprar un dispositivo en otro país, verifica la referencia destinada a ese mercado, alimentación, teclado o manual, compatibilidad con redes y estándares locales y procedimiento de asistencia. Un precio inferior no compensa necesariamente que falte un accesorio esencial o que devolverlo resulte complicado. Conserva los documentos de compra y comprueba quién responde contractualmente de la venta."
+        ],
+        [
+          "Devolución y reparación son procedimientos diferentes",
+          "El derecho de desistimiento por cambio de opinión, las protecciones frente a defectos y las garantías comerciales del fabricante tienen requisitos distintos. Los procedimientos y responsables varían según la operación. Antes de comprar, consulta las condiciones aplicables a la oferta concreta, especialmente si el vendedor está establecido en otro país. No presupongas que una devolución internacional será siempre gratuita ni que existe la misma opción en todos los mercados."
+        ]
+      ]
+    }
+  }
+}

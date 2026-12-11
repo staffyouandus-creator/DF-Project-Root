@@ -1,0 +1,10 @@
+/* v3.1.0 — single pagination below the article grid. */
+.dfg-list .dfg-pagination{padding:26px 0 10px}
+.dfg-blog-count{scroll-margin-top:95px}
+@media(max-width:610px){.dfg-blog-count{scroll-margin-top:80px}}
+
+/* DealFinder v3.2.2-rc1 — blog meta spacing when the shared horizontal hero is present. */
+body.df-blog-portal .dfg-article-head--meta{padding:10px 0 16px;border-bottom:0}
+body.df-blog-portal .dfg-article-head--meta .dfg-byline{margin-top:0}
+body.df-blog-portal .dfg-list>.df-catalog-hero,body.df-blog-portal .dfg-wrap>.df-catalog-hero{margin-top:10px}
+@media(max-width:610px){body.df-blog-portal .dfg-article-head--meta{padding:6px 0 12px}}

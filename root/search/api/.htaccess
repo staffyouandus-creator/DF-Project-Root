@@ -1,0 +1,9 @@
+# Impedisce indicizzazione e memorizzazione HTTP delle risposte API.
+Options -Indexes
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+  Header always set X-Robots-Tag "noindex, nofollow, noarchive" "expr=%{REQUEST_URI} =~ m#^/search/api/(?:capabilities|browse-nodes|provider-status|search)\.php$#"
+  Header onsuccess unset Cache-Control
+  Header always set Cache-Control "no-store, max-age=0"
+  Header onsuccess unset X-Robots-Tag
+</IfModule>

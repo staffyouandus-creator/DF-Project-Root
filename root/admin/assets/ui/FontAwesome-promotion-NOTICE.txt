@@ -1,0 +1,6 @@
+Font Awesome Free 5 — Solid icons
+Copyright Fonticons, Inc. (https://fontawesome.com).
+Icons licensed CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Full license: https://fontawesome.com/license/free
+Source: FontAwesome5Free-Solid-900.otf, version 331.524 (Font Awesome version: 5.15.4); local TeX Live distribution.
+Glyph outlines exported as SVG paths, coordinates transformed for SVG; no new designs or font redistribution.

@@ -1,0 +1,4 @@
+/* DealFinder legacy compatibility alias. The active Compare stylesheet is the single source of truth. */
+@import url("/compare/assets/css/compare-runtime-local.css?v=cbf0e9bd143f");
+/* Preserve the legacy Search-side 2px footer spacing difference. */
+.df-policy-footer{padding-top:22px;padding-bottom:26px;font-size:.8rem;color:#526074;line-height:1.6}

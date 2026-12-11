@@ -1,0 +1,3 @@
+-- RITIRATO dalla v3.7.5. Nessuna istruzione eseguibile.
+-- Nuova installazione: install-admin.sql e install-newsletter-audit.sql.
+-- Database esistente: procedura di migrazione dedicata; non importare gli schemi di installazione.

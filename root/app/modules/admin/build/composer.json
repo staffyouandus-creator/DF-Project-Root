@@ -1,0 +1,25 @@
+{
+  "name": "dealfinder/admin-dependencies",
+  "description": "Dipendenze candidate, risoluzione locale per Altervista PHP 8.0.30",
+  "type": "project",
+  "require": {
+    "php": ">=8.0.30",
+    "ext-pdo": "*",
+    "ext-pdo_mysql": "*",
+    "ext-openssl": "*",
+    "delight-im/auth": "9.0.0",
+    "ext-session": "*",
+    "ext-mbstring": "*",
+    "ext-dom": "*"
+  },
+  "config": {
+    "allow-plugins": false,
+    "sort-packages": true,
+    "platform": {
+      "php": "8.0.30"
+    },
+    "platform-check": true
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}

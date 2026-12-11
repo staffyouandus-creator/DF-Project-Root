@@ -1,0 +1,3 @@
+-- RITIRATO dalla v3.7.5: migrazione storica 3.5.6.
+-- Lo schema corrente install-newsletter-audit.sql include gia' l'azione import.
+-- Nessuna istruzione eseguibile; non importare su un database operativo.

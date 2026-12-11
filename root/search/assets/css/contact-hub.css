@@ -1,0 +1,82 @@
+/* Componenti Contatti copiati dall'Hub v9.2.5, con namespace CSS locale. */
+.df-hub-contact{color:var(--text);--surface:#fff;--text:#111827;--muted:#5d6a7d;--line:#dce3ed;--brand2:#ea8825;--bg:#f6f8fc;--brand:#ea8825}
+html[data-theme="dark"] .df-hub-contact{--surface:#131a24;--text:#f5f7fb;--muted:#a7b3c5;--line:#354255;--bg:#0b0f16;--brand2:#ffad53}
+.df-hub-contact .shell{width:min(1210px,calc(100% - 40px));margin-inline:auto}
+.df-hub-contact .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:800;letter-spacing:.13em;color:#d67511;text-transform:uppercase}
+.df-hub-contact .eyebrow:before{content:"";width:28px;height:2px;border-radius:2px;background:currentColor}
+.df-hub-contact .contact-form button,.df-hub-contact .contact-form input,.df-hub-contact .contact-form textarea{font-family:inherit}
+.contact-form{display:grid;gap:17px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,33px);background:var(--surface);box-shadow:0 18px 60px rgba(15,23,42,.07)}
+.contact-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.contact-form label:not(.contact-consent){display:grid;gap:7px;font-size:12.5px;font-weight:750;color:var(--text)}
+.contact-form input:not([type="checkbox"]),.contact-form textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);padding:13px 14px;font-size:14px;font-weight:450;line-height:1.5;outline:0;transition:border-color .2s,box-shadow .2s}
+.contact-form input:not([type="checkbox"]):focus-visible,.contact-form textarea:focus-visible{border-color:var(--brand2);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand2) 15%,transparent)}
+.contact-form textarea{min-height:114px;resize:vertical}
+.contact-consent{display:flex;align-items:flex-start;gap:10px;font-size:12px;line-height:1.65;color:var(--muted);cursor:pointer}
+.contact-consent input{width:17px;height:17px;accent-color:var(--brand2);flex-shrink:0;margin-top:1px}
+.contact-consent a{color:var(--brand2);text-decoration:underline}
+.contact-submit{justify-self:start;min-height:48px;min-width:170px;background:linear-gradient(135deg,#ffc34c,#ff8b11);color:#211d1c!important;border:1px solid #e99823;box-shadow:0 8px 21px rgba(225,131,28,.21)}
+.contact-submit:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(225,131,28,.28)}
+.contact-submit:focus-visible{outline:3px solid var(--brand2);outline-offset:3px}
+.contact-notice{padding:11px 14px;border-radius:11px;margin:0;font-size:13.5px;font-weight:650}
+.contact-notice.is-success{background:color-mix(in srgb,#16a36e 12%,var(--surface));color:var(--text)}
+.contact-notice.is-error{background:color-mix(in srgb,#b63b18 12%,var(--surface));color:var(--text)}
+.contact-honeypot{position:absolute;left:-99999px;top:auto;width:1px;height:1px;overflow:hidden}
+@media(max-width:850px){.contact-layout{grid-template-columns:1fr;gap:24px}.contact-intro h2{max-width:22ch}.contact-intro>p{max-width:75ch}}
+@media(max-width:500px){.contact-section{padding:48px 0 58px}.contact-fields{grid-template-columns:1fr}.contact-form{border-radius:18px;padding:18px;gap:14px}.contact-submit{width:100%}}
+
+
+/* Imported /search-tool/ contact module: original circular envelope, collapsed form and 150ms fade. */
+body:not(.df-portal) .df-hub-contact.legacy-contact-section{margin-top:42px;padding:0 0 6px;border-top:1px solid #e5e5e5;background:var(--surface);text-align:center}
+.df-hub-contact .legacy-contact-box{margin-bottom:78px;text-align:center}
+.df-hub-contact .contact-button{height:80px;width:80px;border:2px solid #ea8825;border-radius:50%;margin:-40px auto 0;position:relative;display:grid;place-items:center;padding:0;background:var(--surface);color:#ea8825;box-shadow:0 0 0 3px var(--surface);cursor:pointer;transition:background .15s ease,color .15s ease,transform .15s ease}
+.df-hub-contact .contact-button .df-contact-envelope{width:30px;height:30px;stroke:currentColor}
+.df-hub-contact .contact-button:hover,.df-hub-contact .contact-button:focus-visible,.df-hub-contact .contact-button[aria-expanded="true"]{background:#ea8825;color:#fff}
+.df-hub-contact .contact-button:focus-visible{outline:3px solid #ffbf6b;outline-offset:4px}
+.df-hub-contact .expanded-contact-form{margin-top:36px;text-align:left;opacity:0}
+.df-hub-contact .expanded-contact-form[hidden]{display:none!important}
+.df-hub-contact .expanded-contact-form.is-open{animation:dfContactFadeIn .15s ease both}
+.df-hub-contact .expanded-contact-form.is-closing{animation:dfContactFadeOut .15s ease both}
+@keyframes dfContactFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes dfContactFadeOut{from{opacity:1}to{opacity:0}}
+.df-hub-contact .contact-inner{max-width:780px;margin-inline:auto}
+.df-hub-contact .contact-heading{text-align:center;margin-bottom:23px}
+.df-hub-contact .contact-heading h2{font-size:clamp(26px,3.2vw,36px);line-height:1.12;margin:10px 0}
+.df-hub-contact .contact-heading p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 auto;max-width:58ch}
+.df-hub-contact .contact-form{box-shadow:none;border-radius:8px;background:transparent;padding:0;border:0;overflow:visible;gap:14px}
+.df-hub-contact .contact-form input:not([type="checkbox"]),.df-hub-contact .contact-form textarea{border:1px solid #d8dde3;border-radius:5px;font-weight:400;background:var(--surface);min-height:50px;box-shadow:none}
+.df-hub-contact .contact-form textarea{min-height:132px}
+.df-hub-contact .contact-form input:focus-visible,.df-hub-contact .contact-form textarea:focus-visible{border-color:#ea8825;box-shadow:0 0 0 .14rem rgba(234,136,37,.1)}
+.df-hub-contact .contact-submit{justify-self:center;min-width:180px;border:1px solid #ea8825;background:#ea8825;color:white!important;border-radius:5px;box-shadow:none;transform:none}
+.df-hub-contact .contact-submit:hover{background:#d77514;box-shadow:none;transform:none}
+.df-hub-contact .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:575px){.df-hub-contact .legacy-contact-box{margin-bottom:58px}.df-hub-contact .contact-button{height:74px;width:74px;margin-top:-37px}.df-hub-contact .expanded-contact-form{margin-top:30px}.df-hub-contact .contact-inner{max-width:100%}}
+@media(prefers-reduced-motion:reduce){.df-hub-contact .contact-button{transition:none}.df-hub-contact .expanded-contact-form.is-open,.df-hub-contact .expanded-contact-form.is-closing{animation:none}}
+html[data-theme="dark"] .df-hub-contact.legacy-contact-section{border-color:#354255;background:#131a24}
+html[data-theme="dark"] .df-hub-contact .contact-button{background:#131a24;box-shadow:0 0 0 3px #131a24;color:#ffad53}
+html[data-theme="dark"] .df-hub-contact .contact-button:hover,html[data-theme="dark"] .df-hub-contact .contact-button[aria-expanded="true"]{background:#ea8825;color:#fff}
+.df-hub-contact .contact-form{width:100%;display:grid;gap:17px}
+.df-hub-contact .contact-form label:not(.contact-consent){display:grid;gap:7px;font-size:12.5px;font-weight:750;color:var(--text)}
+.df-hub-contact .contact-form input:not([type="checkbox"]),.df-hub-contact .contact-form textarea{width:100%;padding:13px 14px;font-size:14px;color:var(--text)}
+.df-hub-contact .contact-submit{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;font-weight:700;padding:0 18px;cursor:pointer}
+.df-hub-contact .contact-submit svg{width:19px;height:19px;flex:0 0 19px}
+.df-hub-contact .contact-form input::placeholder,.df-hub-contact .contact-form textarea::placeholder{color:#66758a;opacity:1}
+html[data-theme="dark"] .df-hub-contact .contact-form input::placeholder,html[data-theme="dark"] .df-hub-contact .contact-form textarea::placeholder{color:#b3bfd0}
+.df-hub-contact .contact-form .contact-consent{display:flex;align-items:flex-start;gap:10px}
+.df-hub-contact .contact-form .contact-consent input{width:17px;height:17px;flex:none;margin-top:2px}
+
+/* v4.2.39 — la busta ruota al suo ingresso e all'apertura, senza ruotare
+   l'intera sezione o spostare il modulo. */
+.df-hub-contact .df-contact-envelope{transform-box:fill-box;transform-origin:center center}
+.df-hub-contact .contact-button.df-envelope-rotate .df-contact-envelope{
+  animation:dfEnvelopeRotate 1.35s cubic-bezier(.22,.75,.24,1) both;
+}
+@keyframes dfEnvelopeRotate{
+  0%{transform:rotate(-170deg) scale(.8);opacity:.35}
+  72%{transform:rotate(12deg) scale(1.06);opacity:1}
+  100%{transform:rotate(0) scale(1);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .df-hub-contact .contact-button.df-envelope-rotate .df-contact-envelope{
+    animation:none!important;transform:none!important;opacity:1!important;
+  }
+}

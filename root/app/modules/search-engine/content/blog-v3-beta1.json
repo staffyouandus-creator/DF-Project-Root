@@ -1,0 +1,410 @@
+{
+  "en": {
+    "accessori-scrivania": {
+      "title": "Organising your workspace: ergonomic accessories worth considering",
+      "summary": "Laptop stands, keyboards, mice and lighting: how to assess size and comfort methodically.",
+      "intro": "An ergonomic desk is not defined by the number of accessories it contains. Start by observing how you work, the space available and what causes discomfort. Then choose compatible accessories that address real needs rather than following marketing claims.",
+      "sections": [
+        [
+          "Ergonomics does not mean buying more accessories",
+          "A comfortable workstation depends first on the position of the monitor, desk height and taking breaks during use. A laptop stand can improve screen positioning, but may make an external keyboard necessary. There is no single height that works for everyone. Consider available adjustments, stability and whether the stand can be put away when not needed. Accessories should solve an observable problem, not simply fill the desk."
+        ],
+        [
+          "Compatibility and connectivity",
+          "Before choosing USB-C hubs or docking stations, check which features your computer actually supports: a USB-C connector does not automatically guarantee video output or power delivery through the same port. Check supported power, protocols and the stated number of displays. For wireless mice and keyboards, verify the key layout, language, connection type and ability to switch between devices. Products with similar marketing names can have very different specifications."
+        ],
+        [
+          "Assess the real space and maintenance",
+          "Measure the depth of your desk and the cable routes. Lighting and stands should leave enough room for natural hand movement. An adjustable lamp may be more useful than a device offering many unnecessary modes. Consider cleaning, spare parts and material durability, then compare genuinely equivalent products. A package with extra adapters and cables is not directly comparable to an accessory sold without them, even under the same brand name."
+        ]
+      ]
+    },
+    "disponibilita-venditori": {
+      "title": "Availability, seller and address: how to interpret an Amazon offer",
+      "summary": "Why finding a product on Amazon does not automatically mean it can be purchased for delivery to Italy.",
+      "intro": "The product appears in Amazon’s catalogue, yet when you try to order it for Italy, it is unavailable. Why? Because a catalogue listing and a purchasable offer are two different things: seller, warehouse, destination and terms can change even when the picture and ASIN remain the same.\n\nThis guide explains how to interpret stock, delivery and sellers when searching international Amazon marketplaces. These checks help you avoid mistaking a displayed price for an offer you can actually buy.",
+      "sections": [
+        [
+          "A catalogue page is not always a purchasable offer",
+          "An ASIN can exist in a country’s catalogue even if no seller has immediate stock. Delivery information depends on available quantity, the buyer’s location and the offer selected. Sometimes the purchase button does not appear until you enter an address; at other times the page suggests different conditions or sellers. A direct product link is therefore not a promise that you can order it.\n\n‘Sold by’ identifies the commercial party offering the item, while ‘dispatched by’ concerns fulfilment. If a third party handles the item, delivery and return terms may differ and must be checked on the actual offer page. A displayed price without a date or stock indication does not establish whether that variant can be bought now. Always review alternative offers before drawing conclusions."
+        ],
+        [
+          "What to check on the marketplace",
+          "Check stock status, seller name, who dispatches the item, the delivery address and the estimated date. Promises of fast or free delivery often depend on specific conditions, including Prime eligibility. Stock can change during the day: an automated observation made hours earlier may no longer describe the current situation. When in doubt, the final order summary is the authoritative check."
+        ],
+        [
+          "Why DealFinder leaves some rows blank",
+          "API authorisation and catalogue presence are not the same thing. Some marketplaces appear in the comparison table to help with manual searches but do not automatically provide verified prices to DealFinder. In that case the site does not invent a price by assuming stock is similar to the Italian store. This is deliberate: a row without a price is more useful than a misleading result that could influence a purchase.\n\nA practical check starts by setting the destination before comparing time and cost. Then verify the seller, condition, estimated delivery and any geographical restrictions. Where two offers have similar prices, reliable delivery and support information usually matters more than a minimal nominal saving. If availability cannot be confirmed, describe the figure as an observed price rather than an item currently purchasable."
+        ],
+        [
+          "Sold by and dispatched by are different details",
+          "An item can be sold by Amazon, sold by a third party but dispatched by Amazon, or handled entirely by the third-party seller. Those arrangements differ in logistics, points of contact and after-sales handling. The fulfilment label should not be read as a guarantee of the seller’s conditions. Before purchasing, check both lines and whether delivery to your address is actually supported."
+        ],
+        [
+          "Availability and prices can change at different times",
+          "A product may remain in the catalogue without any offer available to purchase. Similarly, a listing price can change while stock changes independently. A reliable comparator should not treat the last stored price as proof of current availability. If recent information is missing, open the official product page and check the conditions displayed at that moment."
+        ]
+      ]
+    },
+    "recensione-switchbot-lock-ultra": {
+      "title": "SwitchBot Lock Ultra: smart-lock security and compatibility",
+      "summary": "SwitchBot Lock Ultra retrofit lock: power, unlocking options and checks before installation.",
+      "intro": "A smart lock should make entering your home easier without preventing access if something fails. SwitchBot Lock Ultra offers a retrofit installation and accessories for several unlocking methods. This review examines compatibility, power and security, distinguishing the lock from the optional facial-recognition keypad.",
+      "sections": [
+        [
+          "Retrofit does not mean universal compatibility",
+          "The retrofit approach operates an existing lock without necessarily replacing its cylinder and key. Compatibility still depends on the cylinder, thumbturn, protrusion, space around the door and ability to unlock from outside. The manufacturer provides guidance and adapters for different cases: check measurements and photographs before ordering. Do not assume that every European door will accept the kit."
+        ],
+        [
+          "Access methods and accessories",
+          "3D facial unlocking is associated with a compatible keypad; it is not automatically built into every Lock Ultra package. Fingerprint, PIN, NFC and remote control depend on the accessories and configuration chosen. Check what the selected Amazon variant includes, which components require a hub and which features work without an Internet connection."
+        ],
+        [
+          "Power and emergency access",
+          "Maintaining access is a central practical requirement. The range includes a rechargeable power solution and backup options, but the manual should be consulted for the precise procedures when the battery is depleted. Agree on an emergency plan with everyone in the household. Automation does not replace the precautions prescribed by the manufacturer and your installer."
+        ],
+        [
+          "Privacy and shared access",
+          "For temporary codes, guest accounts and notifications, review data handling, credential management and app updates. Biometric features may require an extra device: check where the data are stored and whether alternative access methods are available. For short-term lets and shared households, clearly document responsibilities and procedures in case of problems."
+        ],
+        [
+          "Verdict and informed purchasing",
+          "Lock Ultra makes sense when mechanical compatibility has been confirmed and daily use justifies automation and remote controls. Compare the price of the lock alone with that of a complete kit, without treating different accessories as interchangeable. Andrea Galeazzi's documented positive experience is an external reference, not a guarantee that the result will be the same on every door."
+        ]
+      ]
+    },
+    "recensione-ugreen-nasync-dxp4800-pro": {
+      "title": "UGREEN NASync DXP4800 Pro: four-bay NAS for photos and backups",
+      "summary": "UGREEN DXP4800 Pro: four drive bays, photo storage and practical ways to evaluate software and backup options.",
+      "intro": "NASync DXP4800 Pro sits between small home servers and more demanding storage systems. Its four bays enable flexible configurations for photo libraries, family files and shared work across devices. This is a desk-based assessment of the model, not a direct hands-on test conducted by DealFinder.",
+      "sections": [
+        [
+          "What four drive bays mean in practice",
+          "Four slots allow you to combine drives in different configurations and expand available capacity over time. Redundancy reduces certain failure risks but is not the same as a backup. Before purchasing, check whether the offer includes drives and whether the drives you intend to use are on the compatibility list. Plan how you will migrate data from computers or an older NAS."
+        ],
+        [
+          "Managing photos and video",
+          "A photo library grows quickly when it contains high-resolution footage, RAW files and family archives. Software can organise albums, permissions and searches, but automatic features and image analysis change with updates. The review published by Galeazzi examines classification functions; it is worth checking which processes run locally and which data are processed."
+        ],
+        [
+          "Network and actual performance",
+          "The speed stated for network ports is not necessarily the transfer speed of a single drive. Network equipment, hard disks, optional SSDs and the protocol in use all affect results. If your computers connect by Wi-Fi and you store only documents, a very fast network may be unnecessary. Working with large video files, on the other hand, benefits from a network designed consistently end to end."
+        ],
+        [
+          "Security, users and backups",
+          "Review user management, automatic updates and authentication options. Plan a second backup on a separate drive or in another location: RAID cannot protect against accidental deletion or physical incidents affecting the entire NAS. If you do not need remote access, avoid exposing services to the Internet without a clear reason."
+        ],
+        [
+          "Who should consider it",
+          "DXP4800 Pro may suit households with large digital collections and professionals needing shared folders. Before investing, evaluate drive costs, noise, power consumption, support and available applications. If you only need to keep a few occasional copies, an external SSD with periodic backups could be simpler and more affordable."
+        ]
+      ]
+    }
+  },
+  "de": {
+    "accessori-scrivania": {
+      "title": "Arbeitsplatz organisieren: ergonomisches Zubehör sinnvoll auswählen",
+      "summary": "Laptopständer, Tastaturen, Mäuse und Beleuchtung: Größe und Komfort systematisch prüfen.",
+      "intro": "Ein ergonomischer Arbeitsplatz zeichnet sich nicht durch möglichst viel Zubehör aus. Beobachte zuerst deine Arbeitsweise, den vorhandenen Platz und mögliche Beschwerden. Wähle dann passende Hilfsmittel, die echte Probleme lösen, statt Werbeversprechen nachzukaufen.",
+      "sections": [
+        [
+          "Ergonomie bedeutet nicht, mehr Zubehör zu kaufen",
+          "Ein bequemer Arbeitsplatz hängt vor allem von der Monitorposition, der Tischhöhe und regelmäßigen Pausen ab. Ein Laptopständer kann die Bildschirmposition verbessern, macht aber unter Umständen eine externe Tastatur nötig. Eine ideale Höhe für alle gibt es nicht. Prüfe die Verstellmöglichkeiten, die Standfestigkeit und ob sich der Ständer bei Nichtgebrauch verstauen lässt. Zubehör soll ein erkennbares Problem lösen und nicht bloß den Schreibtisch füllen."
+        ],
+        [
+          "Kompatibilität und Anschlüsse",
+          "Bevor du einen USB-C-Hub oder eine Dockingstation kaufst, prüfe, welche Funktionen dein Computer tatsächlich unterstützt. Ein USB-C-Anschluss garantiert weder eine Bildausgabe noch die Stromversorgung über denselben Stecker. Achte auf unterstützte Leistung, Protokolle und die angegebene Anzahl an Bildschirmen. Bei kabellosen Mäusen und Tastaturen sind Tastenlayout, Sprache, Verbindungsart und die Nutzung mit mehreren Geräten wichtig. Ähnlich benannte Varianten können sich technisch erheblich unterscheiden."
+        ],
+        [
+          "Platzbedarf und Wartung realistisch einschätzen",
+          "Miss die Tiefe des Schreibtischs und plane den Verlauf der Kabel. Leuchten und Ständer sollten genügend Raum für natürliche Handbewegungen lassen. Eine verstellbare Lampe kann nützlicher sein als ein Gerät mit vielen unnötigen Betriebsarten. Berücksichtige Reinigung, Ersatzteile und Haltbarkeit der Materialien und vergleiche dann tatsächlich gleichwertige Produkte. Eine Packung mit zusätzlichen Adaptern und Kabeln lässt sich nicht direkt mit einem Zubehörteil ohne diese Ausstattung vergleichen, auch wenn der Markenname identisch ist."
+        ]
+      ]
+    },
+    "disponibilita-venditori": {
+      "title": "Verfügbarkeit, Verkäufer und Lieferadresse: Angebote richtig verstehen",
+      "summary": "Warum ein bei Amazon gefundenes Produkt nicht automatisch nach Italien lieferbar ist.",
+      "intro": "Ein Produkt steht im Amazon-Katalog, lässt sich aber nicht nach Italien bestellen. Wie kommt das? Ein Katalogeintrag und ein tatsächlich kaufbares Angebot sind zwei verschiedene Dinge. Verkäufer, Lager, Lieferziel und Bedingungen können sich ändern, auch wenn Foto und ASIN gleich bleiben.\n\nDieser Ratgeber erklärt, wie du Verfügbarkeit, Versand und Verkäufer bei internationalen Amazon-Suchen richtig einordnest. So verwechselst du einen angezeigten Preis nicht mit einer tatsächlich bestellbaren Ware.",
+      "sections": [
+        [
+          "Ein Katalogeintrag ist nicht immer ein kaufbares Angebot",
+          "Eine ASIN kann im Katalog eines Landes vorhanden sein, obwohl kein Verkäufer sofort liefern kann. Lieferangaben hängen vom Bestand, vom Standort des Käufers und vom ausgewählten Angebot ab. Manchmal erscheint die Kaufschaltfläche erst nach Eingabe einer Adresse; manchmal zeigt die Seite andere Bedingungen oder Anbieter. Ein direkter Produktlink verspricht also keine Lieferbarkeit.\n\n„Verkauft von“ bezeichnet den Vertragspartner des Angebots, „Versand durch“ hingegen die Logistik. Bei Drittanbietern können Liefer- und Rückgabebedingungen anders ausfallen. Diese müssen auf der konkreten Angebotsseite geprüft werden. Ein Preis ohne Zeitangabe oder Verfügbarkeitsstatus sagt nicht aus, ob du diese Variante jetzt kaufen kannst. Sieh dir vor einer Entscheidung auch alternative Angebote an."
+        ],
+        [
+          "Was du im Marketplace prüfen solltest",
+          "Prüfe Lagerbestand, Verkäufername, Versanddienstleister beziehungsweise den Versender, Lieferadresse und voraussichtlichen Termin. Schneller oder kostenloser Versand hängt oft von zusätzlichen Voraussetzungen ab, darunter die Prime-Berechtigung. Der Bestand kann sich innerhalb eines Tages ändern: Eine automatische Abfrage von vor einigen Stunden muss nicht mehr aktuell sein. Im Zweifel zählt die endgültige Bestellübersicht."
+        ],
+        [
+          "Warum DealFinder manche Tabellenzeilen leer lässt",
+          "API-Berechtigung und Katalogeintrag sind nicht dasselbe. Manche Marktplätze erscheinen in der Vergleichstabelle für eine manuelle Suche, liefern DealFinder aber keine automatisch verifizierten Preise. Die Website erfindet dann keinen Betrag, nur weil die Verfügbarkeit in Italien ähnlich erscheint. Das ist Absicht: Eine Zeile ohne Preis ist hilfreicher als ein irreführendes Ergebnis.\n\nLege zunächst die Lieferadresse fest, bevor du Zeiten und Kosten vergleichst. Prüfe anschließend Verkäufer, Zustand, voraussichtliche Lieferung und mögliche regionale Einschränkungen. Bei ähnlich teuren Angeboten sind vollständige Angaben zu Versand und Service meist wichtiger als ein sehr kleiner nomineller Preisvorteil. Solange die Verfügbarkeit nicht bestätigt ist, sollte man von einem beobachteten Preis und nicht von einem kaufbaren Artikel sprechen."
+        ],
+        [
+          "„Verkauft von“ und „Versand durch“ sind zwei Angaben",
+          "Ein Artikel kann von Amazon verkauft werden, von einem Dritten verkauft und durch Amazon versandt werden oder vollständig vom Drittanbieter abgewickelt werden. Diese Modelle unterscheiden sich bei Logistik, Ansprechpartnern und Kundendienst. Aus der Versandangabe darf man keine Garantie für die Konditionen des Verkäufers ableiten. Prüfe vor dem Kauf beide Felder und ob eine Lieferung an deine Adresse möglich ist."
+        ],
+        [
+          "Verfügbarkeit und Preis ändern sich nicht immer gleichzeitig",
+          "Ein Produkt kann im Katalog bleiben, ohne dass es ein bestellbares Angebot gibt. Ebenso kann sich ein Listenpreis ändern, während der Bestand unabhängig davon schwankt. Ein verlässlicher Vergleichsdienst darf den zuletzt gespeicherten Preis nicht als Nachweis aktueller Verfügbarkeit behandeln. Fehlen aktuelle Daten, öffne die offizielle Produktseite und prüfe die gerade angezeigten Bedingungen."
+        ]
+      ]
+    },
+    "recensione-switchbot-lock-ultra": {
+      "title": "SwitchBot Lock Ultra: Smart Lock, Sicherheit und Kompatibilität",
+      "summary": "SwitchBot Lock Ultra zur Nachrüstung: Stromversorgung, Entriegelung und wichtige Prüfungen vor der Montage.",
+      "intro": "Ein Smart Lock sollte den Zugang erleichtern, ohne im Fehlerfall das Betreten der Wohnung zu verhindern. SwitchBot Lock Ultra setzt auf Nachrüstung und Zubehör für unterschiedliche Öffnungsmethoden. Wir betrachten Kompatibilität, Stromversorgung und Sicherheit und unterscheiden das Schloss von der optionalen Gesichtserkennungs-Tastatur.",
+      "sections": [
+        [
+          "Nachrüstung heißt nicht universelle Kompatibilität",
+          "Bei der Nachrüstung kann das vorhandene Schloss betätigt werden, ohne zwingend Zylinder und Schlüssel auszutauschen. Ob das funktioniert, hängt aber von Zylinder, Drehknauf, Überstand, Platz an der Tür und Öffnung von außen ab. Der Hersteller bietet Hinweise und Adapter für verschiedene Fälle. Prüfe Maße und Fotos vor der Bestellung; nicht jede europäische Tür passt automatisch."
+        ],
+        [
+          "Zugangsarten und Zubehör",
+          "Die 3D-Gesichtserkennung gehört zu einer kompatiblen Tastatureinheit und ist nicht automatisch in jeder Lock-Ultra-Packung enthalten. Fingerabdruck, PIN, NFC und Fernsteuerung hängen von den gewählten Zubehörteilen und der Konfiguration ab. Prüfe, was die Amazon-Variante enthält, wofür ein Hub nötig ist und welche Funktionen ohne Internetverbindung arbeiten."
+        ],
+        [
+          "Stromversorgung und Notfallzugang",
+          "Der Zugang muss auch bei Problemen möglich bleiben. Die Produktreihe verfügt über eine wiederaufladbare Lösung und Optionen für die Reserveversorgung. Im Handbuch solltest du nachlesen, was bei leerem Akku konkret zu tun ist. Vereinbare mit allen Bewohnern eine Notfallstrategie. Automatikfunktionen ersetzen nicht die Vorsichtsmaßnahmen des Herstellers und des Installateurs."
+        ],
+        [
+          "Datenschutz und gemeinsam genutzter Zugang",
+          "Prüfe bei zeitlich begrenzten Codes, Gastzugängen und Benachrichtigungen die Datenverarbeitung, Zugangsdatenverwaltung und App-Updates. Biometrische Funktionen können ein Zusatzgerät erfordern: Kläre, wo Daten gespeichert werden und welche Alternativen es gibt. Bei Ferienwohnungen und Wohngemeinschaften sollten Zuständigkeiten und Abläufe für Störungen klar festgelegt sein."
+        ],
+        [
+          "Fazit und bewusste Kaufentscheidung",
+          "Lock Ultra ist sinnvoll, wenn die mechanische Kompatibilität gesichert ist und Automatisierung sowie Fernsteuerung im Alltag einen Nutzen bringen. Vergleiche die Kosten des Schlosses allein mit einem vollständigen Set, ohne unterschiedliche Zubehörteile gleichzusetzen. Die dokumentierte positive Erfahrung von Andrea Galeazzi ist eine externe Einschätzung, keine Garantie für jedes Türmodell."
+        ]
+      ]
+    },
+    "recensione-ugreen-nasync-dxp4800-pro": {
+      "title": "UGREEN NASync DXP4800 Pro: Vier-Bay-NAS für Fotos und Backups",
+      "summary": "UGREEN DXP4800 Pro: vier Laufwerksschächte, Fotoarchivierung sowie konkrete Kriterien für Software und Datensicherung.",
+      "intro": "Das NASync DXP4800 Pro liegt zwischen einem kleinen Heimserver und anspruchsvolleren Speicherlösungen. Vier Laufwerksschächte ermöglichen flexible Konfigurationen für Fotosammlungen, Familienunterlagen und die gemeinsame Arbeit mit mehreren Geräten. Es handelt sich um eine dokumentenbasierte Einschätzung, nicht um einen Praxistest von DealFinder.",
+      "sections": [
+        [
+          "Vier Schächte im Alltag",
+          "Vier Einschübe erlauben unterschiedliche Festplattenkonfigurationen und eine spätere Erweiterung des Speicherplatzes. Redundanz senkt bestimmte Ausfallrisiken, ersetzt aber keine Sicherungskopie. Prüfe vor dem Kauf, ob Festplatten im Angebot enthalten sind und ob die vorgesehenen Modelle auf der Kompatibilitätsliste stehen. Plane außerdem die Übertragung deiner Daten von Computern oder älteren NAS-Geräten."
+        ],
+        [
+          "Fotos und Videos verwalten",
+          "Eine Fotobibliothek wächst schnell, wenn hochauflösende Filme, RAW-Dateien und Familienarchive hinzukommen. Software kann Alben, Zugriffsrechte und Suche organisieren, doch automatische Funktionen und Bildanalysen verändern sich durch Updates. Der veröffentlichte Bericht von Galeazzi behandelt die Klassifikation; prüfe, welche Verarbeitung lokal erfolgt und welche Daten dabei verwendet werden."
+        ],
+        [
+          "Netzwerk und tatsächliche Leistung",
+          "Die angegebene Geschwindigkeit der Netzwerkanschlüsse entspricht nicht zwangsläufig der Übertragungsrate eines einzelnen Laufwerks. Netzwerk, HDDs, optionale SSDs und Übertragungsprotokoll beeinflussen die Ergebnisse. Wer seine Rechner per WLAN verbindet und hauptsächlich Dokumente sichert, braucht möglicherweise keine besonders schnelle Infrastruktur. Große Videodateien profitieren hingegen von einem durchgängig abgestimmten Netzwerk."
+        ],
+        [
+          "Sicherheit, Benutzer und Backups",
+          "Kontrolliere Benutzerverwaltung, automatische Updates und Authentifizierungsoptionen. Plane eine zweite Sicherung auf einem unabhängigen Datenträger oder an einem anderen Ort: RAID schützt weder vor versehentlichem Löschen noch vor physischen Schäden am gesamten NAS. Wenn du keinen Fernzugriff brauchst, solltest du die Dienste nicht grundlos im Internet freigeben."
+        ],
+        [
+          "Für wen lohnt es sich?",
+          "Das DXP4800 Pro kann für Familien mit großen digitalen Sammlungen und Berufstätige mit gemeinsam genutzten Ordnern geeignet sein. Berücksichtige vor dem Kauf die Kosten der Festplatten, Geräuschentwicklung, Stromverbrauch, Kundendienst und Apps. Wer nur gelegentlich wenige Dateien sichern muss, kommt möglicherweise mit einer externen SSD und regelmäßigen Backups einfacher und günstiger ans Ziel."
+        ]
+      ]
+    }
+  },
+  "fr": {
+    "accessori-scrivania": {
+      "title": "Organiser son poste de travail : les accessoires ergonomiques à considérer",
+      "summary": "Supports pour ordinateur, claviers, souris et éclairage : évaluer méthodiquement dimensions et confort.",
+      "intro": "Un bureau ergonomique ne se mesure pas au nombre d'accessoires. Observez d'abord votre manière de travailler, l'espace disponible et les inconforts éventuels. Choisissez ensuite des équipements compatibles qui répondent à de vrais besoins plutôt qu'à des promesses commerciales.",
+      "sections": [
+        [
+          "L’ergonomie ne consiste pas à acheter plus d’accessoires",
+          "Le confort dépend avant tout de la position de l’écran, de la hauteur du bureau et des pauses prises pendant le travail. Un support pour ordinateur portable peut améliorer la position de l’écran, mais nécessiter un clavier externe. Il n’existe pas de hauteur idéale pour tout le monde. Évaluez les réglages proposés, la stabilité et la facilité de rangement du support quand il ne sert pas. Les accessoires doivent résoudre un inconfort concret, pas simplement remplir le bureau."
+        ],
+        [
+          "Compatibilité et connectique",
+          "Avant de choisir un hub USB-C ou une station d’accueil, vérifiez les fonctionnalités réellement prises en charge par votre ordinateur. Un port USB-C ne garantit pas automatiquement la sortie vidéo ni l’alimentation par le même connecteur. Contrôlez la puissance admise, les protocoles et le nombre d’écrans annoncé. Pour une souris ou un clavier sans fil, vérifiez la disposition des touches, la langue, le type de connexion et la possibilité de passer d’un appareil à l’autre. Des modèles aux noms commerciaux voisins peuvent avoir des caractéristiques très différentes."
+        ],
+        [
+          "Évaluer l’espace et l’entretien réels",
+          "Mesurez la profondeur du bureau et le cheminement des câbles. Lampes et supports doivent laisser assez de place aux mouvements naturels des mains. Une lampe réglable peut être plus utile qu’un appareil proposant de nombreux modes superflus. Tenez compte du nettoyage, des pièces de rechange et de la durabilité des matériaux, puis comparez des produits réellement équivalents. Un coffret avec câbles et adaptateurs supplémentaires n’est pas directement comparable à un accessoire vendu sans ces éléments, même sous la même marque."
+        ]
+      ]
+    },
+    "disponibilita-venditori": {
+      "title": "Disponibilité, vendeur et adresse : bien lire une offre Amazon",
+      "summary": "Pourquoi un produit trouvé sur Amazon n’est pas forcément livrable en Italie.",
+      "intro": "Un produit figure au catalogue Amazon, mais il devient indisponible quand vous tentez de le commander pour l’Italie. Pourquoi ? Parce qu’une fiche catalogue et une offre réellement achetable sont deux choses distinctes : vendeur, stock, destination et conditions peuvent varier même si la photo et l’ASIN restent identiques.\n\nCe guide vous aide à interpréter la disponibilité, la livraison et les vendeurs lorsque vous cherchez sur les marketplaces Amazon internationaux. Ces vérifications évitent de confondre un prix affiché avec une offre que vous pouvez réellement commander.",
+      "sections": [
+        [
+          "Une fiche catalogue n’est pas toujours une offre achetable",
+          "Un ASIN peut figurer dans le catalogue d’un pays sans qu’aucun vendeur dispose du produit immédiatement. Les informations de livraison dépendent du stock, du lieu de l’acheteur et de l’offre sélectionnée. Parfois, le bouton d’achat n’apparaît qu’après la saisie d’une adresse ; parfois, la page présente plusieurs conditions et vendeurs. Un lien direct vers un produit ne garantit donc pas son achat.\n\nLa mention « Vendu par » désigne la partie commerciale à l’origine de l’offre, tandis que « Expédié par » concerne la logistique. Avec un opérateur tiers, les modalités de livraison ou de retour peuvent différer : vérifiez-les sur la page de l’offre. Un prix sans date ni indication de stock ne permet pas de savoir si cette variante est commandable à l’instant. Examinez toujours les offres alternatives avant de conclure."
+        ],
+        [
+          "Ce qu’il faut vérifier sur la marketplace",
+          "Contrôlez le stock, le nom du vendeur, l’expéditeur, l’adresse de livraison et la date estimée. Les promesses de livraison rapide ou gratuite dépendent souvent de certaines conditions, notamment de l’éligibilité Prime. La disponibilité peut évoluer au cours de la journée : une vérification automatique faite quelques heures plus tôt peut être dépassée. En cas de doute, référez-vous au récapitulatif final de la commande."
+        ],
+        [
+          "Pourquoi DealFinder laisse certaines lignes vides",
+          "Les autorisations API et la présence au catalogue sont deux choses différentes. Certains marketplaces figurent au tableau pour faciliter une recherche manuelle, sans transmettre automatiquement de prix vérifiés à DealFinder. Dans ce cas, le site n’invente pas de montant en supposant que le stock est identique à celui d’Amazon Italie. C’est volontaire : une ligne sans prix vaut mieux qu’un résultat trompeur.\n\nCommencez par définir l’adresse de destination avant d’examiner délais et coûts. Vérifiez ensuite le vendeur, l’état du produit, l’estimation de livraison et toute restriction géographique. Pour deux offres à prix proche, la transparence sur la livraison et l’assistance compte souvent plus qu’un petit avantage nominal. Si la disponibilité n’est pas confirmée, mieux vaut parler de prix observé que d’article effectivement commandable."
+        ],
+        [
+          "« Vendu par » et « Expédié par » : deux informations distinctes",
+          "Un produit peut être vendu par Amazon, vendu par un tiers et expédié par Amazon, ou entièrement géré par le vendeur tiers. Ces situations diffèrent pour la logistique, les interlocuteurs et le service après-vente. La mention d’expédition ne garantit pas les conditions commerciales du vendeur. Avant d’acheter, contrôlez ces deux lignes ainsi que l’éligibilité à la livraison à votre adresse."
+        ],
+        [
+          "Disponibilité et prix peuvent évoluer indépendamment",
+          "Un produit peut rester au catalogue sans aucune offre disponible à l’achat. De même, le prix d’une fiche peut être actualisé alors que le stock change. Un comparateur sérieux ne devrait pas traiter la dernière valeur enregistrée comme une preuve de disponibilité actuelle. En l’absence de données récentes, ouvrez la page officielle et vérifiez les conditions affichées à ce moment-là."
+        ]
+      ]
+    },
+    "recensione-switchbot-lock-ultra": {
+      "title": "SwitchBot Lock Ultra : serrure connectée, sécurité et compatibilité",
+      "summary": "Serrure rétrofit SwitchBot Lock Ultra : alimentation, déverrouillage et vérifications indispensables avant l'installation.",
+      "intro": "Une serrure connectée doit simplifier l'accès sans empêcher d'entrer chez soi en cas de panne. SwitchBot Lock Ultra propose une installation rétrofit et des accessoires pour différents modes de déverrouillage. Nous examinons compatibilité, alimentation et sécurité en distinguant la serrure du clavier optionnel à reconnaissance faciale.",
+      "sections": [
+        [
+          "Rétrofit ne signifie pas compatibilité universelle",
+          "Le principe rétrofit permet d'actionner la serrure existante sans nécessairement remplacer le cylindre et la clé. Mais il faut vérifier le cylindre, le bouton intérieur, son dépassement, l'espace autour de la porte et l'ouverture de l'extérieur. Le fabricant fournit des indications et des adaptateurs selon les cas : contrôlez dimensions et photos avant de commander. Ne supposez pas que toutes les portes européennes sont compatibles."
+        ],
+        [
+          "Modes d'accès et accessoires",
+          "Le déverrouillage facial 3D est associé à un clavier compatible : il n'est pas automatiquement intégré à chaque coffret Lock Ultra. Empreintes, code PIN, NFC et télécommande dépendent des accessoires et de la configuration choisie. Vérifiez les éléments inclus dans la variante Amazon, ceux qui nécessitent un hub et ceux qui fonctionnent sans connexion Internet."
+        ],
+        [
+          "Alimentation et accès de secours",
+          "Pouvoir entrer en toutes circonstances est une exigence essentielle. La gamme propose une alimentation rechargeable et des options de secours, mais le manuel doit préciser la procédure en cas de batterie épuisée. Convenez d'une solution de secours avec tous les occupants. Les automatismes ne remplacent pas les précautions indiquées par le fabricant et l'installateur."
+        ],
+        [
+          "Confidentialité et accès partagé",
+          "Pour les codes temporaires, les invités et les notifications, examinez le traitement des données, la gestion des identifiants et les mises à jour de l'application. La biométrie peut nécessiter un appareil supplémentaire : vérifiez où les données sont enregistrées et les moyens d'accès alternatifs. Dans une location courte durée ou une habitation partagée, définissez clairement les responsabilités et procédures en cas de problème."
+        ],
+        [
+          "Avis final et achat raisonné",
+          "Lock Ultra convient quand sa compatibilité mécanique a été confirmée et que l'utilisation quotidienne justifie automatisation et contrôle à distance. Comparez le prix de la serrure seule avec celui du kit complet sans considérer comme équivalents des accessoires différents. L'expérience favorable rapportée par Andrea Galeazzi constitue un avis externe, pas une garantie du même résultat pour toutes les portes."
+        ]
+      ]
+    },
+    "recensione-ugreen-nasync-dxp4800-pro": {
+      "title": "UGREEN NASync DXP4800 Pro : NAS quatre baies pour photos et sauvegardes",
+      "summary": "UGREEN DXP4800 Pro : quatre baies, bibliothèque photo et critères concrets pour évaluer logiciels et sauvegardes.",
+      "intro": "Le NASync DXP4800 Pro se situe entre les petits serveurs domestiques et les solutions de stockage plus exigeantes. Ses quatre baies autorisent différentes configurations pour les photos, les fichiers familiaux et le travail partagé. Cette évaluation repose sur la documentation disponible ; ce n'est pas un essai pratique réalisé par DealFinder.",
+      "sections": [
+        [
+          "Quatre baies au quotidien",
+          "Quatre emplacements permettent de combiner les disques de diverses façons et d'augmenter la capacité au fil du temps. La redondance réduit certains risques de panne, mais ne remplace pas une sauvegarde. Avant l'achat, vérifiez si les disques sont fournis et si les modèles envisagés figurent dans la liste de compatibilité. Préparez également le transfert des données depuis les ordinateurs ou un ancien NAS."
+        ],
+        [
+          "Gérer photos et vidéos",
+          "Une bibliothèque de photos grossit vite avec les vidéos haute résolution, les fichiers RAW et les archives familiales. Le logiciel peut organiser les albums, les accès et la recherche, mais ses fonctions automatiques et l'analyse des images évoluent avec les mises à jour. L'analyse publiée par Galeazzi s'intéresse au classement automatique : vérifiez quelles opérations ont lieu localement et quelles données sont traitées."
+        ],
+        [
+          "Réseau et performances réelles",
+          "Le débit annoncé des ports réseau n'est pas nécessairement celui d'un disque isolé. Le réseau, les HDD, d'éventuels SSD et le protocole utilisé influencent le résultat. Si les ordinateurs sont en Wi-Fi et que vous ne stockez que des documents, un réseau très rapide peut être superflu. Les gros fichiers vidéo, à l'inverse, profitent d'une infrastructure cohérente d'un bout à l'autre."
+        ],
+        [
+          "Sécurité, utilisateurs et sauvegardes",
+          "Examinez la gestion des comptes, les mises à jour automatiques et l'authentification. Prévoyez une seconde sauvegarde sur un support indépendant ou dans un autre lieu : un RAID ne protège pas des suppressions accidentelles ni des incidents matériels affectant l'ensemble du NAS. Si l'accès distant est inutile, n'exposez pas de services sur Internet sans raison précise."
+        ],
+        [
+          "À qui convient-il ?",
+          "Le DXP4800 Pro peut convenir aux familles qui possèdent de grandes collections numériques et aux professionnels utilisant des dossiers partagés. Avant d'investir, tenez compte du prix des disques, du bruit, de la consommation, de l'assistance et des applications disponibles. Pour quelques copies occasionnelles, un SSD externe avec sauvegardes périodiques peut être plus simple et moins coûteux."
+        ]
+      ]
+    }
+  },
+  "es": {
+    "accessori-scrivania": {
+      "title": "Cómo organizar un espacio de trabajo: accesorios ergonómicos a considerar",
+      "summary": "Soportes para portátiles, teclados, ratones e iluminación: cómo valorar dimensiones y comodidad con criterio.",
+      "intro": "Un escritorio ergonómico no se define por la cantidad de accesorios. Observa primero cómo trabajas, cuánto espacio tienes y qué molestias aparecen. Después, elige dispositivos compatibles que resuelvan necesidades reales en vez de seguir promesas publicitarias.",
+      "sections": [
+        [
+          "La ergonomía no consiste en comprar más accesorios",
+          "Un puesto de trabajo cómodo depende, ante todo, de la posición del monitor, la altura de la mesa y las pausas durante su uso. Un soporte para portátil puede mejorar la posición de la pantalla, pero quizá requiera un teclado externo. No existe una altura válida para todo el mundo. Valora los ajustes disponibles, la estabilidad y la posibilidad de guardar el soporte cuando no se utilice. Los accesorios deben resolver una molestia observable, no llenar el escritorio."
+        ],
+        [
+          "Compatibilidad y conectividad",
+          "Antes de elegir un concentrador USB-C o una base de conexión, comprueba qué funciones admite realmente tu ordenador: un conector USB-C no garantiza por sí solo salida de vídeo o alimentación mediante el mismo puerto. Revisa la potencia admitida, los protocolos y el número de pantallas anunciado. En ratones y teclados inalámbricos, verifica la distribución de teclas, el idioma, el tipo de conexión y la posibilidad de usar varios dispositivos. Versiones con nombres comerciales similares pueden tener prestaciones muy distintas."
+        ],
+        [
+          "Valora el espacio real y el mantenimiento",
+          "Mide la profundidad del escritorio y el recorrido de los cables. La iluminación y los soportes deben dejar espacio suficiente para mover las manos con naturalidad. Una lámpara regulable puede ser más útil que un aparato con muchos modos innecesarios. Considera la limpieza, los repuestos y la duración de los materiales; después, compara productos realmente equivalentes. Un paquete con adaptadores y cables adicionales no es directamente comparable con un accesorio vendido sin ellos, aunque lleven la misma marca."
+        ]
+      ]
+    },
+    "disponibilita-venditori": {
+      "title": "Disponibilidad, vendedor y dirección: cómo interpretar una oferta de Amazon",
+      "summary": "Por qué encontrar un producto en Amazon no significa que se pueda comprar para enviarlo a Italia.",
+      "intro": "El producto aparece en el catálogo de Amazon, pero no está disponible cuando intentas pedirlo con destino a Italia. ¿Por qué? Porque una ficha de catálogo y una oferta real son dos niveles distintos: vendedor, almacén, destino y condiciones pueden variar aunque la foto y el ASIN sean idénticos.\n\nEsta guía explica cómo interpretar disponibilidad, entrega y vendedores en las búsquedas internacionales de Amazon. Es una comprobación esencial para no confundir un precio mostrado con una oferta que realmente se puede comprar.",
+      "sections": [
+        [
+          "Una ficha de catálogo no siempre equivale a una oferta disponible",
+          "Un ASIN puede estar en el catálogo de un país aunque ningún vendedor tenga existencias inmediatas. La información de entrega depende de la cantidad disponible, la ubicación del comprador y la oferta elegida. A veces, el botón de compra no aparece hasta indicar una dirección; otras veces, la página propone distintos vendedores o condiciones. Por tanto, un enlace directo al producto no promete que se pueda pedir.\n\n«Vendido por» identifica a la parte comercial que ofrece el artículo, mientras que «Enviado por» se refiere a la logística. Si interviene un tercero, las condiciones de entrega y devolución pueden variar: compruébalas en la oferta concreta. Un precio sin fecha ni indicador de existencias no permite saber si esa variante se puede comprar ahora. Revisa siempre las ofertas alternativas antes de sacar conclusiones."
+        ],
+        [
+          "Qué comprobar en el marketplace",
+          "Comprueba las existencias, el nombre del vendedor, quién envía el artículo, la dirección de entrega y la fecha estimada. Las promesas de envío rápido o gratuito suelen depender de condiciones específicas, incluida la elegibilidad Prime. El stock puede cambiar a lo largo del día: una consulta automatizada de hace unas horas puede estar desactualizada. Ante la duda, prevalece el resumen final del pedido."
+        ],
+        [
+          "Por qué DealFinder deja algunas filas en blanco",
+          "Las autorizaciones API y la presencia en el catálogo no son lo mismo. Algunos marketplaces aparecen en la tabla para facilitar una búsqueda manual, pero no proporcionan automáticamente precios verificados a DealFinder. En ese caso, el sitio no inventa un importe suponiendo que las existencias son parecidas a las de Amazon Italia. Es una decisión deliberada: una fila sin precio es mejor que un resultado engañoso.\n\nUna comprobación eficaz comienza por establecer el destino antes de examinar plazos y costes. Después, verifica vendedor, estado, fecha estimada y cualquier restricción territorial. Si comparas dos ofertas de precio parecido, prioriza la información completa sobre entrega y asistencia antes que una ventaja nominal mínima. Si la disponibilidad no está confirmada, conviene hablar de precio observado, no de artículo comprable."
+        ],
+        [
+          "«Vendido por» y «Enviado por»: dos datos distintos",
+          "Una oferta puede estar vendida por Amazon, vendida por un tercero y enviada por Amazon, o gestionada totalmente por el vendedor externo. Son situaciones diferentes para logística, contactos y asistencia posventa. La etiqueta de envío no debe interpretarse como una garantía sobre las condiciones del vendedor. Antes de comprar, revisa ambos datos y comprueba si el envío a tu dirección está disponible."
+        ],
+        [
+          "La disponibilidad y el precio pueden cambiar en momentos diferentes",
+          "Un producto puede aparecer en el catálogo sin disponer de una oferta comprable. Igualmente, el precio de una ficha puede actualizarse mientras las existencias cambian de forma independiente. Un comparador fiable no debería considerar el último valor almacenado como prueba de disponibilidad actual. Si faltan datos recientes, abre la página oficial y verifica las condiciones que muestre en ese momento."
+        ]
+      ]
+    },
+    "recensione-switchbot-lock-ultra": {
+      "title": "SwitchBot Lock Ultra: cerradura inteligente, seguridad y compatibilidad",
+      "summary": "Cerradura retrofit SwitchBot Lock Ultra: alimentación, desbloqueo y comprobaciones esenciales antes del montaje.",
+      "intro": "Una cerradura inteligente debe facilitar la entrada sin impedir acceder a casa cuando se produzca una avería. SwitchBot Lock Ultra propone una instalación retrofit y accesorios para varios métodos de desbloqueo. Analizamos compatibilidad, alimentación y seguridad, diferenciando la cerradura del teclado opcional con reconocimiento facial.",
+      "sections": [
+        [
+          "Retrofit no significa compatibilidad universal",
+          "El sistema retrofit actúa sobre una cerradura existente sin tener que cambiar necesariamente cilindro y llave. Sin embargo, la compatibilidad depende del cilindro, el pomo, el saliente, el espacio disponible y la apertura desde el exterior. El fabricante ofrece indicaciones y adaptadores para distintos casos: revisa medidas y fotografías antes de comprar. No des por hecho que cualquier puerta europea admite el kit."
+        ],
+        [
+          "Métodos de acceso y accesorios",
+          "El desbloqueo facial 3D corresponde a un teclado compatible; no viene integrado automáticamente en todos los paquetes Lock Ultra. Huellas, PIN, NFC y control remoto dependen de los accesorios y de la configuración elegidos. Comprueba qué incluye la variante de Amazon, qué piezas necesitan un hub y qué funciones están disponibles sin Internet."
+        ],
+        [
+          "Alimentación y acceso de emergencia",
+          "Poder acceder a la vivienda es una necesidad práctica esencial. La gama incluye una solución recargable y opciones de alimentación de reserva, pero es importante consultar el manual para saber qué hacer si la batería se agota. Acuerda un plan de emergencia con todos los habitantes. La automatización no sustituye las precauciones del fabricante y del instalador."
+        ],
+        [
+          "Privacidad y acceso compartido",
+          "Para códigos temporales, usuarios invitados y avisos, revisa el tratamiento de datos, la gestión de credenciales y las actualizaciones de la aplicación. Las funciones biométricas pueden requerir un dispositivo adicional: comprueba dónde se guardan los datos y si hay formas alternativas de entrar. En alquileres de corta estancia o viviendas compartidas conviene definir responsabilidades y procedimientos en caso de incidencias."
+        ],
+        [
+          "Valoración y compra informada",
+          "Lock Ultra tiene sentido cuando se ha comprobado la compatibilidad mecánica y el uso diario justifica la automatización y el control remoto. Compara el coste de la cerradura sola con el del kit completo sin equiparar accesorios diferentes. La experiencia positiva documentada por Andrea Galeazzi es una referencia externa, no una garantía de obtener el mismo resultado en todas las puertas."
+        ]
+      ]
+    },
+    "recensione-ugreen-nasync-dxp4800-pro": {
+      "title": "UGREEN NASync DXP4800 Pro: NAS de cuatro bahías para fotos y copias de seguridad",
+      "summary": "UGREEN DXP4800 Pro: cuatro bahías, almacenamiento fotográfico y criterios para valorar software y copias de seguridad.",
+      "intro": "NASync DXP4800 Pro se sitúa entre los pequeños servidores domésticos y los sistemas de almacenamiento más exigentes. Sus cuatro bahías permiten configuraciones flexibles para fotos, archivos familiares y trabajo compartido entre dispositivos. Se trata de una evaluación documental del modelo, no de una prueba directa realizada por DealFinder.",
+      "sections": [
+        [
+          "Cuatro bahías en la práctica",
+          "Cuatro alojamientos permiten combinar discos de distintas formas y ampliar la capacidad con el tiempo. La redundancia reduce algunos riesgos de fallo, pero no equivale a una copia de seguridad. Antes de comprar, comprueba si la oferta incluye los discos y si los modelos elegidos aparecen en la lista de compatibilidad. Planifica también cómo migrar datos desde ordenadores o NAS antiguos."
+        ],
+        [
+          "Gestión de fotos y vídeo",
+          "Una biblioteca fotográfica crece deprisa cuando reúne vídeos de alta resolución, archivos RAW y recuerdos familiares. El software puede organizar álbumes, permisos y búsquedas, pero las funciones automáticas y el análisis de imágenes cambian con las actualizaciones. El análisis publicado por Galeazzi presta atención a la clasificación: conviene comprobar qué procesos se realizan localmente y qué datos se tratan."
+        ],
+        [
+          "Red y rendimiento efectivo",
+          "La velocidad anunciada de los puertos no coincide necesariamente con la transferencia de una sola unidad. La red, los discos HDD, los SSD opcionales y el protocolo empleado influyen en el resultado. Si los ordenadores se conectan por Wi-Fi y solo guardas documentos, quizá no necesites una infraestructura tan rápida. En cambio, el vídeo de gran tamaño se beneficia de una red diseñada de forma coherente."
+        ],
+        [
+          "Seguridad, usuarios y respaldos",
+          "Revisa la gestión de usuarios, las actualizaciones automáticas y las opciones de autenticación. Planifica una segunda copia en una unidad separada o en otro lugar: el RAID no protege contra borrados accidentales ni incidentes físicos que afecten a todo el NAS. Si no necesitas acceso remoto, evita exponer servicios a Internet sin motivo."
+        ],
+        [
+          "Para quién merece la pena",
+          "DXP4800 Pro puede resultar adecuado para familias con grandes colecciones digitales y profesionales que necesitan carpetas compartidas. Antes de invertir, valora el coste de los discos, el ruido, el consumo, el soporte y las aplicaciones. Si solo necesitas guardar unas pocas copias ocasionales, un SSD externo con respaldos periódicos podría ser más sencillo y económico."
+        ]
+      ]
+    }
+  }
+}

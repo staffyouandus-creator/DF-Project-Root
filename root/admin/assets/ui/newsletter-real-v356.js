@@ -1,0 +1,43 @@
+(() => {
+  'use strict';
+  const form = document.getElementById('nl-real-selected');
+  if (!form) return;
+  const scope = document.getElementById('nl-real-scope');
+  const action = document.getElementById('nl-real-action');
+  const master = document.getElementById('nl-real-all');
+  const count = document.getElementById('nl-real-count');
+  const expected = document.getElementById('nl-real-expected');
+  const confirm = document.getElementById('nl-real-confirm');
+  const check = confirm.querySelector('input');
+  const clear = document.getElementById('nl-real-clear');
+  const help = document.getElementById('nl-real-selection-help');
+  const submit = form.querySelector('button[type=submit]');
+  const rows = Array.from(document.querySelectorAll('input[form="nl-real-selected"][name="ids[]"]'));
+  let localFilter = false;
+  document.addEventListener("df-table-filter", e=>{localFilter=e.detail.active===true;update(true);});
+  function update(reset = false) {
+    const broad = scope.value !== 'selected';
+    const n = broad ? Number(scope.selectedOptions[0].dataset.count) : rows.filter(x => x.checked).length;
+    rows.forEach(x => { x.disabled = broad; if (broad) x.checked = true; });
+    master.disabled = broad || rows.length === 0;
+    master.checked = rows.length > 0 && rows.every(x => x.checked);
+    master.indeterminate = !master.checked && rows.some(x => x.checked);
+    count.textContent = `${n} selezionati` + (n > 5000 ? ' · restringi i filtri (max 5000)' : '');
+    expected.value = String(n);
+    clear.disabled = n === 0 && !broad;
+    help.textContent = scope.value === 'all' ? 'Intero elenco, anche fuori dai filtri.' : scope.value === 'filtered' ? 'Tutti i risultati filtrati, anche sulle altre pagine.' : 'Solo righe della pagina corrente. Per tutte le pagine scegli il menu Selezione.';
+    const deleting = action.value === 'newsletter_real_delete';
+    confirm.hidden = !deleting; check.required = deleting;
+    if (reset || !deleting) check.checked = false;
+    if(localFilter)help.textContent = "Filtro locale attivo: azzera i filtri della tabella o usa i filtri server per le azioni di gruppo.";
+    submit.disabled = localFilter || !Number.isInteger(n) || n < 1 || n > 5000 || (deleting && !check.checked);
+  }
+  master.addEventListener('change', () => { rows.forEach(x => { x.checked = master.checked; }); update(true); });
+  rows.forEach(x => x.addEventListener('change', () => update(true)));
+  clear.addEventListener('click', () => { scope.value = 'selected'; rows.forEach(x => { x.checked = false; }); update(true); });
+  scope.addEventListener('change', () => { rows.forEach(x => { x.checked = false; }); update(true); });
+  action.addEventListener('change', () => update(true)); check.addEventListener('change', () => update());
+  form.addEventListener('submit', e => {update();if(submit.disabled)e.preventDefault();else if(action.value !== 'newsletter_real_export' && !window.confirm(`${action.selectedOptions[0].textContent}: ${expected.value} record. Confermi?`))e.preventDefault();});
+  window.addEventListener('pageshow', e => {if(e.persisted){scope.value='selected';rows.forEach(x=>{x.checked=false;});update(true);}});
+  update(true);
+})();

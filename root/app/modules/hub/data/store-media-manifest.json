@@ -1,0 +1,738 @@
+{
+  "schemaVersion": "7.3",
+  "siteVersion": "9.0.1",
+  "generatedAt": "2026-11-21T14:53:17+00:00",
+  "refreshHours": 3,
+  "strategy": "direct-cws-first-exact-id + verified exact-id mirror fallback; never cross-extension",
+  "platforms": {
+    "chrome": {
+      "path": "/hub/assets/store-media/platforms/chrome.png",
+      "sourceUrl": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://chromewebstore.google.com&size=64",
+      "domain": "https://chromewebstore.google.com",
+      "source": "google_faviconV2_cache",
+      "lastChecked": "2026-11-21T14:52:54+00:00",
+      "hash": "cec7c551fc7a903fb4331f612a1edea449df2ca7c75a761f3bcaaad38c558c30",
+      "fallbackUrl": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://chromewebstore.google.com&size=64",
+      "status": "ok"
+    },
+    "edge": {
+      "path": "/hub/assets/store-media/platforms/edge.png",
+      "sourceUrl": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://microsoftedge.microsoft.com&size=64",
+      "domain": "https://microsoftedge.microsoft.com",
+      "source": "google_faviconV2_cache",
+      "lastChecked": "2026-11-21T14:52:54+00:00",
+      "hash": "a7133331357abc67d4c8f10218232a7fd4f2a848aefdaad1123863b338258f9a",
+      "fallbackUrl": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://microsoftedge.microsoft.com&size=64",
+      "status": "ok"
+    },
+    "firefox": {
+      "path": "/hub/assets/store-media/platforms/firefox.png",
+      "sourceUrl": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://addons.mozilla.org&size=64",
+      "domain": "https://addons.mozilla.org",
+      "source": "google_faviconV2_cache",
+      "lastChecked": "2026-11-21T14:52:54+00:00",
+      "hash": "9008abbdc6ebe0a8b9f92c79f32c76db036c55e20b7dd10269a061e9b6221fef",
+      "fallbackUrl": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://addons.mozilla.org&size=64",
+      "status": "ok"
+    }
+  },
+  "extensions": {
+    "amazon-discount-finder": {
+      "name": "Amazon Discount Finder",
+      "storeUrl": "https://chromewebstore.google.com/detail/hdnljepgpemjmhehgjianajlblmbkgfn",
+      "lastChecked": "2026-11-21T14:53:05+00:00",
+      "lastChanged": "2026-10-21T10:18:55+00:00",
+      "syncStatus": "ok",
+      "screenshotsVerified": true,
+      "iconVerified": true,
+      "lastAttempt": "2026-11-21T14:52:54+00:00",
+      "icon": {
+        "path": "/hub/assets/store-media/amazon-discount-finder/icon.jpg",
+        "source": "chrome_web_store_direct",
+        "hash": "569e5da9182fe8e6b5b739bb85264ae4efc11b68f7dcbf49b186372cc925d226",
+        "width": 128,
+        "height": 128,
+        "sourceUrl": "https://lh3.googleusercontent.com/2tmxofHCBYQfDSIZQrWwiXlhaApa2i9iUhpTqX96_tQPLKScw_ZHCLgbGc9jC-7IIuRPFhZva5Wf1OGubGCeGzgZ3w=s128-rj-sc0x00ffffff",
+        "verifiedForExtensionId": "hdnljepgpemjmhehgjianajlblmbkgfn"
+      },
+      "screenshots": [
+        {
+          "path": "/hub/assets/store-media/amazon-discount-finder/screenshot-01.png",
+          "source": "chrome_web_store_direct",
+          "hash": "84ced3e896b0fce97a54f99a07acff8e7fda19fdfc26082ecc0bae124bf62962",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/Y3ob7Ifs-0mWxjEj4_-Y9HN8v5XDyCZ0PkfZkAWk2l-i2k_yGJloeO1WH2j9vKeVhJdEdz6QhN-4Dn4XIbn-sOVhJWQ",
+          "verifiedForExtensionId": "hdnljepgpemjmhehgjianajlblmbkgfn"
+        },
+        {
+          "path": "/hub/assets/store-media/amazon-discount-finder/screenshot-02.png",
+          "source": "chrome_web_store_direct",
+          "hash": "e50ddb73d931619b624c21f56e256e19a4b468ca966be9c353b1f88cff4344d8",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/pJr-KxJ-V59-QmYfswRX0e3sGKKM1mIdR2p0Y0D1qPqiCOO-6rafMFo3g0C6m9HIMAN9KBc-2uGCKkwpdn8rRQXniw",
+          "verifiedForExtensionId": "hdnljepgpemjmhehgjianajlblmbkgfn"
+        },
+        {
+          "path": "/hub/assets/store-media/amazon-discount-finder/screenshot-03.png",
+          "source": "chrome_web_store_direct",
+          "hash": "494af53a7541d1fe0f57694f14561440f1ca34591baac5450ddd9c5469965273",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/zL14ea8OB2abZWPGQHUHBEdupR0jwMPM9fFYnklWGT4o6xLKgHa54KONdaUvc3LTeHoalahk39CcI_Rq37Xn7lcl9A",
+          "verifiedForExtensionId": "hdnljepgpemjmhehgjianajlblmbkgfn"
+        }
+      ],
+      "screenshotsHash": "60ae7375620b71d40722f1b3e842689f7d0c09fa3a522cd4eb1adb4cf4a61cd2",
+      "lastMediaSource": "chrome_web_store_direct",
+      "lastMediaVerifiedAt": "2026-11-21T14:53:05+00:00"
+    },
+    "amazon-price-watch": {
+      "name": "Amazon Price Watch",
+      "storeUrl": "https://chromewebstore.google.com/detail/fpmdljehcffpcbhbjjhejfkkmfdfbpbh",
+      "lastChecked": "2026-11-21T14:53:17+00:00",
+      "lastChanged": "2026-10-21T10:19:04+00:00",
+      "syncStatus": "ok",
+      "screenshotsVerified": true,
+      "iconVerified": true,
+      "lastAttempt": "2026-11-21T14:53:05+00:00",
+      "icon": {
+        "path": "/hub/assets/store-media/amazon-price-watch/icon.jpg",
+        "source": "chrome_web_store_direct",
+        "hash": "32e2cc0b586ae919639ac50a605d24cbda1b36600845cfd9e37b757e6555fc28",
+        "width": 128,
+        "height": 128,
+        "sourceUrl": "https://lh3.googleusercontent.com/02lQ1VM9U-jPBaCVutZWaV9z7fhGHuPgFCmeP793g7Z2roSicEFNNYXWlVmxLHFtYBri8JS30wncoYqwWHghLpT7XQ=s128-rj-sc0x00ffffff",
+        "verifiedForExtensionId": "fpmdljehcffpcbhbjjhejfkkmfdfbpbh"
+      },
+      "screenshots": [
+        {
+          "path": "/hub/assets/store-media/amazon-price-watch/screenshot-01.png",
+          "source": "chrome_web_store_direct",
+          "hash": "f03f9b21b317bfff11718aaeb161d6de5c397ea345e45e6191e11ce38d350603",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/Vc8dCgT2y4JcnB5vgup_PEujiEMi6AvyPeSVwUsMcrR4Vt7qFhoKUVqNnLgX9HLSLNwOY1YFh6laqNBXOVFoQ0dNAcc",
+          "verifiedForExtensionId": "fpmdljehcffpcbhbjjhejfkkmfdfbpbh"
+        },
+        {
+          "path": "/hub/assets/store-media/amazon-price-watch/screenshot-02.png",
+          "source": "chrome_web_store_direct",
+          "hash": "72f9c0e9db2cea5255d194687639cb1007e8ccf89ae63b20b1029faee330e37b",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/5tvQk_1aivWzU2y-p7-3vS_GrZtcaL8NPsHuPKGv5tez0Z3z7NvRLRbVDiaTByHjnpHfdEGmxZXdDIocuocO37owuf0",
+          "verifiedForExtensionId": "fpmdljehcffpcbhbjjhejfkkmfdfbpbh"
+        },
+        {
+          "path": "/hub/assets/store-media/amazon-price-watch/screenshot-03.png",
+          "source": "chrome_web_store_direct",
+          "hash": "b253d4c6b85096741ef3d9dab8720c5b0485666292b0ec3ca49749be31ceb05a",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/7MgQfSgS5hOs_b0at5WpcLo63qzHsKZtNOTp7Uy6GS72u3OA-qUbDA8xRE3qTSSLfQvUUenSY1ZA1lYdDbr7GWGS",
+          "verifiedForExtensionId": "fpmdljehcffpcbhbjjhejfkkmfdfbpbh"
+        }
+      ],
+      "screenshotsHash": "d6ce9cffc6ef2024c0e24356b724eb1216b3743df5035cb38e6894fcd9345c3b",
+      "lastMediaSource": "chrome_web_store_direct",
+      "lastMediaVerifiedAt": "2026-11-21T14:53:17+00:00"
+    },
+    "amazon-price-compare": {
+      "name": "Amazon Price Compare",
+      "storeUrl": "https://chromewebstore.google.com/detail/lpioecjgaljbjbpnjjnbnhonfalgcnle",
+      "lastChecked": "2026-11-14T19:49:21+00:00",
+      "lastChanged": "2026-10-21T10:20:49+00:00",
+      "syncStatus": "ok",
+      "screenshotsVerified": true,
+      "iconVerified": true,
+      "lastAttempt": "2026-11-14T19:49:09+00:00",
+      "icon": {
+        "path": "/hub/assets/store-media/amazon-price-compare/icon.jpg",
+        "source": "chrome_web_store_direct",
+        "hash": "c12d924d67abdd7e0ddb46f3c7895935685f151d6af5f3c084d2389bf3dd21a6",
+        "width": 128,
+        "height": 128,
+        "sourceUrl": "https://lh3.googleusercontent.com/dJ9WQTqLuZ2Y75D1-VuLAXvRhlQPN0_7aMsyHRow19NtNSH0hXHB66v8JKVpmcqlovqXj33AkcyhVtZlQ7JViDwKHQ=s128-rj-sc0x00ffffff",
+        "verifiedForExtensionId": "lpioecjgaljbjbpnjjnbnhonfalgcnle"
+      },
+      "screenshots": [
+        {
+          "path": "/hub/assets/store-media/amazon-price-compare/screenshot-01.png",
+          "source": "chrome_web_store_direct",
+          "hash": "d2c029c37ee3191cdc5cfed1c5dcce04dc7b244671c33496598c39737a13b488",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/uaWq7tHakkII2rDAzhv4eDO7eoCFd1Bp-r-kiWLMV5Rut_cQKJE4J-GEhJjHHbVHe0Wtrnp0D_f3Id1On8V9AWpi-A",
+          "verifiedForExtensionId": "lpioecjgaljbjbpnjjnbnhonfalgcnle"
+        },
+        {
+          "path": "/hub/assets/store-media/amazon-price-compare/screenshot-02.png",
+          "source": "chrome_web_store_direct",
+          "hash": "2e7e0c9d50cbc7a8acd13a8cd1252eeffe5e3b3ce09d6e42eb6ea727b060643f",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/X9D1G749ujHWgUdouLXYvcdxMxTgppMuvxEK5oGLDDtmawPxMc-Y0v41iUK5NuoXyyPinqvakST6mHSEMmOCYkCy",
+          "verifiedForExtensionId": "lpioecjgaljbjbpnjjnbnhonfalgcnle"
+        },
+        {
+          "path": "/hub/assets/store-media/amazon-price-compare/screenshot-03.png",
+          "source": "chrome_web_store_direct",
+          "hash": "0c7f907ed8e78f5d69523625b07efb5339c6acaa7f4669c567e22e54324a090e",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/iXvOW1mQ1NyH6rM2Ss8OKP4T8WIkswLuVeDs0Ms8Xe4vwsA0FGUJ7ZexcC71CE-d4i9Kg1CbxK8vkIVbIWOrseH6Pg",
+          "verifiedForExtensionId": "lpioecjgaljbjbpnjjnbnhonfalgcnle"
+        }
+      ],
+      "screenshotsHash": "ce6bfd38e848c229487e6c65cd1f8c9d058ecef2fe72ec818f308097ca63e70c",
+      "lastMediaSource": "chrome_web_store_direct",
+      "lastMediaVerifiedAt": "2026-11-14T19:49:21+00:00"
+    },
+    "pricezon": {
+      "name": "PriceZon",
+      "storeUrl": "https://chromewebstore.google.com/detail/ghnbacbeepkpihlcfkcodeefmhanmjdl",
+      "lastChecked": "2026-11-14T19:47:40+00:00",
+      "lastChanged": "2026-11-14T03:42:07+00:00",
+      "syncStatus": "ok",
+      "screenshotsVerified": true,
+      "iconVerified": true,
+      "lastAttempt": "2026-11-14T19:47:29+00:00",
+      "icon": {
+        "path": "/hub/assets/store-media/pricezon/icon.jpg",
+        "source": "chrome_web_store_direct",
+        "hash": "0d3ea71f129b3fdfc55e2525f0e5c474d9e6523ed69ec8eddae35b1dba3b1ab9",
+        "width": 128,
+        "height": 128,
+        "sourceUrl": "https://lh3.googleusercontent.com/4vVYRAi6YL08i4Q_YZY5eFBz44-ozaA0cBvq87ghUTZgL2uGp_w6vsE3EpdbEUY7ijD53GxQvoRGkJWxKJXJTMxC=s128-rj-sc0x00ffffff",
+        "verifiedForExtensionId": "ghnbacbeepkpihlcfkcodeefmhanmjdl"
+      },
+      "screenshots": [
+        {
+          "path": "/hub/assets/store-media/pricezon/screenshot-01.png",
+          "source": "chrome_web_store_direct",
+          "hash": "6d34aa96934865c1c379fffe7a7d617c8df05dc104cf628097752e5cb9f78c38",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/82oXRnRV1i6iTYoracMhzlHzOeUWP4R4B9RvQMJQCjOzG93ztaeG3kpNfhInrEfsNPsTrq54pWMDGECDsT9eZ_wihaA",
+          "verifiedForExtensionId": "ghnbacbeepkpihlcfkcodeefmhanmjdl"
+        },
+        {
+          "path": "/hub/assets/store-media/pricezon/screenshot-02.png",
+          "source": "chrome_web_store_direct",
+          "hash": "690d1de77aa9292947199f5d3b96c9aaec723fa44c81abede716ccad99bd2521",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/mEZw9q-Y3kLGFY88kIkf7NPSEfG0rQiH_YRh4A-iLGsftudKZ4MdyR9OQNOqghbyz39-xZ1gzcyPx3yET_c-Gxw4",
+          "verifiedForExtensionId": "ghnbacbeepkpihlcfkcodeefmhanmjdl"
+        },
+        {
+          "path": "/hub/assets/store-media/pricezon/screenshot-03.png",
+          "source": "chrome_web_store_direct",
+          "hash": "8f0995f9fdd3f841e37f9a6c1f46ed91b2f15a023d7bd067fc9cd312b293bff9",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/j1RqQNEHkhoG0_2f5em2JmADbinOWwvSpul21IJLLSkE1Sz1-4UHpv9YTKHT6bdQYc8pYIXJARYUidJfbnDSgI2jIA",
+          "verifiedForExtensionId": "ghnbacbeepkpihlcfkcodeefmhanmjdl"
+        }
+      ],
+      "screenshotsHash": "bf5d9078ac77694e89795710e0b28d1af0122ed53c7bcb3d90c6ecb873fcba41",
+      "lastMediaSource": "chrome_web_store_direct",
+      "lastMediaVerifiedAt": "2026-11-14T19:47:40+00:00"
+    },
+    "amazon-warehouse-deals": {
+      "name": "Amazon Warehouse Deals",
+      "storeUrl": "https://chromewebstore.google.com/detail/jhfngpbbcdllkebjmllijaefmejolgpk",
+      "lastChecked": "2026-10-30T09:51:48+00:00",
+      "lastChanged": "2026-10-21T12:24:10+00:00",
+      "syncStatus": "ok",
+      "screenshotsVerified": true,
+      "iconVerified": true,
+      "lastAttempt": "2026-10-30T09:51:39+00:00",
+      "icon": {
+        "path": "/hub/assets/store-media/amazon-warehouse-deals/icon.jpg",
+        "source": "chrome_web_store_direct",
+        "hash": "d367b515f953bdaa6ae6a08fb9a2db0e23a2146d14e06a3dc7227040ae718a58",
+        "width": 128,
+        "height": 128,
+        "sourceUrl": "https://lh3.googleusercontent.com/NIO9eWWbGq5kYNvU586GQ3_25bRECpNQnKlPTkG436K82CfrLD170e-MIOOAtY3mPAaj10Oz4pfnZBXvPrKcUn8G4Bk=s128-rj-sc0x00ffffff",
+        "verifiedForExtensionId": "jhfngpbbcdllkebjmllijaefmejolgpk"
+      },
+      "screenshots": [
+        {
+          "path": "/hub/assets/store-media/amazon-warehouse-deals/screenshot-01.png",
+          "source": "chrome_web_store_direct",
+          "hash": "72116696999afcbbf1549548c14f6975e1ffd952ae150e4cb9a2c9d1e0468076",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/YZB2l6uFkw6yO6f56FroJx1GHWf1mPErVWRHlfTh7830UH-A_7URjg3_v0gMkzC1SxuEX_gPv6yAcAxSOEkrWiH8",
+          "verifiedForExtensionId": "jhfngpbbcdllkebjmllijaefmejolgpk"
+        },
+        {
+          "path": "/hub/assets/store-media/amazon-warehouse-deals/screenshot-02.png",
+          "source": "chrome_web_store_direct",
+          "hash": "ed7dfc286637f136fb553dd438ce6caeb86d66704faf9ddb941966f046b51b91",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/2Af-WiYjSEe11eU7Jmn2uOM9blZeWVrjusA29Fm78Dlc1K1F6UODQoUfwUtmfuiOaY1fItkbIjRoU23a8GynDJVj",
+          "verifiedForExtensionId": "jhfngpbbcdllkebjmllijaefmejolgpk"
+        },
+        {
+          "path": "/hub/assets/store-media/amazon-warehouse-deals/screenshot-03.png",
+          "source": "chrome_web_store_direct",
+          "hash": "08f5ac501aa372e1e79d12561b84a345f8306b7191a0e394e71f4630d2321b38",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/nR6O_qdVAxqwRdeTnb7w0juTrNagubAz3Yxng4ji6qBcQ1tgNnhs0VKZhc074lP2XV4dJHH_gyV1TDGTcpmozKX-yg",
+          "verifiedForExtensionId": "jhfngpbbcdllkebjmllijaefmejolgpk"
+        }
+      ],
+      "screenshotsHash": "9d0dd47dd369ebe4d65ea9f2965383e0a5ae389dfe2375d0e0e595fb8708768a",
+      "lastMediaSource": "chrome_web_store_direct",
+      "lastMediaVerifiedAt": "2026-10-30T09:51:48+00:00"
+    },
+    "best-price-finder": {
+      "name": "Best Price Finder",
+      "storeUrl": "https://chromewebstore.google.com/detail/oiaacnlafgbjamcdbhaofknihdjfbaoh",
+      "lastChecked": "2026-11-14T05:56:22+00:00",
+      "lastChanged": "2026-10-21T12:24:19+00:00",
+      "syncStatus": "ok",
+      "screenshotsVerified": true,
+      "iconVerified": true,
+      "lastAttempt": "2026-11-14T05:56:09+00:00",
+      "icon": {
+        "path": "/hub/assets/store-media/best-price-finder/icon.jpg",
+        "source": "chrome_web_store_direct",
+        "hash": "04b25bf6f96ebdc20f7c2aa45337733c620a2e9ceb0c1688ac8430fe5c66c6d6",
+        "width": 128,
+        "height": 128,
+        "sourceUrl": "https://lh3.googleusercontent.com/Gn_UAiRrQelNf3iXA_nICFeTRo9qG_KD6xVNtHwFbP3t12xsVCjMVkhuA6uvKVxFtzu2WbwFjJWXI0fH9j2gew7rflc=s128-rj-sc0x00ffffff",
+        "verifiedForExtensionId": "oiaacnlafgbjamcdbhaofknihdjfbaoh"
+      },
+      "screenshots": [
+        {
+          "path": "/hub/assets/store-media/best-price-finder/screenshot-01.png",
+          "source": "chrome_web_store_direct",
+          "hash": "39b2d4f78b7be5c553823eb83a1d1024c0a953e4cffc4fac38d27d01e86b85b7",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/OBfFjTsHJfqO11Pkor3RSYloDsy9OZe6RrOKtnWjpFlf_k8CvCGbnc21UX7zw7I_I-FrA1wRem3Zt2wceprSZ4aong",
+          "verifiedForExtensionId": "oiaacnlafgbjamcdbhaofknihdjfbaoh"
+        },
+        {
+          "path": "/hub/assets/store-media/best-price-finder/screenshot-02.png",
+          "source": "chrome_web_store_direct",
+          "hash": "1e62305b0288d5b65f99974754b4ec003a40cbdb7da88c7c226e1ce0eb76528d",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/9dyLRR61lNnlw-I2kYEHJWOtffPcB76q-_otoW_Sn37IWqDf27PiS6v4Y7N-OF_fadXYkluaPh60JW8rWMayVaBj",
+          "verifiedForExtensionId": "oiaacnlafgbjamcdbhaofknihdjfbaoh"
+        },
+        {
+          "path": "/hub/assets/store-media/best-price-finder/screenshot-03.png",
+          "source": "chrome_web_store_direct",
+          "hash": "0cd70332881d736e1eb4f0c6b4faf15fd7121ca000c8c144ca42792a2c23b707",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/PbNP8Y5ECqwZb9eUNu3nCqB9dEc_ywycKMgU3L5NEFIaNl5NlbQR4IE55glLvU_fuk_e9kSiWErmupmGlcDGfy_ikA",
+          "verifiedForExtensionId": "oiaacnlafgbjamcdbhaofknihdjfbaoh"
+        },
+        {
+          "path": "/hub/assets/store-media/best-price-finder/screenshot-04.png",
+          "source": "chrome_web_store_direct",
+          "hash": "72e0a16b0b0549915462116fdc1cad12548d1e5081916ee17db3ad96e46f2bc8",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/x0zPBebyIzSlb5ZP6KudvnjNxorZUY8HYlR1l37TaFmz4UmxAYkgbBF0js6AlIVVprexaCKMYXkdoBPCOMIwegRzWA",
+          "verifiedForExtensionId": "oiaacnlafgbjamcdbhaofknihdjfbaoh"
+        }
+      ],
+      "screenshotsHash": "3c7ea4db98669420696724a304de417ac22d5732caab6e5f296ff6c9bcb21790",
+      "lastMediaSource": "chrome_web_store_direct",
+      "lastMediaVerifiedAt": "2026-11-14T05:56:22+00:00"
+    },
+    "pricey": {
+      "name": "Pricey",
+      "storeUrl": "https://chromewebstore.google.com/detail/miealdckglnbbmolcoamgdjicdnhkifp",
+      "lastChecked": "2026-11-14T19:50:30+00:00",
+      "lastChanged": "2026-10-22T19:14:46+00:00",
+      "syncStatus": "ok",
+      "screenshotsVerified": true,
+      "iconVerified": true,
+      "lastAttempt": "2026-11-14T19:50:24+00:00",
+      "icon": {
+        "path": "/hub/assets/store-media/pricey/icon.jpg",
+        "source": "chrome_web_store_direct",
+        "hash": "17c275dbd9c33fe4d0a37e0fff508c781c80c4256d861b224df2c41abca214f6",
+        "width": 128,
+        "height": 128,
+        "sourceUrl": "https://lh3.googleusercontent.com/rpVkYDc9TAMAkNqNOJWwCxvfCu3rnEsDoHNShCzdjLfvRRSHgCwZx9BZIxN6NUHe-VghN6zf7Lyul9_yoFTJNs5i=s128-rj-sc0x00ffffff",
+        "verifiedForExtensionId": "miealdckglnbbmolcoamgdjicdnhkifp"
+      },
+      "screenshots": [
+        {
+          "path": "/hub/assets/store-media/pricey/screenshot-01.png",
+          "source": "chrome_web_store_direct",
+          "hash": "b8a87833b7a999b2dd3e04cea682d0ecc09e760d2cfccfe097b26226320a1062",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/DgCUJ5Z6udpdZiFc3IcD5e7gQjO3NEU7PSbmjynPfqIyLs1LClV695ydduAu9inDSt4q7IgKzxWCjW0ZcNXsmKo3I58",
+          "verifiedForExtensionId": "miealdckglnbbmolcoamgdjicdnhkifp"
+        },
+        {
+          "path": "/hub/assets/store-media/pricey/screenshot-02.png",
+          "source": "chrome_web_store_direct",
+          "hash": "b4c56a5e692920a04eeb3059c882fb7acd0e0d8ba538a7530fd2d31e00ee6abe",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/3S8S859D2wN0gaDUTUN35SAHOVE7IK2oCBchKiFBG5dGcEWpLp8H8TSmS1wdPZlasGS25mVFGnnlScq-Dvz-BNvJ",
+          "verifiedForExtensionId": "miealdckglnbbmolcoamgdjicdnhkifp"
+        },
+        {
+          "path": "/hub/assets/store-media/pricey/screenshot-03.png",
+          "source": "chrome_web_store_direct",
+          "hash": "8c354ab4a2eb41034400e47b7e7e5426944fc4c002cb0a1006f72389e989a184",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/ghg9rlqafW9B5UrRmV7W5EzRUCJN2cKJfxdk3jTBBq0C1PfET9L0OxhyEYr4Y3jTVNXXdGBT2_LV9mAbJzHoUspwpA",
+          "verifiedForExtensionId": "miealdckglnbbmolcoamgdjicdnhkifp"
+        }
+      ],
+      "screenshotsHash": "532339b1f74ea0ad09f3dee04bcc98ffb560bd66ca65afe76f9336cc33292b82",
+      "lastMediaSource": "chrome_web_store_direct",
+      "lastMediaVerifiedAt": "2026-11-14T19:50:30+00:00"
+    },
+    "best-amazon-price": {
+      "name": "Best Amazon Price",
+      "storeUrl": "https://chromewebstore.google.com/detail/ooakkbpldfphfmadafdgceopiffddiaj",
+      "lastChecked": "2026-11-14T19:47:18+00:00",
+      "lastChanged": "2026-10-22T19:14:58+00:00",
+      "syncStatus": "ok",
+      "screenshotsVerified": true,
+      "iconVerified": true,
+      "lastAttempt": "2026-11-14T19:47:05+00:00",
+      "icon": {
+        "path": "/hub/assets/store-media/best-amazon-price/icon.jpg",
+        "source": "chrome_web_store_direct",
+        "hash": "e9cf41b92cf869ffa59b12bd07110b15bc85b57ca9bcf4f560570bbe0b074bd6",
+        "width": 128,
+        "height": 128,
+        "sourceUrl": "https://lh3.googleusercontent.com/KStdp1UhsxssOVYjCsxbMpEaXwfYCSeEoA72kq_uej5VQwv6EDzfGtPsSKhq5gjulH5nVY2hMKzonElJMdbgxxeBD44=s128-rj-sc0x00ffffff",
+        "verifiedForExtensionId": "ooakkbpldfphfmadafdgceopiffddiaj"
+      },
+      "screenshots": [
+        {
+          "path": "/hub/assets/store-media/best-amazon-price/screenshot-01.png",
+          "source": "chrome_web_store_direct",
+          "hash": "71257f8717d28eae40ab232f78602d58b07b7e0d93f094a05b801f75d986eaa7",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/fDxPuff4l2G9p4_5UsZ_NK0U_5gmF8l-E5YDXmpoBDPOh7imS-i7b2uiKdnoDtRlm7LgNd9LGNWfakNGWy1lt0ne744",
+          "verifiedForExtensionId": "ooakkbpldfphfmadafdgceopiffddiaj"
+        },
+        {
+          "path": "/hub/assets/store-media/best-amazon-price/screenshot-02.png",
+          "source": "chrome_web_store_direct",
+          "hash": "67ba5f2f05836c496f675fab8a2d68ba8319aff30b815af40a5f67fc09a1bfc1",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/uBxKSWcC-bt2oG7EPBjlyvO_ln6pBa_lB1p-dymMPQrz4dmql-VFt9h8mB-48ZU1ZH1mc7PuBngkgeJwuaRw1I_4VjU",
+          "verifiedForExtensionId": "ooakkbpldfphfmadafdgceopiffddiaj"
+        },
+        {
+          "path": "/hub/assets/store-media/best-amazon-price/screenshot-03.png",
+          "source": "chrome_web_store_direct",
+          "hash": "0ef5941b7df4c00687d095349492814b70a13f76adf6f1fcf92e642c08725427",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/Quu3Qkn6EV6nPzzjT8hm1lyYrYxQjp2hYOTnTC4NJJQsOn_vzWiaZ4Uqisg74jXFCPZyRhGWMsqoe7RgnXsyXu8umw",
+          "verifiedForExtensionId": "ooakkbpldfphfmadafdgceopiffddiaj"
+        }
+      ],
+      "screenshotsHash": "5944b20b86639e52b9439b16ea3b225772a29a59f75e3b9834376c12f04aa374",
+      "lastMediaSource": "chrome_web_store_direct",
+      "lastMediaVerifiedAt": "2026-11-14T19:47:18+00:00"
+    },
+    "amazon-catch-price": {
+      "name": "Amazon Catch Price",
+      "storeUrl": "https://chromewebstore.google.com/detail/aemiadhloallnbdcapbdkcfpodmcebmg",
+      "lastChecked": "2026-11-10T18:08:00+00:00",
+      "lastChanged": "2026-10-24T00:25:53+00:00",
+      "syncStatus": "ok",
+      "screenshotsVerified": true,
+      "iconVerified": true,
+      "lastAttempt": "2026-11-10T18:07:52+00:00",
+      "icon": {
+        "path": "/hub/assets/store-media/amazon-catch-price/icon.jpg",
+        "source": "chrome_web_store_direct",
+        "hash": "07217d239509cc570df5308830e3f3a9aef4812bad1a012717492b2676f506a6",
+        "width": 128,
+        "height": 128,
+        "sourceUrl": "https://lh3.googleusercontent.com/cNll4JlgWCcSlA2SumnuUkHhSbEvhRRk8z200NEtrD06KM1HxwPkSvYeprlQFznbzuQrfmVEKGQu8IcxbgwbipXk=s128-rj-sc0x00ffffff",
+        "verifiedForExtensionId": "aemiadhloallnbdcapbdkcfpodmcebmg"
+      },
+      "screenshots": [
+        {
+          "path": "/hub/assets/store-media/amazon-catch-price/screenshot-01.png",
+          "source": "chrome_web_store_direct",
+          "hash": "d9209574a09db7fa146b8d9fed466fa4ce11dc7645eff9ecd35d8e98b2b78dea",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/4kLj5VlExOkEfR_JncVWaNT0il1Zcn73JBZ0bj8qTzo4h3MyT_l9_SRCNx9oleX-gGwUepzzvRkyLJ_0WkwYG_MbrQ",
+          "verifiedForExtensionId": "aemiadhloallnbdcapbdkcfpodmcebmg"
+        },
+        {
+          "path": "/hub/assets/store-media/amazon-catch-price/screenshot-02.png",
+          "source": "chrome_web_store_direct",
+          "hash": "5234b58a6d921cbf081e1cbc4e11328a9231bcf32c00ffd89a375d95e5f5b597",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/GPcFb7t_6IKOalXzO4xB4sKZ5O8mDOupAakovtxop_zAWsQHlB9DDMcbsWs214ddjbqdv7dT1-efTJIrM7DsJib_",
+          "verifiedForExtensionId": "aemiadhloallnbdcapbdkcfpodmcebmg"
+        },
+        {
+          "path": "/hub/assets/store-media/amazon-catch-price/screenshot-03.png",
+          "source": "chrome_web_store_direct",
+          "hash": "35c40e0c8e4ef141a475390926a35588a2ea954a7d2e98fc085d1dacbc84f959",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/e8gynk_oY1R0eWJYtXeEgGKmt3MTmEEBcQ2OduUCtkesTcoSzaqkReXpS_6HxW35_3ZdDL2CanuJaBB9LvroURuA",
+          "verifiedForExtensionId": "aemiadhloallnbdcapbdkcfpodmcebmg"
+        },
+        {
+          "path": "/hub/assets/store-media/amazon-catch-price/screenshot-04.png",
+          "source": "chrome_web_store_direct",
+          "hash": "bb7c7f2918a9cf06bd11fe94c49b8f4fd9d8112f97eefd352a255867fcf5418b",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/TroBTGVfiGb0VXwPIqPOFdWwgD9iIQtdt7mXOrn8V3-ky900XCgfHq1GpBQeQK1x3yXNMWPLaitpy4iwIvDF9FtM_Gk",
+          "verifiedForExtensionId": "aemiadhloallnbdcapbdkcfpodmcebmg"
+        }
+      ],
+      "screenshotsHash": "9c7ac8160a632b871341ca978b6ca7fdf4cce6b354f4d45309d21aa485b43d36",
+      "lastMediaSource": "chrome_web_store_direct",
+      "lastMediaVerifiedAt": "2026-11-10T18:08:00+00:00"
+    },
+    "amazon-deal-scout": {
+      "name": "Amazon Deal Scout",
+      "storeUrl": "https://chromewebstore.google.com/detail/lnhhlhegofefidhkmdcmmcidbheaeacm",
+      "lastChecked": "2026-11-10T18:06:35+00:00",
+      "lastChanged": "2026-11-10T18:06:35+00:00",
+      "syncStatus": "ok",
+      "screenshotsVerified": true,
+      "iconVerified": true,
+      "lastAttempt": "2026-11-10T18:06:23+00:00",
+      "icon": {
+        "path": "/hub/assets/store-media/amazon-deal-scout/icon.jpg",
+        "source": "chrome_web_store_direct",
+        "hash": "e73c55f1f82629b7fd93f1a0c6b68ab402f427a7f240c6acac6d47d69e0ed45e",
+        "width": 128,
+        "height": 128,
+        "sourceUrl": "https://lh3.googleusercontent.com/t7ncFkYiJJb5ungcTyUu0BiiEW__FvfGUtaqXoc4Xvdu9krvbuk3ClGQebp-CI3eyLG51VB5Bys99kfnuxtFQq5lMw=s128-rj-sc0x00ffffff",
+        "verifiedForExtensionId": "lnhhlhegofefidhkmdcmmcidbheaeacm"
+      },
+      "screenshots": [
+        {
+          "path": "/hub/assets/store-media/amazon-deal-scout/screenshot-01.png",
+          "source": "chrome_web_store_direct",
+          "hash": "dd3e5097bd3477eb1310dc514368a074ee62ff08686c6ec82293ad2fe9ede88b",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/oe_lhu6Gpge2ZQwFdOi0ZltdedjlYqSKdIXcmUoLpoEzM3Pg3xxZRljyZN8c--5OqrM1mUOcm9dcdBnzvZzgTvhb1g",
+          "verifiedForExtensionId": "lnhhlhegofefidhkmdcmmcidbheaeacm"
+        },
+        {
+          "path": "/hub/assets/store-media/amazon-deal-scout/screenshot-02.png",
+          "source": "chrome_web_store_direct",
+          "hash": "9053145aa87b61d323f5aca56f8b3742018d64ad6e80f8e8b7f9d70833562c36",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/qt6KEaesGh6JT3qN_8QRJB2lf-XC48UdVS-Uza5fV6ChaWEk_v_-d7lP4WWtYTccMYLHYheYVEp9Do-4sUduGdOnyw",
+          "verifiedForExtensionId": "lnhhlhegofefidhkmdcmmcidbheaeacm"
+        },
+        {
+          "path": "/hub/assets/store-media/amazon-deal-scout/screenshot-03.png",
+          "source": "chrome_web_store_direct",
+          "hash": "2490b5e8402487f31c9af5af9edb3788bcd6b3bc81541197d735ff82d4c1c7d1",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/n00Og6YwL8PdWOMdsLAXKq24lac1Rwnb_FsKvbB7W7WeIvtNPkbBjo6ZJlmmTsxHB-PgvlWR8JQoR-w2pEE7vIPnTDo",
+          "verifiedForExtensionId": "lnhhlhegofefidhkmdcmmcidbheaeacm"
+        },
+        {
+          "path": "/hub/assets/store-media/amazon-deal-scout/screenshot-04.png",
+          "source": "chrome_web_store_direct",
+          "hash": "54afa1dde8533a77e48f65cb03fd8512d4f36718e779bf53998c9230f9342811",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/11BfAm2rrlH1q26wc_4cOX3Bmhc7PjHjkWqdF2R6fIu26Y2LiVk0ic8II1qBxWCg5_rFlwBkCyXyF9246IjibT6GYQ",
+          "verifiedForExtensionId": "lnhhlhegofefidhkmdcmmcidbheaeacm"
+        }
+      ],
+      "screenshotsHash": "9639105168933a257f811b8d1da5eea826a47877455f3b8736c17ace189fbc77",
+      "lastMediaSource": "chrome_web_store_direct",
+      "lastMediaVerifiedAt": "2026-11-10T18:06:35+00:00"
+    },
+    "amazon-deals-finder": {
+      "name": "Amazon Deals Finder",
+      "storeUrl": "https://chromewebstore.google.com/detail/mkaojkdhgpglojhjkmeaohadbcdcoplj",
+      "lastChecked": "2026-11-10T18:06:03+00:00",
+      "lastChanged": "2026-10-24T00:24:32+00:00",
+      "syncStatus": "ok",
+      "screenshotsVerified": true,
+      "iconVerified": true,
+      "lastAttempt": "2026-11-10T18:05:50+00:00",
+      "icon": {
+        "path": "/hub/assets/store-media/amazon-deals-finder/icon.jpg",
+        "source": "chrome_web_store_direct",
+        "hash": "7515c9f0394b1160161f03844d7c648fcccce815390df9af78d595f811b1a3a2",
+        "width": 128,
+        "height": 128,
+        "sourceUrl": "https://lh3.googleusercontent.com/j6-62cA0CXgpk942d4NyOEFqBMHStveejb6c09W2OG0wYzAZdRrLspqC8jj31vqUtQKH6c1ymDEkGNNCPekTFfwPqw=s128-rj-sc0x00ffffff",
+        "verifiedForExtensionId": "mkaojkdhgpglojhjkmeaohadbcdcoplj"
+      },
+      "screenshots": [
+        {
+          "path": "/hub/assets/store-media/amazon-deals-finder/screenshot-01.png",
+          "source": "chrome_web_store_direct",
+          "hash": "01a32463ca52f3805c7324fcf98b3ac0842e895c4f07112e183e1ba2db2fce5a",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/XgGdj4V-Dz3bKihyKTw7hFxrTrbj7QGN3iyjB8ca4ks1HXKwiLWYO8IHZOU-hs4aA_iAAUT1GQH6Uh07Rmj_ssDS9A",
+          "verifiedForExtensionId": "mkaojkdhgpglojhjkmeaohadbcdcoplj"
+        },
+        {
+          "path": "/hub/assets/store-media/amazon-deals-finder/screenshot-02.png",
+          "source": "chrome_web_store_direct",
+          "hash": "fea3354536a094b61a12162024b027f29bf7b15089939de38c0516ee27d8f398",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/vt6quR2NWC3ZNpKTfCNlSP9x7WUKilCrxDYblQ6JZsxfV_MnGShBRHs-45Sz3yKegRj9yIxU737sQ3J1i-uteDDtUjw",
+          "verifiedForExtensionId": "mkaojkdhgpglojhjkmeaohadbcdcoplj"
+        },
+        {
+          "path": "/hub/assets/store-media/amazon-deals-finder/screenshot-03.png",
+          "source": "chrome_web_store_direct",
+          "hash": "a3c17033b231b2c179099e64a3a2e0f036bb3b7e5ef9755200af8b04fb22c3a4",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/BvWwYqlgJrLyWpickRTZd3AmF2j8m-rgAkGaoSSLeZCdAMUOA3VfZnKzFlSuWVJKILM5u0skXDXZealonOarAp-FMgY",
+          "verifiedForExtensionId": "mkaojkdhgpglojhjkmeaohadbcdcoplj"
+        }
+      ],
+      "screenshotsHash": "e85c4bdf0959cd532fd3ae9622a584918ac72c19dad59258e100e1fa8fe8aa17",
+      "lastMediaSource": "chrome_web_store_direct",
+      "lastMediaVerifiedAt": "2026-11-10T18:06:03+00:00"
+    },
+    "amazon-global-search": {
+      "name": "Amazon Global Search",
+      "storeUrl": "https://chromewebstore.google.com/detail/okgeeecpeppeaiileflkjfjbdkbloklm",
+      "lastChecked": "2026-11-10T18:05:44+00:00",
+      "lastChanged": "2026-10-24T00:23:55+00:00",
+      "syncStatus": "ok",
+      "screenshotsVerified": true,
+      "iconVerified": true,
+      "lastAttempt": "2026-11-10T18:05:36+00:00",
+      "icon": {
+        "path": "/hub/assets/store-media/amazon-global-search/icon.jpg",
+        "source": "chrome_web_store_direct",
+        "hash": "aa89eff9c81ffc738d5b0bc88dd0d58dd7e8667c8342c63fda2416d0ac9f2d2e",
+        "width": 128,
+        "height": 128,
+        "sourceUrl": "https://lh3.googleusercontent.com/ZyfxpxPaY2xYSUkdk1gI_CCo4Sqo4bGyu1YIYaaFkHDrt9I3Aymm4TyuIUDYCxN8bhYDA5iPvrho9VvCiJOP4Ib1CA=s128-rj-sc0x00ffffff",
+        "verifiedForExtensionId": "okgeeecpeppeaiileflkjfjbdkbloklm"
+      },
+      "screenshots": [
+        {
+          "path": "/hub/assets/store-media/amazon-global-search/screenshot-01.png",
+          "source": "chrome_web_store_direct",
+          "hash": "c47dcc702f089fee127699e256fb48a42071501b63441f6cd72430cc42624515",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/tgn-RDsvzb3Igw1XiQdxg8w9sXgMP__UAQZyqMgzSHTa8cbRjPgYn-dLbqDEpbLhhHxO7TbHltkJMnQHW7Ps8T4DHDQ",
+          "verifiedForExtensionId": "okgeeecpeppeaiileflkjfjbdkbloklm"
+        },
+        {
+          "path": "/hub/assets/store-media/amazon-global-search/screenshot-02.png",
+          "source": "chrome_web_store_direct",
+          "hash": "7ed1559190e7101d94433928b79a30ac5b1ec2f19667d033146415259591a987",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/kIZtaPK8o4pMS_r5-VxJTQvFjQepEPGmKdZlxsAvLryPpXU0Qs4mOVCEULzVmbZrTCPEqQP7k6pP8lbI2WziAtJuaQ",
+          "verifiedForExtensionId": "okgeeecpeppeaiileflkjfjbdkbloklm"
+        },
+        {
+          "path": "/hub/assets/store-media/amazon-global-search/screenshot-03.png",
+          "source": "chrome_web_store_direct",
+          "hash": "34c26f602f0457fc0a59b8442c203176ed92b5439b677ab59e0e4afe0a38c088",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/Z1tsxX8Vo6CDNK9SnHX1_7FqPpccHG3WWTmLBo-kfuDSgKO49T3S9gozKy_3sFLqLQxjr77cPNI49HwUkYf8D-DFLg",
+          "verifiedForExtensionId": "okgeeecpeppeaiileflkjfjbdkbloklm"
+        }
+      ],
+      "screenshotsHash": "5fe6e156aec9e21a29cdcc17aafaf967686b205a55b57a66e40274f26d803e68",
+      "lastMediaSource": "chrome_web_store_direct",
+      "lastMediaVerifiedAt": "2026-11-10T18:05:44+00:00"
+    },
+    "tripradar": {
+      "name": "TripRadar",
+      "storeUrl": "https://chromewebstore.google.com/detail/jingpcijiabnkddljccmnaoeeefoieml",
+      "lastChecked": "2026-11-10T18:03:32+00:00",
+      "lastChanged": "2026-10-24T00:23:32+00:00",
+      "syncStatus": "ok",
+      "screenshotsVerified": true,
+      "iconVerified": true,
+      "lastAttempt": "2026-11-10T18:03:26+00:00",
+      "icon": {
+        "path": "/hub/assets/store-media/tripradar/icon.jpg",
+        "source": "chrome_web_store_direct",
+        "hash": "29afc6464b94e73990cfdfe42fb4d506b0e189b63aa560ec35e9d2c62ffa1014",
+        "width": 128,
+        "height": 128,
+        "sourceUrl": "https://lh3.googleusercontent.com/PDO1PiGG7PXe8_90oUJI5yLyJjnZcnE30a_dyzOx3VQwEwUXOYzix6cSzEMmDO7DpLyKvivyF7TmKAM7_K5uaL_Saw=s128-rj-sc0x00ffffff",
+        "verifiedForExtensionId": "jingpcijiabnkddljccmnaoeeefoieml"
+      },
+      "screenshots": [
+        {
+          "path": "/hub/assets/store-media/tripradar/screenshot-01.png",
+          "source": "chrome_web_store_direct",
+          "hash": "15379efc6c0bd6aabf99784155c40b833aabedf75c53cdcb0ea6305a160a4b1c",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/T95VGkn-5qYopOHd3B-zVJGpJwgm4L8WluvhGGdEugGMGGkXfH3FBmM7WeaybYEINh-6r3pt0KpyH325llk8Wgp73A",
+          "verifiedForExtensionId": "jingpcijiabnkddljccmnaoeeefoieml"
+        },
+        {
+          "path": "/hub/assets/store-media/tripradar/screenshot-02.png",
+          "source": "chrome_web_store_direct",
+          "hash": "4db4efbeb3352789a9e2c1a696e0add58a413dd004a6a1bb868b2d27681ecc12",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/x7W5NG6jJdL_IPsI1geKYXjcNsOBEXWh7JltBbrkQUu94F2pZ5392ACFr56X7LR3F_tSc37hhvGLe-YOC-Y3cw7Q",
+          "verifiedForExtensionId": "jingpcijiabnkddljccmnaoeeefoieml"
+        },
+        {
+          "path": "/hub/assets/store-media/tripradar/screenshot-03.png",
+          "source": "chrome_web_store_direct",
+          "hash": "c55a155c71b91722a253b018e43a470b69f9a1b54390c51f537a20f8a3e44b4f",
+          "width": 512,
+          "height": 320,
+          "sourceUrl": "https://lh3.googleusercontent.com/Xj5TOFrX0vlEIyRQPoBXA0cH-fYN7Lq1Lpt2KGokntCD3yC-QP2-f-oDh-Tgt0APFpbCzBQ7F1fTvu26b4qjpnBK",
+          "verifiedForExtensionId": "jingpcijiabnkddljccmnaoeeefoieml"
+        }
+      ],
+      "screenshotsHash": "c89fdd15b303bef1f80487c2cab5139b54a335878aa9849bbedcafc55f3588d0",
+      "lastMediaSource": "chrome_web_store_direct",
+      "lastMediaVerifiedAt": "2026-11-10T18:03:32+00:00"
+    }
+  },
+  "syncPolicy": {
+    "primary": "Exact Chrome Web Store listing URL from extensions.json",
+    "secondary": "https://chrome-stats.com/d/<exact-extension-id> only after exact CWS-link validation",
+    "screenshotRule": "Only 16:10 Store screenshots verified for the exact extension ID are publishable",
+    "failureRule": "Keep last verified same-extension Store media; if none exists, show a placeholder and Store CTA",
+    "crossExtensionFallback": "forbidden"
+  }
+}

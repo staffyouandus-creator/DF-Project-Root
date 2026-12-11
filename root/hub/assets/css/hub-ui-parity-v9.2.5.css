@@ -1,0 +1,141 @@
+/* DealFinder Hub v9.2.5 — nav item + brand parity only.
+   ALL navbar shell colors, background transparency, blur, sticky/scroll
+   transitions, shadows, borders, buttons, language and mobile panels are
+   intentionally inherited from the approved hub-v9.2.4.css. */
+.site-header .brand{font-size:15.2px;font-weight:400;letter-spacing:.01em;gap:9px}
+.site-header .brand img{width:40px;height:40px;border-radius:11px}
+.site-header .nav{gap:4px}
+.site-header .nav a{min-height:40px;padding:8px 9.6px;border-radius:7px;font-size:13px;font-weight:400;line-height:1.25;white-space:nowrap}
+.site-header .nav a:last-child{font-weight:400}
+.site-header .nav-icon{width:17px;height:17px;stroke-width:1.8;flex-shrink:0}
+@media(max-width:1120px) and (min-width:1021px){.site-header .nav{gap:0}.site-header .nav a{padding:8px 6px;font-size:12px}.site-header .nav-icon{width:15px;height:15px}}
+/* Keep the original Web App sun/moon assets, without styling the navbar bar. */
+.site-header .df-hub-theme-toggle .theme-moon,.site-header .df-hub-theme-toggle .theme-sun{width:20px;height:20px;display:grid;place-items:center;line-height:0}
+.site-header .df-hub-theme-toggle .theme-moon img,.site-header .df-hub-theme-toggle .theme-sun img{width:19px;height:19px;object-fit:contain;display:block}
+.site-header .df-hub-theme-toggle .theme-sun{display:none}
+html[data-theme="dark"] .site-header .df-hub-theme-toggle .theme-moon{display:none}
+html[data-theme="dark"] .site-header .df-hub-theme-toggle .theme-sun{display:grid}
+@media(prefers-reduced-motion:reduce){.site-header .nav a{transition:none}}
+
+/* Light counterpart of the Web App's three-column shared footer.
+   Contrast adapts to dark mode; information hierarchy stays identical. */
+.footer.footer-shared.df-hub-footer-v925{padding:32px 0 18px;background:#f4f6fa;border-top:1px solid #dbe2eb;color:#263243;text-align:left}
+.df-hub-footer-v925 .footer-main{display:grid;grid-template-columns:minmax(0,2fr) minmax(140px,1fr) minmax(140px,1fr);gap:clamp(18px,4vw,56px);align-items:start}
+.df-hub-footer-v925 .footer-intro{min-width:0;max-width:640px}
+.df-hub-footer-v925 .footer-identity{display:inline-flex;gap:11px;align-items:center;min-width:0;color:inherit;text-decoration:none}
+.df-hub-footer-v925 .footer-identity img{width:48px;height:48px;border-radius:12px;object-fit:cover}
+.df-hub-footer-v925 .footer-identity span{display:grid;line-height:1.35}
+.df-hub-footer-v925 .footer-identity strong{font-size:15px;font-weight:650;letter-spacing:0;color:#202733}
+.df-hub-footer-v925 .footer-identity small{font-size:11px;color:#617084}
+.df-hub-footer-v925 .footer-affiliate{font-size:13px;line-height:1.65;font-weight:400;color:#4b596c;margin:15px 0 0;max-width:580px}
+.df-hub-footer-v925 .footer-nav-column h2{font-size:14.5px;line-height:1.3;font-weight:700;color:#202733;margin:3px 0 12px}
+.df-hub-footer-v925 .footer-nav-column ul{padding:0;margin:0;list-style:none;display:grid;gap:9px}
+.df-hub-footer-v925 .footer-nav-column li{margin:0;padding:0;line-height:1.5}
+.df-hub-footer-v925 .footer-nav-column a{font-size:13px;font-weight:400;color:#405166;min-height:0;display:inline;text-decoration:none;text-underline-offset:3px}
+.df-hub-footer-v925 .footer-nav-column a:hover{color:#a6510e;text-decoration:underline}
+.df-hub-footer-v925 .footer-nav-column a:focus-visible{outline:2px solid #c67d26;outline-offset:3px}
+.df-hub-footer-v925 .footer-legal{border-top:1px solid #d2dce8;margin-top:24px;padding-top:17px;text-align:center;color:#617084;font-size:12px;line-height:1.55}
+.df-hub-footer-v925 .footer-legal p{margin:0 0 7px;max-width:none;font-size:12px;color:inherit}
+.df-hub-footer-v925 .footer-legal small{display:block;margin:0;font-size:12px;color:inherit}
+html[data-theme="dark"] .footer.footer-shared.df-hub-footer-v925{background:#202733;border-color:#3b4758;color:#d6dce6}
+html[data-theme="dark"] .df-hub-footer-v925 .footer-identity strong,html[data-theme="dark"] .df-hub-footer-v925 .footer-nav-column h2{color:#fff}
+html[data-theme="dark"] .df-hub-footer-v925 .footer-identity small,html[data-theme="dark"] .df-hub-footer-v925 .footer-affiliate,html[data-theme="dark"] .df-hub-footer-v925 .footer-nav-column a,html[data-theme="dark"] .df-hub-footer-v925 .footer-legal{color:#d2dae5}
+html[data-theme="dark"] .df-hub-footer-v925 .footer-nav-column a:hover{color:#ffb36f}
+html[data-theme="dark"] .df-hub-footer-v925 .footer-legal{border-color:rgba(255,255,255,.18)}
+@media(max-width:700px){.df-hub-footer-v925 .footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 18px}.df-hub-footer-v925 .footer-intro{grid-column:1/-1}}
+@media(max-width:350px){.df-hub-footer-v925 .footer-main{grid-template-columns:1fr}.df-hub-footer-v925 .footer-intro{grid-column:1}}
+/* Counteract stronger legacy dark-mode selectors while matching the Web App chrome. */
+html[data-theme="dark"] .site-header .icon-btn,
+html[data-theme="dark"] .site-header .lang-btn{background:rgba(255,255,255,.07);border-color:rgba(220,232,248,.35);color:#fff}
+html[data-theme="dark"] .site-header .icon-btn:hover,
+html[data-theme="dark"] .site-header .lang-btn:hover,
+html[data-theme="dark"] .site-header .lang-btn[aria-expanded="true"]{background:rgba(255,255,255,.15);border-color:rgba(220,232,248,.48)}
+html[data-theme="dark"] .site-header .lang-menu{background:#202733;border-color:rgba(255,255,255,.16)}
+
+/* v9.2.5 — Search Tool v4.2.36 controls parity only.
+   Preserve all existing site-header positioning, background, blur, scroll and nav-items.
+   Search Tool order: language picker > theme toggle (both 36px tall). */
+.site-header .header-actions{gap:4px}
+.site-header .header-actions .lang-wrap{margin-right:4px}
+.site-header .header-actions .lang-btn,
+.site-header .header-actions .df-hub-theme-toggle{
+  box-sizing:border-box;height:36px;min-height:36px;border-radius:7px;
+  font-family:Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:#202733;background:rgba(255,255,255,.30);
+  border:1px solid rgba(32,39,51,.18);
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease
+}
+.site-header .header-actions .lang-btn{
+  width:auto;min-width:0;max-width:none;
+  padding:5px 8px;gap:5px;white-space:nowrap;
+  font-size:13px;font-weight:500;line-height:1;justify-content:center
+}
+.site-header .header-actions .lang-btn .lang-flag{
+  display:block;width:21px;height:14px;object-fit:cover;border-radius:2px;flex:none
+}
+.site-header .header-actions .lang-btn .lang-code{
+  font-size:12px;font-weight:700;line-height:1.25;letter-spacing:0;flex:none
+}
+.site-header .header-actions .lang-btn .lang-chevron{
+  display:inline-block;width:7px;height:7px;margin:0 2px 4px 1px;
+  flex:none;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;
+  transform:rotate(45deg);transform-origin:center;
+  transition:transform .2s ease,margin-bottom .2s ease
+}
+.site-header .header-actions .lang-wrap.is-open .lang-chevron{
+  transform:rotate(225deg);margin-bottom:-3px
+}
+.site-header .header-actions .df-hub-theme-toggle{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:36px;min-width:36px;padding:5px;flex:none
+}
+.site-header .header-actions .df-hub-theme-toggle .theme-moon,
+.site-header .header-actions .df-hub-theme-toggle .theme-sun{width:20px;height:20px}
+.site-header .header-actions .df-hub-theme-toggle img{width:19px;height:19px}
+.site-header .header-actions .lang-btn:hover,
+.site-header .header-actions .df-hub-theme-toggle:hover,
+.site-header .header-actions .lang-btn[aria-expanded="true"]{
+  background:rgba(255,255,255,.62);border-color:rgba(32,39,51,.32);color:#202733
+}
+/* Dropdown visual language of the actual Search Tool homepage; the Hub retains
+   its already-approved visibility/opacity/slide animation and accessible links. */
+.site-header .lang-wrap .lang-menu{
+  top:calc(100% + 7px);width:162px;min-width:162px;padding:6px;
+  border-radius:10px;background:#202733;border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 18px 40px rgba(4,10,20,.30)
+}
+.site-header .lang-wrap .lang-menu a{
+  display:grid;grid-template-columns:26px 1fr;align-items:center;
+  gap:9px;min-height:0;padding:9px 10px;border-radius:7px;
+  font-size:13px;font-weight:400;line-height:1.3;color:#edf1f5
+}
+.site-header .lang-wrap .lang-menu a img{width:24px;height:16px;object-fit:cover;border-radius:2px}
+.site-header .lang-wrap .lang-menu a span:nth-child(2){font-size:13px;font-weight:400;color:inherit;letter-spacing:0}
+.site-header .lang-wrap .lang-menu a:hover,
+.site-header .lang-wrap .lang-menu a:focus-visible,
+.site-header .lang-wrap .lang-menu a[aria-current="page"]{background:rgba(255,255,255,.1);color:#fff}
+html[data-theme="dark"] .site-header .header-actions .lang-btn,
+html[data-theme="dark"] .site-header .header-actions .df-hub-theme-toggle{
+  color:#f4f7fa;border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.06)
+}
+html[data-theme="dark"] .site-header .header-actions .df-hub-theme-toggle{
+  border-color:rgba(220,232,248,.40);background:rgba(255,255,255,.07)
+}
+html[data-theme="dark"] .site-header .header-actions .lang-btn:hover,
+html[data-theme="dark"] .site-header .header-actions .df-hub-theme-toggle:hover,
+html[data-theme="dark"] .site-header .header-actions .lang-btn[aria-expanded="true"]{
+  color:#fff;background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.42)
+}
+@media (prefers-reduced-motion:reduce){
+  .site-header .header-actions .lang-btn,
+  .site-header .header-actions .df-hub-theme-toggle,
+  .site-header .header-actions .lang-chevron{transition:none}
+}
+
+/* HF4 — same interaction treatment without changing Hub footer palette. */
+@media(forced-colors:none){
+  body :is(select,.form-select,.form-control,[role="combobox"],.market-picker,.language-picker):not(:disabled):focus,
+  body :is(.market-picker,.language-picker,[role="combobox"])[aria-expanded="true"],
+  body :is(.search-form,.df-search-form):focus-within{border-color:#f17800!important;box-shadow:0 0 0 .2rem rgba(241,120,0,.18)!important;outline:2px solid transparent!important;}
+}
+.footer a.iubenda-embed:hover:not(:focus-visible){border-color:transparent!important;box-shadow:none!important;outline:none!important;text-decoration:none!important;}

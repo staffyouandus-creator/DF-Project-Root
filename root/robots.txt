@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /df-admin-test/
+Disallow: /app/
+Disallow: /test/
+Disallow: /tests/
+Disallow: /docs/
+Disallow: /data/
+Disallow: /storage/
+Disallow: /backups/
+Disallow: /vendor/
+Disallow: /tools/
+Disallow: /search/api/
+Disallow: /hub/api/store-media-sync.php
+
+Sitemap: https://dealfinder.altervista.org/sitemap.xml

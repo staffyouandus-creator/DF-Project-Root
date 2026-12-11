@@ -1,0 +1,38 @@
+(()=>{
+'use strict';
+const MANIFEST='/hub/api/store-media-manifest.php';
+const lang=(document.documentElement.lang||'it').slice(0,2);
+const copy={
+ it:{shot:'Screenshot ufficiale',source:'Chrome Web Store',pending:'Le anteprime sono in preparazione. Puoi anche consultare lo store ufficiale.',failed:'Le anteprime non sono disponibili al momento. Guarda le schermate nello store ufficiale.',open:'Apri il Chrome Web Store'},
+ en:{shot:'Official screenshot',source:'Chrome Web Store',pending:'Checking official Store screenshots',failed:'Previews are temporarily unavailable. See the screens in the official store.',open:'Open Chrome Web Store'},
+ de:{shot:'Offizieller Screenshot',source:'Chrome Web Store',pending:'Die Vorschauen werden vorbereitet. Du kannst auch den offiziellen Store besuchen.',failed:'Vorschauen sind derzeit nicht verfügbar. Sieh dir die Bilder im offiziellen Store an.',open:'Chrome Web Store öffnen'},
+ es:{shot:'Captura oficial',source:'Chrome Web Store',pending:'Las vistas previas se están preparando. También puedes visitar la tienda oficial.',failed:'Las vistas previas no están disponibles por ahora. Consúltalas en la tienda oficial.',open:'Abrir Chrome Web Store'},
+ fr:{shot:'Capture officielle',source:'Chrome Web Store',pending:'Les aperçus sont en préparation. Vous pouvez aussi visiter la boutique officielle.',failed:'Les aperçus sont momentanément indisponibles. Consultez-les dans la boutique officielle.',open:'Ouvrir le Chrome Web Store'}
+}[lang]||{};
+const json=async(url)=>{const r=await fetch(url,{cache:'no-store',credentials:'same-origin'});if(!r.ok)throw new Error(String(r.status));return r.json()};
+const CLIENT_EXTENSIONS=window.DF_EXTENSIONS_DATA||{extensions:[]};
+const CLIENT_SITE=window.DF_SITE_DATA||{version:'9.4.0'};
+const detailSlug=()=>document.body.dataset.extensionSlug||(()=>{const m=location.pathname.match(/\/(?:estensioni|extensions|erweiterungen|extensiones)\/([^/]+)\/?$/);return m?m[1]:''})();
+const expectedId=e=>{const u=e?.stores?.chrome||e?.store||'';const m=u.match(/([a-p]{32})(?:[/?]|$)/i);return m?m[1]:''};
+function applySite(site){if(!site?.version)return;document.querySelectorAll('[data-site-version]').forEach(el=>el.textContent='DealFinder v'+site.version)}
+function applyVersions(man,exts){/* versions remain internal; public UI/structured data intentionally omit them */}
+function applyIcons(man,exts){const map={};(exts?.extensions||[]).forEach(e=>map[e.slug]=e);for(const [slug,m] of Object.entries(man?.extensions||{})){const exp=expectedId(map[slug]);const p=m?.icon?.path;if(!p||!exp||m?.icon?.verifiedForExtensionId!==exp)continue;const src=m.icon.hash?p+'?h='+m.icon.hash.slice(0,12):p;document.querySelectorAll(`img[data-extension-icon="${slug}"],img[src$="/hub/assets/img/extensions/${slug}.png"]`).forEach(img=>img.src=src)}for(const key of ['chrome','edge','firefox']){const item=man?.platforms?.[key],p=item?.path;if(!p)continue;const src=item?.hash?p+'?h='+item.hash.slice(0,12):p;document.querySelectorAll(`img[data-store-platform="${key}"]`).forEach(img=>{img.onerror=()=>{const f=img.dataset.fallback;if(f&&img.src!==f)img.src=f};img.src=src})}}
+function validScreens(entry,ext){const id=expectedId(ext);const shots=entry?.screenshots||[];if(!id||entry?.screenshotsVerified!==true||!shots.length)return[];return shots.filter(s=>s&&s.verifiedForExtensionId===id&&s.source==='chrome_web_store_direct'&&s.path)}
+function reinitSwiper(car){const el=car?.querySelector('.swiper'),prev=car?.querySelector('[data-carousel-prev]'),next=car?.querySelector('[data-carousel-next]'),pag=car?.querySelector('[data-carousel-dots]'),counter=car?.querySelector('[data-carousel-counter]'),progress=car?.querySelector('[data-carousel-progress]'),slides=[...(car?.querySelectorAll('.media-slide')||[])];if(!el||!slides.length)return;if(el.swiper){try{el.swiper.destroy(true,true)}catch(_){}}const paint=i=>{const idx=Math.max(0,Math.min(slides.length-1,i||0));if(counter)counter.textContent=`${idx+1} / ${slides.length}`;if(progress)progress.style.width=`${((idx+1)/slides.length)*100}%`};if(window.Swiper){new Swiper(el,{slidesPerView:1,spaceBetween:18,speed:520,grabCursor:true,watchOverflow:true,resistanceRatio:.65,touchRatio:1,threshold:4,simulateTouch:true,allowTouchMove:true,touchStartPreventDefault:false,keyboard:{enabled:true,onlyInViewport:true},a11y:{enabled:true},navigation:{prevEl:prev,nextEl:next},pagination:{el:pag,clickable:true,dynamicBullets:slides.length>7},autoHeight:true,observer:true,observeParents:true,roundLengths:true,on:{init(s){paint(s.activeIndex)},slideChange(s){paint(s.activeIndex)},resize(s){paint(s.activeIndex)}}})}else paint(0)}
+function bindLightbox(scope){const lb=document.querySelector('[data-lightbox]'),img=document.querySelector('[data-lightbox-img]');if(!lb||!img)return;scope.querySelectorAll('[data-lightbox-src]').forEach(b=>{if(b.dataset.lbBound)return;b.dataset.lbBound='1';b.addEventListener('click',()=>{img.src=b.dataset.lightboxSrc;lb.hidden=false;document.body.style.overflow='hidden'})})}
+function storeHref(ext){return ext?.stores?.chrome||ext?.store||'#'}
+function setPlaceholder(car,ext,failed=false){const track=car?.querySelector('.media-carousel-track');if(!track)return;const title=failed?copy.failed:copy.pending;track.innerHTML=`<article class="media-slide swiper-slide media-sync-placeholder"><div class="store-sync-box"><div class="store-sync-icon" aria-hidden="true">▧</div><h3>${failed?copy.shot:copy.pending}</h3><p>${title}</p><a class="btn btn-secondary" href="${storeHref(ext)}" target="_blank" rel="noopener noreferrer">${copy.open}</a></div></article>`;const c=car.querySelector('[data-carousel-counter]');if(c)c.textContent='…';const p=car.querySelector('[data-carousel-progress]');if(p)p.style.width='0%';reinitSwiper(car)}
+function applyScreens(man,exts){const slug=detailSlug();if(!slug)return false;const ext=(exts?.extensions||[]).find(e=>e.slug===slug);if(!ext)return false;const entry=man?.extensions?.[slug],shots=validScreens(entry,ext),car=document.querySelector('[data-carousel]'),track=car?.querySelector('.media-carousel-track');if(!car||!track)return false;if(!shots.length)return false;if(car.querySelector('.swiper')?.swiper){try{car.querySelector('.swiper').swiper.destroy(true,true)}catch(_){}}track.innerHTML='';shots.forEach((s,i)=>{const src=s.path+(s.hash?'?h='+s.hash.slice(0,12):'');const art=document.createElement('article');art.className='media-slide swiper-slide store-screenshot';art.dataset.slideIndex=String(i+1);art.innerHTML=`<div class="media-slide-visual"><button aria-label="${copy.shot} ${i+1}" class="media-open" data-lightbox-src="${src}" type="button"><img alt="${copy.shot} ${i+1}" loading="lazy" src="${src}"/></button><span class="media-source-badge store-live">${copy.source}</span></div><div class="media-slide-copy"><span class="media-kicker">${String(i+1).padStart(2,'0')} · ${copy.source}</span><h3>${copy.shot} ${i+1}</h3></div>`;track.appendChild(art)});bindLightbox(car);reinitSwiper(car);return true}
+async function loadAll(bust=false){const q=bust?'?v='+Date.now():'';const man=await json(MANIFEST+q),site=CLIENT_SITE,exts=CLIENT_EXTENSIONS;applySite(site);applyVersions(man,exts);applyIcons(man,exts);return {site,man,exts}}
+async function start(){
+  let state;
+  try { state=await loadAll(); } catch(_) { return; }
+  const slug=detailSlug();
+  if(!slug) return;
+  const ext=(state.exts?.extensions||[]).find(e=>e.slug===slug);
+  const car=document.querySelector('[data-carousel]');
+  if(!ext||!car) return;
+  if(!applyScreens(state.man,state.exts)) setPlaceholder(car,ext,true);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();

@@ -1,0 +1,114 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Il runtime Compare ha una sola copia canonica in /compare/.
+  # Mantiene compatibile il vecchio URL pubblico usato in passato da Search.
+  RewriteRule ^assets/js/compare\.js$ /compare/assets/js/compare.js [R=301,L,NE]
+ # BEGIN DF MEDIA ALIASES (generated)
+ RewriteRule ^assets/img/brand/apple\-touch\-icon\.png$ /assets/img/brand/apple-touch-icon.png [L]
+ RewriteRule ^assets/img/brand/favicon\-32\.png$ /assets/img/brand/favicon-32.png [L]
+ RewriteRule ^assets/img/brand/theme\-moon\.svg$ /assets/img/ui/theme-moon.svg [L]
+ RewriteRule ^assets/img/brand/theme\-sun\.svg$ /assets/img/ui/theme-sun.svg [L]
+ RewriteRule ^assets/img/editorial/context/catalogue\.webp$ /assets/img/portal/hero-tools.webp [L]
+ RewriteRule ^assets/img/editorial/scenes/checklist\-notes\.webp$ /assets/img/portal/hero-guides.webp [L]
+ RewriteRule ^assets/img/editorial/scenes/home\-lamp\.webp$ /assets/img/portal/hero-home.webp [L]
+ RewriteRule ^assets/img/editorial/scenes/sale\-price\-tags\.webp$ /assets/img/portal/hero-deals.webp [L]
+ RewriteRule ^assets/img/editorial/sections/casa\-luci\.webp$ /assets/img/portal/hero-home.webp [L]
+ RewriteRule ^assets/img/editorial/sections/casa\-plaid\.webp$ /search/assets/img/editorial/scenes/bedding-plaid.webp [L]
+ RewriteRule ^assets/img/editorial/spedizione\-europa\.webp$ /assets/img/portal/hero-europe.webp [L]
+ RewriteRule ^assets/img/flags/en\.svg$ /search/assets/img/flags/uk.svg [L]
+ # END DF MEDIA ALIASES (generated)
+
+  # Pagina locale cookie dismessa: conserva i collegamenti già salvati.
+  RewriteRule ^cookie\.php$ https://www.iubenda.com/privacy-policy/92881949/cookie-policy [R=301,L,NE]
+
+  # La mappa del sito principale è esposta soltanto in /sitemap.xml.
+  RewriteRule ^sitemap\.xml$ /sitemap.xml [R=302,L]
+
+  # Le rotte dismesse continuano a restituire lo stato di rimozione.
+  RewriteRule ^product(?:/|$) - [G,L]
+  RewriteRule ^api/compare\.php$ - [G,L]
+
+  # Gli URL con file index esplicito non sono gli indirizzi canonici.
+  RewriteCond %{THE_REQUEST} \s/+search/index\.(?:html|php)(?:[?\s]) [NC]
+  RewriteRule ^index\.(?:html|php)$ ./ [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header onsuccess unset Referrer-Policy
+  Header always unset Referrer-Policy
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml application/rss+xml application/manifest+json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/javascript "access plus 7 days"
+  ExpiresByType image/svg+xml "access plus 7 days"
+  ExpiresByType image/png "access plus 7 days"
+  ExpiresByType image/jpeg "access plus 7 days"
+  ExpiresByType image/webp "access plus 7 days"
+  ExpiresByType font/woff "access plus 7 days"
+  ExpiresByType font/woff2 "access plus 7 days"
+  ExpiresByType application/font-woff "access plus 7 days"
+  ExpiresByType application/vnd.ms-fontobject "access plus 7 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(?:css|js|svg|png|jpe?g|webp|woff2?|ttf|eot)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(?:webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "^(?:compare|compare-logic)\.js$|^compare\.css$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+<FilesMatch "(^\.|~$|\.(?:bak|old|orig|log|sql|ini|env|zip)$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# BEGIN DF VERSIONED CACHE (generated)
+<IfModule mod_headers.c>
+ <FilesMatch "\.(?:css|js)$">
+  Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} == '/search/assets/vendor/bootstrap/bootstrap.min.css' && %{QUERY_STRING} == 'v=a31a97d0b41c'"
+  Header unset Expires "expr=%{REQUEST_URI} == '/search/assets/vendor/bootstrap/bootstrap.min.css' && %{QUERY_STRING} == 'v=a31a97d0b41c'"
+  Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} == '/search/assets/css/guides.css' && %{QUERY_STRING} == 'v=120cbd38b126'"
+  Header unset Expires "expr=%{REQUEST_URI} == '/search/assets/css/guides.css' && %{QUERY_STRING} == 'v=120cbd38b126'"
+  Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} == '/search/assets/css/chrome.css' && %{QUERY_STRING} == 'v=ed427b42c12d'"
+  Header unset Expires "expr=%{REQUEST_URI} == '/search/assets/css/chrome.css' && %{QUERY_STRING} == 'v=ed427b42c12d'"
+  Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} == '/search/assets/css/contact-hub.css' && %{QUERY_STRING} == 'v=5d1c8a87d498'"
+  Header unset Expires "expr=%{REQUEST_URI} == '/search/assets/css/contact-hub.css' && %{QUERY_STRING} == 'v=5d1c8a87d498'"
+  Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} == '/search/assets/vendor/bootstrap/bootstrap.bundle.min.js' && %{QUERY_STRING} == 'v=cb789b7cec81'"
+  Header unset Expires "expr=%{REQUEST_URI} == '/search/assets/vendor/bootstrap/bootstrap.bundle.min.js' && %{QUERY_STRING} == 'v=cb789b7cec81'"
+  Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} == '/search/assets/js/nav-scroll.js' && %{QUERY_STRING} == 'v=835cd3e847c7'"
+  Header unset Expires "expr=%{REQUEST_URI} == '/search/assets/js/nav-scroll.js' && %{QUERY_STRING} == 'v=835cd3e847c7'"
+  Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} == '/search/assets/js/contact-hub-exact.js' && %{QUERY_STRING} == 'v=33b458574d4c'"
+  Header unset Expires "expr=%{REQUEST_URI} == '/search/assets/js/contact-hub-exact.js' && %{QUERY_STRING} == 'v=33b458574d4c'"
+  Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} == '/search/assets/js/compare-logic.js' && %{QUERY_STRING} == 'v=26f358d37732'"
+  Header unset Expires "expr=%{REQUEST_URI} == '/search/assets/js/compare-logic.js' && %{QUERY_STRING} == 'v=26f358d37732'"
+  Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} == '/search/assets/js/blog-extras.js' && %{QUERY_STRING} == 'v=99200bea5101'"
+  Header unset Expires "expr=%{REQUEST_URI} == '/search/assets/js/blog-extras.js' && %{QUERY_STRING} == 'v=99200bea5101'"
+ </FilesMatch>
+</IfModule>
+# END DF VERSIONED CACHE (generated)

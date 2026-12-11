@@ -1,0 +1,484 @@
+{
+  "category": {
+    "elettronica": [
+      "Elettronica: scegliere dispositivi compatibili e convenienti",
+      "Questa categoria raccoglie, quando disponibili, dispositivi audio e video, accessori, tablet e altri prodotti di elettronica. Prima di confrontare le offerte, chiarisci quali apparecchi usi già e che cosa vuoi migliorare: ascolto, produttività, connettività o intrattenimento.",
+      "Per cuffie e auricolari valuta comfort, autonomia, microfono e codec supportati; per un tablet contano display, aggiornamenti e memoria. Controlla le porte, la potenza di ricarica e gli standard wireless: un accessorio incompatibile resta inutilizzabile anche se costa poco.",
+      "Sony, JBL e Bose sono esempi da confrontare nell'audio; Samsung, Lenovo e Apple nei tablet. Non sono una graduatoria: controlla la scheda del modello, la durata del supporto e l'assistenza disponibile nella tua zona.",
+      "Confronta lo stesso modello e la stessa dotazione. Considera anche alimentatore, cavi e accessori da acquistare separatamente. Per i dispositivi ricondizionati verifica grado estetico, batteria e garanzia dichiarati."
+    ],
+    "moda": [
+      "Moda: costruire un guardaroba versatile senza sprechi",
+      "Le selezioni moda possono includere capi casual, sportivi e accessori. Un guardaroba funzionale nasce da pochi abbinamenti adatti al proprio stile e alle occasioni reali, non da un accumulo di articoli in saldo.",
+      "Scegli il tessuto in base alla stagione: cotone per traspirabilità, lana per isolamento, fibre tecniche per attività sportive. Controlla misure del capo, vestibilità e composizione; le taglie nominali cambiano tra marchi.",
+      "Levi’s, Uniqlo e Jack & Jones sono esempi per l'abbigliamento casual, Adidas e Puma per lo sport. Confronta le singole linee: un marchio noto non garantisce la stessa vestibilità o durata in ogni prodotto.",
+      "Valuta il costo per utilizzo e la possibilità di abbinare il capo. Lo sconto può riferirsi soltanto a un colore o a una taglia: verifica la variante selezionata e le condizioni di reso."
+    ],
+    "casa": [
+      "Casa e cucina: acquistare per spazio, funzione e durata",
+      "Qui possono comparire complementi d'arredo, tessili, piccoli elettrodomestici e accessori domestici. Individua la stanza da migliorare e il problema da risolvere prima di scegliere una proposta.",
+      "Misura lo spazio disponibile, compresi apertura di ante e passaggi. Per tessili controlla composizione e lavaggio, per mobili stabilità e montaggio; per apparecchi elettrici valuta ingombri, consumi e accessibilità per la pulizia.",
+      "Tefal, Philips e Bosch sono esempi per piccoli apparecchi e utensili; per arredo e tessili confronta materiali e finiture anche di produttori meno conosciuti. Cerca istruzioni chiare e ricambi reperibili.",
+      "Confronta capacità, dimensioni e materiali equivalenti. Un set con molti pezzi non conviene se ne usi pochi; considera spedizione, manutenzione e costo dei ricambi prima di decidere."
+    ],
+    "cucina": [
+      "Utensili da cucina: scegliere in base alle preparazioni",
+      "La categoria è dedicata a pentole, padelle, utensili e accessori per preparare e conservare gli alimenti. Un acquisto mirato migliora la routine quotidiana senza occupare inutilmente spazio in cucina.",
+      "Verifica compatibilità con induzione o altri piani cottura, diametro e capacità. Acciaio, ghisa e rivestimenti antiaderenti richiedono cure differenti; per i materiali a contatto con alimenti segui le indicazioni d'uso del produttore.",
+      "Lagostina, Ballarini e Tefal sono esempi da valutare per la cottura, Pyrex per contenitori e pirofile. Confronta peso, impugnatura, coperchi e lavabilità del prodotto specifico.",
+      "Calcola il prezzo dei singoli pezzi di un set rispetto a quelli che useresti davvero. Per piccoli elettrodomestici controlla accessori, pulizia e capacità utile, non soltanto la potenza pubblicizzata."
+    ],
+    "sport": [
+      "Sport e fitness: attrezzatura proporzionata all'allenamento",
+      "Le proposte possono riguardare fitness domestico, sport di squadra, corsa e attività all'aperto. La scelta cambia con disciplina, frequenza di allenamento, spazio disponibile ed esperienza.",
+      "Per pesi controlla carico e impugnatura; per elastici resistenza e ancoraggio; per calzature terreno, vestibilità e supporto. Verifica portata e istruzioni delle attrezzature, soprattutto se devono sostenere il peso corporeo.",
+      "Adidas, Nike e Asics sono esempi per calzature e abbigliamento tecnico; Domyos e altri produttori di attrezzature meritano un confronto per dimensioni, regolazioni e ricambi. Valuta il singolo modello in relazione all'attività.",
+      "Evita accessori duplicati e kit sovradimensionati. Un prezzo iniziale più basso può essere meno conveniente se manca una regolazione essenziale, se i ricambi non esistono o se il prodotto è inadatto al tuo livello."
+    ],
+    "giocattoli": [
+      "Giochi e giocattoli: sicurezza, fantasia e utilizzo nel tempo",
+      "Questa sezione può includere costruzioni, giochi da tavolo, bambole e giochi educativi. L'età, gli interessi e la possibilità di giocare insieme sono criteri più importanti del numero di pezzi o della pubblicità.",
+      "Verifica fascia d'età, avvertenze, piccole parti e marcatura CE quando richiesta. Per giochi da tavolo controlla numero di giocatori, durata e lingua; per giochi elettronici verifica batterie e volume.",
+      "LEGO e Playmobil sono esempi per costruzioni e gioco simbolico; Clementoni e Ravensburger per puzzle e giochi educativi. Confronta difficoltà, contenuto e possibilità di espansione, senza affidarti solo al nome.",
+      "Considera costo per sessione di gioco, robustezza e pezzi sostituibili. Controlla che l'offerta riguardi il set completo e non un'espansione che richiede un gioco base già posseduto."
+    ],
+    "gaming": [
+      "Videogiochi e accessori gaming: compatibilità prima del prezzo",
+      "Qui puoi trovare, secondo disponibilità, giochi, console, controller e accessori. Scegli prima la piattaforma: PC, PlayStation, Xbox e Nintendo Switch hanno cataloghi, formati e sistemi di compatibilità differenti.",
+      "Controlla edizione, regione, lingua, disco o codice digitale e spazio di archiviazione. Per controller e cuffie verifica connessione, latenza, comfort e funzioni effettivamente supportate dalla console.",
+      "Sony, Microsoft e Nintendo sono riferimenti per accessori delle rispettive piattaforme; Logitech, HyperX e Razer sono esempi nel gaming. Confronta ergonomia, compatibilità dichiarata e assistenza del modello.",
+      "Distingui gioco base, DLC, abbonamenti e bundle. Un'edizione più costosa può includere contenuti inutili per te; verifica se i codici sono riscattabili nel tuo paese e se occorre una sottoscrizione."
+    ],
+    "bellezza": [
+      "Bellezza: scegliere cosmetici adatti alla propria routine",
+      "La categoria può comprendere skincare, make-up, profumi e prodotti per capelli. Prima di guardare il ribasso, individua il risultato desiderato, il tipo di prodotto e i passaggi che utilizzi realmente nella tua routine.",
+      "Leggi l'elenco INCI, quantità e modalità d'uso. Per prodotti viso valuta la tollerabilità individuale e non introdurre più novità contemporaneamente se la pelle è sensibile; per make-up verifica tonalità, finish e formato.",
+      "CeraVe, La Roche-Posay e Bioderma sono esempi per la skincare; Maybelline e KIKO per il trucco. Una marca non è migliore in assoluto: formula, preferenze, indicazioni e prezzo per quantità contano più del nome.",
+      "Confronta il costo per 100 ml o per grammo, verifica integrità della confezione e venditore. I multipack convengono solo se userai i prodotti entro il periodo indicato; non confondere campioni e formati standard."
+    ],
+    "abbigliamento": [
+      "Abbigliamento: taglia, tessuto e cura del capo",
+      "In questa categoria possono comparire magliette, pantaloni, felpe, giacche e intimo. Parti dall'uso previsto e dalle misure di un capo che possiedi già per ridurre il rischio di resi.",
+      "Confronta torace, vita, lunghezza e vestibilità nelle tabelle del produttore. Controlla composizione, elasticità, cuciture e istruzioni di lavaggio: non tutti i capi della stessa taglia si comportano allo stesso modo.",
+      "Fruit of the Loom e Hanes sono esempi per capi essenziali, Levi’s per denim, Columbia per alcuni capi outdoor. Valuta la singola linea, la stagione e il materiale piuttosto che il logo.",
+      "Uno sconto su una variante non vale necessariamente per le altre. Verifica prezzo della tua misura e costo del reso; preferisci capi utilizzabili spesso e facilmente abbinabili."
+    ],
+    "elettrodomestici": [
+      "Grandi elettrodomestici: valutare anche i costi nel tempo",
+      "Lavatrice, lavastoviglie, frigorifero e asciugatrice sono acquisti che incidono a lungo sulle spese domestiche. La categoria permette di confrontare, quando disponibili, apparecchi con capacità e funzioni differenti.",
+      "Misura vano, profondità, apertura porte e collegamenti. Confronta l'etichetta energetica della categoria, consumi dichiarati per ciclo o anno, rumorosità e capacità effettiva; valuta programmi che userai davvero.",
+      "Bosch, Siemens, LG, Samsung, Whirlpool ed Electrolux sono esempi da confrontare. Conta il modello: verifica rete di assistenza, disponibilità ricambi, garanzia e requisiti di installazione.",
+      "Considera consegna al piano, installazione, ritiro dell'usato e consumo stimato nel tempo. Confronta apparecchi di capacità equivalente; una classe diversa o un prezzo barrato non raccontano da soli il costo totale."
+    ],
+    "auto-moto": [
+      "Auto e moto: accessori compatibili con il proprio veicolo",
+      "Le selezioni possono includere accessori abitacolo, pulizia, tergicristalli e prodotti per la manutenzione. Anno, modello, motorizzazione e allestimento sono informazioni indispensabili prima di scegliere.",
+      "Per ricambi controlla codice originale o catalogo compatibilità; per accessori elettrici verifica tensione, connettori e istruzioni. Per componenti che incidono sulla sicurezza affidati a prodotti omologati quando previsto e a un professionista per il montaggio.",
+      "Bosch, Valeo e Michelin sono esempi in segmenti differenti, mentre per prodotti di manutenzione puoi confrontare Motul o Meguiar’s secondo l'uso. Verifica sempre specifiche e approvazioni richieste dal costruttore.",
+      "Evita kit universali se non riportano misure o compatibilità precise. Considera montaggio, durata e costo per trattamento, non soltanto il prezzo del contenitore o del ricambio."
+    ],
+    "prima-infanzia": [
+      "Prima infanzia: scegliere prodotti pratici e sicuri",
+      "La categoria può includere passeggini, prodotti per l'alimentazione, accessori per il cambio e altri articoli per neonati. Le esigenze cambiano rapidamente con età, peso e sviluppo del bambino.",
+      "Controlla limiti di età e peso, istruzioni e standard applicabili. Per seggiolini auto verifica omologazione, compatibilità con il veicolo e corretto montaggio; per biberon e accessori verifica materiali, pulizia e componenti sostituibili.",
+      "Chicco, Philips Avent e MAM sono esempi per l'accudimento quotidiano; Cybex e Britax Römer per il trasporto. La marca non sostituisce le indicazioni specifiche, le verifiche di sicurezza e la corretta installazione.",
+      "Confronta accessori inclusi e durata d'uso. Evita quantità eccessive di prodotti che potrebbero diventare inadatti in pochi mesi. Per esigenze di salute o alimentazione chiedi consiglio a un professionista."
+    ],
+    "libri": [
+      "Libri: trovare l'edizione giusta e il prezzo conveniente",
+      "Qui possono comparire narrativa, saggistica, manuali e libri per ragazzi. Identificare titolo, autore ed edizione evita di acquistare una traduzione, un volume o una ristampa diversi da quelli cercati.",
+      "Confronta ISBN, editore, anno, lingua e formato. Per manuali tecnici e scolastici verifica che l'edizione sia compatibile con il programma o con le versioni del software a cui si riferisce.",
+      "Mondadori, Einaudi, Feltrinelli e altri editori propongono cataloghi differenti; valuta traduttore, apparato critico, illustrazioni e qualità dell'edizione in rapporto alle tue esigenze, non una classifica di marchi.",
+      "Distingui nuovo, usato, tascabile, copertina rigida ed eBook. Confronta prezzo e spedizione per lo stesso ISBN; per un cofanetto verifica tutti i volumi realmente inclusi."
+    ],
+    "informatica": [
+      "Informatica: confrontare prestazioni, compatibilità e supporto",
+      "Computer, notebook, monitor, archiviazione e periferiche richiedono criteri differenti. Stabilisci il carico di lavoro: navigazione e ufficio, studio, sviluppo, grafica o gaming, prima di definire il budget.",
+      "Per un notebook da ufficio valuta RAM, SSD, autonomia, schermo e porte; per carichi pesanti verifica CPU, GPU, raffreddamento e possibilità di espansione. Per SSD controlla interfaccia e formato, per monitor risoluzione e frequenza.",
+      "Lenovo, Dell, HP e ASUS sono esempi per notebook; Samsung, Crucial e Kingston per memoria o archiviazione. Confronta configurazioni esatte e assistenza, non soltanto il nome commerciale della serie.",
+      "Verifica sistema operativo incluso, tastiera, alimentatore e garanzia. Confronta prezzi di configurazioni realmente equivalenti, includendo eventuale RAM, storage o licenze da aggiungere."
+    ],
+    "musica-digitale": [
+      "Musica digitale: distinguere download e abbonamenti",
+      "La sezione riguarda contenuti musicali digitali quando disponibili. Prima dell'acquisto chiarisci se vuoi possedere un file scaricabile oppure ascoltare brani tramite un servizio in abbonamento.",
+      "Controlla formato, qualità indicata, diritti d'uso, compatibilità con i tuoi dispositivi e possibilità di ascolto offline. Verifica se un album include tutte le tracce oppure una selezione.",
+      "Per le registrazioni valuta artista, versione, etichetta e anno; per i servizi confronta le condizioni della piattaforma e la possibilità di riprodurre i contenuti sui dispositivi che possiedi.",
+      "Confronta il prezzo dell'album con quello dei brani desiderati e, se pertinente, il costo nel tempo dell'abbonamento. Non confondere una prova gratuita con un acquisto definitivo."
+    ],
+    "libri-stranieri": [
+      "Libri in altre lingue: leggere nell'edizione adatta",
+      "Questa categoria può aiutare a trovare romanzi in lingua originale, testi bilingui e manuali per l'apprendimento. Indica prima lingua, livello e finalità della lettura.",
+      "Controlla ISBN, lingua della pubblicazione, eventuale traduzione e formato. Per lettori in formazione valuta glossari, esercizi, soluzioni e contenuti audio eventualmente inclusi.",
+      "Oxford University Press, Cambridge University Press e Penguin sono esempi per segmenti diversi della lingua inglese; per altre lingue cerca editori specializzati e descrizioni dell'edizione. Non dare per scontato il livello.",
+      "Verifica tempi e costi di spedizione, soprattutto per edizioni importate. Confronta prezzo, contenuti e anno della stessa edizione; evita un manuale economico se richiede materiali non inclusi."
+    ],
+    "giardino": [
+      "Giardino: scegliere strumenti per superficie e manutenzione",
+      "Le proposte possono comprendere attrezzi manuali, irrigazione, utensili elettrici e accessori outdoor. La metratura e il tipo di terreno determinano la scelta più di una promozione generica.",
+      "Per rasaerba considera larghezza di taglio, pendenza e raccolta; per irrigazione verifica attacchi, portata e pressione. Per utensili a batteria confronta autonomia, peso e compatibilità con la piattaforma già posseduta.",
+      "Gardena, Kärcher, Bosch e Einhell sono esempi in segmenti diversi. Valuta lame, tubi, batterie, assistenza e disponibilità di ricambi del modello specifico.",
+      "Considera manutenzione, consumo, accessori e rimessaggio. Un apparecchio sovradimensionato può costare più del necessario; per uso occasionale confronta soluzioni manuali prima di comprare attrezzature motorizzate."
+    ],
+    "buoni-regalo": [
+      "Buoni regalo: controllare validità e marketplace",
+      "I buoni regalo permettono al destinatario di scegliere prodotti idonei secondo le condizioni dell'emittente. Prima di acquistare verifica dove potrà essere utilizzato il credito e quale modalità di consegna preferisci.",
+      "Controlla valore nominale, paese, valuta, eventuale scadenza e modalità di riscatto. Verifica l'indirizzo di consegna per i buoni digitali e non condividere il codice prima dell'utilizzo.",
+      "Privilegia i canali ufficiali dell'emittente e venditori verificabili; per Amazon controlla il marketplace specifico. Un codice emesso per un paese potrebbe non essere utilizzabile in un altro.",
+      "Non presumere che un buono sia scontato o convertibile in contanti. Evita offerte anomale, richieste di pagamento tramite gift card e rivenditori non autorizzati; verifica tutte le condizioni prima di pagare."
+    ],
+    "alimentari": [
+      "Alimentari e cura della casa: confrontare quantità e consumo",
+      "Questa categoria può comprendere alimenti confezionati, bevande analcoliche e prodotti per la pulizia. Per prodotti ricorrenti il prezzo per unità è spesso più informativo del prezzo della confezione.",
+      "Leggi ingredienti, allergeni, quantità netta, scadenza e conservazione. Per detergenti controlla superficie indicata, dosaggio e avvertenze; non miscelare prodotti incompatibili.",
+      "Barilla, Lavazza e altri produttori alimentari offrono formati diversi; per la cura della casa confronta marchi come Finish e Frosch secondo l'uso. Valuta etichetta, concentrazione e quantità effettiva.",
+      "Calcola prezzo per kg, litro o lavaggio. Un multipack può far risparmiare soltanto se hai spazio e lo consumi in tempo; controlla condizioni di consegna e integrità delle confezioni."
+    ],
+    "handmade": [
+      "Handmade: riconoscere materiali e lavorazione artigianale",
+      "Qui possono comparire oggetti decorativi, accessori e creazioni personalizzate. La scelta di un prodotto artigianale richiede attenzione a misure, materiali e differenze naturali tra esemplari.",
+      "Leggi descrizione della lavorazione, dimensioni reali e opzioni personalizzabili. Per oggetti destinati a bambini, alimenti o installazioni verifica che siano espressamente adatti a quell'uso.",
+      "In questo reparto il singolo artigiano conta più del marchio. Cerca informazioni sul laboratorio, fotografie chiare, tempi di lavorazione e condizioni di assistenza; non presumere che ogni inserzione sia unica.",
+      "Confronta materiali, finiture e tempi, non solo il ribasso. Per incisioni o personalizzazioni ricontrolla il testo e le condizioni di reso prima di confermare l'ordine."
+    ],
+    "cura-persona": [
+      "Cura della persona: prodotti utili e costi per utilizzo",
+      "La categoria può comprendere igiene quotidiana, accessori per la rasatura, spazzolini elettrici e altri prodotti per la cura personale. Scegli in base alle abitudini e alla tollerabilità individuale.",
+      "Leggi istruzioni, composizione e avvertenze. Per dispositivi elettrici verifica autonomia, impermeabilità dichiarata, modalità e ricambi; non utilizzare un apparecchio per scopi non previsti.",
+      "Oral-B e Philips Sonicare sono esempi per l'igiene orale; Braun e Philips per rasatura. Confronta testine compatibili, facilità di pulizia e funzioni del modello, senza attribuire benefici sanitari non dimostrati.",
+      "Considera costo di testine, lame e ricariche nel tempo. Per esigenze mediche o sintomi consulta un professionista; la presenza di un'offerta non implica che il prodotto sia adatto alla tua situazione."
+    ],
+    "industria": [
+      "Industria e scienza: specifiche, precisione e tracciabilità",
+      "La categoria può presentare strumenti di misura, materiali tecnici e accessori per attività professionali o laboratorio. Definisci prima intervallo operativo, tolleranza e ambiente di utilizzo.",
+      "Per strumenti di misura confronta risoluzione e accuratezza dichiarata, requisiti di taratura e condizioni ambientali. Per consumabili verifica materiale, dimensioni, compatibilità e documentazione tecnica.",
+      "Mitutoyo, Fluke e altri produttori specializzati sono esempi in segmenti differenti. La scelta deve dipendere dalle specifiche del processo, dall'assistenza e dalla documentazione di conformità richiesta.",
+      "Confronta il costo complessivo includendo calibrazione, consumabili e manutenzione. Per attività regolamentate verifica con il responsabile tecnico che il prodotto soddisfi i requisiti prima dell'acquisto."
+    ],
+    "gioielli": [
+      "Gioielli: materiali, misure e descrizioni verificabili",
+      "Qui possono comparire collane, anelli, bracciali e orecchini. Scegli prima stile, occasione e materiale, prestando attenzione alle differenze tra metallo massiccio, rivestimento e bigiotteria.",
+      "Controlla titolo del metallo dichiarato, misure, peso e tipo di pietra; verifica eventuali certificati e istruzioni di manutenzione. Per anelli usa una misura verificata in millimetri o secondo la tabella del produttore.",
+      "Pandora, Swarovski e altri gioiellieri rappresentano fasce e materiali differenti. Confronta la descrizione del singolo articolo, evitando di attribuire valore a una pietra senza documentazione adeguata.",
+      "Confronta prodotti di composizione equivalente e verifica venditore, confezione, resi e costi di eventuali modifiche. Un prezzo alto o barrato non certifica autenticità o valore di investimento."
+    ],
+    "kindle": [
+      "Kindle Store: scegliere eBook, edizioni e compatibilità",
+      "Questa sezione può riguardare libri digitali leggibili su dispositivi e applicazioni compatibili. Prima dell'acquisto controlla se cerchi l'eBook, il dispositivo fisico o un servizio di lettura in abbonamento.",
+      "Verifica lingua, autore, edizione, formato e supporto di immagini, note o tabelle. Per manuali illustrati può essere utile consultare un'anteprima per capire la leggibilità sul proprio schermo.",
+      "Il riferimento è il catalogo Kindle e l'editore dell'opera: confronta traduzione, impaginazione ed eventuali aggiornamenti. Le condizioni di accesso di un abbonamento possono differire da quelle dell'acquisto singolo.",
+      "Confronta eBook e cartaceo se entrambi sono disponibili. Verifica le condizioni di licenza, download e accesso; non confondere un titolo incluso temporaneamente in abbonamento con uno acquistato."
+    ],
+    "illuminazione": [
+      "Illuminazione: scegliere luce, consumi e attacchi",
+      "La categoria può includere lampadine, plafoniere, lampade da tavolo e strisce LED. La funzione della luce cambia tra lettura, lavoro, relax e illuminazione generale.",
+      "Confronta lumen, temperatura colore in kelvin, resa cromatica e fascio luminoso. Verifica attacco, dimensioni, compatibilità dimmer e grado IP per ambienti umidi o esterni secondo le istruzioni.",
+      "Philips, LEDVANCE e IKEA sono esempi in segmenti diversi; per sistemi smart confronta anche l'ecosistema di controllo e la necessità di hub. Verifica la scheda del modello.",
+      "Calcola consumo e durata dichiarata in rapporto alle ore d'uso. Per lampade integrate controlla se la sorgente è sostituibile; considera driver e accessori inclusi prima di confrontare i prezzi."
+    ],
+    "valigeria": [
+      "Valigeria: misure reali, capacità e resistenza",
+      "Le proposte possono comprendere trolley, valigie e accessori da viaggio. Scegli in funzione del mezzo di trasporto, della durata del soggiorno e del peso che puoi portare.",
+      "Misura le dimensioni esterne, comprese ruote e maniglie, e confrontale con le regole aggiornate del vettore. Verifica capacità interna, peso a vuoto, ruote, maniglia telescopica e chiusure.",
+      "Samsonite, American Tourister e Eastpak sono esempi per diverse tipologie di bagaglio. Confronta materiale, ricambi e garanzia del singolo modello, oltre alla facilità di movimentazione.",
+      "Il prezzo più basso può non convenire se il bagaglio supera le misure ammesse o si danneggia facilmente. Considera costi aggiuntivi di imbarco e protezione degli oggetti fragili."
+    ],
+    "app-giochi": [
+      "App e giochi digitali: requisiti e costi nascosti",
+      "La sezione può presentare applicazioni e giochi digitali quando disponibili. Prima di scegliere controlla il dispositivo, la versione del sistema operativo e l'account con cui utilizzerai il contenuto.",
+      "Verifica requisiti, autorizzazioni richieste, modalità offline, aggiornamenti e presenza di pubblicità o acquisti in-app. Per bambini controlla classificazione d'età e impostazioni familiari.",
+      "Valuta sviluppatore, pagina ufficiale, aggiornamenti e condizioni di assistenza. Anche un'app nota può avere funzioni o compatibilità differenti in base alla versione e al paese.",
+      "Distingui download gratuito, acquisto singolo e abbonamento. Controlla rinnovi, contenuti aggiuntivi e modalità di disdetta prima di considerare conveniente un prezzo iniziale basso."
+    ],
+    "film-tv": [
+      "Film e TV: verificare supporto, edizione e lingua",
+      "Qui possono comparire DVD, Blu-ray, cofanetti e contenuti video. Chiarisci se cerchi una copia fisica, una versione digitale o un accesso temporaneo in streaming.",
+      "Controlla formato del supporto, regione, risoluzione, tracce audio e sottotitoli. Un Blu-ray UHD richiede un lettore compatibile; per cofanetti verifica dischi, stagioni e contenuti speciali.",
+      "Valuta studio, distributore, restauro e anno dell'edizione. Per collezionisti le differenze tra versioni possono essere importanti; per una visione occasionale contano soprattutto lingua e compatibilità.",
+      "Confronta la stessa edizione e verifica condizioni del disco se usato. Considera eventuali spese di spedizione e non confondere un noleggio digitale con l'acquisto di una copia."
+    ],
+    "musica": [
+      "CD e vinili: scegliere pressaggio e supporto",
+      "Le selezioni possono includere album, ristampe, cofanetti e supporti fisici. La qualità di ascolto e l'interesse collezionistico dipendono anche dall'edizione, non soltanto dall'artista.",
+      "Per vinili verifica formato, velocità, numero di dischi, pressaggio e condizioni; per CD controlla tracce, rimasterizzazione e contenuto. Per edizioni importate confronta identificativi e note.",
+      "Consulta etichetta discografica, numero di catalogo e descrizione dell'edizione. Non c'è una marca universalmente migliore: produzione, master e condizioni del supporto hanno un ruolo decisivo.",
+      "Confronta esemplari della stessa edizione e considera imballaggio e spedizione. Il valore collezionistico non è garantito da un prezzo elevato o da un'etichetta promozionale."
+    ],
+    "strumenti-musicali": [
+      "Strumenti musicali e DJ: partire dal livello e dalla destinazione",
+      "Qui possono comparire chitarre, tastiere, accessori audio e attrezzatura DJ. Per chi inizia contano facilità d'uso e regolazione; per chi suona dal vivo affidabilità e connessioni assumono più peso.",
+      "Per chitarre verifica scala, manico e accessori; per tastiere numero di tasti, sensibilità e alimentazione; per audio e DJ controlla ingressi, uscite e software compatibile.",
+      "Yamaha, Roland, Casio e Fender sono esempi per famiglie di strumenti diverse; Pioneer DJ e Numark per controller. Confronta modelli, ergonomia e assistenza, possibilmente provando lo strumento.",
+      "Valuta supporti, cavi, alimentatori, custodie e manutenzione. Un bundle economico conviene se gli accessori sono adatti e la qualità dello strumento soddisfa il livello previsto."
+    ],
+    "ufficio": [
+      "Cancelleria e ufficio: scegliere per produttività e consumi",
+      "La categoria può comprendere carta, organizzazione documenti, consumabili per stampanti e accessori da scrivania. Identifica i prodotti di uso ripetuto e quelli che migliorano davvero l'organizzazione.",
+      "Per carta confronta formato e grammatura; per cartucce e toner verifica codice compatibile e resa dichiarata; per archiviazione misura raccoglitori e ripiani. Per sedute e supporti valuta regolazioni.",
+      "HP, Brother e Epson sono esempi per consumabili legati alle rispettive stampanti; Leitz e Oxford per archiviazione e cancelleria. Confronta codici e unità incluse.",
+      "Calcola costo per pagina o per pezzo. Verifica se il prezzo riguarda una cartuccia singola o un kit; valuta conservazione, scadenza se prevista e quantità necessaria prima di fare scorta."
+    ],
+    "animali": [
+      "Prodotti per animali: scegliere secondo taglia ed esigenze",
+      "Qui possono comparire alimenti, guinzagli, lettiere, giochi e accessori per cani, gatti e altri animali. La scelta deve rispettare specie, età, taglia e abitudini.",
+      "Per alimenti leggi destinazione, composizione, dose e conservazione; per pettorine misura torace e collo. Per giochi verifica dimensioni e materiali, evitando articoli che l'animale possa ingerire facilmente.",
+      "Royal Canin e Purina sono esempi per alimentazione; Trixie e Kong per accessori e giochi. Confronta le caratteristiche del singolo prodotto e chiedi al veterinario per diete o necessità specifiche.",
+      "Confronta prezzo per kg e porzione giornaliera, oppure durata e lavabilità degli accessori. Evita grandi confezioni se l'animale non tollera ancora il prodotto."
+    ],
+    "scarpe-borse": [
+      "Scarpe e borse: vestibilità, misure e durata",
+      "Le selezioni possono comprendere calzature, zaini, borse da lavoro e accessori. Parti da comfort, destinazione d'uso e capacità necessaria, non dalla sola estetica.",
+      "Per scarpe misura entrambi i piedi e controlla larghezza e tabella del produttore; per borse verifica dimensioni interne, chiusure, tracolla e peso. Per uso sportivo valuta terreno e supporto.",
+      "Asics, New Balance e Adidas sono esempi per calzature sportive; Eastpak e Samsonite per alcune borse e zaini. Confronta modello e materiali, tenendo conto della vestibilità individuale.",
+      "Il prezzo può cambiare con misura e colore. Verifica reso e spedizione; una scarpa inadatta o una borsa troppo piccola non diventa utile grazie a un forte sconto."
+    ],
+    "software": [
+      "Software: licenza, compatibilità e aggiornamenti",
+      "Questa categoria può comprendere software per produttività, sicurezza e creatività. Prima di acquistare valuta funzioni necessarie, sistema operativo e numero di dispositivi da coprire.",
+      "Distingui licenza perpetua, abbonamento, rinnovo, upgrade e codice digitale. Controlla requisiti hardware, lingua, regione, durata del supporto e condizioni di attivazione.",
+      "Microsoft, Adobe e altri editori offrono soluzioni differenti; valuta alternative compatibili con i tuoi file e flussi di lavoro. Privilegia venditori autorizzati e licenze documentate.",
+      "Calcola costo su più anni e verifica se aggiornamenti o servizi cloud sono inclusi. Evita chiavi di provenienza incerta, soprattutto se il prezzo appare incoerente con la licenza dichiarata."
+    ],
+    "fai-da-te": [
+      "Fai da te: scegliere utensili adatti al lavoro",
+      "Le selezioni possono comprendere trapani, avvitatori, utensili manuali e accessori per piccoli lavori. Definisci materiale da lavorare, frequenza, precisione e spazio di utilizzo.",
+      "Confronta coppia, velocità, accessori compatibili e peso. Per utensili a batteria verifica tensione e piattaforma; per utensili da taglio controlla protezioni, lame e istruzioni di sicurezza.",
+      "Bosch, Makita, DeWalt ed Einhell sono esempi con piattaforme differenti. Valuta ergonomia, assistenza e disponibilità di batterie e consumabili del modello, non soltanto la potenza dichiarata.",
+      "Controlla se batteria e caricatore sono inclusi, o se si tratta del solo corpo macchina. Calcola accessori e protezioni necessari; per lavori elettrici o strutturali rivolgiti a personale qualificato."
+    ],
+    "orologi": [
+      "Orologi: movimento, materiali e dimensioni",
+      "La categoria può includere orologi al quarzo, automatici e digitali. Scegli in base all'uso quotidiano, allo stile, alle dimensioni del polso e alle funzioni che desideri.",
+      "Controlla diametro, spessore, movimento, vetro e larghezza del cinturino. Leggi le indicazioni del produttore sulla resistenza all'acqua: il valore dichiarato non implica automaticamente idoneità a ogni attività acquatica.",
+      "Casio, Citizen, Seiko e Timex sono esempi per differenti fasce e tecnologie. Confronta caratteristiche del modello, manutenzione e assistenza; per smartwatch verifica anche compatibilità e autonomia.",
+      "Considera batterie, revisione del movimento e cinturini di ricambio. Confronta referenza esatta, venditore e garanzia; un prezzo barrato non dimostra autenticità né valore futuro."
+    ]
+  },
+  "collection": {
+    "natale": [
+      "Guida agli acquisti di Natale",
+      "Dai regali alle decorazioni, prepara le feste partendo da un budget realistico e dalle esigenze di chi riceverà il regalo. La selezione Amazon.it può cambiare durante il periodo natalizio.",
+      "Per i bambini controlla età consigliata e avvertenze; per la tecnologia verifica compatibilità e accessori inclusi. Per addobbi e luci, controlla misure, alimentazione e idoneità per interni o esterni.",
+      "Confronta prodotti equivalenti per materiali, durata e garanzia. Per i regali personalizzati controlla i tempi di realizzazione e le condizioni di restituzione; non scegliere soltanto in base al marchio.",
+      "Confronta il prezzo totale, incluse spedizione e quantità. Verifica la data di consegna per il tuo indirizzo, le condizioni di eventuali offerte e i resi prima di acquistare."
+    ],
+    "offerte-lampo": [
+      "Offerte lampo: decidere con calma anche quando il tempo è limitato",
+      "Le offerte lampo sono promozioni a durata o disponibilità limitata. La pagina può mostrare quelle identificabili dai dati disponibili; non tutte le promozioni Amazon sono necessariamente visibili qui.",
+      "Prepara una lista di prodotti e modelli prima di aprire le offerte. Quando trovi un articolo, verifica prezzo finale, variante, caratteristiche e scadenza direttamente sul negozio, senza affidarti a un conto alla rovescia.",
+      "Non esiste una marca migliore per tutte le offerte lampo: per elettronica valuta supporto e compatibilità, per casa capacità e consumi, per cura personale quantità e formula. Confronta le marche del settore a parità di modello.",
+      "Se non trovi un'offerta verificata, cerca prodotti equivalenti o torna in seguito. Un'alternativa con prezzo interessante non è necessariamente una promozione lampo: verifica sempre la relativa indicazione Amazon."
+    ],
+    "offerte-top": [
+      "Offerte Top: riconoscere il valore oltre lo sconto",
+      "La raccolta è dedicata alle occasioni in evidenza. Quando i dati lo consentono, trovi prodotti di reparti diversi con risparmi verificati; non è una graduatoria assoluta della qualità dei prodotti.",
+      "Scegli prima una categoria e un budget. Confronta modelli equivalenti per prestazioni, materiali, capacità e servizi inclusi; per articoli elettronici controlla generazione e supporto software.",
+      "Preferisci marche con specifiche chiare, assistenza e ricambi disponibili quando necessari. Per acquisti semplici valuta anche marchi meno noti, purché venditore e caratteristiche siano verificabili.",
+      "Confronta prezzo effettivo e condizioni della variante scelta. Usa la percentuale di sconto come segnale per approfondire, non come misura unica della convenienza."
+    ],
+    "coupon": [
+      "Coupon Amazon: verificare l'importo al checkout",
+      "Questa raccolta rimanda alle promozioni con coupon quando disponibili. Il prezzo visualizzato nelle card non equivale necessariamente al prezzo con coupon applicato: le condizioni vanno verificate su Amazon.",
+      "Apri la scheda prodotto, verifica se il coupon è selezionabile, la quantità ammessa e la variante idonea. Controlla eventuali condizioni di iscrizione, ordine minimo o scadenza.",
+      "Per acquisti ricorrenti confronta prodotti equivalenti per formato e costo unitario. La marca conta quando cambiano formula, durata e compatibilità, non quando il coupon riguarda semplicemente una confezione più grande.",
+      "Prima di confermare l'ordine controlla il riepilogo del pagamento. Le offerte alternative possono non avere coupon: non sommare due sconti se non risultano effettivamente applicabili."
+    ],
+    "prime-stellari": [
+      "Offerte Prime: distinguere vantaggi e condizioni di accesso",
+      "La collezione riguarda promozioni associate a condizioni Prime quando verificabili. La disponibilità dipende dal prodotto, dall'account e dal marketplace; la presenza di un prodotto alternativo non implica accesso Prime.",
+      "Controlla requisiti di iscrizione, consegna, quantità e durata della promozione. Verifica se il prezzo cambia con la variante o con il venditore e confronta alternative della stessa categoria.",
+      "Per scegliere il prodotto valuta le marche secondo prestazioni, durata, ricambi e assistenza. Una promozione Prime non costituisce una certificazione della qualità del prodotto.",
+      "Calcola il prezzo finale, inclusi eventuali costi di iscrizione se pensi di attivarla solo per l'acquisto. Valuta i vantaggi che utilizzeresti effettivamente nel tempo."
+    ],
+    "sotto-20": [
+      "Offerte sotto 20 euro: piccoli acquisti davvero utili",
+      "La selezione è dedicata a prodotti con budget contenuto quando verificabili: accessori, piccoli utensili e articoli di uso quotidiano. Lo scopo è trovare utilità reale senza superare la cifra prevista.",
+      "Per accessori controlla dimensioni, materiali e compatibilità; per prodotti consumabili confronta il prezzo unitario. Evita set economici con molti pezzi che non useresti.",
+      "Non è necessario puntare sempre a un marchio premium: per articoli semplici contano specifiche e materiali, per accessori elettrici affidati a produttori con informazioni e requisiti di sicurezza chiari.",
+      "Confronta il costo consegnato con il tetto di 20 euro. Le alternative possono costare di più della soglia: controlla il prezzo finale e non aggiungere articoli inutili solo per ottenere una spedizione agevolata."
+    ],
+    "sotto-50": [
+      "Offerte sotto 50 euro: confrontare dotazione e durata",
+      "Questa fascia può comprendere accessori per informatica, casa, sport e abbigliamento. È utile per acquistare un articolo funzionale, senza pagare caratteristiche che non servono.",
+      "Per cuffie valuta comfort e autonomia, per utensili materiali e compatibilità, per piccoli dispositivi controlla alimentatore e accessori inclusi. Confronta due o tre prodotti simili prima di decidere.",
+      "Marchi come Logitech per periferiche e Tefal per utensili sono esempi di confronto, non garanzia di disponibilità. Valuta alternative con specifiche documentate e condizioni di assistenza adeguate.",
+      "Verifica costo complessivo e prezzo della variante. Gli articoli alternativi non rispettano necessariamente il tetto di 50 euro; evita di oltrepassarlo per funzioni che non useresti."
+    ],
+    "sotto-100": [
+      "Offerte sotto 100 euro: bilanciare qualità e budget",
+      "Questa raccolta può includere piccoli elettrodomestici, dispositivi elettronici, attrezzatura sportiva e altri articoli entro la fascia indicata quando verificati.",
+      "Definisci due o tre requisiti indispensabili: capacità, prestazioni, autonomia o dimensioni secondo il prodotto. Poi confronta modelli equivalenti per durata, assistenza e dotazione.",
+      "Philips, Bosch, JBL e altri marchi operano in segmenti diversi. Scegli il modello più adatto alle tue necessità e valuta prodotti meno costosi se offrono caratteristiche sufficienti.",
+      "Considera ricambi, consumabili e accessori nel tempo. Prima di acquistare verifica che il prezzo consegnato rientri nel budget; eventuali alternative potrebbero superare la soglia di 100 euro."
+    ],
+    "minimo-365": [
+      "Prezzo più basso in 365 giorni: interpretare il riferimento storico",
+      "Questa raccolta si riferisce alla selezione Amazon legata al prezzo storico. DealFinder non ricostruisce automaticamente una serie completa di prezzi annuali e non può certificare quel minimo per ogni prodotto mostrato.",
+      "Verifica direttamente l'indicazione sulla pagina Amazon. Confronta identico modello, variante e condizioni del venditore; un prodotto simile o una capacità diversa non costituiscono un confronto storico valido.",
+      "Per dispositivi di generazioni precedenti valuta aggiornamenti e assistenza; per prodotti consumabili considera quantità e scadenza. Un minimo storico può riguardare un articolo che non risponde più alle esigenze.",
+      "Confronta il prezzo odierno con alternative equivalenti e verifica il totale al checkout. Il minimo storico, anche se correttamente indicato, non garantisce che il prodotto sia la scelta migliore."
+    ],
+    "oltre-30": [
+      "Sconti dal 30%: valutare risparmio reale e qualità",
+      "Questa raccolta privilegia offerte con ribassi elevati quando verificabili. Il prezzo di riferimento può essere diverso dal prezzo praticato in passato e va interpretato secondo le informazioni disponibili.",
+      "Confronta il prezzo corrente con almeno un modello simile. Valuta materiali, capacità, compatibilità e durata; per elettronica verifica generazione e supporto prima di acquistare un modello in promozione.",
+      "Considera marche con specifiche trasparenti e assistenza adeguata; non usare il logo come unico criterio. Per articoli semplici anche un prodotto senza marchio noto può essere adatto se le informazioni sono complete.",
+      "Controlla prezzo finale, variante, costi aggiuntivi e condizioni di reso. Le offerte alternative possono avere ribassi inferiori al 30%: un prezzo assoluto migliore può comunque essere più conveniente."
+    ],
+    "regali-30": [
+      "Regali in offerta: scegliere per la persona, non per il ribasso",
+      "La selezione è dedicata a idee regalo quando disponibili, come giochi, accessori, articoli per casa e cura personale. Considera età, interessi e occasione prima di decidere.",
+      "Per abbigliamento verifica misura e reso, per giochi fascia d'età, per gadget compatibilità. Se non conosci bene le preferenze, scegli prodotti versatili e facilmente sostituibili.",
+      "LEGO per costruzioni, Ravensburger per giochi e altri marchi pertinenti al destinatario sono esempi da valutare. Una confezione elegante non compensa un prodotto inadatto.",
+      "Verifica consegna entro la data utile, prezzo finale e condizioni di reso. Le alternative possono non raggiungere il 30% di sconto: evita acquisti impulsivi o regali scelti soltanto per il prezzo barrato."
+    ],
+    "top-smartphone": [
+      "Smartphone in offerta: scegliere il modello giusto",
+      "La raccolta riguarda cellulari e smartphone quando verificati. La scelta dipende da autonomia, fotocamera, dimensioni, prestazioni e durata degli aggiornamenti, più che dal numero di specifiche pubblicizzate.",
+      "Per uso quotidiano valuta memoria interna, batteria, leggibilità del display e fluidità. Per foto controlla qualità delle fotocamere e stabilizzazione, non solo megapixel; per lavoro verifica eSIM, reti e compatibilità con le app.",
+      "Apple, Samsung, Google e Xiaomi sono esempi di ecosistemi da confrontare. Valuta modello esatto, versione regionale, politica di aggiornamento dichiarata e assistenza; non dare per scontato che un top di gamma precedente sia sempre preferibile.",
+      "Confronta capacità identica, condizione nuovo o ricondizionato, garanzia, venditore e accessori inclusi. Controlla costo finale e confronta l'offerta con un telefono recente di fascia equivalente."
+    ],
+    "top-homecinema": [
+      "TV e Home Cinema in offerta: scegliere per ambiente e contenuti",
+      "La raccolta riguarda televisori, sistemi audio e home cinema quando disponibili. Le dimensioni dello schermo e la resa dell'audio vanno valutate nella stanza in cui saranno utilizzati.",
+      "Confronta distanza di visione, luminosità ambientale, tecnologia del pannello, risoluzione e porte HDMI. Per videogiochi verifica frequenza e funzioni supportate; per soundbar controlla eARC, spazio e posizionamento.",
+      "LG, Samsung, Sony e TCL sono esempi per TV; Yamaha, Sony e Samsung per alcuni sistemi audio. Confronta singoli modelli, formati HDR e compatibilità con sorgenti già possedute.",
+      "Considera staffe, cavi, installazione e ingombri. Confronta televisori della stessa diagonale e fascia tecnica, non solo il ribasso; verifica la versione precisa del modello e le condizioni del venditore."
+    ],
+    "top-minimo-365": [
+      "Top offerte e prezzo storico: verificare lo stesso articolo",
+      "Questa selezione rimanda alle occasioni Amazon con riferimento al prezzo più basso in 365 giorni. Il riferimento storico va verificato nel negozio e non è automaticamente disponibile per tutte le card.",
+      "Controlla codice modello, variante, quantità e condizioni. Per elettronica verifica se si tratta di una generazione in uscita, per casa se accessori e ricambi sono inclusi; per consumabili confronta formati equivalenti.",
+      "Preferisci produttori che pubblicano specifiche e supporto adeguati alla categoria. Confronta un prodotto in promozione con alternative attuali, anziché scegliere in base alla notorietà del marchio.",
+      "Verifica direttamente il riferimento storico Amazon e il prezzo al checkout. Un'alternativa mostrata nella pagina può non avere quel minimo storico; il suo valore va valutato separatamente."
+    ],
+    "bellezza-30": [
+      "Bellezza dal 30%: confrontare formula e quantità",
+      "Le promozioni della raccolta sono dedicate alla bellezza con una soglia di ribasso del 30% quando verificata. Una buona occasione può riguardare un prodotto della routine già conosciuto o un formato utile, non necessariamente una novità.",
+      "Leggi l'elenco INCI, quantità e modalità d'uso. Per prodotti viso valuta la tollerabilità individuale e non introdurre più novità contemporaneamente se la pelle è sensibile; per make-up verifica tonalità, finish e formato.",
+      "CeraVe, La Roche-Posay e Bioderma sono esempi per la skincare; Maybelline e KIKO per il trucco. Una marca non è migliore in assoluto: formula, preferenze, indicazioni e prezzo per quantità contano più del nome.",
+      "Calcola il prezzo per 100 ml o grammo, confrontando la stessa formula. Per profumi controlla concentrazione e formato; per cosmetici valuta integrità, venditore e periodo d'uso. Le offerte alternative possono avere sconti inferiori."
+    ],
+    "casa-25": [
+      "Casa e cucina dal 25%: risparmiare su acquisti funzionali",
+      "Questa raccolta privilegia ribassi del 25% nel reparto casa e cucina quando verificati. Parti da un'esigenza concreta, come organizzazione degli spazi, preparazione dei pasti o sostituzione di un apparecchio.",
+      "Misura lo spazio disponibile, compresi apertura di ante e passaggi. Per tessili controlla composizione e lavaggio, per mobili stabilità e montaggio; per apparecchi elettrici valuta ingombri, consumi e accessibilità per la pulizia.",
+      "Tefal, Philips e Bosch sono esempi per piccoli apparecchi e utensili; per arredo e tessili confronta materiali e finiture anche di produttori meno conosciuti. Cerca istruzioni chiare e ricambi reperibili.",
+      "Confronta apparecchi di pari capacità, materiali e dotazione. Aggiungi eventuali costi per installazione, consumabili o ricambi; non presumere che le proposte alternative raggiungano la soglia del 25%."
+    ],
+    "tecnologia-25": [
+      "Tecnologia dal 25%: controllare la generazione del dispositivo",
+      "La raccolta riguarda promozioni tecnologiche con soglia del 25% quando verificata. È particolarmente importante distinguere modelli recenti, prodotti di generazione precedente e accessori compatibili.",
+      "Per cuffie e auricolari valuta comfort, autonomia, microfono e codec supportati; per un tablet contano display, aggiornamenti e memoria. Controlla le porte, la potenza di ricarica e gli standard wireless: un accessorio incompatibile resta inutilizzabile anche se costa poco.",
+      "Sony, JBL e Bose sono esempi da confrontare nell'audio; Samsung, Lenovo e Apple nei tablet. Non sono una graduatoria: controlla la scheda del modello, la durata del supporto e l'assistenza disponibile nella tua zona.",
+      "Verifica codice del modello, configurazione, condizioni e durata del supporto. Una percentuale elevata può riflettere un prodotto meno recente; confronta il prezzo finale con modelli attuali. Le alternative possono avere ribassi diversi."
+    ],
+    "giocattoli-30": [
+      "Giocattoli dal 30%: confrontare contenuti ed età",
+      "Questa raccolta privilegia sconti del 30% sui giochi quando verificati. Può essere utile per un compleanno o per ampliare una raccolta già posseduta, purché il gioco sia adatto al destinatario.",
+      "Verifica fascia d'età, avvertenze, piccole parti e marcatura CE quando richiesta. Per giochi da tavolo controlla numero di giocatori, durata e lingua; per giochi elettronici verifica batterie e volume.",
+      "LEGO e Playmobil sono esempi per costruzioni e gioco simbolico; Clementoni e Ravensburger per puzzle e giochi educativi. Confronta difficoltà, contenuto e possibilità di espansione, senza affidarti solo al nome.",
+      "Confronta set equivalenti per contenuto, lingua e fascia d'età; verifica se è un'espansione o un accessorio. Le alternative non garantiscono la soglia del 30% e vanno valutate sul loro prezzo effettivo."
+    ],
+    "cura-persona-25": [
+      "Cura della persona dal 25%: calcolare il costo nel tempo",
+      "La selezione riguarda ribassi del 25% quando verificati su articoli di igiene e cura quotidiana. È utile per sostituire un dispositivo o riacquistare un consumabile conosciuto.",
+      "Leggi istruzioni, composizione e avvertenze. Per dispositivi elettrici verifica autonomia, impermeabilità dichiarata, modalità e ricambi; non utilizzare un apparecchio per scopi non previsti.",
+      "Oral-B e Philips Sonicare sono esempi per l'igiene orale; Braun e Philips per rasatura. Confronta testine compatibili, facilità di pulizia e funzioni del modello, senza attribuire benefici sanitari non dimostrati.",
+      "Calcola il costo per utilizzo e verifica durata delle ricariche, lame e testine. Non comprare confezioni grandi se potrebbero rimanere inutilizzate; le alternative possono avere sconti inferiori alla soglia."
+    ],
+    "top-informatica": [
+      "Offerte Top informatica: prestazioni per il lavoro reale",
+      "La raccolta è dedicata a computer, periferiche e componenti, quando disponibili. È utile sia per un nuovo PC sia per aggiornare una postazione senza sostituire elementi ancora adeguati.",
+      "Per un notebook da ufficio valuta RAM, SSD, autonomia, schermo e porte; per carichi pesanti verifica CPU, GPU, raffreddamento e possibilità di espansione. Per SSD controlla interfaccia e formato, per monitor risoluzione e frequenza.",
+      "Lenovo, Dell, HP e ASUS sono esempi per notebook; Samsung, Crucial e Kingston per memoria o archiviazione. Confronta configurazioni esatte e assistenza, non soltanto il nome commerciale della serie.",
+      "Confronta configurazioni esatte: capacità SSD, RAM, CPU e garanzia. Un notebook economico può richiedere adattatori o una licenza aggiuntiva; per componenti verifica compatibilità con la scheda madre."
+    ],
+    "top-bellezza": [
+      "Offerte Top bellezza: costruire una routine essenziale",
+      "Questa selezione può presentare cosmetici e prodotti skincare in promozione. Inizia dai prodotti che usi con regolarità e da un'esigenza specifica, prima di aggiungere passaggi o kit alla routine.",
+      "Leggi l'elenco INCI, quantità e modalità d'uso. Per prodotti viso valuta la tollerabilità individuale e non introdurre più novità contemporaneamente se la pelle è sensibile; per make-up verifica tonalità, finish e formato.",
+      "CeraVe, La Roche-Posay e Bioderma sono esempi per la skincare; Maybelline e KIKO per il trucco. Una marca non è migliore in assoluto: formula, preferenze, indicazioni e prezzo per quantità contano più del nome.",
+      "Confronta formato e formula, non soltanto il numero di prodotti di un kit. Verifica venditore, periodo dopo l'apertura e tonalità; scegli la singola confezione se le altre non ti servono."
+    ],
+    "top-casa": [
+      "Offerte Top casa e cucina: investire in ciò che usi spesso",
+      "La raccolta può includere piccoli elettrodomestici, utensili e prodotti per la casa. Gli acquisti che migliorano gesti ripetuti quotidianamente possono offrire un valore maggiore rispetto a oggetti usati di rado.",
+      "Misura lo spazio disponibile, compresi apertura di ante e passaggi. Per tessili controlla composizione e lavaggio, per mobili stabilità e montaggio; per apparecchi elettrici valuta ingombri, consumi e accessibilità per la pulizia.",
+      "Tefal, Philips e Bosch sono esempi per piccoli apparecchi e utensili; per arredo e tessili confronta materiali e finiture anche di produttori meno conosciuti. Cerca istruzioni chiare e ricambi reperibili.",
+      "Confronta capacità utile, consumo, lavabilità e ricambi. Verifica dimensioni e accessori inclusi; se un set contiene prodotti superflui confrontalo con l'acquisto dei soli pezzi necessari."
+    ],
+    "top-giocattoli": [
+      "Offerte Top giocattoli: scegliere il valore del gioco",
+      "La raccolta può includere costruzioni, giochi di società e giocattoli adatti a fasce d'età diverse. Privilegia la possibilità di usare il gioco più volte e in modo creativo.",
+      "Verifica fascia d'età, avvertenze, piccole parti e marcatura CE quando richiesta. Per giochi da tavolo controlla numero di giocatori, durata e lingua; per giochi elettronici verifica batterie e volume.",
+      "LEGO e Playmobil sono esempi per costruzioni e gioco simbolico; Clementoni e Ravensburger per puzzle e giochi educativi. Confronta difficoltà, contenuto e possibilità di espansione, senza affidarti solo al nome.",
+      "Verifica la dotazione, la lingua dei regolamenti e l'età indicata. Confronta robustezza e contenuto con set equivalenti; se serve un gioco base già posseduto, includilo nel costo complessivo."
+    ],
+    "top-cura-persona": [
+      "Offerte Top cura personale: confrontare dispositivi e ricariche",
+      "La selezione può includere accessori per igiene quotidiana, rasatura e cura personale. Scegli il dispositivo che migliora concretamente una routine esistente, senza affidarti a promesse generiche.",
+      "Leggi istruzioni, composizione e avvertenze. Per dispositivi elettrici verifica autonomia, impermeabilità dichiarata, modalità e ricambi; non utilizzare un apparecchio per scopi non previsti.",
+      "Oral-B e Philips Sonicare sono esempi per l'igiene orale; Braun e Philips per rasatura. Confronta testine compatibili, facilità di pulizia e funzioni del modello, senza attribuire benefici sanitari non dimostrati.",
+      "Verifica compatibilità di lame e testine, costo dei ricambi e pulizia. Per consumabili confronta prezzo unitario e quantità effettiva; controlla le indicazioni d'uso prima dell'acquisto."
+    ],
+    "top-moda": [
+      "Offerte Top moda: vestibilità e utilizzo prima del ribasso",
+      "La raccolta è dedicata a capi e accessori moda quando disponibili. Punta su articoli che si abbinano a ciò che possiedi e che puoi utilizzare in più occasioni.",
+      "Scegli il tessuto in base alla stagione: cotone per traspirabilità, lana per isolamento, fibre tecniche per attività sportive. Controlla misure del capo, vestibilità e composizione; le taglie nominali cambiano tra marchi.",
+      "Levi’s, Uniqlo e Jack & Jones sono esempi per l'abbigliamento casual, Adidas e Puma per lo sport. Confronta le singole linee: un marchio noto non garantisce la stessa vestibilità o durata in ogni prodotto.",
+      "Confronta composizione, misure e istruzioni di cura. Verifica che l'offerta riguardi la variante desiderata e controlla le condizioni di reso, soprattutto se non hai mai provato la linea."
+    ],
+    "top-sport": [
+      "Offerte Top sport: scegliere attrezzatura per la propria disciplina",
+      "La raccolta può includere accessori fitness, abbigliamento tecnico e attrezzature sportive. Considera il livello di allenamento e la frequenza d'uso per evitare acquisti sovradimensionati.",
+      "Per pesi controlla carico e impugnatura; per elastici resistenza e ancoraggio; per calzature terreno, vestibilità e supporto. Verifica portata e istruzioni delle attrezzature, soprattutto se devono sostenere il peso corporeo.",
+      "Adidas, Nike e Asics sono esempi per calzature e abbigliamento tecnico; Domyos e altri produttori di attrezzature meritano un confronto per dimensioni, regolazioni e ricambi. Valuta il singolo modello in relazione all'attività.",
+      "Verifica misure, carichi, superficie e istruzioni secondo l'attività. Per attrezzature regolabili controlla intervalli e ingombri; per calzature confronta vestibilità e destinazione d'uso."
+    ],
+    "top-tecnologia": [
+      "Offerte Top tecnologia: confrontare dispositivi e standard",
+      "La raccolta è dedicata a dispositivi e accessori tecnologici quando disponibili. Prima di scegliere identifica lo standard o la funzione che ti serve, evitando accessori duplicati.",
+      "Per cuffie e auricolari valuta comfort, autonomia, microfono e codec supportati; per un tablet contano display, aggiornamenti e memoria. Controlla le porte, la potenza di ricarica e gli standard wireless: un accessorio incompatibile resta inutilizzabile anche se costa poco.",
+      "Sony, JBL e Bose sono esempi da confrontare nell'audio; Samsung, Lenovo e Apple nei tablet. Non sono una graduatoria: controlla la scheda del modello, la durata del supporto e l'assistenza disponibile nella tua zona.",
+      "Controlla porte, generazione, autonomia e accessori. Confronta prodotti che offrono lo stesso livello di compatibilità e supporto; includi nel prezzo eventuali cavi o alimentatori da aggiungere."
+    ],
+    "top-videogiochi": [
+      "Offerte Top videogiochi: scegliere edizione e piattaforma",
+      "La raccolta può comprendere videogiochi, console e accessori. Prima di confrontare un'offerta, chiarisci se vuoi un titolo specifico, un controller aggiuntivo o un aggiornamento della postazione.",
+      "Controlla edizione, regione, lingua, disco o codice digitale e spazio di archiviazione. Per controller e cuffie verifica connessione, latenza, comfort e funzioni effettivamente supportate dalla console.",
+      "Sony, Microsoft e Nintendo sono riferimenti per accessori delle rispettive piattaforme; Logitech, HyperX e Razer sono esempi nel gaming. Confronta ergonomia, compatibilità dichiarata e assistenza del modello.",
+      "Confronta edizione, regione e formato; verifica se il prezzo include gioco base, espansioni o servizi online. Per accessori controlla piattaforma, connessione e funzioni supportate."
+    ],
+    "top-fai-da-te": [
+      "Offerte Top fai da te: acquistare utensili compatibili",
+      "La raccolta può includere utensili manuali, elettrici e accessori per lavori domestici. Scegli in funzione del materiale, della frequenza di utilizzo e dei dispositivi già posseduti.",
+      "Confronta coppia, velocità, accessori compatibili e peso. Per utensili a batteria verifica tensione e piattaforma; per utensili da taglio controlla protezioni, lame e istruzioni di sicurezza.",
+      "Bosch, Makita, DeWalt ed Einhell sono esempi con piattaforme differenti. Valuta ergonomia, assistenza e disponibilità di batterie e consumabili del modello, non soltanto la potenza dichiarata.",
+      "Verifica se l'offerta include batteria, caricatore, punte o lame; confronta la compatibilità con la piattaforma in uso. Un kit completo può essere più conveniente solo se gli accessori sono realmente necessari."
+    ]
+  },
+  "index": {
+    "offers": [
+      "Come riconoscere un’offerta conveniente",
+      "La pagina riunisce offerte verificate del marketplace selezionato, quando disponibili. La percentuale di ribasso aiuta a orientarsi, ma non indica da sola la convenienza o la qualità di un articolo.",
+      "Scegli prima la categoria, stabilisci un budget e confronta prodotti con specifiche equivalenti. Per elettronica controlla modello e supporto; per casa capacità e consumi; per consumabili il prezzo unitario.",
+      "Non esiste un marchio migliore in tutti i reparti. Valuta produttori con specifiche chiare, ricambi e assistenza quando servono, considerando anche alternative meno note con informazioni verificabili.",
+      "Confronta il prezzo corrente della stessa variante, il venditore e il costo di consegna. Le selezioni cambiano con disponibilità e prezzi; verifica il totale sul negozio prima di concludere."
+    ],
+    "collections-index": [
+      "Collezioni: come scegliere la selezione più utile",
+      "Le collezioni organizzano le occasioni Amazon.it per promozione, fascia di prezzo, sconto o reparto. Sono un punto di partenza per restringere la ricerca, non un elenco completo delle offerte del negozio.",
+      "Se hai un budget preciso apri una fascia di prezzo; se cerchi un articolo specifico scegli il reparto. Per promozioni lampo, Prime, coupon e riferimenti storici controlla sempre le condizioni direttamente su Amazon.",
+      "Confronta marche e modelli soltanto dopo avere stabilito il tipo di prodotto. Per un telefono valuta aggiornamenti, per utensili materiali e compatibilità, per cosmetici formula e formato.",
+      "Usa le alternative come nuove occasioni di ricerca, non come garanzia di rispetto dei criteri della raccolta. Verifica prezzo finale, variante e disponibilità prima dell’acquisto."
+    ],
+    "categories-index": [
+      "Categorie Amazon: trovare il reparto e confrontare i prodotti",
+      "L’indice delle categorie organizza il catalogo per famiglie di prodotti e permette di partire dal bisogno, invece di sfogliare offerte eterogenee. Le schede di reparto possono mostrare prodotti e occasioni quando i dati sono disponibili.",
+      "Distingui categoria e utilizzo: un computer richiede compatibilità, una scarpa vestibilità, un utensile dimensioni e materiali. Apri il reparto più specifico per trovare criteri di scelta pertinenti.",
+      "La notorietà del marchio è solo un elemento. In ogni settore confronta modello, assistenza, dotazione e informazioni del produttore; per libri e contenuti digitali verifica editore, edizione o licenza.",
+      "Quando una categoria è temporaneamente vuota, cerca nello stesso reparto o consulta le offerte alternative verificate. Confronta il costo complessivo e non acquistare un articolo estraneo soltanto perché è scontato."
+    ]
+  }
+}

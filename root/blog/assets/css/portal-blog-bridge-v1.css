@@ -1,0 +1,132 @@
+/* DealFinder 2.9.20: editorial Blog inside the same Portal chrome as Search and Compare. */
+body.df-blog-portal{background:#f4f6fa;padding-top:0;overflow-x:clip;overflow-y:visible}
+body.df-blog-portal main.dfg-wrap{position:relative;width:min(1180px,calc(100% - 44px));max-width:1180px;margin:0 auto;padding:22px 0 46px;min-width:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.65}
+body.df-blog-portal main.dfg-wrap .dfg-breadcrumb{margin-top:0}
+body.df-blog-portal .df-header,body.df-blog-portal .df-footer{font-family:Roboto,Arial,Helvetica,sans-serif}
+body.df-blog-portal .df-hub-contact{background:#f4f6fa}
+body.df-blog-portal .df-footer{margin-top:0}
+body.df-blog-portal .dfg-editorial-footer{border:1px solid #d7dfe8;background:#f6f8fb}
+/* Restore editorial content links after the global portal's link reset. */
+body.df-blog-portal main.dfg-wrap .dfg-article-body a,body.df-blog-portal main.dfg-wrap .dfg-sources a,body.df-blog-portal main.dfg-wrap .dfg-breadcrumb a,body.df-blog-portal main.dfg-wrap .dfg-list-head a{color:#245c94;text-decoration:underline;text-underline-offset:3px}
+body.df-blog-portal main.dfg-wrap .dfg-article-body a:hover,body.df-blog-portal main.dfg-wrap .dfg-breadcrumb a:hover{color:#dd5a0a}
+@media(max-width:760px){body.df-blog-portal main.dfg-wrap{width:calc(100% - 28px);padding-top:16px;padding-bottom:28px}}
+
+/* V2.9.21 — Blog follows Search/Compare content rhythm, not the legacy standalone billboard.
+   Editorial cards, article text, SEO markup, pagination and filters remain intact. */
+body.df-blog-portal main.dfg-wrap{width:min(1296px,calc(100% - 44px));max-width:1296px;padding:22px 0 24px;font-family:Roboto,Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55}
+body.df-blog-portal main.dfg-wrap .dfg-breadcrumb{margin:0 0 15px;font-size:12px;color:#65758b;line-height:1.4}
+body.df-blog-portal main.dfg-wrap .dfg-hero{position:relative;margin:0 0 9px;padding:6px 0 19px;background:transparent;border:0;border-radius:0;box-shadow:none;color:#15263c;overflow:visible}
+body.df-blog-portal main.dfg-wrap .dfg-hero::after{display:none}
+body.df-blog-portal main.dfg-wrap .dfg-hero .dfg-eyebrow{display:block;font-size:12px;line-height:1.4;font-weight:600;letter-spacing:.09em;color:#e7580a}
+body.df-blog-portal main.dfg-wrap .dfg-hero h1{max-width:1100px;margin:6px 0 7px;font-family:Roboto,Arial,Helvetica,sans-serif;font-size:clamp(26px,3vw,36px);font-weight:560;line-height:1.2;letter-spacing:-.012em;color:#15263c;text-wrap:balance}
+body.df-blog-portal main.dfg-wrap .dfg-hero p{max-width:1100px;margin:0 0 7px;font-size:16px;line-height:1.65;font-weight:400;color:#5d6f86}
+body.df-blog-portal main.dfg-wrap .dfg-hero-meta,
+body.df-blog-portal main.dfg-wrap .dfg-l10n-hero small{font-size:12px;line-height:1.5;font-weight:400;color:#65758b}
+body.df-blog-portal main.dfg-wrap .dfg-hero-meta a{color:#b9571a;text-decoration:underline;text-underline-offset:2px}
+body.df-blog-portal main.dfg-wrap .dfg-pillar{margin-top:0}
+body.df-blog-portal main.dfg-wrap .dfg-list{padding:24px 0 0}
+body.df-blog-portal main.dfg-wrap .dfg-list-head h2{font-family:Roboto,Arial,Helvetica,sans-serif;font-size:clamp(23px,2.05vw,30px);font-weight:600;line-height:1.25;color:#15263c}
+body.df-blog-portal main.dfg-wrap .dfg-list-head p{font-size:13px;font-weight:400;color:#66768b}
+body.df-blog-portal main.dfg-wrap .dfg-card{border-color:#e4e8ef;border-radius:14px;box-shadow:0 1px 5px rgba(18,31,49,.04)}
+body.df-blog-portal main.dfg-wrap .dfg-card:hover{box-shadow:0 9px 20px rgba(18,31,49,.11)}
+body.df-blog-portal main.dfg-wrap .dfg-card-copy h2,
+body.df-blog-portal main.dfg-wrap .dfg-card-copy h3{font-family:Roboto,Arial,Helvetica,sans-serif;font-weight:600;line-height:1.3}
+body.df-blog-portal main.dfg-wrap .dfg-pagination{padding:24px 0 5px}
+body.df-blog-portal main.dfg-wrap .dfg-article{max-width:1180px}
+body.df-blog-portal main.dfg-wrap .dfg-article-head h1{font-family:Roboto,Arial,Helvetica,sans-serif;font-weight:600}
+body.df-blog-portal main.dfg-wrap .dfg-article-body{font-family:Roboto,Arial,Helvetica,sans-serif}
+body.df-blog-portal .df-hub-contact{background:#f4f6fa}
+@media(max-width:760px){
+  body.df-blog-portal main.dfg-wrap{width:calc(100% - 28px);padding:16px 0 20px}
+  body.df-blog-portal main.dfg-wrap .dfg-hero{padding:2px 0 14px}
+  body.df-blog-portal main.dfg-wrap .dfg-hero h1{font-size:clamp(24px,5.2vw,30px)}
+  body.df-blog-portal main.dfg-wrap .dfg-hero p{font-size:14px;line-height:1.55}
+  body.df-blog-portal main.dfg-wrap .dfg-list{padding:18px 0 0}
+}
+
+/* V2.9.22 — Blog contrast after removing the old dark hero billboard.
+   Applied to the shared-shell Blog only; historic standalone guide styles stay untouched. */
+body.df-blog-portal main.dfg-wrap .dfg-hero {
+  color:#15263c;
+}
+body.df-blog-portal main.dfg-wrap .dfg-hero .dfg-eyebrow {
+  color:#a24711;
+}
+body.df-blog-portal main.dfg-wrap .dfg-hero .dfg-hero-meta,
+body.df-blog-portal main.dfg-wrap .dfg-hero.dfg-l10n-hero small {
+  color:#53657c;
+}
+body.df-blog-portal main.dfg-wrap .dfg-hero .dfg-rss-link,
+body.df-blog-portal main.dfg-wrap .dfg-hero .dfg-rss-link:visited,
+body.df-blog-portal main.dfg-wrap .dfg-hero a:not(.dfg-primary) {
+  color:#9b4512!important; /* guides.css had a near-white RSS link for a dark hero */
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+body.df-blog-portal main.dfg-wrap .dfg-hero a:not(.dfg-primary):hover,
+body.df-blog-portal main.dfg-wrap .dfg-hero a:not(.dfg-primary):focus-visible {
+  color:#73330c!important;
+  text-decoration-thickness:2px;
+}
+body.df-blog-portal main.dfg-wrap .dfg-hero a:focus-visible,
+body.df-blog-portal main.dfg-wrap .dfg-pillar-grid a:focus-visible {
+  outline:3px solid #b14d13;
+  outline-offset:3px;
+}
+/* A stronger, still light-blue editorial panel; retain white cards and legible text. */
+body.df-blog-portal main.dfg-wrap .dfg-pillar {
+  background:#e2eaf4;
+  border-color:#c8d5e5;
+}
+body.df-blog-portal main.dfg-wrap .dfg-pillar-head h2 {color:#15263c}
+body.df-blog-portal main.dfg-wrap .dfg-pillar-head p {color:#34475b}
+body.df-blog-portal main.dfg-wrap .dfg-pillar .dfg-eyebrow {color:#994413}
+body.df-blog-portal main.dfg-wrap .dfg-pillar-grid a {
+  background:#fff;
+  border-color:#cad8e7;
+  color:#25384a;
+}
+body.df-blog-portal main.dfg-wrap .dfg-pillar-grid a:hover {
+  background:#f8fbff;
+  border-color:#b7642b;
+}
+body.df-blog-portal main.dfg-wrap .dfg-pillar-grid a>span:not(.dfg-pillar-icon) {color:#994413}
+body.df-blog-portal main.dfg-wrap .dfg-pillar-grid a strong {color:#25384a}
+body.df-blog-portal main.dfg-wrap .dfg-pillar-grid a small {color:#52647a}
+
+/* ROOT RC3: inline affiliate-link icons must not inherit the global
+   .df-portal svg { display:block } used for navigation icons.
+   An inline anchor containing a block SVG splits the article text line. */
+body.df-blog-portal main.dfg-wrap .dfg-article-body a.dfg-inline-affiliate {
+  display:inline;white-space:normal;vertical-align:baseline;
+}
+body.df-blog-portal main.dfg-wrap .dfg-article-body a.dfg-inline-affiliate svg {
+  display:inline-block;vertical-align:-0.13em;width:12px;height:12px;
+  margin-inline-start:3px;flex:none;
+}
+
+/* Adjacent article navigation — scoped to the blog article. */
+body.df-blog-portal .dfg-post-nav{margin:24px 0 8px;min-width:0;text-align:center}
+body.df-blog-portal .dfg-post-nav-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body.df-blog-portal .dfg-post-nav-card{position:relative;display:flex;flex-direction:column;gap:5px;min-width:0;padding:16px 42px;border:1px solid #dce5ed;border-radius:14px;background:#fff;color:#17263a;text-decoration:none;text-align:left;overflow-wrap:anywhere;transition:border-color .15s,box-shadow .15s}
+body.df-blog-portal .dfg-post-nav-next{grid-column:2;text-align:right}
+body.df-blog-portal .dfg-post-nav-prev{grid-column:1}
+body.df-blog-portal .dfg-post-nav-label{font-size:12px;font-weight:500;color:#596a7c}
+body.df-blog-portal .dfg-post-nav-card strong{font-size:15px;font-weight:600;line-height:1.45}
+body.df-blog-portal .dfg-post-nav-arrow{position:absolute;top:50%;transform:translateY(-50%);font-size:22px;color:#e45b0b;left:14px}
+body.df-blog-portal .dfg-post-nav-next .dfg-post-nav-arrow{left:auto;right:14px}
+body.df-blog-portal .dfg-post-nav-card:hover{border-color:#ff5900;box-shadow:0 4px 14px #17263a12}
+body.df-blog-portal .dfg-post-nav-all{display:inline-block;margin-top:14px;color:#b94700;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+body.df-blog-portal .dfg-post-nav a:focus-visible{outline:2px solid #ff5900;outline-offset:3px}
+html[data-theme=dark] body.df-blog-portal .dfg-post-nav-card{background:#101d29;border-color:#293e53;color:#e8eef6}
+html[data-theme=dark] body.df-blog-portal .dfg-post-nav-label{color:#bbc9d6}
+html[data-theme=dark] body.df-blog-portal .dfg-post-nav-all{color:#ffad78}
+@media(max-width:620px){body.df-blog-portal .dfg-post-nav-grid{grid-template-columns:minmax(0,1fr)}body.df-blog-portal .dfg-post-nav-next{grid-column:1}}
+@media(prefers-reduced-motion:reduce){body.df-blog-portal .dfg-post-nav-card{transition:none}}
+
+/* Registered 16:9 editorial covers retain their full composition. */
+.dfg-article-hero img[data-df-editorial-wide="true"]{aspect-ratio:16/9!important;max-height:none!important;object-fit:contain!important;}
+
+/* Keep captions readable on the article surface in both themes. */
+body.df-blog-portal .dfg-article-hero figcaption{padding:8px 10px;color:#425466;background:#f4f7fa;border-radius:0 0 8px 8px;}
+html[data-theme=dark] body.df-blog-portal .dfg-article-hero figcaption{color:#dce7f1;background:#17283a;}

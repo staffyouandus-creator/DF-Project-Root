@@ -1,0 +1,132 @@
+{
+  "baseline": "3.3.5",
+  "release": "3.3.6",
+  "remove_only_after_install": [
+    {
+      "path": "assets/img/brand/dealfinder-piggybank.png",
+      "sha256": "1fd0a96aadb230b5f41416a5002f214e29f23040d0f94e1ea70fb97d7df4e7fd",
+      "canonical": "assets/img/brand/icon-512.png",
+      "bytes": 53768
+    },
+    {
+      "path": "assets/img/portal/collection-editorial/top-bellezza.webp",
+      "sha256": "05006f5b8b6df32bccb5f5128ed374406df3dc3c63b99d326dcde38c1358c2b1",
+      "canonical": "assets/img/portal/collection-editorial/bellezza-30.webp",
+      "bytes": 6972
+    },
+    {
+      "path": "assets/img/portal/collection-editorial/top-minimo-365.webp",
+      "sha256": "9177275f9ec877439a178f01b8ae0e49e3c64ff15aef63589b3ad2f2ef8796d6",
+      "canonical": "assets/img/portal/collection-editorial/prime-stellari.webp",
+      "bytes": 10964
+    },
+    {
+      "path": "assets/img/portal/collection-editorial/top-sport.webp",
+      "sha256": "6edc4773872934d667260620f60182563e123de93359669d62f0f48d6b72c05e",
+      "canonical": "assets/img/portal/collection-editorial/sotto-50.webp",
+      "bytes": 6590
+    },
+    {
+      "path": "assets/img/portal/collection-editorial/top-tecnologia.webp",
+      "sha256": "cbc56b9b4308e9175bfc9c46191764f1f6400c45ec1c55596637e34c87bbea99",
+      "canonical": "assets/img/portal/collection-editorial/offerte-lampo.webp",
+      "bytes": 6460
+    },
+    {
+      "path": "assets/img/portal/collection-editorial/top-videogiochi.webp",
+      "sha256": "9125f7027953e7cf629cdb850641a63c125dbaac1333dc1a035fa067e5acc333",
+      "canonical": "assets/img/portal/collection-editorial/giocattoli-30.webp",
+      "bytes": 8018
+    },
+    {
+      "path": "assets/img/portal/creative-v321/category-tech-photo.webp",
+      "sha256": "01a44d5bfb9d416cde31f380e8854f9dda8b115c0c930fb6c49bae263d62f1ee",
+      "canonical": "assets/img/portal/hero-v323/technology-devices.webp",
+      "bytes": 144780
+    },
+    {
+      "path": "assets/img/portal/creative-v321/collection-3d-tag.webp",
+      "sha256": "12bf92b95fb34ea9d60924292bc1e07ae5683504545e7d168e37a583dda99be8",
+      "canonical": "assets/img/portal/hero-v323/discount-tag-3d.webp",
+      "bytes": 102190
+    },
+    {
+      "path": "assets/img/portal/creative-v321/notfound-3d.webp",
+      "sha256": "ff144057ee63f716b03421bfca5e8e7f7870bb0d7883d3745f74b9b1489ab2d8",
+      "canonical": "assets/img/portal/hero-v323/notfound-alternative.webp",
+      "bytes": 65362
+    },
+    {
+      "path": "search/assets/img/brand/apple-touch-icon.png",
+      "sha256": "d2e5654939d606700e606551ecd78cd7873bc586976a97ef98ca21e88c952f77",
+      "canonical": "assets/img/brand/apple-touch-icon.png",
+      "bytes": 14402
+    },
+    {
+      "path": "search/assets/img/brand/favicon-32.png",
+      "sha256": "a9da041a4bd00281344280dc0780ae7ec96a997d0845312a3ecc26252e1a1758",
+      "canonical": "assets/img/brand/favicon-32.png",
+      "bytes": 1904
+    },
+    {
+      "path": "search/assets/img/brand/theme-moon.svg",
+      "sha256": "d6227baf3ba37271ec7b8a89e39fa917e3883d7907502410042ccc2c34f0cc01",
+      "canonical": "assets/img/ui/theme-moon.svg",
+      "bytes": 640
+    },
+    {
+      "path": "search/assets/img/brand/theme-sun.svg",
+      "sha256": "bebeb3c9ddd075bea543689107b8a88ee3bb606339c368f1c35d98157a77c28e",
+      "canonical": "assets/img/ui/theme-sun.svg",
+      "bytes": 924
+    },
+    {
+      "path": "search/assets/img/editorial/context/catalogue.webp",
+      "sha256": "b82dfe0c1833bc00c010b0a739ff816f481edf39e41381ca9b161b7da19c4e92",
+      "canonical": "assets/img/portal/hero-tools.webp",
+      "bytes": 50890
+    },
+    {
+      "path": "search/assets/img/editorial/scenes/checklist-notes.webp",
+      "sha256": "b72d3de985bf4b9cf90514e8ffa42ac2ab99c85e90f814281a672f34db8a7ecf",
+      "canonical": "assets/img/portal/hero-guides.webp",
+      "bytes": 15428
+    },
+    {
+      "path": "search/assets/img/editorial/scenes/home-lamp.webp",
+      "sha256": "139902f588119ca5b053dc03e5efb19d3ed53764fcf0805ad1110f7c256048c8",
+      "canonical": "assets/img/portal/hero-home.webp",
+      "bytes": 49944
+    },
+    {
+      "path": "search/assets/img/editorial/scenes/sale-price-tags.webp",
+      "sha256": "342ac53b0fa40079e2af0df128b1ebe534240a0a675f39953d3877461e951498",
+      "canonical": "assets/img/portal/hero-deals.webp",
+      "bytes": 20402
+    },
+    {
+      "path": "search/assets/img/editorial/sections/casa-luci.webp",
+      "sha256": "139902f588119ca5b053dc03e5efb19d3ed53764fcf0805ad1110f7c256048c8",
+      "canonical": "assets/img/portal/hero-home.webp",
+      "bytes": 49944
+    },
+    {
+      "path": "search/assets/img/editorial/sections/casa-plaid.webp",
+      "sha256": "685f93184671a104c09d906921c147aa6ae5c930d22fb36767341f20416808a4",
+      "canonical": "search/assets/img/editorial/scenes/bedding-plaid.webp",
+      "bytes": 66714
+    },
+    {
+      "path": "search/assets/img/editorial/spedizione-europa.webp",
+      "sha256": "7627e5c6fdeb8cb818b14caff9a5e6f55611bf5a3bc57dfa4c45baeead87c7ef",
+      "canonical": "assets/img/portal/hero-europe.webp",
+      "bytes": 55824
+    },
+    {
+      "path": "search/assets/img/flags/en.svg",
+      "sha256": "3a55148f17354e5a18ce0bfb2523eb29d08e64e7f99fe4a498017c991b8b186f",
+      "canonical": "search/assets/img/flags/uk.svg",
+      "bytes": 364
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+--- a/app/modules/admin/dependencies/vendor/delight-im/auth/src/Auth.php
++++ b/app/modules/admin/dependencies/vendor/delight-im/auth/src/Auth.php
+@@ -33,6 +33,9 @@
+ 	private $sessionResyncInterval;
+ 	/** @var string the name of the cookie used for the 'remember me' feature */
+ 	private $rememberCookieName;
++	// DealFinder 3.4.9: optional TOTP storage codec; see docs/PHP-AUTH-PATCH-3.4.9.md.
++	private $dfTotpEncode;
++	private $dfTotpDecode;
+ 
+ 	/**
+ 	 * @param PdoDatabase|PdoDsn|\PDO $databaseConnection the database connection to operate on
+@@ -42,8 +45,11 @@
+ 	 * @param int|null $sessionResyncInterval (optional) the interval in seconds after which to resynchronize the session data with its authoritative source in the database
+ 	 * @param string|null $dbSchema (optional) the schema name for all database tables used by this component
+ 	 */
+-	public function __construct($databaseConnection, $ipAddress = null, $dbTablePrefix = null, $throttling = null, $sessionResyncInterval = null, $dbSchema = null) {
++	public function __construct($databaseConnection, $ipAddress = null, $dbTablePrefix = null, $throttling = null, $sessionResyncInterval = null, $dbSchema = null, ?callable $dfTotpEncode = null, ?callable $dfTotpDecode = null) {
+ 		parent::__construct($databaseConnection, $dbTablePrefix, $dbSchema);
++		if (($dfTotpEncode === null) !== ($dfTotpDecode === null)) { throw new \InvalidArgumentException('Incomplete TOTP codec'); }
++		$this->dfTotpEncode = $dfTotpEncode;
++		$this->dfTotpDecode = $dfTotpDecode;
+ 
+ 		$this->ipAddress = !empty($ipAddress) ? $ipAddress : (isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : null);
+ 		$this->throttling = isset($throttling) ? (bool) $throttling : true;
+@@ -919,7 +925,7 @@
+ 				}
+ 
+ 				if (!empty($totpSecret)) {
+-					if (\Delight\Otp\Otp::verifyTotp($totpSecret, $otpValue)) {
++					if (\Delight\Otp\Otp::verifyTotp($this->dfTotpDecode === null ? $totpSecret : ($this->dfTotpDecode)($totpSecret, (int) $_SESSION[self::SESSION_FIELD_AWAITING_2FA_USER_ID]), $otpValue)) {
+ 						// insert the TOTP value into our denylist to prevent replay attacks
+ 						try {
+ 							$this->db->insert(
+@@ -2062,7 +2068,7 @@
+ 					[
+ 						'user_id' => $this->getUserId(),
+ 						'mechanism' => $mechanism,
+-						'seed' => $seed,
++						'seed' => $mechanism === self::TWO_FACTOR_MECHANISM_TOTP && $this->dfTotpEncode !== null ? ($this->dfTotpEncode)($seed, (int) $this->getUserId()) : $seed,
+ 						'created_at' => \time(),
+ 						'expires_at' => \time() + 60 * 30,
+ 					]
+@@ -2218,7 +2224,7 @@
+ 			// check if the one-time password provided by the user is valid
+ 
+ 			if ($mechanism === self::TWO_FACTOR_MECHANISM_TOTP) {
+-				$otpValueVerified = \Delight\Otp\Otp::verifyTotp($existingConfig['seed'], $otpValue);
++				$otpValueVerified = \Delight\Otp\Otp::verifyTotp($this->dfTotpDecode === null ? $existingConfig['seed'] : ($this->dfTotpDecode)($existingConfig['seed'], (int) $this->getUserId()), $otpValue);
+ 			}
+ 			elseif ($mechanism === self::TWO_FACTOR_MECHANISM_SMS || $mechanism === self::TWO_FACTOR_MECHANISM_EMAIL) {
+ 				$otpValueVerified = false;

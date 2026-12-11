@@ -1,0 +1,45 @@
+/* Administration Center only: compact sticky toolbar, frontend and back to top. */
+.df-admin-layout .df-admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  padding: .48rem clamp(.75rem, 2vw, 1.75rem);
+  gap: .45rem .8rem;
+  box-shadow: 0 2px 8px rgb(15 23 42 / 5%);
+}
+.df-admin-layout .df-admin-topbar .df-admin-top-actions { gap: .45rem; }
+.df-admin-layout .df-admin-topbar .df-admin-logout .btn { min-height: 34px; padding: .3rem .7rem; }
+.df-admin-layout .df-admin-topbar .df-admin-frontend { display: inline-flex; align-items: center; gap: .35rem; min-height: 34px; white-space: nowrap; padding: .3rem .6rem; }
+.df-admin-frontend .df-admin-icon { width: 1rem; height: 1rem; }
+.df-admin-layout .df-admin-topbar .breadcrumb { font-size: .82rem; overflow-wrap: anywhere; }
+.df-admin-scroll-top {
+  position: fixed;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  right: calc(1rem + env(safe-area-inset-right, 0px));
+  z-index: 1010;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: var(--df-admin-accent);
+  color: #fff !important;
+  border: 1px solid var(--df-admin-accent);
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 3px 12px rgb(15 23 42 / 20%);
+}
+[data-bs-theme=dark] .df-admin-scroll-top { color: #172333 !important; }
+.df-admin-scroll-top:hover { filter: brightness(.9); }
+.df-admin-scroll-top .df-admin-icon { width: 1.35rem; height: 1.35rem; }
+.df-admin-layout .df-admin-footer { padding-right: 4.25rem; }
+html:has(.df-admin-layout) { scroll-padding-top: 6.5rem; }
+@media (max-width: 575px) {
+  .df-admin-layout .df-admin-topbar { padding: .4rem .75rem; }
+  .df-admin-layout .df-admin-topbar .df-admin-top-actions { margin-left: 0; }
+  .df-admin-scroll-top { bottom: calc(.65rem + env(safe-area-inset-bottom, 0px)); right: calc(.65rem + env(safe-area-inset-right, 0px)); }
+}
+@media print {
+  .df-admin-layout .df-admin-topbar { position: static; box-shadow: none; }
+  .df-admin-scroll-top, .df-admin-frontend { display: none !important; }
+  .df-admin-layout .df-admin-footer { padding-right: 1rem; }
+}

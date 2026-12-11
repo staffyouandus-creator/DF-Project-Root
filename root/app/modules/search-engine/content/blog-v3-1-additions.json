@@ -1,0 +1,442 @@
+{
+  "en": {
+    "recensione-huawei-freebuds-neo": {
+      "title": "Huawei FreeBuds Neo: comfortable earbuds with ANC and multipoint",
+      "summary": "An examination of Huawei FreeBuds Neo: ergonomics, noise reduction, multipoint connections and the companion app.",
+      "intro": "Huawei FreeBuds Neo focus on everyday convenience: lightweight earbuds, adjustments through an app and connections to multiple devices. This analysis separates published specifications from third-party experiences, without presenting listening impressions as tests carried out by our editorial team.",
+      "sections": [
+        [
+          "Comfort and fit",
+          "Low weight is especially important for anyone wearing earbuds for several hours a day. However, the fit of ear tips and their stability vary from one person to another: even light earbuds may not suit your ears. Before buying, check how many tip sizes are included and which return policy applies. A specification sheet alone cannot guarantee personal comfort."
+        ],
+        [
+          "Noise cancellation in real environments",
+          "Active noise cancellation needs to be assessed across different situations: engines, traffic, conversations and wind. ANC modes may use more battery power and change the way audio sounds. A test on a train or in the street describes one setting, not a universally reproducible percentage of noise reduction. Check the app for the controls available with your particular model and firmware."
+        ],
+        [
+          "Multipoint and the Huawei app",
+          "Connecting to two audio sources is useful when moving between a computer and a smartphone at work. To access the full range of settings, check the companion app’s compatibility with your operating system. Install it only from official sources and review the requested permissions. Similar features may be configured differently on Android and iOS."
+        ],
+        [
+          "Microphones and calls",
+          "Anyone attending meetings needs to consider more than music playback: handling background noise, call quality outdoors and connection stability also matter. Andrea Galeazzi described a hands-on trial across travel and city scenarios; those observations reflect his experience. DealFinder recommends comparing them with other sources and Huawei documentation."
+        ],
+        [
+          "Who should consider them",
+          "FreeBuds Neo may suit people looking for in-ear earbuds with ANC, flexible everyday use and switching between devices. Before ordering, check the exact variant name, which earbuds and charging case are included, app availability and support terms. Do not assume an expired promotion still represents the best current price."
+        ]
+      ]
+    },
+    "recensione-amazfit-active-max": {
+      "title": "Amazfit Active Max: AMOLED display, maps and battery life examined",
+      "summary": "A look at Amazfit Active Max: display, offline maps, claimed battery life and how to choose between Max and Active 2.",
+      "intro": "Amazfit Active Max focuses on a large display, extended battery life and storage for maps and music. We examine the manufacturer’s published specifications, the limitations to consider and how it is positioned against Active 2. Practical impressions attributed to Andrea Galeazzi come from his independent review: DealFinder did not conduct its own tests.",
+      "sections": [
+        [
+          "Readable display and dimensions",
+          "The 1.5-inch AMOLED display offers a generous reading area, with a stated peak brightness of up to 3,000 nits. The published resolution is 480 × 480 pixels. Extra visibility can help with maps and notifications, but a larger watch face also takes up more space on the wrist. If sleep comfort matters to you, check the case dimensions and weight without the strap."
+        ],
+        [
+          "Battery life: claims and usage scenarios",
+          "Amazfit claims up to 25 days of typical use, with lower figures for intensive use, always-on display or continuous GPS. These numbers are not a guarantee for your own usage: sensor frequency, notifications, brightness and workouts all affect the result. To compare it fairly with other watches, use comparable usage scenarios rather than two maximum values taken from different specification sheets."
+        ],
+        [
+          "Maps, storage and sport",
+          "The claimed 4 GB of storage can help manage offline maps and audio content for workouts without relying on your phone all the time. A large number of sport modes does not mean every activity is measured with the same accuracy. In particular, check GPS, compatibility with the Zepp app and ways to export the data you need. Some smart features may differ between Android and iPhone."
+        ],
+        [
+          "Comparison with Amazfit Active 2",
+          "Active 2 remains a sensible choice if you prefer a more compact watch and do not need larger maps or extra weeks of battery life. Max makes the most sense for hikers and people who value a more readable display. Judge the price difference against your habits rather than assuming every technical improvement is essential."
+        ],
+        [
+          "Who it suits and what to verify",
+          "Active Max is appealing if you prioritise claimed battery life, maps and comfortable on-screen reading. It is not automatically the best choice for smaller wrists or anyone who only uses notifications and step counting. On the marketplace, check colour, warranty, included accessories and current availability. Official specifications carry more weight than shortened listings or third-party seller headlines."
+        ]
+      ]
+    },
+    "recensione-ugreen-nasync-dxp8800-ultra": {
+      "title": "UGREEN NASync DXP8800 Ultra: examining an eight-bay NAS",
+      "summary": "Eight drive bays, fast networking and advanced features: what to check before buying this UGREEN NAS.",
+      "intro": "An eight-bay NAS can address storage needs that two drives can no longer meet, but it is also a purchase that calls for careful planning. We examine the UGREEN NASync DXP8800 Ultra from the perspective of hardware, data protection, software and total cost. This is a document-based review: our observations rely on published specifications and third-party tests, not measurements performed by DealFinder.",
+      "sections": [
+        [
+          "Eight bays: capacity and flexibility",
+          "The DXP8800 Ultra targets people managing growing photo, video and shared-data libraries. Eight bays let you decide how many drives to install over time and how to organise them. Final usable capacity depends on the drives purchased and the redundancy scheme: simply adding up the terabytes printed on each label is misleading. Hard drives are not necessarily included with a NAS; check the actual contents of the package."
+        ],
+        [
+          "Hardware and connections to assess",
+          "This platform targets advanced users. Multigigabit network connectivity, fast ports and expansion options only help when the home or workplace network can take advantage of them. For large transfers, evaluate the NAS, switches, cables and computers together. Fast interfaces cannot remove the speed limits of mechanical drives or guarantee identical performance with thousands of small files."
+        ],
+        [
+          "Software, apps and data protection",
+          "UGOS lets users organise shared folders, accounts, media and network services. Before choosing a NAS, check which applications are really available, how updates and permissions work and which recovery procedures exist. RAID and snapshots may reduce certain risks, but they are no substitute for an external, disconnected backup, particularly against accidental deletions, ransomware and simultaneous failures."
+        ],
+        [
+          "Power, noise and space",
+          "A system with many drives may need more space and create more vibration and power consumption than a small home NAS. Check where it will be placed, the ventilation it needs and whether an external uninterruptible power supply (UPS) makes sense. For a small photo archive, a two- or four-bay device may be cheaper and easier to maintain. The right configuration depends on expected data growth."
+        ],
+        [
+          "Conclusion and pre-purchase checks",
+          "The DXP8800 Ultra is worthwhile when capacity, connectivity and expansion are genuine requirements rather than specifications to collect. Budget for the drives, a possible faster network switch, backups and annual electricity use, then compare the total with four-bay alternatives. Verify the exact model on the manufacturer’s site and the availability of the version intended for your country on Amazon."
+        ]
+      ]
+    },
+    "recensione-mova-z70-roller-ultra": {
+      "title": "MOVA Z70 Roller Ultra: who needs a robot vacuum with a washing roller?",
+      "summary": "How to assess the MOVA Z70 Roller Ultra roller system, dock maintenance and its real value for money.",
+      "intro": "The MOVA Z70 Roller Ultra name highlights its central feature: a roller washing system designed to deal with wet dirt differently from rotating mop pads. This analysis sets out practical buying criteria and refers to a public specialist review for hands-on observations. It does not attribute tests to DealFinder that we have not carried out.",
+      "sections": [
+        [
+          "What changes with a roller",
+          "A roller system may use a different contact surface from two rotating pads. Cleaning results nevertheless depend on how water is delivered and recovered, the applied pressure and how the roller is cleaned along the route. The name of the technology alone cannot tell you which device cleans better: grout, greasy residues and floor type can produce different outcomes."
+        ],
+        [
+          "Dock, water and maintenance",
+          "The service station is an important part of day-to-day ownership. Assess tank capacity and access, consumable parts, cleaning frequency and whether the components need time to dry. The dock requires space and a power outlet: measure the planned installation area. No home robot is fully maintenance-free, even when it washes and dries its components automatically."
+        ],
+        [
+          "Navigation and obstacles",
+          "In homes with rugs, chairs and thresholds, obstacle detection matters as much as nominal suction power. Check mapping modes, no-go zones, carpet handling and cleaning schedules. If you have pets, small objects or loose cables at home, do not assume collisions can always be avoided."
+        ],
+        [
+          "The published review and its limits",
+          "Andrea Galeazzi examined the Z70 Roller Ultra’s roller and its performance with more challenging dirt in a public review. These are his observations, not tests conducted by DealFinder. Buyers should combine them with the manufacturer’s documentation, warranty terms and other independent reviews. Promotional prices quoted in older reviews must not be treated as offers that are still available."
+        ],
+        [
+          "Document-based verdict",
+          "Z70 Roller Ultra will mainly appeal to people who prioritise washing hard floors and assisted dock maintenance. Before buying, compare consumables, stated noise levels, robot height, spare-part availability and network requirements. On the marketplace, verify that the offered variant is precisely the Z70 Roller Ultra: names of nearby MOVA generations can look similar."
+        ]
+      ]
+    }
+  },
+  "de": {
+    "recensione-huawei-freebuds-neo": {
+      "title": "Huawei FreeBuds Neo: komfortable In-Ears mit ANC und Multipoint",
+      "summary": "Analyse der Huawei FreeBuds Neo: Ergonomie, Geräuschunterdrückung, Multipoint-Verbindung und App.",
+      "intro": "Die Huawei FreeBuds Neo sind auf einen unkomplizierten Alltag ausgelegt: leichte Ohrhörer, Einstellungen per App und Verbindung zu mehreren Geräten. Wir unterscheiden veröffentlichte Produkteigenschaften von Erfahrungen Dritter und geben Höreindrücke nicht als eigene Redaktionstests aus.",
+      "sections": [
+        [
+          "Tragekomfort und Passform",
+          "Das geringe Gewicht ist vor allem für Menschen wichtig, die mehrere Stunden täglich Ohrhörer tragen. Passform und Halt der Aufsätze sind jedoch individuell: Auch ein leichtes Modell muss nicht zu jedem Ohr passen. Vor dem Kauf sollten Anzahl der beiliegenden Aufsatzgrößen und die Rückgabebedingungen geprüft werden. Ein Datenblatt kann persönlichen Tragekomfort nicht garantieren."
+        ],
+        [
+          "Geräuschunterdrückung in der Praxis",
+          "Aktive Geräuschunterdrückung muss für unterschiedliche Umgebungen beurteilt werden: Motorengeräusche, Verkehr, Gespräche und Wind. Verschiedene ANC-Modi können mehr Energie verbrauchen und den Klangeindruck verändern. Ein Versuch im Zug oder auf der Straße beschreibt nur eine konkrete Situation, keinen überall reproduzierbaren Prozentwert. Prüfen Sie in der App, welche Einstellungen für Ihre Version und Firmware bereitstehen."
+        ],
+        [
+          "Multipoint und Huawei-App",
+          "Die Verbindung mit zwei Quellen ist praktisch, wenn man bei der Arbeit zwischen PC und Smartphone wechselt. Für alle Einstellungen sollte die Kompatibilität der Verwaltungs-App mit dem eigenen Betriebssystem geprüft werden. Installieren Sie die App ausschließlich aus offiziellen Quellen und kontrollieren Sie die angeforderten Berechtigungen. Ähnliche Funktionen können unter Android und iOS unterschiedlich eingerichtet werden."
+        ],
+        [
+          "Mikrofone und Telefonate",
+          "Bei Online-Meetings zählt nicht nur Musikwiedergabe: Auch Hintergrundgeräusche, Gesprächsqualität im Freien und Verbindungsstabilität sind wichtig. Andrea Galeazzi hat einen Praxiseindruck aus Reise- und Stadtsituationen geschildert; diese Beobachtungen stammen aus seiner eigenen Erfahrung. DealFinder empfiehlt, weitere Quellen und Huawei-Unterlagen hinzuzuziehen."
+        ],
+        [
+          "Für wen sie geeignet sind",
+          "FreeBuds Neo kommen für Nutzer infrage, die In-Ears mit ANC, flexiblem Einsatz und Gerätewechsel suchen. Kontrollieren Sie vor der Bestellung die genaue Modellvariante, den Lieferumfang mit Ohrhörern und Ladecase, die Verfügbarkeit der App und die Servicebedingungen. Abgelaufene Aktionen sind kein Beleg für den heute besten Preis."
+        ]
+      ]
+    },
+    "recensione-amazfit-active-max": {
+      "title": "Amazfit Active Max: AMOLED, Karten und Akkulaufzeit im Überblick",
+      "summary": "Amazfit Active Max: Display, Offline-Karten, angegebene Laufzeit und Kriterien für den Vergleich mit Active 2.",
+      "intro": "Amazfit Active Max setzt auf ein großes Display, lange Akkulaufzeit und Speicher für Karten und Musik. Wir prüfen die veröffentlichten Herstellerangaben, wichtige Einschränkungen und die Positionierung gegenüber Active 2. Erwähnte Praxiserfahrungen von Andrea Galeazzi stammen aus seinem unabhängigen Test; DealFinder hat keine eigenen Messungen durchgeführt.",
+      "sections": [
+        [
+          "Display und Abmessungen",
+          "Das 1,5-Zoll-AMOLED-Display bietet viel Lesefläche; die angegebene Spitzenhelligkeit beträgt bis zu 3.000 Nits. Die veröffentlichte Auflösung liegt bei 480 × 480 Pixeln. Das erleichtert das Ablesen von Karten und Mitteilungen, beansprucht aber auch mehr Platz am Handgelenk. Wenn Tragekomfort beim Schlafen wichtig ist, vergleichen Sie Gehäusemaße und Gewicht ohne Armband."
+        ],
+        [
+          "Akkulaufzeit: Werbeangabe und Alltag",
+          "Amazfit nennt bis zu 25 Tage bei typischer Nutzung; bei intensiver Verwendung, dauerhaft eingeschaltetem Display oder kontinuierlichem GPS sind die Werte geringer. Diese Zahlen garantieren nicht die persönliche Laufzeit. Sensorintervalle, Benachrichtigungen, Helligkeit und Training beeinflussen das Ergebnis. Vergleichen Sie daher gleichartige Nutzungsprofile statt maximaler Werte aus unterschiedlichen Datenblättern."
+        ],
+        [
+          "Karten, Speicher und Sport",
+          "Die angegebenen 4 GB Speicher helfen bei Offline-Karten und Audiodateien für Training ohne ständige Smartphone-Verbindung. Viele Sportmodi bedeuten nicht automatisch gleich genaue Messungen in jeder Disziplin. Prüfen Sie insbesondere GPS, Kompatibilität mit der Zepp-App und den Export benötigter Daten. Einige Smartfunktionen unterscheiden sich zwischen Android und iPhone."
+        ],
+        [
+          "Vergleich mit Amazfit Active 2",
+          "Active 2 ist weiterhin sinnvoll, wenn eine kompaktere Uhr ausreicht und weder größere Karten noch zusätzliche Wochen Laufzeit benötigt werden. Max bietet vor allem Wanderern und Menschen, die ein besser lesbares Display wünschen, Vorteile. Ob der Aufpreis gerechtfertigt ist, hängt von den eigenen Gewohnheiten ab; nicht jede technische Verbesserung ist zwingend nötig."
+        ],
+        [
+          "Für wen geeignet und was prüfen",
+          "Active Max eignet sich besonders für Nutzer, die auf angegebene Akkulaufzeit, Karten und gute Ablesbarkeit Wert legen. Für schmale Handgelenke oder reine Benachrichtigungen und Schrittzählung ist sie nicht automatisch die beste Wahl. Im Shop sind Farbe, Garantie, Zubehör und aktuelle Verfügbarkeit zu prüfen. Herstellerangaben sind verlässlicher als verkürzte Angebote oder Überschriften von Drittverkäufern."
+        ]
+      ]
+    },
+    "recensione-ugreen-nasync-dxp8800-ultra": {
+      "title": "UGREEN NASync DXP8800 Ultra: Analyse eines NAS mit acht Einschüben",
+      "summary": "Acht Laufwerkseinschübe, schnelle Netzwerke und erweiterte Funktionen: Was vor dem Kauf dieses UGREEN-NAS wichtig ist.",
+      "intro": "Ein NAS mit acht Einschüben kann Speicheranforderungen erfüllen, die mit zwei Laufwerken nicht mehr abzudecken sind. Der Kauf muss jedoch sorgfältig geplant werden. Wir betrachten das UGREEN NASync DXP8800 Ultra hinsichtlich Hardware, Datenschutz, Software und tatsächlicher Kosten. Dies ist eine dokumentarische Analyse anhand veröffentlichter Daten und Tests Dritter; DealFinder hat keine eigenen Messungen durchgeführt.",
+      "sections": [
+        [
+          "Acht Einschübe: Kapazität und Flexibilität",
+          "Das DXP8800 Ultra richtet sich an Nutzer mit wachsenden Foto-, Video- und gemeinsamen Datenarchiven. Acht Einschübe erlauben es, Anzahl und Anordnung der Laufwerke im Lauf der Zeit anzupassen. Die nutzbare Kapazität hängt von den Festplatten und dem Redundanzkonzept ab: Die aufgedruckten Terabyte dürfen nicht einfach addiert werden. Bei einem NAS sind Festplatten nicht immer enthalten. Prüfen Sie den Lieferumfang."
+        ],
+        [
+          "Hardware und Anschlüsse",
+          "Die Plattform richtet sich an anspruchsvolle Nutzer. Multigigabit-Netzwerk, schnelle Anschlüsse und Erweiterungen nutzen nur etwas, wenn Heim- oder Firmennetzwerk sie unterstützen. Für große Datenübertragungen müssen NAS, Switch, Kabel und Computer gemeinsam betrachtet werden. Schnelle Schnittstellen beseitigen weder die Grenzen mechanischer Festplatten noch garantieren sie identische Leistung bei Tausenden kleinen Dateien."
+        ],
+        [
+          "Software, Apps und Datensicherheit",
+          "UGOS ermöglicht gemeinsame Ordner, Benutzerkonten, Medieninhalte und Netzwerkdienste. Vor der Wahl sollten die tatsächlich verfügbaren Apps, Update- und Berechtigungskonzepte sowie Wiederherstellungsverfahren geprüft werden. RAID und Snapshots können bestimmte Risiken verringern, ersetzen aber kein externes, getrenntes Backup — insbesondere nicht bei Löschfehlern, Ransomware oder gleichzeitigen Defekten."
+        ],
+        [
+          "Strombedarf, Geräusche und Platz",
+          "Ein System mit mehreren Laufwerken kann mehr Raum beanspruchen, stärkere Vibrationen verursachen und mehr Strom verbrauchen als ein kleines Heim-NAS. Prüfen Sie Standort, Lüftung und gegebenenfalls eine externe unterbrechungsfreie Stromversorgung (USV). Für ein kleines Fotoarchiv kann ein Gerät mit zwei oder vier Einschüben günstiger und einfacher zu warten sein. Entscheidend ist das erwartete Datenwachstum."
+        ],
+        [
+          "Fazit und Kaufkontrolle",
+          "Das DXP8800 Ultra ist sinnvoll, wenn Speicherplatz, Netzwerk und Erweiterung echte Anforderungen sind, keine bloße Wunschliste von Funktionen. Berücksichtigen Sie Festplatten, eventuell einen schnelleren Switch, Backups und jährliche Stromkosten und vergleichen Sie die Gesamtkosten mit Vier-Bay-Modellen. Kontrollieren Sie das genaue Modell beim Hersteller und die Verfügbarkeit der landesspezifischen Version bei Amazon."
+        ]
+      ]
+    },
+    "recensione-mova-z70-roller-ultra": {
+      "title": "MOVA Z70 Roller Ultra: Für wen lohnt sich der Saugroboter mit Wischwalze?",
+      "summary": "Worauf es bei der Wischwalze des MOVA Z70 Roller Ultra, der Stationspflege und dem Preis-Leistungs-Verhältnis ankommt.",
+      "intro": "Der Name MOVA Z70 Roller Ultra verweist auf seine Kernfunktion: eine Wischwalze, die feuchten Schmutz anders behandelt als rotierende Moppscheiben. Diese Analyse stellt Kaufkriterien vor und verweist für Praxiseindrücke auf einen öffentlich zugänglichen Fachtest. Sie gibt keine nicht durchgeführten DealFinder-Tests vor.",
+      "sections": [
+        [
+          "Was die Walze verändert",
+          "Eine Wischwalze kann eine andere Kontaktfläche nutzen als zwei rotierende Scheiben. Entscheidend sind aber Wassermenge und -führung, Anpressdruck und die Reinigung der Walze während der Fahrt. Der Name der Technologie allein sagt nicht, welches Gerät besser reinigt: Fugen, fettige Rückstände und verschiedene Bodenbeläge können unterschiedliche Ergebnisse verursachen."
+        ],
+        [
+          "Station, Wasser und Pflege",
+          "Die Servicestation prägt den Alltag mit dem Gerät. Prüfen Sie Größe und Zugänglichkeit der Tanks, Verbrauchsmaterialien, Reinigungsintervalle und erforderliche Trocknungszeiten. Die Station benötigt Platz und eine Steckdose; messen Sie den geplanten Aufstellort. Kein Haushaltsroboter ist völlig wartungsfrei, auch wenn er seine Komponenten automatisch reinigt und trocknet."
+        ],
+        [
+          "Navigation und Hindernisse",
+          "In Wohnungen mit Teppichen, Stühlen und Schwellen ist die Hinderniserkennung ebenso wichtig wie die nominelle Saugleistung. Prüfen Sie Kartierung, Sperrzonen, Teppichbehandlung und die Planung von Reinigungsfahrten. Bei Haustieren, kleinen Gegenständen oder Kabeln sind Kollisionen nicht in jeder Situation ausgeschlossen."
+        ],
+        [
+          "Öffentlicher Test und seine Grenzen",
+          "Andrea Galeazzi hat das Verhalten der Wischwalze und die Ergebnisse bei anspruchsvoller Verschmutzung in einem öffentlichen Test besprochen. Das sind seine Erfahrungen, keine Überprüfung durch DealFinder. Interessenten sollten diese mit Herstellerunterlagen, Garantiebedingungen und weiteren unabhängigen Tests abgleichen. Frühere Aktionspreise sind nicht zwangsläufig noch gültig."
+        ],
+        [
+          "Dokumentarisches Fazit",
+          "Z70 Roller Ultra richtet sich vor allem an Personen, die harte Böden gründlich wischen und die Pflege durch die Station erleichtern möchten. Vergleichen Sie Verbrauchsteile, angegebene Lautstärke, Gerätehöhe, Ersatzteilversorgung und Netzwerkanforderungen. Prüfen Sie im Shop, ob ausdrücklich die Variante Z70 Roller Ultra angeboten wird: benachbarte MOVA-Generationen haben teils ähnliche Namen."
+        ]
+      ]
+    }
+  },
+  "fr": {
+    "recensione-huawei-freebuds-neo": {
+      "title": "Huawei FreeBuds Neo : des écouteurs confortables avec ANC et multipoint",
+      "summary": "Analyse des Huawei FreeBuds Neo : ergonomie, réduction du bruit, connexion multipoint et application.",
+      "intro": "Les Huawei FreeBuds Neo privilégient la simplicité au quotidien : écouteurs légers, réglages dans une application et connexion à plusieurs appareils. Nous distinguons les caractéristiques publiées des observations de tiers, sans présenter des impressions d’écoute comme des tests réalisés par notre rédaction.",
+      "sections": [
+        [
+          "Confort et maintien",
+          "Le faible poids compte particulièrement pour les personnes qui portent des écouteurs plusieurs heures par jour. Toutefois, l’ajustement des embouts et la stabilité sont individuels : même un modèle léger peut ne pas convenir à vos oreilles. Avant l’achat, vérifiez le nombre de tailles d’embouts fournies et les conditions de retour. Une fiche technique ne garantit pas à elle seule le confort personnel."
+        ],
+        [
+          "Réduction du bruit en conditions réelles",
+          "La réduction active du bruit doit être évaluée selon les situations : moteurs, circulation, conversations et vent. Les différents modes ANC peuvent consommer davantage de batterie et modifier la perception du son. Un essai dans le train ou dans la rue décrit un contexte particulier, pas un pourcentage universellement reproductible. Vérifiez dans l’application les réglages disponibles pour votre version et votre micrologiciel."
+        ],
+        [
+          "Multipoint et application Huawei",
+          "La connexion à deux sources est intéressante lorsque l’on alterne entre ordinateur et smartphone au travail. Pour accéder à tous les réglages, vérifiez la compatibilité de l’application de gestion avec votre système d’exploitation. Installez-la uniquement depuis des sources officielles et examinez les autorisations demandées. Des fonctions similaires peuvent se configurer différemment sur Android et iOS."
+        ],
+        [
+          "Microphones et appels",
+          "Pour les réunions, la restitution musicale ne suffit pas : la gestion du bruit ambiant, la qualité des appels en extérieur et la stabilité de la connexion comptent aussi. Andrea Galeazzi a décrit un essai dans différents contextes de voyage et de ville ; ces observations relèvent de son expérience. DealFinder recommande de les confronter à d’autres sources et à la documentation Huawei."
+        ],
+        [
+          "À qui les conseiller",
+          "Les FreeBuds Neo peuvent convenir aux personnes recherchant des écouteurs intra-auriculaires avec ANC, une utilisation flexible et le passage entre appareils. Avant de commander, vérifiez le nom exact de la variante, les écouteurs et le boîtier fournis, la disponibilité de l’application et les conditions d’assistance. Une ancienne promotion n’est pas nécessairement le meilleur prix actuel."
+        ]
+      ]
+    },
+    "recensione-amazfit-active-max": {
+      "title": "Amazfit Active Max : AMOLED, cartes et autonomie à l’examen",
+      "summary": "Amazfit Active Max : écran, cartes hors ligne, autonomie annoncée et critères de choix face à Active 2.",
+      "intro": "L’Amazfit Active Max mise sur un grand écran, une autonomie prolongée et de la mémoire pour les cartes et la musique. Nous examinons les caractéristiques publiées par le fabricant, les limites à considérer et son positionnement face à Active 2. Les impressions pratiques attribuées à Andrea Galeazzi proviennent de son essai indépendant : DealFinder n’a effectué aucun test en propre.",
+      "sections": [
+        [
+          "Lisibilité de l’écran et dimensions",
+          "L’écran AMOLED de 1,5 pouce offre une surface d’affichage généreuse, avec une luminosité maximale annoncée pouvant atteindre 3 000 nits. Sa définition indiquée est de 480 × 480 pixels. Une bonne visibilité aide pour les cartes et les notifications, mais un cadran plus grand occupe davantage de place au poignet. Si le confort nocturne est important, comparez les dimensions et le poids sans bracelet."
+        ],
+        [
+          "Autonomie : annonce et usages réels",
+          "Amazfit annonce jusqu’à 25 jours d’utilisation typique, mais des valeurs inférieures avec un usage intensif, l’écran toujours allumé ou un GPS continu. Ces chiffres ne garantissent pas votre propre autonomie : fréquence des capteurs, notifications, luminosité et entraînements jouent sur le résultat. Pour comparer des modèles, utilisez des scénarios équivalents plutôt que deux valeurs maximales provenant de fiches différentes."
+        ],
+        [
+          "Cartes, mémoire et sport",
+          "Les 4 Go annoncés permettent de gérer des cartes hors ligne et des contenus audio, intéressants pour s’entraîner sans dépendre continuellement du téléphone. Le grand nombre de modes sportifs n’implique pas une précision identique dans toutes les disciplines. Vérifiez notamment le GPS, la compatibilité de l’application Zepp et les possibilités d’export de vos données. Certaines fonctions peuvent différer entre Android et iPhone."
+        ],
+        [
+          "Comparaison avec Amazfit Active 2",
+          "Active 2 reste un choix cohérent si vous préférez une montre plus compacte et n’avez pas besoin de cartes plus grandes ni de semaines d’autonomie supplémentaires. Max présente surtout un intérêt pour les randonneurs et ceux qui privilégient la lisibilité. Évaluez le surcoût selon vos habitudes sans juger toute amélioration technique indispensable."
+        ],
+        [
+          "À qui convient-elle et que vérifier",
+          "Active Max intéressera les utilisateurs privilégiant l’autonomie annoncée, les cartes et un affichage confortable. Elle n’est pas automatiquement idéale pour les poignets fins ou pour le simple suivi des pas et des notifications. Sur le marketplace, vérifiez la couleur, la garantie, les accessoires fournis et la disponibilité. Les spécifications officielles font davantage foi que les titres raccourcis des annonces tierces."
+        ]
+      ]
+    },
+    "recensione-ugreen-nasync-dxp8800-ultra": {
+      "title": "UGREEN NASync DXP8800 Ultra : analyse d’un NAS à huit baies",
+      "summary": "Huit emplacements, réseau rapide et fonctions évoluées : les points à vérifier avant d’acheter ce NAS UGREEN.",
+      "intro": "Un NAS à huit baies peut répondre à des besoins de stockage que deux disques ne suffisent plus à couvrir, mais cet achat demande une planification attentive. Nous examinons le UGREEN NASync DXP8800 Ultra sous les angles du matériel, de la protection des données, des logiciels et des coûts réels. Cette analyse documentaire repose sur les spécifications et des essais publiés par des tiers, sans mesures effectuées par DealFinder.",
+      "sections": [
+        [
+          "Huit baies : capacité et souplesse",
+          "Le DXP8800 Ultra vise ceux qui gèrent des archives croissantes de photos, de vidéos et de données partagées. Huit baies permettent de choisir progressivement le nombre de disques installés et leur organisation. La capacité utilisable dépend des supports et de la redondance retenue : additionner simplement les téraoctets inscrits sur les étiquettes serait trompeur. Les disques ne sont pas nécessairement fournis avec le NAS ; vérifiez le contenu de la boîte."
+        ],
+        [
+          "Matériel et connectique à évaluer",
+          "Cette plateforme s’adresse à des utilisateurs avancés. Réseau multigigabit, ports rapides et possibilités d’extension ne servent que si le réseau domestique ou professionnel peut en profiter. Pour transférer de gros volumes, il faut considérer ensemble NAS, commutateurs, câbles et ordinateurs. Des connexions rapides ne suppriment pas les limites des disques mécaniques et ne garantissent pas les mêmes performances avec des milliers de petits fichiers."
+        ],
+        [
+          "Logiciels, applications et protection des données",
+          "UGOS permet d’organiser dossiers partagés, utilisateurs, médias et services réseau. Avant de choisir un NAS, vérifiez les applications réellement disponibles, la gestion des mises à jour et des autorisations et les procédures de récupération. RAID et instantanés peuvent réduire certains risques, mais ne remplacent pas une sauvegarde externe déconnectée, en particulier face aux suppressions, aux rançongiciels et aux pannes simultanées."
+        ],
+        [
+          "Consommation, bruit et encombrement",
+          "Un système à plusieurs disques peut être plus encombrant, plus bruyant et plus énergivore qu’un petit NAS domestique. Examinez l’emplacement prévu, la ventilation nécessaire et l’intérêt éventuel d’une alimentation de secours externe (UPS). Pour une petite photothèque, un modèle à deux ou quatre baies pourrait coûter moins cher et être plus facile à entretenir. Le bon choix dépend de la croissance prévue des données."
+        ],
+        [
+          "Conclusion et vérifications avant achat",
+          "Le DXP8800 Ultra se justifie lorsque capacité, connectivité et extension répondent à de vrais besoins, et non à la simple accumulation de caractéristiques. Budgétisez les disques, l’éventuel commutateur plus rapide, les sauvegardes et la consommation électrique annuelle, puis comparez avec des solutions à quatre baies. Vérifiez la référence exacte chez le fabricant et la disponibilité sur Amazon de la version destinée à votre pays."
+        ]
+      ]
+    },
+    "recensione-mova-z70-roller-ultra": {
+      "title": "MOVA Z70 Roller Ultra : à qui s’adresse ce robot laveur à rouleau ?",
+      "summary": "Comment évaluer le système à rouleau du MOVA Z70 Roller Ultra, l’entretien de sa base et son intérêt réel.",
+      "intro": "Le nom MOVA Z70 Roller Ultra souligne sa caractéristique centrale : un rouleau de lavage conçu pour traiter les saletés humides différemment des serpillières rotatives. Cette analyse présente les critères d’achat utiles et renvoie à un essai spécialisé public pour les observations pratiques, sans attribuer à DealFinder des tests qu’il n’a pas réalisés.",
+      "sections": [
+        [
+          "Ce que change le rouleau",
+          "Un système à rouleau peut offrir une surface de contact différente de celle de deux disques rotatifs. L’efficacité dépend toutefois de la quantité d’eau et de sa gestion, de la pression exercée et de la manière dont le rouleau est nettoyé pendant le trajet. Le seul nom de la technologie ne permet pas de déclarer quel appareil lave le mieux : joints, résidus gras et types de sols donnent des résultats différents."
+        ],
+        [
+          "Base, eau et entretien",
+          "La station de service joue un rôle important au quotidien. Examinez la capacité et l’accès aux réservoirs, les consommables, la fréquence du nettoyage et le besoin de séchage des éléments. La base occupe de la place et nécessite une prise électrique : vérifiez les dimensions de l’emplacement. Aucun robot domestique n’est totalement sans entretien, même lorsqu’il lave et sèche automatiquement ses éléments."
+        ],
+        [
+          "Navigation et obstacles",
+          "Dans les logements avec tapis, chaises et seuils, la reconnaissance des obstacles compte autant que la puissance d’aspiration annoncée. Vérifiez la cartographie, les zones interdites, la gestion des tapis et les programmations. Avec des animaux, de petits objets ou des câbles, ne supposez pas que les collisions sont impossibles dans toutes les situations."
+        ],
+        [
+          "Essai publié et limites",
+          "Andrea Galeazzi a consacré une analyse publique au comportement du rouleau du Z70 Roller Ultra face aux saletés difficiles. Il s’agit de son expérience, pas d’un essai DealFinder. Un acheteur devrait la confronter à la documentation du fabricant, à la garantie et à d’autres avis indépendants. Les prix promotionnels cités dans d’anciens essais ne constituent pas nécessairement des offres actuelles."
+        ],
+        [
+          "Conclusion documentaire",
+          "Le Z70 Roller Ultra intéressera principalement ceux qui privilégient le lavage des sols durs et l’entretien facilité par la base. Avant achat, comparez les consommables, le bruit annoncé, la hauteur du robot, la disponibilité des pièces et les exigences réseau. Vérifiez que le modèle proposé est bien le Z70 Roller Ultra : les noms de générations MOVA proches peuvent se ressembler."
+        ]
+      ]
+    }
+  },
+  "es": {
+    "recensione-huawei-freebuds-neo": {
+      "title": "Huawei FreeBuds Neo: auriculares cómodos con ANC y multipunto",
+      "summary": "Análisis de los Huawei FreeBuds Neo: ergonomía, reducción de ruido, conexión multipunto y aplicación.",
+      "intro": "Los Huawei FreeBuds Neo apuestan por la comodidad cotidiana: auriculares ligeros, ajustes mediante una aplicación y conexión con varios dispositivos. En este análisis distinguimos las características publicadas de las experiencias de terceros, sin presentar impresiones de escucha como pruebas hechas por nuestra redacción.",
+      "sections": [
+        [
+          "Comodidad y ajuste",
+          "El peso reducido es especialmente relevante para quienes llevan auriculares varias horas al día. Sin embargo, el ajuste de las almohadillas y su estabilidad dependen de cada persona: incluso un modelo ligero puede no adaptarse a tus oídos. Antes de comprar, comprueba cuántos tamaños de almohadillas se incluyen y qué condiciones de devolución se aplican. Una ficha técnica no garantiza por sí sola la comodidad personal."
+        ],
+        [
+          "Cancelación de ruido en entornos reales",
+          "La cancelación activa de ruido debe valorarse en situaciones distintas: motores, tráfico, conversaciones y viento. Los modos ANC pueden gastar más batería y modificar la percepción del sonido. Una prueba en un tren o en la calle describe un entorno concreto, no un porcentaje de reducción universalmente reproducible. Consulta en la aplicación qué ajustes admite tu versión y firmware."
+        ],
+        [
+          "Multipunto y aplicación Huawei",
+          "La conexión con dos fuentes resulta útil para alternar entre ordenador y móvil durante el trabajo. Para aprovechar todos los ajustes, comprueba la compatibilidad de la aplicación de gestión con tu sistema operativo. Instálala únicamente desde fuentes oficiales y revisa los permisos solicitados. Funciones similares pueden configurarse de manera distinta en Android y en iOS."
+        ],
+        [
+          "Micrófonos y llamadas",
+          "Quien participa en reuniones debe valorar más aspectos que la reproducción musical: el ruido de fondo, la calidad de las llamadas en exteriores y la estabilidad de conexión también importan. Andrea Galeazzi describió una prueba de uso en diferentes situaciones de viaje y ciudad; son observaciones de su experiencia personal. DealFinder recomienda contrastarlas con otras fuentes y la documentación de Huawei."
+        ],
+        [
+          "Para quién pueden resultar adecuados",
+          "Los FreeBuds Neo pueden encajar con quienes buscan auriculares intraaurales con ANC, uso flexible y cambio entre dispositivos. Antes de pedirlos, comprueba el nombre exacto de la variante, los auriculares y estuche incluidos, la disponibilidad de la aplicación y las condiciones de asistencia. No consideres una promoción antigua como prueba del mejor precio actual."
+        ]
+      ]
+    },
+    "recensione-amazfit-active-max": {
+      "title": "Amazfit Active Max: AMOLED, mapas y autonomía bajo examen",
+      "summary": "Amazfit Active Max: pantalla, mapas sin conexión, autonomía anunciada y criterios para elegir frente al Active 2.",
+      "intro": "Amazfit Active Max apuesta por una pantalla amplia, autonomía prolongada y almacenamiento para mapas y música. Examinamos las especificaciones publicadas por el fabricante, sus limitaciones y el posicionamiento frente al Active 2. Las experiencias prácticas atribuidas a Andrea Galeazzi corresponden a su prueba independiente: DealFinder no ha realizado mediciones propias.",
+      "sections": [
+        [
+          "Pantalla legible y dimensiones",
+          "La pantalla AMOLED de 1,5 pulgadas ofrece una superficie de lectura generosa y un brillo máximo declarado de hasta 3.000 nits. La resolución indicada es de 480 × 480 píxeles. Una mayor visibilidad ayuda con mapas y notificaciones, pero una esfera más grande también ocupa más espacio en la muñeca. Si te importa dormir con el reloj, revisa las dimensiones y el peso sin correa."
+        ],
+        [
+          "Autonomía: promesa y situaciones de uso",
+          "Amazfit declara hasta 25 días de uso típico, con cifras inferiores cuando el uso es intenso, la pantalla permanece encendida o el GPS funciona continuamente. No son una garantía de duración personal: frecuencia de sensores, notificaciones, brillo y entrenamientos influyen en el resultado. Para comparar relojes, utiliza situaciones equivalentes y no dos cifras máximas de fichas distintas."
+        ],
+        [
+          "Mapas, memoria y deporte",
+          "Los 4 GB declarados permiten gestionar mapas sin conexión y audio para entrenar sin depender constantemente del móvil. Tener muchos modos deportivos no implica medir con la misma calidad cada disciplina. Comprueba especialmente el GPS, la compatibilidad con la app Zepp y las opciones para exportar tus datos. Algunas funciones inteligentes pueden variar entre Android y iPhone."
+        ],
+        [
+          "Comparación con Amazfit Active 2",
+          "Active 2 sigue siendo una elección razonable para quien prefiera un reloj más compacto y no necesite mapas más amplios o semanas extra de autonomía. Max aporta ventajas sobre todo a senderistas y a quienes buscan una pantalla más cómoda de consultar. Valora la diferencia de precio según tus hábitos, sin considerar imprescindible cada mejora técnica."
+        ],
+        [
+          "Para quién es adecuado y qué comprobar",
+          "Active Max resulta interesante si das prioridad a la autonomía anunciada, los mapas y la lectura cómoda. No es automáticamente el mejor para muñecas pequeñas o para quien solo usa notificaciones y contador de pasos. En el marketplace comprueba color, garantía, accesorios incluidos y disponibilidad actual. Las especificaciones oficiales tienen más valor que títulos abreviados de vendedores externos."
+        ]
+      ]
+    },
+    "recensione-ugreen-nasync-dxp8800-ultra": {
+      "title": "UGREEN NASync DXP8800 Ultra: análisis de un NAS de ocho bahías",
+      "summary": "Ocho bahías, conexiones rápidas y funciones avanzadas: qué revisar antes de comprar este NAS UGREEN.",
+      "intro": "Un NAS de ocho bahías puede resolver necesidades de almacenamiento que dos discos ya no cubren, pero también es una compra que requiere planificación. Analizamos el UGREEN NASync DXP8800 Ultra desde el hardware, la protección de datos, el software y los costes reales. Se trata de una reseña documental basada en especificaciones y pruebas de terceros, no en mediciones hechas por DealFinder.",
+      "sections": [
+        [
+          "Ocho bahías: capacidad y flexibilidad",
+          "El DXP8800 Ultra está orientado a bibliotecas crecientes de fotos, vídeo y datos compartidos. Sus ocho bahías permiten decidir con el tiempo cuántos discos instalar y cómo organizarlos. La capacidad útil depende de las unidades elegidas y del sistema de redundancia: no basta con sumar los terabytes impresos en las etiquetas. Un NAS no incluye necesariamente los discos duros; comprueba siempre el contenido del paquete."
+        ],
+        [
+          "Hardware y conexiones a valorar",
+          "La plataforma se dirige a usuarios avanzados. La red multigigabit, los puertos rápidos y las ampliaciones solo son útiles si la red doméstica o profesional puede aprovecharlos. Para grandes transferencias hay que evaluar conjuntamente NAS, switch, cables y ordenadores. Las interfaces rápidas no eliminan los límites de los discos mecánicos ni garantizan el mismo rendimiento con miles de archivos pequeños."
+        ],
+        [
+          "Software, aplicaciones y protección de datos",
+          "UGOS permite organizar carpetas compartidas, usuarios, contenidos multimedia y servicios de red. Antes de elegir un NAS, revisa qué aplicaciones están realmente disponibles, cómo funcionan las actualizaciones y permisos y qué procedimientos de recuperación existen. RAID y las instantáneas pueden reducir determinados riesgos, pero no sustituyen una copia externa desconectada, sobre todo ante borrados, ransomware y fallos simultáneos."
+        ],
+        [
+          "Consumo, ruido y espacio",
+          "Un sistema con varias unidades puede ocupar más espacio, vibrar y consumir más que un NAS doméstico pequeño. Comprueba dónde lo instalarás, la ventilación y si conviene un sistema de alimentación ininterrumpida (SAI/UPS). Para un archivo fotográfico reducido, un modelo de dos o cuatro bahías puede resultar más barato y sencillo de mantener. La configuración adecuada depende del crecimiento previsto de tus datos."
+        ],
+        [
+          "Conclusión y comprobaciones de compra",
+          "El DXP8800 Ultra tiene sentido cuando el espacio, la conectividad y la ampliación son necesidades reales, no características que se acumulan por gusto. Incluye en el presupuesto discos, posible switch más rápido, copias de seguridad y electricidad anual; después compáralo con alternativas de cuatro bahías. Verifica el modelo exacto en la web del fabricante y la disponibilidad en Amazon de la versión destinada a tu país."
+        ]
+      ]
+    },
+    "recensione-mova-z70-roller-ultra": {
+      "title": "MOVA Z70 Roller Ultra: ¿para quién es un robot fregasuelos con rodillo?",
+      "summary": "Cómo valorar el sistema de rodillo del MOVA Z70 Roller Ultra, el mantenimiento de su base y su conveniencia real.",
+      "intro": "El nombre MOVA Z70 Roller Ultra señala su característica principal: un sistema de fregado con rodillo diseñado para tratar la suciedad húmeda de forma distinta a las mopas giratorias. Este análisis reúne criterios útiles de compra y remite a una prueba pública especializada para las observaciones prácticas, sin atribuir a DealFinder ensayos que no hemos realizado.",
+      "sections": [
+        [
+          "Qué cambia con el rodillo",
+          "Un sistema de rodillo puede trabajar con una superficie de contacto distinta de la de dos discos giratorios. Sin embargo, la eficacia depende del agua utilizada y gestionada, la presión y la forma de limpiar el rodillo durante el recorrido. El nombre de la tecnología no basta para saber qué dispositivo friega mejor: juntas, grasa y tipo de suelo producen resultados distintos."
+        ],
+        [
+          "Base, agua y mantenimiento",
+          "La estación de servicio influye mucho en el uso diario. Valora capacidad y accesibilidad de los depósitos, consumibles, frecuencia de limpieza y necesidad de secar los componentes. La base ocupa espacio y necesita un enchufe: mide el lugar de instalación. Ningún robot doméstico está completamente libre de mantenimiento, aunque lave y seque sus componentes automáticamente."
+        ],
+        [
+          "Navegación y obstáculos",
+          "En casas con alfombras, sillas y umbrales, reconocer obstáculos importa tanto como la potencia nominal. Comprueba el mapeo, las zonas prohibidas, el tratamiento de alfombras y la programación de limpiezas. Si hay mascotas, objetos pequeños o cables, no des por garantizada la ausencia de choques en todas las situaciones."
+        ],
+        [
+          "La prueba publicada y sus límites",
+          "Andrea Galeazzi analizó públicamente el comportamiento del rodillo del Z70 Roller Ultra y sus resultados ante suciedad compleja. Son observaciones de su experiencia, no una prueba de DealFinder. Conviene contrastarlas con la documentación del fabricante, la garantía y otros ensayos independientes. Los precios promocionales citados en reseñas antiguas no deben considerarse ofertas todavía vigentes."
+        ],
+        [
+          "Veredicto documental",
+          "Z70 Roller Ultra interesa sobre todo a quienes priorizan fregar suelos duros y facilitar el mantenimiento de la base. Antes de comprar, compara consumibles, ruido declarado, altura del robot, disponibilidad de recambios y requisitos de red. Comprueba en el marketplace que la variante ofrecida sea exactamente Z70 Roller Ultra: los nombres de otras generaciones MOVA pueden ser parecidos."
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "dealfinder-admin-dependencies",
+  "private": true,
+  "version": "3.4.6",
+  "dependencies": {
+    "@tabler/core": "1.7.5"
+  }
+}

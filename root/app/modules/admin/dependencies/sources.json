@@ -1,0 +1,37 @@
+{
+  "delight-im/auth": {
+    "version": "9.0.0",
+    "archive": "PHP-Auth-9.0.0.zip",
+    "sha256": "35815429186dd3b536a6c83749192d25a2bf837b9fc44f9a56a37fc848e89263"
+  },
+  "delight-im/base64": {
+    "version": "1.0.0",
+    "archive": "PHP-Base64-1.0.0.zip",
+    "sha256": "cb8e6d3bbe64740474a988b1d1e8edf19fe5a80c8f40b0dc8ad4e6d08d147f1c"
+  },
+  "delight-im/cookie": {
+    "version": "3.4.0",
+    "archive": "PHP-Cookie-3.4.0.zip",
+    "sha256": "5fecee79fe7dbba7ae89084b98888c09f1ed1078586734ab6da49421458fba6a"
+  },
+  "delight-im/db": {
+    "version": "1.5.0",
+    "archive": "PHP-DB-1.5.0.zip",
+    "sha256": "4dd55dd985bb08e581e22e2b09daba92204f71247ede4b677e28dfccc682456f"
+  },
+  "delight-im/http": {
+    "version": "2.1.0",
+    "archive": "PHP-HTTP-2.1.0.zip",
+    "sha256": "b727e7a84c85bc235311751dfc851dd4fc30bd6fea48ede9a9c2f330807e29eb"
+  },
+  "delight-im/otp": {
+    "version": "1.0.2",
+    "archive": "PHP-OTP-1.0.2.zip",
+    "sha256": "53bccd8276702aa42a0925f2f2dab5efb8f0cf89f0e3035f7b40e50ed90b44dd"
+  },
+  "paragonie/constant_time_encoding": {
+    "version": "2.7.0",
+    "archive": "constant_time_encoding-2.7.0.zip",
+    "sha256": "8e8495fc4c785f028f82727168808e778122d98e4ee821f2b6398cc4045886ed"
+  }
+}

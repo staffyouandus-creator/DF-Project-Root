@@ -1,0 +1,314 @@
+{
+  "en": {
+    "organizzare-resi": {
+      "title": "Preparing an Amazon return: documents, packaging and useful checks",
+      "summary": "Organise a return without confusing a defective item, withdrawal rights and seller-specific conditions.",
+      "sections": [
+        [
+          "Identify the reason for returning first",
+          "A purchase that does not meet your needs and a defective item do not necessarily have the same financial conditions. Before starting a return, check the order, seller, delivery date and correct reason. EU law provides consumer protections, but additional marketplace deadlines and logistical arrangements can vary. The existence of a return label does not, by itself, guarantee free shipping. Read the instructions for your order and keep the correspondence."
+        ],
+        [
+          "Protect the item and its accessories",
+          "Where possible, photograph the item and everything in the package before sending it. Remove personal information from electronic devices following the manufacturer’s instructions; merely turning them off is not enough. Check that all requested cables, accessories and manuals are present. For fragile goods, use packaging suitable for the carrier’s guidance. Avoid applying labels directly to retail packaging if the return procedure calls for a separate outer box."
+        ],
+        [
+          "Keep receipts and delivery records",
+          "Save the tracking number and the receipt showing that the carrier accepted the parcel. After dispatch, follow its status on the official orders page and compare the stated processing times with the time actually elapsed. If there is a problem, contact the support service associated with the purchase. For international orders, check any differences in return instructions and return addresses in advance. A lower purchase price does not always offset complicated after-sales handling."
+        ]
+      ],
+      "intro": "Organise a return without confusing a defective item, withdrawal rights and seller-specific conditions."
+    },
+    "imballaggi-responsabili": {
+      "title": "Packaging for online orders: protection, privacy and waste",
+      "summary": "Materials, retail boxes and possible combined shipments: what is really worth checking.",
+      "sections": [
+        [
+          "Packaging should protect, not impress",
+          "Minimal packaging can reduce unnecessary material, but it must be appropriate for the item’s fragility and expected handling. Delicate electronics and glass items need internal cushioning and secure positioning, not just thick cardboard. Retail packaging designed for shipping may provide sufficient protection, but this should be judged case by case. If the purchase is a gift, consider whether the outer packaging might reveal what is inside."
+        ],
+        [
+          "Privacy and checkout choices",
+          "Some checkout pages may offer an extra package to conceal the product. The availability and wording of these options vary by item, seller and country. Do not rely on an old screenshot: always read the current checkout summary. If no specific option appears, do not assume that the parcel will be anonymous. Receipts and labels may also contain information needed for delivery."
+        ],
+        [
+          "Reduce waste without compromising safety",
+          "Keep reusable packaging temporarily if a return is possible, then sort materials according to local recycling instructions. Buying several items does not automatically mean one delivery: products may ship from different warehouses or sellers. Before ordering, compare pack sizes and variants instead of choosing oversized quantities solely for a lower unit price. Often the simplest saving is to buy exactly what you need."
+        ]
+      ],
+      "intro": "Materials, retail boxes and possible combined shipments: what is really worth checking."
+    },
+    "lettura-digitale": {
+      "title": "Digital reading: choosing a screen, formats and an e-book library",
+      "summary": "E-ink, tablets and digital libraries: which option suits the way you read?",
+      "sections": [
+        [
+          "Different screens are made for different tasks",
+          "An e-ink reader is designed mainly for static text and low energy consumption while reading; a tablet is more versatile for video, apps and colour documents. Screen size alone is not enough to make a choice. Consider how you read: long novels, illustrated manuals and complex PDFs have different requirements. A lightweight device may suit mostly linear text, whereas large page layouts call for a bigger screen or convenient zoom controls."
+        ],
+        [
+          "Formats, synchronization and buying books",
+          "Before choosing an ecosystem, check which file formats it supports, whether the titles you want are available and how you can transfer your own documents. Some digital book purchases are subject to digital rights management that limits their use on other devices. Do not assume that every format listed by an app can be moved without conversion. For studying and note-taking, check highlighting, export and synchronization against your actual needs."
+        ],
+        [
+          "Compare more than the initial price",
+          "Consider stated battery life, connectors, case compatibility and access to support. If buying an e-reader from a foreign marketplace, check the device language, account region and applicable terms. For a tablet, assess real battery life for your intended activities and the device’s bulk. A slightly more expensive reader that actually works with your library can prevent repeat purchases. Without direct testing, we do not score speed, screen quality or durability."
+        ]
+      ],
+      "intro": "E-ink, tablets and digital libraries: which option suits the way you read?"
+    },
+    "accessori-ricarica": {
+      "title": "USB-C chargers and power banks: watts, protocols and safety made clear",
+      "summary": "USB Power Delivery, rated capacity and port count: how to avoid misleading comparisons.",
+      "sections": [
+        [
+          "Watts are not the same as compatibility",
+          "The power printed on a charger is a stated upper limit, not a promise that every device will charge at that speed. Phones and computers negotiate power through protocols supported at both ends. Check whether the charger supports USB Power Delivery and which profiles it offers; PPS can also matter for compatible devices. A multiport charger may distribute power differently when several devices are connected."
+        ],
+        [
+          "Understanding power-bank capacity",
+          "The milliamp-hours advertised on the package do not directly equal the energy actually available at your phone’s voltage. Voltage conversion incurs losses, and temperature affects the outcome. To compare models, look at watt-hours when provided as well as maximum output power. Size and weight affect how practical the device is to carry every day. Check the carrier’s rules before taking batteries on a flight."
+        ],
+        [
+          "Informed buying and electrical safety",
+          "Choose verifiable technical documentation, declared protections and clear support terms. Avoid listings that promise impossible charging speeds without specifying protocols or compatibility. When comparing Amazon.it with foreign marketplaces, the exact model matters: package contents and plugs can vary by country. Check whether a cable is included and whether it supports the required power. Do not treat a product as reliable solely because it appears on a bestseller list."
+        ]
+      ],
+      "intro": "USB Power Delivery, rated capacity and port count: how to avoid misleading comparisons."
+    }
+  },
+  "de": {
+    "organizzare-resi": {
+      "title": "Amazon-Retoure vorbereiten: Unterlagen, Verpackung und wichtige Prüfungen",
+      "summary": "Eine Rücksendung organisieren, ohne Defekt, Widerruf und Bedingungen des Verkäufers zu verwechseln.",
+      "sections": [
+        [
+          "Zuerst den Rücksendegrund klären",
+          "Ein Kauf, der nicht zu den eigenen Bedürfnissen passt, und ein defekter Artikel unterliegen nicht unbedingt denselben Kostenregelungen. Prüfe vor dem Start der Rücksendung die Bestellung, den Verkäufer, das Lieferdatum und den zutreffenden Grund. Innerhalb der EU bestehen gesetzliche Verbraucherrechte, doch zusätzliche Fristen des Marktplatzes und logistische Abläufe können variieren. Ein Rücksendeetikett bedeutet für sich genommen nicht, dass der Versand kostenlos ist. Lies die Anweisungen zu deiner Bestellung und bewahre Nachrichten auf."
+        ],
+        [
+          "Artikel und Zubehör schützen",
+          "Fotografiere nach Möglichkeit den Artikel und den Verpackungsinhalt vor dem Versand. Entferne persönliche Daten von elektronischen Geräten nach den Herstelleranweisungen; nur Ausschalten genügt nicht. Prüfe, ob die geforderten Kabel, Zubehörteile und Handbücher beiliegen. Verwende für zerbrechliche Gegenstände eine Verpackung, die den Vorgaben des Versanddienstleisters entspricht. Klebe Etiketten nicht direkt auf die Verkaufsverpackung, wenn eine äußere Versandhülle verlangt wird."
+        ],
+        [
+          "Belege und Lieferzeiten aufbewahren",
+          "Notiere die Sendungsnummer und bewahre den Einlieferungsbeleg auf. Verfolge nach dem Versand den Status auf der offiziellen Bestellseite und vergleiche angekündigte Fristen mit der tatsächlich verstrichenen Zeit. Bei Problemen kontaktiere den für den Kauf zuständigen Kundendienst. Bei internationalen Bestellungen solltest du abweichende Rücksendeanweisungen und Adressen vorab prüfen. Ein niedrigerer Kaufpreis gleicht einen komplizierten Kundendienst nicht immer aus."
+        ]
+      ],
+      "intro": "Eine Rücksendung organisieren, ohne Defekt, Widerruf und Bedingungen des Verkäufers zu verwechseln."
+    },
+    "imballaggi-responsabili": {
+      "title": "Verpackungen beim Onlinekauf: Schutz, Privatsphäre und Abfall",
+      "summary": "Materialien, Originalverpackungen und mögliche Sammellieferungen: Worauf es wirklich ankommt.",
+      "sections": [
+        [
+          "Die Verpackung soll schützen, nicht beeindrucken",
+          "Sparsame Verpackung kann unnötiges Material reduzieren, muss aber zur Empfindlichkeit des Produkts und zur erwarteten Handhabung passen. Bei empfindlicher Elektronik und Glas sind innere Polsterung und Fixierung wichtiger als bloß die Kartondicke. Eine für den Versand ausgelegte Verkaufsverpackung kann ausreichen, sollte aber einzeln beurteilt werden. Bei Geschenken ist auch wichtig, ob die Außenverpackung den Inhalt verrät."
+        ],
+        [
+          "Privatsphäre und Optionen beim Bezahlen",
+          "Manche Bestellseiten ermöglichen eine zusätzliche Verpackung, die den Inhalt verbirgt. Verfügbarkeit und Formulierung unterscheiden sich je nach Artikel, Verkäufer und Land. Verlass dich nicht auf veraltete Screenshots, sondern lies die aktuelle Bestellübersicht. Fehlt eine ausdrückliche Option, solltest du nicht von einem anonymen Paket ausgehen. Belege und Etiketten können notwendige Lieferinformationen enthalten."
+        ],
+        [
+          "Abfall reduzieren, ohne die Sicherheit zu beeinträchtigen",
+          "Bewahre wiederverwendbares Material vorübergehend auf, wenn eine Rücksendung möglich ist, und trenne Verpackungen anschließend nach den örtlichen Regeln. Mehrere Artikel bedeuten nicht automatisch eine gemeinsame Lieferung: Sie können aus verschiedenen Lagern oder von unterschiedlichen Verkäufern stammen. Vergleiche vor dem Kauf Mengen und Varianten und vermeide übergroße Packungen allein wegen eines niedrigeren Stückpreises. Am einfachsten spart oft, wer nur das Nötige kauft."
+        ]
+      ],
+      "intro": "Materialien, Originalverpackungen und mögliche Sammellieferungen: Worauf es wirklich ankommt."
+    },
+    "lettura-digitale": {
+      "title": "Digital lesen: Bildschirm, Dateiformate und E-Book-Bibliothek auswählen",
+      "summary": "E-Ink, Tablets und digitale Bibliotheken: Welche Lösung passt zu deinen Lesegewohnheiten?",
+      "sections": [
+        [
+          "Nicht jeder Bildschirm eignet sich für denselben Zweck",
+          "Ein E-Ink-Reader ist vor allem für statischen Text und geringen Energieverbrauch beim Lesen ausgelegt; ein Tablet ist vielseitiger für Videos, Apps und farbige Dokumente. Die Bildschirmdiagonale allein entscheidet nicht. Romane, illustrierte Handbücher und komplexe PDFs stellen unterschiedliche Anforderungen. Für fortlaufende Texte reicht oft ein leichtes Gerät, bei großformatigen Seiten sollte man Bildschirmgröße und Zoomfunktionen prüfen."
+        ],
+        [
+          "Dateiformate, Synchronisierung und Bücherkauf",
+          "Prüfe vor der Entscheidung für ein Ökosystem die unterstützten Formate, die Verfügbarkeit gewünschter Titel und die Möglichkeit, eigene Dokumente zu übertragen. Digital gekaufte Bücher können durch Rechteverwaltung eingeschränkt sein, sodass sie sich nicht auf beliebigen Geräten nutzen lassen. Gehe nicht davon aus, dass jedes von einer App angegebene Format ohne Umwandlung übertragbar ist. Für Studium und Notizen sind Markierungen, Export und Synchronisierung wichtig."
+        ],
+        [
+          "Mehr als den Anschaffungspreis vergleichen",
+          "Beachte die angegebene Akkulaufzeit, Anschlüsse, passende Hüllen und die Verfügbarkeit von Support. Wenn du einen Reader auf einem ausländischen Marktplatz kaufst, prüfe Gerätesprache, Kontoregion und geltende Bedingungen. Bei Tablets zählen außerdem die tatsächliche Laufzeit für deine Nutzung und das Gewicht. Ein etwas teureres, aber mit deiner Bibliothek kompatibles Gerät kann Fehlkäufe vermeiden. Ohne eigene Tests vergeben wir keine Bewertungen für Geschwindigkeit, Bildschirmqualität oder Lebensdauer."
+        ]
+      ],
+      "intro": "E-Ink, Tablets und digitale Bibliotheken: Welche Lösung passt zu deinen Lesegewohnheiten?"
+    },
+    "accessori-ricarica": {
+      "title": "USB-C-Ladegeräte und Powerbanks: Watt, Protokolle und Sicherheit verständlich erklärt",
+      "summary": "USB Power Delivery, Nennkapazität und Anschlüsse: So vermeidest du irreführende Vergleiche.",
+      "sections": [
+        [
+          "Wattzahl bedeutet nicht automatisch Kompatibilität",
+          "Die auf einem Ladegerät angegebene Leistung bezeichnet einen Höchstwert, nicht die Zusage, dass jedes Gerät so schnell lädt. Smartphones und Computer handeln die Leistung über Protokolle aus, die beide Seiten unterstützen müssen. Prüfe, ob USB Power Delivery genannt wird und welche Profile angeboten werden; bei passenden Geräten kann auch PPS wichtig sein. Bei Mehrfachladegeräten kann sich die Leistungsverteilung ändern, sobald mehrere Geräte angeschlossen sind."
+        ],
+        [
+          "Die Kapazität einer Powerbank richtig verstehen",
+          "Die Milliamperestunden auf der Verpackung entsprechen nicht unmittelbar der tatsächlich bei der Spannung des Smartphones verfügbaren Energie. Spannungsumwandlungen verursachen Verluste, und die Temperatur beeinflusst das Ergebnis. Vergleiche daher auch Wattstunden, sofern angegeben, sowie die maximale Ausgangsleistung. Maße und Gewicht bestimmen die Alltagstauglichkeit. Informiere dich vor einem Flug über die Transportbestimmungen für Akkus."
+        ],
+        [
+          "Bewusst einkaufen und elektrische Sicherheit beachten",
+          "Bevorzuge überprüfbare technische Unterlagen, angegebene Schutzfunktionen und klare Servicebedingungen. Sei vorsichtig bei unrealistischen Ladeversprechen ohne Angaben zu Protokoll und Kompatibilität. Beim Vergleich von Amazon.it mit ausländischen Marktplätzen ist die genaue Modellnummer entscheidend: Verpackung und Stecker können je nach Land abweichen. Prüfe, ob ein Kabel enthalten ist und die nötige Leistung unterstützt. Ein Bestseller-Rang allein beweist keine Zuverlässigkeit."
+        ]
+      ],
+      "intro": "USB Power Delivery, Nennkapazität und Anschlüsse: So vermeidest du irreführende Vergleiche."
+    }
+  },
+  "fr": {
+    "organizzare-resi": {
+      "title": "Préparer un retour Amazon : documents, emballage et vérifications utiles",
+      "summary": "Organiser un retour sans confondre produit défectueux, rétractation et conditions du vendeur.",
+      "sections": [
+        [
+          "Identifier d’abord la raison du retour",
+          "Un achat qui ne convient pas et un article défectueux ne sont pas nécessairement soumis aux mêmes conditions financières. Avant de lancer le retour, vérifiez la commande, le vendeur, la date de livraison et le motif exact. Le droit de l’Union européenne prévoit des protections, mais les délais supplémentaires du site marchand et la logistique peuvent varier. La présence d’une étiquette de retour ne garantit pas à elle seule la gratuité de l’envoi. Lisez les instructions de votre commande et conservez les échanges."
+        ],
+        [
+          "Protéger le produit et ses accessoires",
+          "Si possible, photographiez l’article et le contenu du colis avant l’expédition. Supprimez vos données personnelles des appareils électroniques selon les instructions du fabricant : les éteindre ne suffit pas. Vérifiez que les câbles, accessoires et notices demandés sont présents. Pour les objets fragiles, utilisez un emballage conforme aux indications du transporteur. Ne collez pas les étiquettes directement sur l’emballage commercial si un carton extérieur est requis."
+        ],
+        [
+          "Conserver les preuves et les délais de livraison",
+          "Conservez le numéro de suivi et le récépissé de dépôt du colis. Après l’envoi, suivez son statut sur la page officielle des commandes et comparez les délais annoncés au temps réellement écoulé. En cas de problème, contactez l’assistance liée à l’achat. Pour les commandes internationales, vérifiez à l’avance les éventuelles différences de procédure et d’adresse de retour. Un prix initial plus faible ne compense pas toujours un service après-vente compliqué."
+        ]
+      ],
+      "intro": "Organiser un retour sans confondre produit défectueux, rétractation et conditions du vendeur."
+    },
+    "imballaggi-responsabili": {
+      "title": "Emballages des achats en ligne : protection, confidentialité et déchets",
+      "summary": "Matériaux, boîtes d’origine et éventuels envois groupés : les points à vérifier réellement.",
+      "sections": [
+        [
+          "Un emballage doit protéger, pas impressionner",
+          "Un emballage minimaliste peut limiter les matériaux superflus, mais il doit convenir à la fragilité de l’article et aux manipulations prévues. Pour l’électronique fragile et le verre, le calage intérieur et l’immobilisation comptent davantage que la seule épaisseur du carton. Une boîte commerciale conçue pour l’expédition peut suffire, mais chaque cas doit être évalué. Pour un cadeau, pensez aussi à ce que l’emballage extérieur pourrait révéler."
+        ],
+        [
+          "Confidentialité et choix à la commande",
+          "Certaines pages de commande proposent un emballage supplémentaire pour dissimuler le produit. La disponibilité et le libellé de ces options varient selon l’article, le vendeur et le pays. Ne vous fiez pas à une ancienne capture d’écran : consultez toujours le récapitulatif actuel. Si aucune option n’est proposée, ne supposez pas que le colis sera anonyme. Reçus et étiquettes peuvent également comporter des informations nécessaires à la livraison."
+        ],
+        [
+          "Réduire les déchets sans sacrifier la sécurité",
+          "Conservez temporairement les emballages réutilisables si un retour est envisageable, puis triez-les selon les consignes locales. Plusieurs articles achetés ensemble ne donnent pas forcément lieu à un seul colis : ils peuvent venir de différents entrepôts ou vendeurs. Avant l’achat, comparez quantités et variantes sans choisir des lots excessifs uniquement pour un prix unitaire inférieur. Le moyen le plus simple d’économiser reste souvent d’acheter exactement ce dont vous avez besoin."
+        ]
+      ],
+      "intro": "Matériaux, boîtes d’origine et éventuels envois groupés : les points à vérifier réellement."
+    },
+    "lettura-digitale": {
+      "title": "Lecture numérique : choisir son écran, ses formats et sa bibliothèque",
+      "summary": "Encre électronique, tablettes et bibliothèques numériques : quelle solution convient à vos habitudes ?",
+      "sections": [
+        [
+          "Tous les écrans ne répondent pas aux mêmes usages",
+          "Une liseuse à encre électronique privilégie le texte statique et une faible consommation pendant la lecture ; une tablette offre davantage de polyvalence pour la vidéo, les applications et les documents en couleur. La taille de l’écran ne suffit pas pour choisir. Romans longs, manuels illustrés et PDF complexes imposent des contraintes différentes. Un appareil léger peut suffire pour des textes linéaires, tandis que de grandes mises en page exigent de vérifier la taille et les possibilités de zoom."
+        ],
+        [
+          "Formats, synchronisation et achat de livres",
+          "Avant de choisir un écosystème, vérifiez les formats compatibles, la disponibilité des titres et le transfert de documents personnels. Certains livres numériques achetés sont soumis à une gestion des droits qui limite leur utilisation sur d’autres appareils. Ne supposez pas que chaque format mentionné dans une application est transférable sans conversion. Pour prendre des notes ou étudier, vérifiez les fonctions de surlignage, d’exportation et de synchronisation selon vos besoins."
+        ],
+        [
+          "Comparer au-delà du prix d’achat",
+          "Examinez l’autonomie annoncée, les connecteurs, la compatibilité des étuis et l’assistance disponible. Pour une liseuse achetée sur un site étranger, vérifiez la langue de l’appareil, la région du compte et les conditions applicables. Pour une tablette, tenez compte de l’autonomie réelle dans votre usage et de l’encombrement. Un appareil un peu plus cher, mais compatible avec votre bibliothèque, peut éviter de nouveaux achats. Sans essais directs, nous n’attribuons pas de notes à la vitesse, à l’écran ou à la durabilité."
+        ]
+      ],
+      "intro": "Encre électronique, tablettes et bibliothèques numériques : quelle solution convient à vos habitudes ?"
+    },
+    "accessori-ricarica": {
+      "title": "Chargeurs USB-C et batteries externes : watts, protocoles et sécurité",
+      "summary": "USB Power Delivery, capacité nominale et ports : comment éviter des comparaisons trompeuses.",
+      "sections": [
+        [
+          "Puissance et compatibilité ne sont pas synonymes",
+          "La puissance inscrite sur un chargeur représente une limite annoncée, pas la garantie que chaque appareil se chargera à cette vitesse. Téléphones et ordinateurs négocient l’énergie grâce à des protocoles reconnus des deux côtés. Vérifiez la présence d’USB Power Delivery et les profils proposés ; le PPS peut aussi compter pour certains appareils compatibles. Un chargeur multiprise peut répartir différemment la puissance lorsque plusieurs appareils sont branchés."
+        ],
+        [
+          "Comprendre la capacité d’une batterie externe",
+          "Les milliampères-heures inscrits sur la boîte ne correspondent pas directement à l’énergie réellement disponible à la tension du téléphone. La conversion de tension entraîne des pertes et la température influe sur le résultat. Pour comparer différents modèles, consultez aussi les wattheures lorsqu’ils sont indiqués et la puissance maximale de sortie. Dimensions et poids déterminent l’intérêt pour un transport quotidien. Vérifiez les règles du transporteur avant de prendre des batteries en avion."
+        ],
+        [
+          "Acheter en connaissance de cause et en sécurité",
+          "Privilégiez une documentation technique vérifiable, des protections annoncées et un service après-vente clair. Méfiez-vous des promesses de charge irréalistes qui ne précisent ni protocole ni compatibilité. Entre Amazon.it et d’autres sites, le modèle exact est essentiel : contenu de la boîte et prises peuvent changer selon le pays. Vérifiez si le câble est fourni et s’il supporte la puissance requise. Une place dans les meilleures ventes ne prouve pas à elle seule la fiabilité."
+        ]
+      ],
+      "intro": "USB Power Delivery, capacité nominale et ports : comment éviter des comparaisons trompeuses."
+    }
+  },
+  "es": {
+    "organizzare-resi": {
+      "title": "Preparar una devolución de Amazon: documentos, embalaje y comprobaciones",
+      "summary": "Organiza una devolución sin confundir un defecto, el desistimiento y las condiciones del vendedor.",
+      "sections": [
+        [
+          "Identifica primero el motivo de la devolución",
+          "Una compra que no se ajusta a tus necesidades y un artículo defectuoso no tienen necesariamente las mismas condiciones económicas. Antes de iniciar la devolución comprueba el pedido, el vendedor, la fecha de entrega y el motivo correcto. En la Unión Europea existen derechos legales de protección, pero los plazos adicionales del marketplace y la logística pueden variar. Tener una etiqueta de devolución no garantiza, por sí solo, que el envío sea gratuito. Lee las instrucciones de tu pedido y conserva los mensajes."
+        ],
+        [
+          "Protege el producto y los accesorios",
+          "Si es posible, fotografía el artículo y el contenido del paquete antes de enviarlo. Elimina los datos personales de los dispositivos electrónicos siguiendo las instrucciones del fabricante: no basta con apagarlos. Comprueba que incluyes los cables, accesorios y manuales solicitados. Para objetos frágiles utiliza un embalaje adecuado a las indicaciones del transportista. No pegues etiquetas directamente en la caja comercial si se exige un embalaje exterior."
+        ],
+        [
+          "Conserva justificantes y plazos de entrega",
+          "Guarda el código de seguimiento y el recibo de admisión del paquete. Después del envío, consulta el estado en la página oficial de pedidos y compara los plazos anunciados con el tiempo transcurrido. Si surge un problema, contacta con la asistencia vinculada a la compra. En pedidos internacionales revisa de antemano las posibles diferencias en instrucciones y direcciones de devolución. Un precio inicial más bajo no siempre compensa una posventa complicada."
+        ]
+      ],
+      "intro": "Organiza una devolución sin confundir un defecto, el desistimiento y las condiciones del vendedor."
+    },
+    "imballaggi-responsabili": {
+      "title": "Embalajes de compras online: protección, privacidad y residuos",
+      "summary": "Materiales, cajas originales y posibles envíos agrupados: qué conviene comprobar.",
+      "sections": [
+        [
+          "El embalaje debe proteger, no impresionar",
+          "Un embalaje mínimo puede reducir materiales innecesarios, pero debe adecuarse a la fragilidad del artículo y a la manipulación prevista. En electrónica delicada y objetos de vidrio importan la protección interior y la inmovilización, no solo el grosor del cartón. Una caja comercial diseñada para el transporte puede ser suficiente, pero hay que valorarlo caso por caso. Si es un regalo, considera también si el exterior revela el contenido."
+        ],
+        [
+          "Privacidad y opciones al finalizar la compra",
+          "Algunas páginas de pedido permiten añadir una caja para ocultar el producto. La disponibilidad y el nombre de esas opciones varían según el artículo, el vendedor y el país. No confíes en capturas antiguas: revisa siempre el resumen actual de compra. Si no aparece ninguna opción específica, no des por hecho que el paquete será anónimo. Recibos y etiquetas también pueden contener datos necesarios para la entrega."
+        ],
+        [
+          "Reducir residuos sin perjudicar la seguridad",
+          "Guarda temporalmente los materiales reutilizables si crees que podrías devolver el artículo y separa después los residuos según las normas locales. Comprar varios productos no garantiza un único envío: pueden salir de almacenes o vendedores distintos. Antes de comprar, compara cantidades y variantes y evita paquetes excesivos solo por tener un menor precio unitario. A menudo, la forma más sencilla de ahorrar es comprar exactamente lo necesario."
+        ]
+      ],
+      "intro": "Materiales, cajas originales y posibles envíos agrupados: qué conviene comprobar."
+    },
+    "lettura-digitale": {
+      "title": "Lectura digital: elegir pantalla, formatos y biblioteca electrónica",
+      "summary": "Tinta electrónica, tabletas y bibliotecas digitales: qué opción encaja con tus hábitos de lectura.",
+      "sections": [
+        [
+          "No todas las pantallas están diseñadas para lo mismo",
+          "Un lector de tinta electrónica prioriza los textos estáticos y el bajo consumo durante la lectura; una tableta ofrece más versatilidad para vídeos, aplicaciones y documentos en color. El tamaño de la pantalla por sí solo no basta. Las novelas largas, los manuales ilustrados y los PDF complejos tienen necesidades diferentes. Un dispositivo ligero puede servir para textos lineales; los documentos de gran formato requieren comprobar el tamaño y las herramientas de ampliación."
+        ],
+        [
+          "Formatos, sincronización y compra de libros",
+          "Antes de elegir un ecosistema, comprueba los formatos admitidos, la disponibilidad de títulos y cómo transferir documentos personales. Algunos libros digitales comprados incluyen sistemas de gestión de derechos que limitan su uso en distintos dispositivos. No supongas que todos los formatos anunciados por una aplicación pueden transferirse sin conversión. Para estudiar y tomar notas, revisa las opciones de subrayado, exportación y sincronización según tus necesidades."
+        ],
+        [
+          "Una comparación más allá del precio inicial",
+          "Evalúa la autonomía anunciada, los conectores, las fundas compatibles y el servicio técnico. Si compras un lector en una tienda extranjera, comprueba el idioma del dispositivo, la región de la cuenta y las condiciones aplicables. Para una tableta, considera la autonomía real en tu uso y el tamaño. Un dispositivo algo más caro pero compatible con tu biblioteca puede evitar compras repetidas. Sin pruebas directas no asignamos puntuaciones a velocidad, pantalla ni durabilidad."
+        ]
+      ],
+      "intro": "Tinta electrónica, tabletas y bibliotecas digitales: qué opción encaja con tus hábitos de lectura."
+    },
+    "accessori-ricarica": {
+      "title": "Cargadores USB-C y baterías externas: vatios, protocolos y seguridad",
+      "summary": "USB Power Delivery, capacidad nominal y cantidad de puertos: evita comparaciones engañosas.",
+      "sections": [
+        [
+          "Los vatios no garantizan compatibilidad",
+          "La potencia impresa en un cargador indica un límite declarado, no la promesa de que todos los dispositivos cargarán a esa velocidad. Móviles y ordenadores negocian la energía mediante protocolos compatibles en ambos extremos. Comprueba si el cargador admite USB Power Delivery y qué perfiles ofrece; PPS también puede ser útil con dispositivos compatibles. Un cargador con varios puertos puede repartir de forma diferente la potencia cuando se conectan varios aparatos."
+        ],
+        [
+          "Cómo interpretar la capacidad de una batería externa",
+          "Los miliamperios hora que aparecen en el envase no equivalen directamente a la energía disponible al voltaje del teléfono. La conversión de tensión provoca pérdidas y la temperatura influye en el resultado. Para comparar modelos conviene consultar también los vatios hora, cuando se indiquen, y la potencia máxima de salida. Las dimensiones y el peso determinan si es práctica a diario. Comprueba las normas de la aerolínea antes de llevar baterías en avión."
+        ],
+        [
+          "Compra informada y seguridad eléctrica",
+          "Prefiere documentación técnica verificable, protecciones declaradas y asistencia clara. Desconfía de los anuncios que prometen cargas imposibles sin indicar protocolo y compatibilidad. Al comparar Amazon.it con otras tiendas, importa el modelo exacto: el contenido de la caja y los enchufes pueden variar entre países. Comprueba si incluye cable y si admite la potencia necesaria. No consideres fiable un producto solo porque aparece entre los más vendidos."
+        ]
+      ],
+      "intro": "USB Power Delivery, capacidad nominal y cantidad de puertos: evita comparaciones engañosas."
+    }
+  }
+}

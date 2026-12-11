@@ -1,0 +1,1507 @@
+/* DealFinder Tool 4.1.12 — unified, accessible comparison layout. */
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f4f6fa;color:#263244;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}[hidden]{display:none!important}
+a{color:#19588d}.wrap{width:min(1250px,calc(100% - 42px));margin:0 auto}.topbar{background:#182332;color:#fff}.top-row{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:23px;font-weight:750;color:#fff;text-decoration:none}.brand strong{color:#f90}.back{color:#e3ebf7;text-decoration:none;font-size:14px}.back:hover{text-decoration:underline}
+.head{padding:28px 0 17px}.overline{color:#b66a0a;font-size:12px;font-weight:800;letter-spacing:.11em}.head h1{margin:6px 0;font-size:clamp(28px,3.6vw,39px);letter-spacing:-.025em;line-height:1.18;color:#20364f}.head p{margin:7px 0;color:#5d6f86;font-size:15px;max-width:850px}
+.panel{padding:18px 20px;background:white;border:1px solid #dde4ed;border-radius:14px;box-shadow:0 10px 30px #2432470d;margin-bottom:15px}
+.df-search-fields{display:grid;grid-template-columns:minmax(160px,1.15fr) minmax(260px,4.3fr) minmax(180px,1.5fr);align-items:end;gap:12px}.df-market-control,.df-keyword-control{position:relative;min-width:0}.df-form-label{display:block;font-size:14px;font-weight:700;line-height:1.4;margin-bottom:7px;color:#28384a}
+.df-compare-market-picker,.df-keyword-shell input{width:100%;height:49px;background:#fff;border:1px solid #bcc8d5;border-radius:9px;color:#24364a;font-size:15px}.df-compare-market-picker{display:flex;align-items:center;gap:9px;text-align:left;cursor:pointer;padding:7px 10px}.df-compare-market-picker img,.df-market-menu img{width:24px;height:16px;object-fit:cover;border-radius:0}.df-compare-market-picker span:nth-child(2){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.df-chevron{width:8px;height:8px;border-right:1.5px solid #536478;border-bottom:1.5px solid #536478;transform:rotate(45deg);margin-right:2px}.df-compare-market-picker[aria-expanded=true] .df-chevron{transform:rotate(225deg)}
+.df-native-market{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;clip-path:inset(50%)}.df-market-menu{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 2px);padding:5px;max-height:315px;overflow-y:auto;border:1px solid #b7c3d1;border-radius:10px;background:#fff;box-shadow:0 15px 35px #18233235}.df-market-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;border-radius:6px;background:#fff;color:#233448;text-align:left;cursor:pointer;font-size:14px}.df-market-menu button:hover,.df-market-menu button:focus-visible,.df-market-menu button[aria-selected=true]{background:#fff1dd}
+.df-keyword-shell{position:relative}.df-keyword-shell input{padding:9px 12px 9px 42px;min-width:0}.df-keyword-shell input::placeholder{color:#919dad}.df-search-mark{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#6c7e91;pointer-events:none}.df-search-mark svg,.df-submit-icon svg{stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}.df-main-search-btn{display:flex;gap:9px;align-items:center;justify-content:center;height:49px;width:100%;border:1px solid #c99412;border-radius:9px;background:linear-gradient(#f7dda0,#f0c14b);color:#263243;font-weight:700;font-size:17px;cursor:pointer}.df-main-search-btn:hover{background:linear-gradient(#f6d78b,#ecb93e)}button:focus-visible,input:focus-visible{outline:3px solid #f90;outline-offset:2px}
+.compare-suggestions{position:absolute;top:calc(100% + 3px);left:0;right:0;z-index:30;background:white;border:1px solid #bcc8d5;border-radius:8px;max-height:310px;overflow:auto;box-shadow:0 15px 38px #18233230}.compare-suggestions button{width:100%;display:block;text-align:left;background:white;border:none;padding:11px;font-size:14px;cursor:pointer}.compare-suggestions button:hover,.compare-suggestions button[aria-selected=true]{background:#ffedd1}
+.market-panel{margin:6px 0 48px}.df-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.df-item{min-width:0;background:#fff;border:1px solid #e0e6ee;border-radius:13px;overflow:hidden;box-shadow:0 7px 18px #2432470e;display:flex;flex-direction:column}.df-item[hidden]{display:none}.df-gallery--single{grid-template-columns:minmax(0,1fr)}.df-gallery--single .df-item{max-width:920px;width:100%;justify-self:center}.df-product-visual{height:190px;padding:17px 15px 8px;display:flex;align-items:center;justify-content:center;background:#fbfcfe}.df-product-visual img{height:165px;width:min(200px,100%);object-fit:contain}.df-item-info{text-align:center;padding:14px 20px;display:grid;gap:8px}.df-item-title{font-size:17px;line-height:1.42;margin:0;font-weight:700}.df-title-button{border:0;background:transparent;color:#1f364c;font:inherit;font-weight:700;line-height:1.4;cursor:pointer;width:100%;text-align:center;padding:0}.df-title-button:hover{text-decoration:underline;color:#16568c}
+.df-rating{display:flex;justify-content:center;align-items:center;gap:7px;min-height:0;font-size:13px;color:#5a687b}.df-rating:empty{display:none}.df-stars{position:relative;font-size:19px;color:#d0d7df;letter-spacing:1px;line-height:1}.df-stars-filled{position:absolute;left:0;top:0;white-space:nowrap;overflow:hidden;color:#f8aa16;letter-spacing:1px}.df-review-count{color:#586d7d}
+.df-table-wrap{max-width:100%;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-inline:contain}.df-card-table{border-collapse:collapse;width:100%;table-layout:fixed;min-width:330px;font-size:15px}.df-card-table thead{background:#edf2f7}.df-card-table th,.df-card-table td{padding:12px 15px;border-bottom:1px solid #e8edf3;vertical-align:middle}.df-card-table thead th{text-align:left;font-size:14px;font-weight:700;line-height:1.3;color:#485a6f}.df-card-table thead th:nth-child(n+2),.df-card-table tbody td{text-align:right}.df-card-table th:first-child{width:49%}.df-card-table th:nth-child(2){width:27%}.df-card-table th:nth-child(3){width:24%}.df-country{font-size:15px;font-weight:650}.df-market-link{display:inline-flex;align-items:center;gap:9px;background:transparent;border:0;color:#165887;font-size:15px;font-weight:650;cursor:pointer;text-align:left;padding:0}.df-market-link:hover{text-decoration:underline}.df-country .df-market-link img{width:24px;height:16px;object-fit:cover;border-radius:0!important;flex-shrink:0}.df-price{color:#206943;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}.df-original-price{display:block;font-size:12px;color:#758395;font-weight:500;margin-top:2px}.df-difference{font-variant-numeric:tabular-nums;color:#68788b;font-weight:600}.df-difference-cheaper{color:#1b7842;font-weight:750}.df-lowest-product-price{background:#eef8f1}.df-lowest-product-price th{box-shadow:inset 4px 0 #2d9655}
+.df-comparison-summary{padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;border-top:1px solid #e7edf2;background:#fafcfe}.df-summary-heading{font-size:14px;color:#4a5b70}.df-summary-value{font-size:17px;font-weight:800;color:#1d6d3f}.df-card-caption{margin:0;padding:10px 16px;color:#65748a;font-size:12px;line-height:1.45}.df-card-waiting{text-align:center;padding:12px 18px;color:#5b6980;font-size:14px}.df-no-offer-msg{margin:8px 0}.df-open-original{border:1px solid #d6a73b;border-radius:8px;background:#f3cf76;color:#223348;padding:9px 17px;font-weight:700;cursor:pointer}
+.notice{padding:14px 17px;margin:18px 0;border:1px solid #dbe3ec;border-radius:9px;background:white;color:#445973;font-size:15px}#galleryStatus:empty{display:none}.df-gallery:not(:has(.df-item:not([hidden]))) {display:none}
+.df-policy-footer{padding:22px 0 36px;border-top:1px solid #dbe1e9;color:#5d6d83;font-size:13px}.df-policy-footer p{margin:0}
+@media(max-width:920px){.df-gallery{grid-template-columns:1fr}.df-item{max-width:800px;width:100%;justify-self:center}.df-search-fields{grid-template-columns:minmax(135px,1fr) minmax(230px,2fr)}.df-main-search-btn{grid-column:1/-1}}
+@media(max-width:600px){.wrap{width:calc(100% - 24px)}.top-row{min-height:62px}.brand{font-size:19px}.back{font-size:12px}.head{padding:19px 0 14px}.head h1{font-size:27px}.head p{font-size:14px}.panel{padding:13px}.df-search-fields{grid-template-columns:minmax(115px,1fr) minmax(0,1.5fr);gap:9px}.df-form-label{font-size:12.5px}.df-compare-market-picker,.df-keyword-shell input{height:46px;font-size:13px}.df-compare-market-picker{padding:6px}.df-compare-market-picker img{width:20px}.df-keyword-shell input{padding-left:31px}.df-search-mark{left:8px}.df-main-search-btn{height:45px;font-size:16px}.df-item-title{font-size:16px}.df-product-visual{height:165px}.df-product-visual img{height:143px}.df-card-table{font-size:14px;min-width:320px}.df-card-table th,.df-card-table td{padding:12px 9px}.df-card-table thead th{font-size:13px}.df-market-link{font-size:13.5px;gap:4px}.df-country .df-market-link img{width:19px;height:14px}.df-original-price{font-size:11px}.df-summary-value{font-size:16px}.df-card-caption{font-size:12px}}
+
+/* Explicit manual fallback: links to Amazon searches, not verified offers. */
+.df-manual-searches{display:flex;align-items:center;flex-wrap:wrap;gap:7px 11px;padding:9px 15px 11px;border-top:1px solid #edf1f6;background:#fbfcfe}
+.df-manual-label{font-size:12px;font-weight:600;color:#596b7f}
+.df-manual-market{border:1px solid #ccd7e4;border-radius:7px;padding:5px 9px;background:#fff;color:#19588d;font-size:12px;font-weight:650;cursor:pointer}
+.df-manual-market:hover,.df-manual-market:focus-visible{background:#eef5ff;border-color:#95b4d4}
+
+/* 4.1.12: restore complete schema without crowding the typography. */
+.df-card-table{min-width:675px;table-layout:fixed;font-size:14px}
+.df-card-table th:first-child{width:27%}
+.df-card-table th:nth-child(2){width:15%}
+.df-card-table th:nth-child(3){width:14%}
+.df-card-table th:nth-child(4){width:15%}
+.df-card-table th:nth-child(5){width:14%}
+.df-card-table th:nth-child(6){width:15%}
+.df-card-table th,.df-card-table td{padding:12px 9px}
+.df-card-table thead th{font-size:13px}
+.df-card-table thead th:nth-child(n+2){text-align:right}
+.df-card-table td{text-align:right;font-variant-numeric:tabular-nums}
+.df-card-table td.df-coupon,.df-card-table td.df-shipping,.df-card-table td.df-total{font-size:13px;color:#435365}
+.df-amazon-discount{display:block;font-size:11px;font-weight:650;color:#6a5a25;line-height:1.4;white-space:normal;margin-top:3px}
+.df-table-wrap{overflow-x:auto;scrollbar-width:thin}
+.df-country .df-market-link img{border-radius:0}
+@media(max-width:650px){.df-card-table{min-width:675px}.df-card-table th,.df-card-table td{padding:10px 8px}.df-card-table thead th{font-size:13px}}
+
+
+/* v4.1.12 — compact comparison cards, three across on large screens. */
+/* Amazon Ember is used only if legitimately installed locally. We do not
+   bundle or hotlink third-party proprietary font files. */
+body,button,input,select{font-family:"Amazon Ember",Arial,"Helvetica Neue",sans-serif}
+.df-item,.df-card-table,.df-card-table button,.df-card-caption,.df-comparison-summary{
+  font-family:"Amazon Ember Condensed","Arial Narrow","Amazon Ember",Arial,sans-serif;
+  font-weight:400;
+}
+.wrap{width:min(1480px,calc(100% - 36px))}
+.df-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.df-gallery:not(.df-gallery--single) .df-item{width:100%;max-width:none;justify-self:stretch}
+.df-gallery--single{grid-template-columns:minmax(0,1fr)}
+.df-gallery--single .df-item{width:min(100%,1050px);max-width:1050px;justify-self:center}
+.df-item{border-radius:12px;box-shadow:0 5px 14px #2432470c}
+.df-product-visual{height:128px;padding:10px 12px 5px}
+.df-product-visual img{height:113px;width:min(150px,100%);object-fit:contain}
+.df-form-label{font-weight:500}
+.df-main-search-btn{font-weight:550}
+.df-item-info{padding:8px 11px 9px;gap:4px}
+.df-item-title{margin:0;font-size:13px;line-height:1.32;font-weight:450}
+.df-title-button{font-size:inherit;font-weight:500;line-height:1.32}
+.df-rating{font-size:11px}
+.df-card-table{min-width:410px;table-layout:fixed;font-size:11px}
+.df-card-table th:first-child{width:27%}
+.df-card-table th:nth-child(2){width:17%}
+.df-card-table th:nth-child(3){width:12%}
+.df-card-table th:nth-child(4){width:16%}
+.df-card-table th:nth-child(5){width:14%}
+.df-card-table th:nth-child(6){width:14%}
+.df-card-table th,.df-card-table td{padding:8px 4px;border-bottom:1px solid #e9edf3}
+.df-card-table thead th{font-size:10.5px;font-weight:500;line-height:1.24;overflow-wrap:anywhere}
+.df-card-table tbody .df-country{font-size:11px;font-weight:450;line-height:1.25;text-align:left}
+.df-market-link{font-size:11px;font-weight:500;gap:4px;line-height:1.25;white-space:normal}
+.df-country .df-market-link img{width:16px;height:12px;border-radius:0;object-fit:cover;flex-shrink:0}
+.df-price{font-size:11.5px;font-weight:600;white-space:normal}
+.df-original-price{font-size:9.5px;font-weight:400;line-height:1.3;overflow-wrap:anywhere}
+.df-amazon-discount{font-size:9px;font-weight:450;line-height:1.25}
+.df-card-table td.df-coupon,.df-card-table td.df-shipping,.df-card-table td.df-total,.df-card-table .df-difference{font-size:10.5px;font-weight:400;overflow-wrap:anywhere}
+.df-card-table .df-difference-cheaper{font-weight:600}
+.df-comparison-summary{padding:8px 11px;gap:4px 7px;line-height:1.25}
+.df-summary-heading{font-size:10.5px;font-weight:450}
+.df-summary-value{font-size:12px;font-weight:600}
+.df-card-caption{padding:7px 11px;font-size:10px;line-height:1.4}
+.df-manual-searches{gap:5px 7px;padding:6px 10px}
+.df-manual-label{font-size:10px;font-weight:450}
+.df-manual-market{font-size:10px;font-weight:500;padding:4px 7px}
+.df-best-badge{display:table;margin-top:4px;padding:3px 5px;border:1px solid #e3bd54;border-radius:4px;
+  background:#fff1c6;color:#764e04;font-size:9.5px;line-height:1.2;font-weight:650;white-space:normal}
+.df-best-badge::before{content:"★ ";color:#b57700}
+.df-best-badge[hidden]{display:none}
+.df-offer-row[data-price-verified="true"]{cursor:pointer;transition:background-color .13s ease}
+.df-offer-row[data-price-verified="true"]:hover{background:#fff4d9}
+.df-offer-row[data-price-verified="true"]:focus-visible{outline:2px solid #e78e09;outline-offset:-2px;background:#fff0ce}
+.df-lowest-product-price{background:#edf8f0}
+.df-lowest-product-price th{box-shadow:inset 3px 0 #2d9655}
+.df-lowest-product-price:hover{background:#e0f2e4!important}
+.df-table-wrap{overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+@media(min-width:750px) and (max-width:1199px){.df-gallery:not(.df-gallery--single){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:749px){.df-gallery,.df-gallery--single{grid-template-columns:minmax(0,1fr)}.df-gallery .df-item{max-width:none;width:100%}}
+@media(max-width:600px){
+ .wrap{width:calc(100% - 24px)}
+ .df-card-table{min-width:410px}
+ .df-card-table th,.df-card-table td{padding:8px 5px}
+ .df-card-table thead th{font-size:10.5px}
+ .df-market-link{font-size:11px}
+ .df-item-title{font-size:13.5px}
+ .df-product-visual{height:142px}
+ .df-product-visual img{height:125px}
+}
+
+/* v4.1.18 — readable Best Price Finder-inspired design (independently authored).
+   Deliberately no condensed font and no proprietary font asset bundled. */
+:root { --df-navy:#172737; --df-ink:#233348; --df-muted:#66788a; --df-line:#e1e6ed; --df-teal:#087765; --df-amber:#ea9700 }
+body, button, input, select, .df-item, .df-card-table, .df-card-table button, .df-card-caption,
+.df-comparison-summary, .df-item-title, .df-title-button {
+  font-family:"Amazon Ember","Segoe UI",Arial,sans-serif;
+  font-stretch:normal;
+  font-weight:400;
+}
+.df-form-label{font-size:14px;font-weight:650;letter-spacing:0}
+.df-item{overflow:hidden;border:1px solid #e0e6ee;border-top:3px solid var(--df-amber);border-radius:11px;
+  background:white;box-shadow:0 6px 18px #2031470e}
+.df-gallery{gap:18px}
+.df-product-visual{height:162px;padding:15px 12px 8px;background:#fafbfc}
+.df-product-visual img{height:135px;width:min(178px,100%);object-fit:contain}
+.df-item-info{padding:12px 15px 13px;min-height:84px;gap:7px}
+.df-item-title{font-size:15.5px;font-weight:600;line-height:1.43;letter-spacing:0;min-height:48px}
+.df-title-button{font-size:inherit;font-weight:600;line-height:inherit;color:#1b354a}
+.df-title-button:hover,.df-title-button:focus-visible{color:#007185}
+.df-rating{font-size:13px}
+.df-offer-status{padding:1px 15px 7px;margin:0;color:#647588;font-size:12.5px;font-weight:500}
+/* High-priority comparison summary: clear green savings, neutral when source wins. */
+.df-insight-banner{margin:0 12px 10px;padding:11px 12px;border-radius:8px;background:#eaf6f3;
+  border:1px solid #b7ded5;display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 7px;
+  color:#244a41;font-size:13px;line-height:1.4}
+.df-insight-banner .df-insight-label{font-size:12.5px;font-weight:600}
+.df-insight-price{font-weight:800;color:#056b54;font-size:17px;font-variant-numeric:tabular-nums}
+.df-insight-market{font-size:12.5px;font-weight:700;color:#294b46}
+.df-insight-saving{flex-basis:100%;font-size:13px;font-weight:700;color:#08755b}
+.df-insight-neutral{flex-basis:100%;font-size:12px;font-weight:550}
+.df-insight-footnote{flex-basis:100%;font-size:11.5px;color:#526e6a;line-height:1.35}
+/* Scan-friendly quick view. The original six-column table remains available
+   in the native <details> element below it, no content silently discarded. */
+.df-quick-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;line-height:1.35}
+.df-quick-table th:first-child{width:46%}
+.df-quick-table th:nth-child(2){width:27%}
+.df-quick-table th:nth-child(3){width:27%}
+.df-quick-table thead{background:#eef3f7}
+.df-quick-table thead th{font-size:12.5px;font-weight:650;color:#546579;text-align:left;padding:11px 11px;border-bottom:1px solid #e0e8ee}
+.df-quick-table thead th:nth-child(n+2){text-align:right}
+.df-quick-table tbody tr{border-bottom:1px solid #e9eef2;cursor:pointer;transition:background .12s}
+.df-quick-table tbody tr:hover{background:#f0f8fc}
+.df-quick-table tbody tr:focus-visible{outline:2px solid #ec9700;outline-offset:-2px}
+.df-quick-table td,.df-quick-table tbody th{padding:13px 10px;vertical-align:middle;font-size:14px;font-weight:500}
+.df-quick-table td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.df-quick-link{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:650;
+  padding:0;background:transparent;border:0;color:#156285;text-align:left;cursor:pointer}
+.df-quick-link:hover{text-decoration:underline}
+.df-quick-link img{width:21px;height:15px;object-fit:cover;border-radius:0;flex:none}
+.df-quick-price{font-weight:750!important;color:#1a5647}
+.df-quick-saving{color:#0e775d;font-weight:650!important}
+.df-quick-row--best{background:#ecf7f3}
+.df-quick-row--best th{box-shadow:inset 3px 0 #15846b}
+.df-quick-badge{display:table;margin-top:5px;padding:3px 7px;background:#fff0bd;border:1px solid #edcd66;
+  color:#6f4c0a;border-radius:5px;font-size:10.5px;font-weight:700;line-height:1.25}
+.df-quick-badge:before{content:'★ ';color:#b87a0d}
+/* Native disclosure is focusable and keyboard accessible. */
+.df-detail-panel{border-top:1px solid #e3e8ee;display:block}
+.df-details-toggle{padding:12px 15px;cursor:pointer;color:#0c627d;font-size:13.5px;font-weight:650;line-height:1.4;
+  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.df-details-toggle:hover{background:#f0f7fa;text-decoration:underline}
+.df-details-toggle:focus-visible{outline:2px solid #df8905;outline-offset:-2px}
+.df-details-toggle::-webkit-details-marker{display:none}
+.df-details-toggle:after{content:'⌄';font-size:20px;line-height:1;font-weight:400;transition:transform .15s}
+.df-detail-panel[open]>.df-details-toggle:after{transform:rotate(180deg)}
+.df-detail-panel[open]>.df-details-toggle{background:#f1f5f8}
+/* The detailed comparison uses a readable 13px+ table, not condensed glyphs. */
+.df-card-table{min-width:665px;font-size:13.5px;font-family:"Amazon Ember","Segoe UI",Arial,sans-serif}
+.df-card-table thead th{font-size:12.5px;font-weight:700;padding:12px 10px;letter-spacing:0}
+.df-card-table td,.df-card-table tbody th{font-size:13px;padding:11px 10px;line-height:1.45}
+.df-card-table .df-market-link{font-size:13px;font-weight:650}
+.df-card-table .df-price{font-size:14px;font-weight:750}
+.df-card-table .df-coupon,.df-card-table .df-shipping,.df-card-table .df-total,.df-card-table .df-difference{font-size:12.5px;font-weight:500}
+.df-amazon-discount,.df-original-price{font-size:11px;font-weight:450;line-height:1.4}
+.df-best-badge{font-size:10.5px;line-height:1.3;font-weight:700;padding:4px 6px}
+.df-card-caption{padding:9px 13px;font-size:11.5px;line-height:1.4;color:#607186}
+.df-manual-searches{padding:11px 13px;gap:8px}
+.df-manual-label{font-size:12.5px;font-weight:550}
+.df-manual-market{padding:6px 9px;font-size:12px;font-weight:650}
+.df-comparison-summary{display:none}
+/* Price Watch 1.6.10-inspired current-market price evaluation.
+   The status is price-position, never historical price advice. */
+.df-price-position.df-watch-price-range{margin:12px 12px 10px;padding:14px 13px 12px;
+ border:1px solid #dde4ea;border-radius:11px;background:#fff;min-width:0}
+.df-watch-price-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px;margin-bottom:31px}
+.df-watch-price-title{font-size:13px;font-weight:600;color:#b85f12;margin:0;line-height:1.35}
+.df-watch-price-basis{color:#56616c;background:#f3f4f4;border:1px solid #e3e6e8;border-radius:999px;
+ font-size:10.5px;font-weight:500;line-height:1.45;padding:2px 9px;white-space:nowrap}
+.df-watch-price-range--good .df-watch-price-title{color:#1d6f44}
+.df-watch-price-range--high .df-watch-price-title{color:#b42318}
+.df-watch-price-track{position:relative;height:5px;margin:0 8px 7px;--df-watch-position:50%}
+.df-watch-price-zone{position:absolute;top:0;height:5px;border-radius:99px}
+.df-watch-price-zone--good{left:0;width:20%;background:#34a853}
+.df-watch-price-zone--average{left:calc(20% + 2px);right:calc(20% + 2px);background:#fbbc04}
+.df-watch-price-zone--high{right:0;width:20%;background:#ea4335}
+.df-watch-price-value{position:absolute;left:var(--df-watch-position);top:-29px;transform:translateX(-50%);
+ border-radius:999px;padding:3px 7px;background:#fff0df;color:#a14d09;font-size:12px;font-weight:600;
+ line-height:19px;white-space:nowrap;z-index:3;font-variant-numeric:tabular-nums}
+.df-watch-price-range--good .df-watch-price-value{background:#dff7e7;color:#17663e}
+.df-watch-price-range--high .df-watch-price-value{background:#fee4e2;color:#a91b12}
+.df-watch-price-cursor{position:absolute;left:var(--df-watch-position);top:-6px;transform:translateX(-50%);
+ width:16px;height:16px;border-radius:50%;background:#fbbc04;border:3px solid #fff;
+ box-shadow:0 2px 4px #0003;z-index:2}
+.df-watch-price-range--good .df-watch-price-cursor{background:#34a853}
+.df-watch-price-range--high .df-watch-price-cursor{background:#ea4335}
+.df-watch-price-labels{display:flex;justify-content:space-between;gap:5px;margin-top:10px;
+ font-size:10.5px;font-weight:500;line-height:1.3}
+.df-watch-price-labels span:first-child{color:#1d6f44}
+.df-watch-price-labels span:nth-child(2){color:#b85f12;text-align:center}
+.df-watch-price-labels span:last-child{color:#b42318;text-align:right}
+.df-watch-price-note{font-size:11px;line-height:1.5;color:#677688;margin:10px 0 0}
+@media(max-width:480px){
+ .df-price-position.df-watch-price-range{padding:12px 11px;margin:10px 10px 8px}
+ .df-watch-price-title{font-size:12.5px}
+ .df-watch-price-basis{font-size:10px}
+ .df-watch-price-value{font-size:11.5px}
+}
+/* Keep three columns where cards are useful, never sacrifice letter width. */
+@media (min-width:1200px){.df-gallery:not(.df-gallery--single){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:750px) and (max-width:1199px){.df-gallery:not(.df-gallery--single){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:749px){.df-gallery:not(.df-gallery--single){grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){
+ .df-item-title{font-size:15px;line-height:1.42}
+ .df-quick-table td,.df-quick-table tbody th{font-size:13.5px;padding:11px 8px}
+ .df-quick-table thead th{font-size:12px;padding:10px 8px}
+ .df-quick-link{font-size:13px;gap:5px}
+ .df-quick-link img{width:18px;height:13px}
+ .df-quick-badge{font-size:10px}
+ .df-insight-price{font-size:16px}
+ .df-form-label{font-size:13.5px}
+ .df-card-table{min-width:665px}
+ .df-card-table thead th{font-size:12.5px}
+}
+/* Class display declarations must not override the semantic hidden state. */
+.df-gallery[hidden],.df-item[hidden],.df-insight-banner[hidden],.df-offer-status[hidden],
+.df-quick-table[hidden],.df-detail-panel[hidden],.df-price-position[hidden],
+.df-card-caption[hidden],.df-manual-searches[hidden],.df-card-waiting[hidden],
+.df-quick-badge[hidden]{display:none!important}
+
+
+/* v4.1.18 — typography and full-table restoration.
+   No condensed fonts, no copied extension assets; explicit readable type scale. */
+:root{--df-soft-text:#5f7184;--df-visual-ink:#28394c;--df-muted-line:#e6ebf0}
+body,button,input,select,.df-item,.df-card-table,.df-quick-table{
+ font-family:"Amazon Ember","Segoe UI",Arial,sans-serif;
+ font-stretch:normal;font-synthesis:none;
+}
+.brand{font-weight:600}.brand strong{font-weight:650}
+.overline{font-weight:550}
+.head h1{font-weight:560;letter-spacing:-.012em}
+.df-form-label{font-size:14px;font-weight:500}
+.df-main-search-btn{font-weight:550}
+.df-item{border-top:2px solid #e6ad45;box-shadow:0 5px 15px #25364b0c}
+.df-item-info{padding:12px 15px;min-height:0}
+.df-item-title,.df-title-button{font-size:15px;font-weight:500;line-height:1.46}
+.df-offer-status{font-weight:400;font-size:12.5px}
+.df-insight-banner{background:#eff8f6;border-color:#c9e2da;padding:12px 13px;gap:5px 8px}
+.df-insight-banner .df-insight-label,.df-insight-market{font-weight:500;font-size:12.5px}
+.df-insight-price{font-size:18px;font-weight:600}
+.df-insight-saving,.df-insight-neutral{font-weight:500;font-size:12.5px}
+.df-insight-footnote{font-weight:400;font-size:11.5px}
+.df-details-toggle{font-weight:520;font-size:13px;line-height:1.45;padding:12px 14px;background:#f3f7fa;color:#155779}
+.df-detail-panel[open]>.df-details-toggle{background:#f3f7fa}
+.df-details-toggle:before{content:'▦';font-size:17px;line-height:1;color:#506b81;margin-right:3px}
+.df-details-toggle:after{margin-left:auto}
+.df-scroll-help{padding:7px 12px;margin:0;font-size:11px;line-height:1.45;color:var(--df-soft-text);background:#fbfcfe;border-bottom:1px solid var(--df-muted-line)}
+.df-card-table{min-width:670px;font-size:13px;table-layout:fixed;line-height:1.4}
+.df-card-table thead th{font-size:12px;font-weight:520;padding:10px 8px;background:#eaf0f5;color:#4f6275;letter-spacing:0}
+.df-card-table td,.df-card-table tbody th{font-size:12.5px;font-weight:400;padding:11px 8px}
+.df-card-table .df-market-link{font-size:12.5px;font-weight:520}
+.df-card-table .df-price{font-size:13.5px;font-weight:590}
+.df-card-table .df-coupon,.df-card-table .df-shipping,.df-card-table .df-total,.df-card-table .df-difference{font-size:12.5px;font-weight:450}
+.df-amazon-discount,.df-original-price{font-size:11px;font-weight:400}
+.df-best-badge{font-size:10px;font-weight:560}
+.df-card-table .df-lowest-product-price{background:#eef8f4}
+.df-card-table th:first-child{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 #e6ebf0}
+.df-card-table thead th:first-child{z-index:2;background:#eaf0f5}
+.df-card-table tr.df-lowest-product-price th:first-child{background:#eef8f4}
+.df-quick-table thead th{font-weight:500;font-size:12px}
+.df-quick-table .df-quick-price,.df-quick-table .df-quick-saving{font-weight:560!important}
+.df-quick-link{font-weight:520}
+.df-quick-badge{font-weight:550}
+.df-position-heading strong,.df-position-status{font-weight:550}
+.df-position-note{font-weight:400}
+.df-manual-label,.df-manual-market{font-weight:450}
+/* In compact 3-column layouts horizontal scrolling is limited to the table,
+   while the marketplace stays visible at the left edge. */
+@media (max-width:749px){
+ .df-item-title,.df-title-button{font-size:15.5px;font-weight:500}
+ .df-card-table{min-width:670px}
+ .df-card-table thead th{font-size:12.5px}
+ .df-card-table tbody td,.df-card-table tbody th{font-size:13px}
+ .df-scroll-help{font-size:12px}
+}
+.df-scroll-help[hidden]{display:none!important}
+
+/* Accessible horizontal controls for the six-column comparison table. */
+.df-table-tools{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:6px 11px;background:#fafbfd;border-bottom:1px solid var(--df-muted-line)}
+.df-table-tools .df-scroll-help{flex:1;min-width:0;background:transparent;border:0;margin:0;padding:0;color:#607184;font-size:10.5px;font-weight:400}
+.df-table-scroll-actions{display:flex;gap:4px;flex-shrink:0}
+.df-table-scroll-btn{display:inline-flex;justify-content:center;align-items:center;background:#fff;color:#245c77;border:1px solid #cbd5df;border-radius:6px;font-size:15px;font-weight:400;width:26px;height:25px;cursor:pointer;line-height:1}
+.df-table-scroll-btn:hover,.df-table-scroll-btn:focus-visible{background:#e9f4f9;border-color:#9cb5c7}
+.df-table-tools[hidden]{display:none!important}
+@media(max-width:749px){.df-table-tools .df-scroll-help{font-size:11px}.df-table-scroll-btn{width:30px;height:28px}}
+/* A small trophy, as in Best Price Finder, replaces the heavy star label. */
+.df-quick-badge:before,.df-best-badge:before{content:'🏆 ';font-size:10px;color:#a87008}
+
+.df-table-scroll-btn:disabled{opacity:.3;cursor:default;background:#f7f9fa;border-color:#e6eaf0}
+
+/* v4.1.18: Amazon Price Watch four-column comparison, no horizontal scroll.
+   Paese / Spedizione / Prezzo / Totale with coupon under Prezzo and
+   risparmio under Totale only when supported by verified offers. */
+.df-table-wrap{width:100%;max-width:100%;min-width:0;overflow:visible!important;scrollbar-width:none}
+.df-card-table{width:100%;min-width:0!important;max-width:100%;table-layout:fixed;border-collapse:collapse}
+.df-card-table th:first-child{width:25%;position:static!important;left:auto!important}
+.df-card-table th:nth-child(2){width:22%}
+.df-card-table th:nth-child(3){width:28%}
+.df-card-table th:nth-child(4){width:25%}
+.df-card-table td,.df-card-table tbody th{min-width:0;max-width:100%;padding:10px 6px;font-size:12px;line-height:1.4;overflow-wrap:anywhere;word-break:normal}
+.df-card-table thead th{padding:9px 5px;font-size:11px;font-weight:500;letter-spacing:0;text-align:right}
+.df-card-table thead th:first-child{text-align:left}
+.df-card-table .df-price{font-size:13px;font-weight:570;text-align:right;white-space:normal}
+.df-card-table .df-shipping,.df-card-table .df-total{font-size:12.5px;font-weight:470;text-align:right}
+.df-card-table .df-market-link{display:inline-flex;gap:4px;align-items:center;justify-content:center;font-size:12.5px;font-weight:570;white-space:nowrap}
+.df-card-table tbody .df-country{text-align:left;font-weight:470}
+.df-country .df-market-link img{width:18px;height:13px;flex-shrink:0;border-radius:0}
+.df-card-table .df-lowest-product-price th:first-child{box-shadow:inset 3px 0 #2d9655!important}
+.df-original-price,.df-amazon-discount{display:block;font-size:10px;font-weight:400;line-height:1.3;overflow-wrap:anywhere}
+.df-card-table .df-coupon{display:block;font-size:10.5px;font-weight:500;color:#17683f;line-height:1.35;margin-top:4px}
+.df-card-table .df-coupon[hidden]{display:none!important}
+.df-card-table .df-difference{display:block;font-size:10.5px;font-weight:550;color:#177a43;line-height:1.35;margin-top:4px}
+.df-card-table .df-difference:empty{display:none!important}
+
+.df-best-badge{font-size:9px;font-weight:550;white-space:normal;padding:2px 3px;line-height:1.2}
+.df-watch-price-basis,.df-watch-price-note,.df-table-tools{display:none!important}
+.df-watch-price-head{margin-bottom:31px;justify-content:flex-start}
+.df-watch-price-title{font-size:13px;font-weight:600}
+.df-card-table .df-lowest-product-price td,.df-card-table .df-lowest-product-price th{background:#ecf8ef}
+
+
+
+
+/* v4.1.18 — six-column table remains tabular at every viewport width. */
+.df-gallery .df-item{container-type:inline-size}
+.df-item .df-table-wrap{width:100%;max-width:100%;min-width:0;overflow:visible!important}
+.df-item .df-card-table{width:100%;min-width:0!important;max-width:100%;table-layout:fixed;border-collapse:collapse}
+.df-item .df-card-table thead{display:table-header-group;position:static;width:auto;height:auto;clip-path:none;white-space:normal}
+.df-item .df-card-table tbody{display:table-row-group;padding:0;background:transparent}
+.df-item .df-card-table tbody tr:not([hidden]){display:table-row;border:0;border-radius:0;box-shadow:none}
+.df-item .df-card-table th:first-child{width:22%;position:static!important;left:auto!important}
+.df-item .df-card-table th:nth-child(2){width:17%}
+.df-item .df-card-table th:nth-child(3){width:13%}
+.df-item .df-card-table th:nth-child(4){width:16%}
+.df-item .df-card-table th:nth-child(5){width:15%}
+.df-item .df-card-table th:nth-child(6){width:17%}
+.df-item .df-card-table th,.df-item .df-card-table td{box-sizing:border-box;min-width:0;max-width:100%;padding:12px 11px;border-bottom:1px solid #e6ecf2;vertical-align:middle;overflow-wrap:anywhere;word-break:normal}
+.df-item .df-card-table thead th{font-size:12px;font-weight:500;line-height:1.3;color:#526477;text-align:right;background:#eaf0f5}
+.df-item .df-card-table thead th:first-child{text-align:left}
+.df-item .df-card-table tbody th.df-country{display:table-cell;text-align:left;line-height:1.4;font-weight:450;background:#fff;box-shadow:none}
+.df-item .df-card-table tbody td{display:table-cell;text-align:right;font-size:12px;line-height:1.35;font-weight:450;background:#fff}
+.df-item .df-card-table tbody td::before{content:none}
+.df-item .df-card-table tbody .df-market-link{font-size:12.5px;font-weight:500;gap:5px}
+.df-item .df-card-table tbody .df-country .df-best-badge{display:table;margin:5px 0 0;padding:3px 6px;font-size:10px;font-weight:550;max-width:100%;white-space:normal;min-width:0}
+.df-item .df-card-table tbody .df-country .df-best-badge[hidden]{display:none!important}
+.df-item .df-card-table .df-price{font-size:12.5px;font-weight:600;white-space:normal;color:#216c45}
+.df-item .df-card-table .df-coupon,.df-item .df-card-table .df-shipping,.df-item .df-card-table .df-total{font-size:12px;font-weight:450;color:#536578}
+.df-item .df-card-table .df-difference{font-size:12px;font-weight:500;color:#718093;white-space:normal}
+.df-item .df-card-table .df-difference-cheaper{font-weight:600;color:#188151;white-space:normal}
+.df-item .df-card-table .df-difference:empty{display:table-cell!important}
+.df-item .df-card-table .df-lowest-product-price > *{background:#ebf7f0}
+/* The hovered surface covers the entire table row, including the country cell.
+   Previous sticky and highlighted backgrounds must not punch holes in hover. */
+.df-item .df-card-table tbody tr.df-offer-row[data-price-verified="true"]:hover > *,
+.df-item .df-card-table tbody tr.df-offer-row[data-price-verified="true"]:focus-within > *,
+.df-item .df-card-table tbody tr.df-offer-row[data-price-verified="true"]:focus-visible > *{
+ background:#ffefd3!important;
+ transition:background-color .14s ease;
+}
+.df-item .df-card-table tbody tr.df-offer-row[data-price-verified="true"]:focus-visible{outline:2px solid #d78e18;outline-offset:-2px}
+
+/* v4.1.18 — regression fix: real six-column table, one offer = one row.
+   Keep every cell in the same table row and no horizontal scrolling. */
+.df-item .df-table-wrap{overflow-x:clip!important;overflow-y:visible!important;min-width:0;max-width:100%}
+.df-item .df-card-table{display:table!important;width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed;border-collapse:collapse}
+.df-item .df-card-table thead{display:table-header-group!important;position:static!important;width:auto!important;height:auto!important;clip-path:none!important;white-space:normal!important}
+.df-item .df-card-table tbody{display:table-row-group!important;gap:0!important;padding:0!important;background:transparent!important}
+.df-item .df-card-table tbody tr:not([hidden]){display:table-row!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.df-item .df-card-table thead th:nth-child(1){width:18%}
+.df-item .df-card-table thead th:nth-child(2){width:19%}
+.df-item .df-card-table thead th:nth-child(3){width:13%}
+.df-item .df-card-table thead th:nth-child(4){width:16%}
+.df-item .df-card-table thead th:nth-child(5){width:15%}
+.df-item .df-card-table thead th:nth-child(6){width:19%}
+.df-item .df-card-table tbody th.df-country{display:table-cell!important;width:auto!important;position:static!important;box-shadow:none;white-space:normal;vertical-align:middle}
+.df-item .df-card-table tbody td{display:table-cell!important;width:auto!important;position:static!important;text-align:right!important;vertical-align:middle;overflow-wrap:normal;word-break:normal}
+.df-item .df-card-table tbody td::before{content:none!important;display:none!important}
+.df-item .df-card-table th,.df-item .df-card-table td{padding:9px 4px!important;min-width:0;max-width:100%;border-bottom:1px solid #e5edf3}
+.df-item .df-card-table tbody .df-market-link{gap:3px;white-space:nowrap;max-width:100%;justify-content:flex-start}
+.df-item .df-card-table tbody .df-country .df-best-badge{display:block;white-space:normal;overflow-wrap:normal;margin:3px 0 0;padding:2px 3px;font-size:9px;line-height:1.2;max-width:100%;text-align:center}
+.df-item .df-card-table .df-price,.df-item .df-card-table .df-total,.df-item .df-card-table .df-shipping,.df-item .df-card-table .df-coupon,.df-item .df-card-table .df-difference{white-space:normal;line-height:1.3;overflow-wrap:normal;word-break:normal;font-size:clamp(10px,.82vw,12px)}
+.df-item .df-card-table .df-difference-cheaper{white-space:normal}
+.df-item .df-card-table .df-original-price,.df-item .df-card-table .df-amazon-discount{font-size:10px;white-space:normal;overflow-wrap:anywhere}
+.df-item .df-card-table tbody tr.df-lowest-product-price > th,
+.df-item .df-card-table tbody tr.df-lowest-product-price > td{background-color:#e7f5e9!important}
+.df-item .df-card-table tbody tr.df-offer-row[data-price-verified="true"]:is(:hover,:focus-within,:focus-visible) > th,
+.df-item .df-card-table tbody tr.df-offer-row[data-price-verified="true"]:is(:hover,:focus-within,:focus-visible) > td{background-color:#ffefd3!important}
+@media (min-width:750px) and (max-width:1199px){
+ .df-gallery:not(.df-gallery--single){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:749px){
+ .df-gallery:not(.df-gallery--single){grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:500px){
+ .df-item .df-card-table th,.df-item .df-card-table td{padding:9px 2px!important}
+ .df-item .df-card-table thead th{font-size:10px!important;letter-spacing:-.15px;white-space:normal}
+ .df-item .df-card-table .df-price,.df-item .df-card-table .df-total,.df-item .df-card-table .df-shipping,.df-item .df-card-table .df-coupon,.df-item .df-card-table .df-difference{font-size:10px!important;line-height:1.2}
+ .df-item .df-card-table tbody .df-market-link{font-size:11px!important;gap:2px}
+ .df-item .df-card-table .df-country .df-market-link img{width:14px;height:10px;object-fit:cover}
+ .df-item .df-card-table tbody .df-country .df-best-badge{font-size:8px;letter-spacing:-.2px}
+ .df-item .df-card-table .df-original-price,.df-item .df-card-table .df-amazon-discount{font-size:9px!important}
+}
+
+/* v4.1.18 — five visible columns: Paese | Spedizione | Prezzo | Totale | Differenza.
+   The optional coupon continues in the backend, but is not a standalone column.
+   Preserve one row per offer and never introduce sideways scrolling. */
+.df-item .df-card-table{table-layout:fixed!important;max-width:100%!important;width:100%!important;min-width:0!important}
+.df-item .df-card-table thead th:nth-child(1){width:21%}
+.df-item .df-card-table thead th:nth-child(2){width:17%}
+.df-item .df-card-table thead th:nth-child(3){width:24%}
+.df-item .df-card-table thead th:nth-child(4){width:17%}
+.df-item .df-card-table thead th:nth-child(5){width:21%}
+.df-item .df-card-table thead th:nth-child(6){width:auto}
+.df-item .df-card-table thead th,
+.df-item .df-card-table tbody th,
+.df-item .df-card-table tbody td{padding:10px 4px!important}
+.df-item .df-card-table thead th:first-child,
+.df-item .df-card-table tbody th.df-country{padding-left:12px!important}
+.df-item .df-card-table thead th:last-child,
+.df-item .df-card-table tbody td:last-child{padding-right:12px!important}
+.df-item .df-card-table .df-coupon-detail{display:block;font-size:10px;font-weight:450;color:#516b60;line-height:1.3;margin-top:3px;white-space:normal;overflow-wrap:anywhere}
+.df-item .df-insight-banner{display:flex;align-items:center;gap:5px 9px}
+.df-item .df-insight-banner .df-insight-cta{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;max-width:100%;padding:8px 12px;margin:7px 0 0 auto;border:1px solid #bd8c19;border-radius:8px;background:linear-gradient(180deg,#ffe7a7 0%,#f0c351 100%);box-shadow:0 2px 0 rgba(104,69,7,.18);color:#273544;font:600 12px/1.25 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:normal;text-align:center;cursor:pointer;transition:background-color .12s ease,box-shadow .12s ease,transform .12s ease}
+.df-item .df-insight-banner .df-insight-cta:hover{background:linear-gradient(180deg,#ffdf85,#efb934);box-shadow:0 3px 8px rgba(104,69,7,.16);transform:translateY(-1px)}
+.df-item .df-insight-banner .df-insight-cta:active{transform:translateY(0)}
+.df-item .df-insight-banner .df-insight-cta:focus-visible{outline:3px solid #cd8419;outline-offset:2px}
+@media(max-width:500px){
+ .df-item .df-card-table thead th,
+ .df-item .df-card-table tbody th,
+ .df-item .df-card-table tbody td{padding:9px 2px!important}
+ .df-item .df-card-table thead th:first-child,
+ .df-item .df-card-table tbody th.df-country{padding-left:7px!important}
+ .df-item .df-card-table thead th:last-child,
+ .df-item .df-card-table tbody td:last-child{padding-right:7px!important}
+ .df-item .df-insight-banner .df-insight-cta{width:100%;margin:8px 0 0;font-size:13px}
+}
+
+.df-item .df-insight-banner[hidden]{display:none!important}
+
+/* v4.1.18: concise CTA text, generous tap target, no full-width mobile button. */
+.df-item .df-insight-banner .df-insight-cta{min-height:44px;min-width:80px;padding:9px 16px;margin:6px 0 0 auto;font-size:13px;font-weight:600;white-space:nowrap}
+@media(max-width:500px){.df-item .df-insight-banner .df-insight-cta{width:auto;margin:9px 0 0 auto;font-size:13px}}
+
+/* DealFinder v4.1.19 — compact grid; BPF 2.3.1 SVG/icons and UI visual language. */
+.df-item .df-insight-banner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:9px;row-gap:0}
+.df-item .df-insight-content{min-width:0;display:grid;gap:3px;align-content:start}
+.df-item .df-insight-main{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;min-width:0;line-height:1.35}
+.df-item .df-insight-market{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:100%;vertical-align:middle;overflow-wrap:anywhere}
+.df-item .df-insight-market img{display:block;width:19px;height:14px;object-fit:cover;flex:none;border:1px solid #0001;border-radius:2px}
+.df-item .df-insight-footnote{display:block;min-width:0}
+.df-item .df-insight-banner .df-insight-cta{grid-column:2;grid-row:1;align-self:start;justify-self:end;margin:0!important;width:auto!important;max-width:100%;min-width:68px;padding:9px 12px}
+.df-item .df-bpf-icon{width:1em;height:1em;display:inline-block;flex:0 0 auto;vertical-align:-.125em}
+/* BPF best-price colors and original SVG trophy, rather than emoji/pseudo-elements. */
+.df-item .df-best-badge{display:inline-flex!important;align-items:center;justify-content:center;gap:3px;background:#e8f7f1!important;border:1px solid #9acdbb!important;color:#067d62!important;border-radius:3px!important;max-width:100%}
+.df-item .df-best-badge[hidden]{display:none!important}
+.df-item .df-best-badge::before{content:none!important;display:none!important}
+.df-item .df-best-badge .df-bpf-icon{width:11px;height:11px;display:block}
+.df-item .df-best-badge-label{min-width:0;overflow-wrap:normal;line-height:1.1}
+/* BPF final status line is contextual text, not another boxed callout. */
+.df-item .df-comparison-status{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:0 13px 8px;padding:0;min-height:22px;border:0;background:transparent;color:#665f53;font-size:11px;line-height:1.3}
+.df-item .df-comparison-status-lead{display:inline-flex;align-items:center;justify-content:center;flex:none;color:#067d62;font-weight:750}
+.df-item .df-comparison-status-lead .df-bpf-icon{width:14px;height:14px}
+.df-item .df-comparison-status--error .df-comparison-status-lead{color:#9a640b}
+.df-item .df-comparison-status-spinner{width:12px;height:12px;border:2px solid #d8d2c7;border-top-color:#ff9900;border-radius:50%;animation:df-comparison-spin .8s linear infinite}
+@keyframes df-comparison-spin{to{transform:rotate(360deg)}}
+.df-item .df-comparison-status-text{font-weight:500;color:#334a46}
+.df-item .df-comparison-status-chip{display:inline-flex;align-items:center;padding:2px 6px;border:1px solid #ded8ce;border-radius:999px;background:#fff;color:#6f6759;font-size:10.5px}
+.df-item .df-comparison-status-time{color:#81796c;font-size:10.5px}
+.df-item .df-comparison-unavailable{display:inline-flex;align-items:center;gap:4px;border:1px solid #d8dcdf;border-radius:6px;background:#f7f8f8;color:#565959;padding:3px 7px;font:500 10.5px/1.3 system-ui,sans-serif;cursor:pointer}
+.df-item .df-comparison-unavailable:hover{background:#eef1f2;border-color:#cbd1d4;color:#0f1111}
+.df-item .df-comparison-unavailable .df-bpf-icon{width:11px;height:11px;transition:transform .16s ease}
+.df-item .df-comparison-unavailable--expanded .df-bpf-icon{transform:rotate(180deg)}
+.df-item .df-comparison-retry{display:inline-flex;align-items:center;gap:4px;margin-left:auto;padding:3px 5px;border:0;border-radius:5px;background:transparent;color:#50695d;font:500 11px/1.3 system-ui,sans-serif;cursor:pointer}
+.df-item .df-comparison-retry .df-bpf-icon{width:13px;height:13px}
+.df-item .df-comparison-retry:hover{background:#eff4f1;color:#137152}
+.df-item .df-comparison-retry:focus-visible,.df-item .df-comparison-unavailable:focus-visible{outline:2px solid #09694e;outline-offset:2px}
+/* BPF savings headline: green on savings, teal when selected market is best. */
+.df-item .df-savings-banner{display:flex;align-items:center;gap:8px;margin:0 12px 9px;padding:9px 11px;border:1px solid #a3cfbb;border-left:4px solid #228a54;border-radius:8px;background:#f0faf4;color:#0a6638;font-size:12.5px;font-weight:500;line-height:1.4;animation:df-savings-in .22s ease-out both}
+@keyframes df-savings-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.df-item .df-savings-banner--best{background:#e8f7f1;border-color:#9acdbb;border-left-color:#067d62;color:#067d62}
+.df-item .df-savings-icon{display:inline-flex;align-items:center;justify-content:center;font-size:18px;line-height:1;flex:none}
+.df-item .df-savings-content{min-width:0;overflow-wrap:anywhere}
+.df-item .df-savings-num{font-size:1.15em;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.df-item .df-savings-link{display:inline;padding:0;border:0;background:transparent;color:#096347;font-size:inherit;font-family:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.df-item .df-savings-link:hover{color:#034c34}
+.df-item .df-savings-link:focus-visible{outline:2px solid #126d4c;outline-offset:2px}
+.df-item .df-savings-banner[hidden]{display:none!important}
+@media(max-width:500px){
+ .df-item .df-insight-banner{column-gap:6px;padding:9px}
+ .df-item .df-insight-banner .df-insight-cta{min-width:65px;padding:9px 10px;font-size:12px}
+ .df-item .df-insight-market img{width:17px;height:12px}
+ .df-item .df-comparison-status{margin:0 9px 8px}
+ .df-item .df-savings-banner{margin:0 9px 9px;padding:8px 9px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.df-item .df-comparison-status-spinner{animation:none}.df-item .df-savings-banner{animation:none}}
+
+/* DealFinder v4.1.20 — mirror BPF 2.3.1 state and best-row treatment. */
+.df-item .df-card-table tbody tr.df-offer-row[data-price-verified="false"]{
+  opacity:.60!important;background:#fbfbfb!important;cursor:pointer;
+  transition:opacity .14s ease,background-color .14s ease;
+}
+.df-item .df-card-table tbody tr.df-offer-row[data-price-verified="false"]:is(:hover,:focus-visible){
+  opacity:.72!important;background:#f4f6f6!important;
+}
+.df-item .df-card-table tbody tr.df-offer-row[data-price-verified="false"] > th,
+.df-item .df-card-table tbody tr.df-offer-row[data-price-verified="false"] > td{background:transparent!important;color:#7a7f7f!important}
+.df-item .df-card-table tbody tr.df-offer-row[data-price-verified="false"]:focus-visible{
+  outline:2px solid #647c75;outline-offset:-2px;
+}
+/* Paint the gradient ONCE across the row, not separately on each cell. */
+.df-item .df-card-table tbody tr.df-offer-row.df-lowest-product-price{
+  background:linear-gradient(90deg,#c8f0e0 0%,#e7f6ed 42%,#fff 100%)!important;
+}
+.df-item .df-card-table tbody tr.df-offer-row.df-lowest-product-price:is(:hover,:focus-within,:focus-visible){
+  background:linear-gradient(90deg,#bee9d8 0%,#e6f5ef 45%,#eaf4fa 100%)!important;
+}
+.df-item .df-card-table tbody tr.df-offer-row.df-lowest-product-price > th,
+.df-item .df-card-table tbody tr.df-offer-row.df-lowest-product-price > td,
+.df-item .df-card-table tbody tr.df-offer-row.df-lowest-product-price:is(:hover,:focus-within,:focus-visible) > th,
+.df-item .df-card-table tbody tr.df-offer-row.df-lowest-product-price:is(:hover,:focus-within,:focus-visible) > td{
+  background:transparent!important;background-color:transparent!important;
+}
+.df-item .df-card-table tbody tr.df-offer-row.df-lowest-product-price > th.df-country{
+  box-shadow:inset 4px 0 #218b55!important;
+}
+/* Marketplace name in the table is static; the entire row is the link. */
+.df-item .df-card-table .df-market-link{cursor:inherit}
+.df-item .df-card-table tbody tr.df-offer-row[role="link"]{cursor:pointer}
+
+
+/* DealFinder v4.1.21 — Best Price Finder 2.3.1 typographic hierarchy.
+   Keep native five-column <table>, row interactivity, sorting and EUR values.
+   Table cells mirror the original BPF intent: neutral data text, Amazon-teal
+   marketplace links, heavier aligned price figures and clear winner contrast.
+   Scale adapts to DealFinder's three-card and narrow single-card layouts. */
+.df-item .df-card-table{
+  font-family:"Amazon Ember",Arial,"Segoe UI",sans-serif;
+  color:#0f1111;
+  font-variant-numeric:tabular-nums;
+}
+.df-item .df-card-table thead th{
+  background-color:#f7f8f8;
+  color:#565959;
+  font-size:10.5px;
+  font-weight:700;
+  line-height:1.18;
+  letter-spacing:.25px;
+  text-transform:uppercase;
+}
+.df-item .df-card-table tbody th.df-country,
+.df-item .df-card-table tbody td{
+  color:#0f1111;
+  font-size:clamp(10px,.84vw,12px);
+  font-weight:400;
+  line-height:1.3;
+}
+.df-item .df-card-table tbody .df-market-link{
+  color:#007185;
+  font-size:clamp(10.5px,.87vw,12px);
+  font-weight:700;
+  letter-spacing:.1px;
+  line-height:1.3;
+}
+.df-item .df-card-table tbody td.df-price{
+  color:#0f1111;
+  font-size:clamp(10.5px,.93vw,12.5px);
+  font-weight:700;
+  line-height:1.3;
+}
+.df-item .df-card-table tbody tr.df-offer-row.df-lowest-product-price td.df-price{
+  color:#067d62;
+  font-weight:800;
+}
+.df-item .df-card-table tbody td.df-shipping,
+.df-item .df-card-table tbody td.df-total{
+  color:#0f1111;
+  font-size:clamp(10px,.84vw,12px);
+  font-weight:500;
+  line-height:1.3;
+}
+.df-item .df-card-table tbody td.df-difference{
+  color:#565959;
+  font-size:clamp(10px,.84vw,12px);
+  font-weight:500;
+  line-height:1.3;
+}
+.df-item .df-card-table tbody td.df-difference-cheaper{
+  color:#067d62;
+  font-weight:700;
+}
+.df-item .df-card-table tbody .df-country .df-best-badge{
+  font-weight:600;
+  line-height:1.1;
+}
+.df-item .df-card-table .df-amazon-discount,
+.df-item .df-card-table .df-coupon-detail{font-weight:400}
+/* Original BPF banner has a quieter body. Emphasise the amount just enough
+   for scanning without the previous extra-bold 800 weight. */
+.df-item .df-savings-banner.df-savings-banner--save,
+.df-item .df-savings-banner.df-savings-banner--save .df-savings-content{font-weight:400}
+.df-item .df-savings-banner.df-savings-banner--save .df-savings-num{font-weight:600}
+.df-item .df-savings-banner.df-savings-banner--save .df-savings-link{font-weight:500}
+/* The BPF compact header adapts inside its widget; DealFinder's narrow cards
+   require the same optical hierarchy with slightly smaller tracked caps. */
+@container (max-width:440px){
+  .df-item .df-card-table thead th{font-size:9.5px;letter-spacing:0}
+}
+@container (max-width:345px){
+  .df-item .df-card-table thead th{font-size:9px;letter-spacing:0}
+  /* Give the complete savings heading breathing room rather than truncate it. */
+  .df-item .df-card-table thead th:nth-child(1){width:21%}
+  .df-item .df-card-table thead th:nth-child(2){width:15%}
+  .df-item .df-card-table thead th:nth-child(3){width:21%}
+  .df-item .df-card-table thead th:nth-child(4){width:17%}
+  .df-item .df-card-table thead th:nth-child(5){width:26%}
+  /* Do not wrap the last letter of the full, untranslated Risparmio label. */
+  .df-item .df-card-table thead th:last-child{
+    font-size:8.5px;
+    letter-spacing:-.15px;
+    white-space:nowrap;
+  }
+  .df-item .df-card-table tbody .df-market-link{font-size:10.5px}
+}
+
+/* DealFinder v4.1.22 — original Best Price Finder 2.3.1 Difference structure.
+   A red positive value means the offer costs more than the selected store;
+   a green negative value means it costs less. Amount and percent are stacked.
+   All totals/prices come from the same checked basis, never mixed. */
+.df-item .df-card-table tbody td.df-difference{
+  display:table-cell!important;
+  text-align:right;
+  vertical-align:middle;
+  padding-top:7px!important;
+  padding-bottom:7px!important;
+  color:#565959;
+  font-variant-numeric:tabular-nums;
+  font-weight:400;
+  white-space:normal;
+}
+.df-item .df-difference .price-difference-container{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:flex-end;
+  text-align:right;
+  gap:1px;
+  max-width:100%;
+  line-height:1.2;
+}
+.df-item .df-difference .price-difference-amount{
+  display:inline-block;
+  font-weight:700;
+  font-size:clamp(10px,.84vw,12px);
+  line-height:1.2;
+  white-space:nowrap;
+}
+.df-item .df-difference .percentage-text{
+  display:block;
+  font-size:10px;
+  font-weight:400;
+  opacity:.75;
+  margin-top:1px;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.df-item .df-difference .price-difference--positive{color:#067d62}
+.df-item .df-difference .price-difference--positive .price-difference-amount{
+  background:#ebf7f0;
+  color:#067d62;
+  border-radius:4px;
+  padding:1px 5px;
+}
+.df-item .df-difference .price-difference--negative{color:#b12704}
+.df-item .df-difference .price-difference--negative .price-difference-amount{color:#b12704}
+@container (max-width:345px){
+  .df-item .df-card-table thead th:last-child{font-size:9px;letter-spacing:-.12px}
+  .df-item .df-card-table thead th:nth-child(1){width:21%}
+  .df-item .df-card-table thead th:nth-child(2){width:15%}
+  .df-item .df-card-table thead th:nth-child(3){width:20%}
+  .df-item .df-card-table thead th:nth-child(4){width:17%}
+  .df-item .df-card-table thead th:nth-child(5){width:27%}
+  .df-item .df-difference .price-difference-amount{font-size:9.5px}
+  .df-item .df-difference .percentage-text{font-size:9px}
+}
+
+/* 4.1.35 | Policy clarity without additional table columns */
+.df-price-timestamp{display:block;margin-top:3px;font-size:clamp(.58rem,.8vw,.68rem);line-height:1.25;font-weight:400;color:#667181;white-space:normal}
+.df-policy-footer{padding-top:22px;padding-bottom:24px;font-size:.8rem;color:#526074;line-height:1.6}
+.df-policy-footer p{margin:9px 0}.df-price-policy{border:1px solid #eadacb;border-radius:10px;padding:14px 17px;background:#fff9f3;color:#29313d}
+.df-price-policy strong{font-size:.87rem}.df-price-policy p{margin:7px 0 0}
+.df-policy-links{display:flex;flex-wrap:wrap;gap:13px 22px;margin-top:14px}.df-policy-links a{color:#91501f;text-underline-offset:3px}
+@media(max-width:560px){.df-price-timestamp{font-size:.61rem}}
+
+/* Unified appearance for the shared search/compare chrome in dark mode. */
+html[data-theme=dark] body{background:#172130;color:#ecf1f8}
+html[data-theme=dark] .head h1{color:#f1f4f8}
+html[data-theme=dark] .head p{color:#c3cfda}
+html[data-theme=dark] .panel,html[data-theme=dark] .df-item,html[data-theme=dark] .notice{background:#253144;border-color:#3f5063;color:#edf2f8}
+html[data-theme=dark] .df-card-table thead,html[data-theme=dark] .df-comparison-summary{background:#303e53}
+html[data-theme=dark] .df-card-table th,html[data-theme=dark] .df-card-table td{border-color:#4a5a6f;color:#eaf0f7}
+html[data-theme=dark] .df-form-label{color:#edf2f8}
+html[data-theme=dark] .df-item-title{color:#f1f4f8}
+html[data-theme=dark] .df-card-table .df-price{color:#7be3a6}
+html[data-theme=dark] .df-price-policy{background:#29313a;color:#ffdfbb;border-color:#8e6746}
+
+/* v4.1.40 — higher contrast, accessible loading status without layout shift. */
+.df-item .df-comparison-status-spinner{width:17px;height:17px;border-width:2.5px;flex:none;vertical-align:middle}
+@media(prefers-reduced-motion:reduce){.df-item .df-comparison-status-spinner{animation:none}}
+
+/* Informational landing content; kept below the functional search panel. */
+.df-compare-seo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;max-width:1160px;margin:1.7rem auto 2.4rem;padding:0 .35rem}
+.df-compare-seo>div{padding:1rem 1.15rem;border:1px solid var(--df-border,rgba(128,145,162,.22));border-radius:16px;background:var(--df-surface,rgba(255,255,255,.04))}
+.df-compare-seo h2{font-size:clamp(1rem,1.45vw,1.13rem);font-weight:580;line-height:1.4;margin:0 0 .6rem}
+.df-compare-seo p{font-size:.91rem;line-height:1.75;opacity:.82;margin:0}
+@media(max-width:650px){.df-compare-seo{grid-template-columns:1fr;margin:1.1rem auto 1.8rem;gap:.65rem}.df-compare-seo>div{padding:.9rem 1rem}}
+
+/* v4.1.44 — iOS focus zoom prevention and accessible dark comparison metadata. */
+@media(max-width:768px){#compareInput,.df-keyword-shell input,.df-compare-market-picker,.df-search-fields input,.df-search-fields select{font-size:16px!important}}
+html[data-theme=dark] .df-price-timestamp,html[data-theme=dark] .df-policy-footer{color:#d0dbea}
+html[data-theme=dark] .df-policy-links a{color:#ffc58e}
+html[data-theme=dark] .df-compare-seo p{opacity:1;color:#d2dfed}
+/* v4.1.44 — form controls in dark mode must not look like a light-theme island. */
+html[data-theme=dark] .df-compare-market-picker,
+html[data-theme=dark] .df-keyword-shell input,
+html[data-theme=dark] .df-market-menu,
+html[data-theme=dark] .df-market-menu button,
+html[data-theme=dark] .compare-suggestions,
+html[data-theme=dark] .compare-suggestions button{
+  background:#1b2635;color:#edf4fd;border-color:#64758a;
+}
+html[data-theme=dark] .df-keyword-shell input::placeholder{color:#b9c9dc;opacity:1}
+html[data-theme=dark] .df-search-mark{color:#b8c9dc}
+html[data-theme=dark] .df-chevron{border-color:#bfcddd}
+html[data-theme=dark] .df-market-menu button:hover,
+html[data-theme=dark] .df-market-menu button:focus-visible,
+html[data-theme=dark] .compare-suggestions button:hover,
+html[data-theme=dark] .compare-suggestions button[aria-selected=true]{background:#344357;color:#fff}
+html[data-theme=dark] .head .overline{color:#ffb977}
+
+/* v4.2.8 — clearer marketplace loading state, without changing completed status. */
+.df-item .df-comparison-status.df-comparison-status--loading{
+ display:flex;justify-content:center;align-items:center;flex-wrap:wrap;
+ gap:10px;margin:4px 13px 12px;padding:12px 16px;min-height:52px;
+ border:1px solid #d5e0e7;border-radius:9px;background:#f3f8fb;
+ text-align:center;color:#203743;
+}
+.df-item .df-comparison-status--loading .df-comparison-status-spinner{
+ width:24px;height:24px;border:3px solid #d5e3e9;border-top-color:#ff9900;
+}
+.df-item .df-comparison-status--loading .df-comparison-status-text{
+ font-size:13px;font-weight:650;line-height:1.45;color:#203743;
+}
+html[data-theme=dark] .df-item .df-comparison-status--loading{
+ background:#203548;border-color:#49637a;color:#edf5fb;
+}
+html[data-theme=dark] .df-item .df-comparison-status--loading .df-comparison-status-text{color:#edf5fb}
+html[data-theme=dark] .df-item .df-comparison-status--loading .df-comparison-status-spinner{border-color:#537189;border-top-color:#ffb443}
+@media(max-width:500px){.df-item .df-comparison-status.df-comparison-status--loading{margin:4px 9px 12px;padding:12px 10px;min-height:54px}}
+
+
+/* v4.2.9 — uniform product-image panels and readable comparison UI. */
+.df-item .df-product-visual,
+html[data-theme=dark] .df-item .df-product-visual { background:#fff!important; }
+.df-item .df-unit-price{display:block;margin-top:4px;color:#526273;font-size:11px;line-height:1.35;font-weight:550;overflow-wrap:anywhere}
+html[data-theme=dark] .df-item .df-unit-price{color:#d4e3f1}
+
+/* The old BPF-inspired selectors forced #0f1111 on dark navy cells.
+   These overrides follow those selectors and retain neutral contrast across
+   best-offer, unavailable, hover and keyboard-focus states. */
+html[data-theme=dark] .df-item .df-title-button{color:#f2f6fc}
+html[data-theme=dark] .df-item .df-title-button:hover{color:#a7dcff}
+html[data-theme=dark] .df-item .df-rating,
+html[data-theme=dark] .df-item .df-review-count,
+html[data-theme=dark] .df-item .df-card-caption,
+html[data-theme=dark] .df-item .df-card-waiting{color:#d6e2ef}
+html[data-theme=dark] .df-item .df-card-table{color:#edf4fc}
+html[data-theme=dark] .df-item .df-card-table thead th{background:#35445a;color:#edf4fc;border-color:#526681}
+html[data-theme=dark] .df-item .df-card-table tbody th.df-country,
+html[data-theme=dark] .df-item .df-card-table tbody td,
+html[data-theme=dark] .df-item .df-card-table tbody td.df-price,
+html[data-theme=dark] .df-item .df-card-table tbody td.df-shipping,
+html[data-theme=dark] .df-item .df-card-table tbody td.df-total,
+html[data-theme=dark] .df-item .df-card-table tbody td.df-difference{background:#263548!important;color:#ecf3fa!important;border-color:#435773}
+html[data-theme=dark] .df-item .df-card-table tbody .df-market-link{color:#a2e7fb}
+html[data-theme=dark] .df-item .df-card-table tbody tr.df-offer-row.df-lowest-product-price > th,
+html[data-theme=dark] .df-item .df-card-table tbody tr.df-offer-row.df-lowest-product-price > td{background:#173e36!important;color:#f0f8f3!important}
+html[data-theme=dark] .df-item .df-card-table tbody tr.df-offer-row[data-price-verified="true"]:is(:hover,:focus-within,:focus-visible) > th,
+html[data-theme=dark] .df-item .df-card-table tbody tr.df-offer-row[data-price-verified="true"]:is(:hover,:focus-within,:focus-visible) > td{background:#425271!important;color:#fff!important}
+html[data-theme=dark] .df-item .df-card-table tbody td.df-price .df-price-timestamp{color:#d1dfed}
+html[data-theme=dark] .df-item .df-card-table .df-amazon-discount,
+html[data-theme=dark] .df-item .df-card-table .df-coupon-detail{color:#a6f1c7}
+html[data-theme=dark] .df-item .df-card-table .df-difference .price-difference--positive,
+html[data-theme=dark] .df-item .df-card-table .df-difference .price-difference--positive .price-difference-amount{color:#155c43;background:#c5f2d7}
+html[data-theme=dark] .df-item .df-card-table .df-difference .price-difference--negative,
+html[data-theme=dark] .df-item .df-card-table .df-difference .price-difference--negative .price-difference-amount{color:#ffaaa3}
+html[data-theme=dark] .df-item .df-card-table .df-country .df-best-badge{background:#175e44;color:#fff;border-color:#46c691}
+html[data-theme=dark] .df-item .df-price-position{background:#2d3d51;color:#eff5fd;border-color:#516985}
+html[data-theme=dark] .df-item .df-watch-price-title{color:#ffce86}
+html[data-theme=dark] .df-item .df-watch-price-range--good .df-watch-price-title{color:#a0f1bd}
+html[data-theme=dark] .df-item .df-watch-price-range--high .df-watch-price-title{color:#ffa49b}
+html[data-theme=dark] .df-item .df-savings-banner{color:#e9f3ff}
+html[data-theme=dark] .df-item .df-insight-content,
+html[data-theme=dark] .df-item .df-insight-main,
+html[data-theme=dark] .df-item .df-insight-market{color:#edf4fc}
+
+/* v4.2.9 mobile comparison: readable native table with horizontal scroll.
+   All five columns stay present; the country sticks while panning. */
+@media(max-width:600px){
+ .df-item .df-table-wrap{max-width:100%;overflow-x:auto!important;scrollbar-width:thin;overscroll-behavior-x:contain;touch-action:pan-x pan-y;border-bottom:1px solid #cedbe7}
+ .df-item .df-card-table{display:table!important;width:620px!important;min-width:620px!important;max-width:none!important;table-layout:fixed!important;border-collapse:separate;border-spacing:0}
+ .df-item .df-card-table thead{display:table-header-group!important;position:static!important;width:auto!important;height:auto!important;clip:auto!important;white-space:normal!important}
+ .df-item .df-card-table tbody{display:table-row-group!important;padding:0!important}
+ .df-item .df-card-table tbody tr.df-offer-row:not([hidden]){display:table-row!important;background:transparent;border:0;padding:0}
+ .df-item .df-card-table tbody tr.df-offer-row > th.df-country,
+ .df-item .df-card-table tbody tr.df-offer-row > td{display:table-cell!important;vertical-align:middle!important;box-shadow:none!important;padding:12px 9px!important;border-bottom:1px solid #dbe3eb!important;font-size:13px!important;line-height:1.4!important;width:auto!important;max-width:none!important;word-break:normal!important;overflow-wrap:normal!important}
+ .df-item .df-card-table thead th{display:table-cell!important;padding:12px 9px!important;font-size:12px!important;letter-spacing:0!important}
+ .df-item .df-card-table tbody tr.df-offer-row > td::before{content:none!important;display:none!important}
+ .df-item .df-card-table thead th:first-child,
+ .df-item .df-card-table tbody th.df-country{position:sticky!important;left:0;z-index:2;min-width:115px;box-shadow:3px 0 4px #17213012!important}
+ .df-item .df-card-table thead th:first-child{z-index:3;background:#f7f8f8}
+ .df-item .df-card-table tbody th.df-country{background:#fff!important}
+ .df-item .df-card-table tbody tr.df-lowest-product-price th.df-country{background:#e4f5e9!important}
+ .df-item .df-card-table thead th:nth-child(1){width:20%}
+ .df-item .df-card-table thead th:nth-child(2){width:21%}
+ .df-item .df-card-table thead th:nth-child(3){width:24%}
+ .df-item .df-card-table thead th:nth-child(4){width:16%}
+ .df-item .df-card-table thead th:nth-child(5){width:19%}
+ .df-item .df-card-table tbody .df-market-link{font-size:13px!important;white-space:nowrap;gap:5px}
+ .df-item .df-card-table tbody .df-market-link img{width:19px!important;height:14px!important}
+ .df-item .df-card-table tbody td.df-price .df-unit-price{font-size:11px}
+ .df-item .df-card-table tbody td.df-price .df-price-timestamp{font-size:10.5px}
+ html[data-theme=dark] .df-item .df-table-wrap{border-color:#4b627f}
+ html[data-theme=dark] .df-item .df-card-table thead th:first-child{background:#35445a!important;color:#ecf3fa!important}
+ html[data-theme=dark] .df-item .df-card-table tbody th.df-country{background:#263548!important;color:#ecf3fa!important}
+ html[data-theme=dark] .df-item .df-card-table tbody tr.df-lowest-product-price th.df-country{background:#173e36!important}
+ html[data-theme=dark] .df-item .df-card-table tbody tr.df-offer-row > th.df-country,
+ html[data-theme=dark] .df-item .df-card-table tbody tr.df-offer-row > td{border-color:#455975!important}
+}
+
+.df-table-mobile-note{display:none}
+@media(max-width:600px){.df-item .df-table-mobile-note{display:block;margin:9px 12px 0;font-size:12px;font-weight:600;color:#4e6378}html[data-theme=dark] .df-item .df-table-mobile-note{color:#d4e3f1}}
+
+/* DealFinder v4.2.11 — Dark-mode contrast audit (comparison widgets).
+   Keep the approved light palette and comparison/price algorithms unchanged.
+   Avoid pale panels with pale text; preserve 4.5:1 body-text contrast. */
+html[data-theme="dark"] .df-item .df-insight-banner{
+  background:#203f39;border-color:#4c8d75;color:#f0fbf6;
+}
+html[data-theme="dark"] .df-item .df-insight-label,
+html[data-theme="dark"] .df-item .df-insight-content,
+html[data-theme="dark"] .df-item .df-insight-main,
+html[data-theme="dark"] .df-item .df-insight-market,
+html[data-theme="dark"] .df-item .df-insight-neutral{color:#effaf5}
+html[data-theme="dark"] .df-item .df-insight-price,
+html[data-theme="dark"] .df-item .df-insight-saving{color:#9af0c3}
+html[data-theme="dark"] .df-item .df-insight-footnote{color:#c7e5d8}
+html[data-theme="dark"] .df-item .df-savings-banner{
+  background:#203d34;border-color:#4d9778;border-left-color:#72d4a2;color:#f0fcf5;
+}
+html[data-theme="dark"] .df-item .df-savings-banner--best{
+  background:#19463c;border-color:#5ca88a;border-left-color:#72ddb3;color:#f0fcf5;
+}
+html[data-theme="dark"] .df-item .df-savings-link{color:#a6f2d0}
+html[data-theme="dark"] .df-item .df-savings-link:hover{color:#ffffff}
+html[data-theme="dark"] .df-item .df-comparison-status{color:#e1ecf7}
+html[data-theme="dark"] .df-item .df-comparison-status-text{color:#edf5fd}
+html[data-theme="dark"] .df-item .df-comparison-status-time{color:#c7d6e8}
+html[data-theme="dark"] .df-item .df-comparison-status-lead{color:#94edc6}
+html[data-theme="dark"] .df-item .df-comparison-status--error .df-comparison-status-lead{color:#ffc88d}
+html[data-theme="dark"] .df-item .df-comparison-status-chip,
+html[data-theme="dark"] .df-item .df-comparison-unavailable{
+  background:#34475d;border-color:#637d98;color:#edf5fd;
+}
+html[data-theme="dark"] .df-item .df-comparison-unavailable:hover,
+html[data-theme="dark"] .df-item .df-comparison-unavailable:focus-visible{
+  background:#405a74;border-color:#8eabc7;color:#ffffff;
+}
+html[data-theme="dark"] .df-item .df-comparison-retry{color:#acebce}
+html[data-theme="dark"] .df-item .df-comparison-retry:hover{background:#2d4b45;color:#e5fff1}
+html[data-theme="dark"] .df-item .df-watch-price-labels span:first-child{color:#a4edc4}
+html[data-theme="dark"] .df-item .df-watch-price-labels span:nth-child(2){color:#ffd37c}
+html[data-theme="dark"] .df-item .df-watch-price-labels span:last-child{color:#ffb1a6}
+html[data-theme="dark"] .df-item .df-watch-price-note{color:#c9d7e6}
+html[data-theme="dark"] .df-item .df-watch-price-basis{
+  background:#34465c;color:#e6eff9;border-color:#637b96;
+}
+html[data-theme="dark"] .df-item .df-card-table tbody tr.df-offer-row[data-price-verified="false"]{
+  opacity:1!important;background:#2b394c!important;
+}
+html[data-theme="dark"] .df-item .df-card-table tbody tr.df-offer-row[data-price-verified="false"] > th,
+html[data-theme="dark"] .df-item .df-card-table tbody tr.df-offer-row[data-price-verified="false"] > td{
+  background:#2b394c!important;color:#cbd8e6!important;
+}
+html[data-theme="dark"] .df-item .df-card-table tbody tr.df-offer-row[data-price-verified="false"]:is(:hover,:focus-visible) > th,
+html[data-theme="dark"] .df-item .df-card-table tbody tr.df-offer-row[data-price-verified="false"]:is(:hover,:focus-visible) > td{
+  background:#354961!important;color:#eaf3ff!important;
+}
+html[data-theme="dark"] .df-item .df-card-table .df-original-price{color:#c2d0e1}
+html[data-theme="dark"] .df-item .df-manual-searches{
+  background:#2a394d;border-color:#526880;
+}
+html[data-theme="dark"] .df-item .df-manual-label{color:#dce8f5}
+html[data-theme="dark"] .df-item .df-manual-market{
+  background:#354b63;border-color:#6785a2;color:#d6edff;
+}
+html[data-theme="dark"] .df-item .df-manual-market:is(:hover,:focus-visible){
+  background:#425d79;border-color:#a4c6e4;color:#fff;
+}
+html[data-theme="dark"] .df-item .df-offer-status{color:#d0deed}
+html[data-theme="dark"] .df-item .df-comparison-summary{background:#303e53}
+html[data-theme="dark"] .df-item .df-summary-heading{color:#d9e6f5}
+html[data-theme="dark"] .df-item .df-summary-value{color:#9eeebf}
+
+
+
+/* v4.2.14 — compact, accessible courier + verified free shipping + supplied Prime SVG.
+   A product-level Prime flag alone never establishes zero-cost shipping. */
+.df-item .df-card-table .df-shipping-verified-free{
+  display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:2px 4px;
+  vertical-align:middle;max-width:100%;
+}
+.df-item .df-card-table .df-shipping-free-group{
+  display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
+}
+.df-item .df-card-table .df-shipping-truck{
+  flex:0 0 auto;width:15px;height:15px;color:#19734b;
+}
+.df-item .df-card-table .df-shipping-free{
+  font-size:inherit;font-weight:750;color:#19734b;white-space:nowrap;
+}
+.df-item .df-card-table .df-prime-logo{
+  display:block;flex:0 0 auto;width:43px;height:auto;max-height:16px;
+  box-sizing:content-box;padding:2px 3px;border-radius:3px;
+  background:#fff;border:1px solid #dde7ed;object-fit:contain;
+}
+html[data-theme=dark] .df-item .df-card-table .df-shipping-free,
+html[data-theme=dark] .df-item .df-card-table .df-shipping-truck{color:#9be8b9}
+html[data-theme=dark] .df-item .df-card-table .df-prime-logo{border-color:#7a91a8}
+@media(max-width:600px){
+  .df-item .df-card-table .df-shipping-verified-free{gap:1px}
+  .df-item .df-card-table .df-shipping-free-group{gap:2px}
+  .df-item .df-card-table .df-shipping-truck{width:12px;height:12px}
+  .df-item .df-card-table .df-prime-logo{width:35px;padding:0 1px}
+}
+
+/* v4.2.15 — transparent Prime asset, responsive wrapping, no inferred free shipping. */
+.df-item .df-card-table .df-shipping-verified-free{
+  display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;
+  gap:3px 5px;max-width:100%;white-space:normal;
+}
+.df-item .df-card-table .df-prime-logo{
+  display:block;flex:0 1 auto;width:47px;height:auto;max-width:100%;max-height:18px;
+  object-fit:contain;background:transparent!important;border:0!important;
+  border-radius:0;padding:0!important;box-shadow:none!important;
+  margin-inline-start:auto;
+}
+.df-item .df-card-table .df-shipping-prime-option{
+  display:inline-flex;flex-wrap:wrap;gap:2px 4px;align-items:center;
+  justify-content:flex-end;vertical-align:middle;max-width:100%;margin-inline-start:3px;
+}
+.df-item .df-card-table .df-prime-shipping-unknown{
+  font-size:10.5px;line-height:1.25;font-weight:500;color:#435365;
+  white-space:normal;text-align:right;
+}
+html[data-theme=dark] .df-item .df-card-table .df-prime-shipping-unknown{color:#d5e2f0}
+html[data-theme=dark] .df-item .df-card-table .df-prime-logo{
+  filter:drop-shadow(0 0 1px rgba(255,255,255,.5));
+}
+@media(max-width:600px){
+  .df-item .df-card-table .df-shipping-verified-free{gap:2px 3px}
+  .df-item .df-card-table .df-prime-logo{width:42px;max-height:16px}
+  .df-item .df-card-table .df-prime-shipping-unknown{font-size:9.5px}
+}
+
+/* v4.2.16 — Prime presence does not prove shipping is free. */
+.df-item .df-card-table .df-prime-unknown-group{
+  display:inline-flex;align-items:center;justify-content:flex-end;
+  gap:3px;min-width:0;white-space:normal;
+}
+.df-item .df-card-table .df-prime-unknown-group .df-shipping-truck{
+  width:13px;height:13px;flex:0 0 auto;color:#445e73;
+}
+html[data-theme=dark] .df-item .df-card-table .df-prime-unknown-group .df-shipping-truck{color:#c3d9eb}
+
+/* v4.2.16: a conditional Prime benefit is labelled directly in the shipping cell.
+   It is never used as a verified zero-cost amount in delivered-total calculations. */
+.df-item .df-card-table .df-shipping-prime-conditional{
+  display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;
+  gap:3px 5px;max-width:100%;vertical-align:middle;white-space:normal;
+}
+.df-item .df-card-table .df-prime-shipping-condition{
+  flex:0 0 100%;width:100%;display:block;font-size:9.5px;line-height:1.28;
+  color:#4f6073;font-weight:500;text-align:right;overflow-wrap:normal;
+}
+html[data-theme=dark] .df-item .df-card-table .df-prime-shipping-condition{color:#d9e5f2}
+@media(max-width:600px){
+  .df-item .df-card-table .df-prime-shipping-condition{font-size:9px;line-height:1.22}
+}
+
+
+/* v4.2.20 — Prime image is the only tooltip trigger; no extra info icon.
+   Fixed popup is attached to body so narrow comparison tables cannot clip it. */
+.df-item .df-card-table .df-prime-shipping-condition{display:none!important}
+.df-item .df-card-table .df-prime-logo-trigger{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  padding:2px;margin:0;border:0;border-radius:3px;
+  background:transparent;color:inherit;cursor:help;max-width:100%;
+  vertical-align:middle;line-height:1;
+}
+.df-item .df-card-table .df-prime-logo-trigger:focus-visible{
+  outline:2px solid #4285f4;outline-offset:2px;
+}
+.df-item .df-card-table .df-prime-logo-trigger .df-prime-logo{
+  margin-inline-start:0;
+}
+.df-detail-tooltip{
+  position:fixed;z-index:2147483000;max-width:min(245px,calc(100vw - 16px));
+  width:max-content;box-sizing:border-box;padding:9px 11px;border-radius:7px;
+  background:#203147;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.27);
+  font:500 12px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  white-space:pre-line;overflow-wrap:break-word;text-align:left;pointer-events:none;
+}
+.df-detail-tooltip[hidden]{display:none!important}
+html[data-theme=dark] .df-detail-tooltip{background:#eef5ff;color:#142b40}
+@media(max-width:600px){
+  .df-item .df-card-table .df-prime-logo-trigger{padding:2px 0}
+  .df-detail-tooltip{font-size:12px;max-width:min(225px,calc(100vw - 16px))}
+}
+
+/* v4.2.22 — Price itself triggers the existing price-details popup. No clock. */
+.df-item .df-card-table tbody td.df-price .df-price-detail-trigger{
+  display:inline-block;max-width:100%;padding:1px 2px;margin:0 -2px;
+  border:0;border-radius:3px;background:transparent;
+  color:inherit;font:inherit;font-weight:inherit;line-height:inherit;
+  letter-spacing:inherit;text-align:inherit;font-variant-numeric:inherit;
+  white-space:normal;overflow-wrap:normal;cursor:help;
+}
+.df-item .df-card-table tbody td.df-price .df-price-detail-trigger:focus-visible{
+  outline:2px solid #2678c9;outline-offset:2px;
+}
+html[data-theme=dark] .df-item .df-card-table tbody td.df-price .df-price-detail-trigger:focus-visible{
+  outline-color:#94caff;
+}
+@media(max-width:600px){
+  .df-item .df-card-table tbody td.df-price .df-price-detail-trigger{min-height:26px;}
+}
+
+/* v4.2.23 — Consistent, keyboard/touch-accessible value tooltips.
+   No additional icons; inherit existing label and difference typography. */
+.df-item .df-card-table .df-inline-detail-trigger,
+.df-item .df-card-table .df-difference-detail-trigger{
+  appearance:none;-webkit-appearance:none;border:0;box-shadow:none;outline-offset:2px;
+  background:transparent;font-family:inherit;letter-spacing:inherit;
+  padding:0;margin:0;text-align:inherit;cursor:help;max-width:100%;
+}
+.df-item .df-card-table .df-inline-detail-trigger{display:block;width:auto;line-height:inherit}
+.df-item .df-card-table .df-difference-detail-trigger{
+  display:inline-flex;flex-direction:column;align-items:flex-end;
+  gap:1px;text-align:right;line-height:1.2;
+}
+.df-item .df-card-table .df-inline-detail-trigger:focus-visible,
+.df-item .df-card-table .df-difference-detail-trigger:focus-visible{
+  outline:2px solid #2678c9;border-radius:3px;
+}
+html[data-theme=dark] .df-item .df-card-table .df-inline-detail-trigger:focus-visible,
+html[data-theme=dark] .df-item .df-card-table .df-difference-detail-trigger:focus-visible{outline-color:#94caff}
+
+
+/* v4.2.25 — readable, right-aligned Amazon price details. */
+.df-item .df-card-table tbody td.df-price .df-price-mainline{
+  display:flex;justify-content:flex-end;align-items:baseline;flex-wrap:wrap;
+  gap:4px 6px;width:100%;text-align:right;
+}
+.df-item .df-card-table tbody td.df-price .df-unit-price{
+  display:block;width:max-content;max-width:100%;margin:4px 0 0 auto;
+  text-align:right;font-weight:400;
+}
+.df-item .df-card-table tbody td.df-price .df-amazon-discount{
+  display:inline-flex;align-items:center;justify-content:center;
+  flex:0 0 auto;margin:0;padding:0 4px;max-width:100%;
+  background:#fff4ee;color:#a53c1b;border:1px solid #f0d1c0;
+  border-radius:4px;font-size:10.5px;font-weight:500;
+  line-height:1.5;white-space:nowrap;text-align:right;
+}
+html[data-theme=dark] .df-item .df-card-table tbody td.df-price .df-amazon-discount{
+  background:#462c29;color:#ffd5c4;border-color:#79544a;
+}
+
+
+/* v4.2.26 — Passive table values: no nested buttons block the marketplace row.
+   Native title is informational; the row remains the sole activation target. */
+.df-item .df-card-table tbody .df-price-detail-trigger,
+.df-item .df-card-table tbody .df-inline-detail-trigger,
+.df-item .df-card-table tbody .df-difference-detail-trigger,
+.df-item .df-card-table tbody .df-prime-logo-trigger{
+  cursor:inherit;
+}
+.df-item .df-card-table tbody td.df-price .df-price-mainline{
+  gap:4px;align-items:baseline;
+}
+.df-item .df-card-table tbody td.df-price .df-amazon-discount{
+  background:transparent;color:#a53c1b;border:0;border-radius:0;
+  padding:0;margin:0;font-size:11px;font-weight:400;letter-spacing:normal;
+}
+html[data-theme=dark] .df-item .df-card-table tbody td.df-price .df-amazon-discount{
+  background:transparent;color:#ffd5c4;border:0;
+}
+/* Keep passive spans hoverable for short native title explanations.
+   These spans are not buttons: click events still bubble to the row link. */
+.df-item .df-card-table tbody .df-price-detail-trigger,
+.df-item .df-card-table tbody .df-inline-detail-trigger{
+  pointer-events:auto;
+}
+
+/* v4.2.26 — Useful, server-rendered FAQs on the indexable comparison landing. */
+.df-compare-faq{max-width:1160px;margin:0 auto 2.2rem;padding:0 .35rem}
+.df-compare-faq>h2{font-size:1.15rem;font-weight:650;margin:0 0 1rem}
+.df-compare-faq-item{padding:.8rem 0;border-bottom:1px solid var(--df-border,#dbe3ec)}
+.df-compare-faq-item h3{font-size:1rem;font-weight:600;margin:0 0 .25rem}
+.df-compare-faq-item p{font-size:.91rem;line-height:1.65;color:#506177;margin:0}
+.df-compare-faq-guides{font-size:.91rem;margin:1rem 0 0}
+html[data-theme=dark] .df-compare-faq-item p{color:#d2dfed}
+
+/* v4.2.29 — Six clear columns, with optional total and responsive difference label. */
+.df-item .df-card-table thead th:nth-child(1){width:18%}
+.df-item .df-card-table thead th:nth-child(2){width:17%}
+.df-item .df-card-table thead th:nth-child(3){width:13%}
+.df-item .df-card-table thead th:nth-child(4){width:23%}
+.df-item .df-card-table thead th:nth-child(5){width:12%}
+.df-item .df-card-table thead th:nth-child(6){width:17%}
+.df-item .df-card-table:not(.df-table-has-total) thead th:nth-child(1){width:19%}
+.df-item .df-card-table:not(.df-table-has-total) thead th:nth-child(2){width:20%}
+.df-item .df-card-table:not(.df-table-has-total) thead th:nth-child(3){width:15%}
+.df-item .df-card-table:not(.df-table-has-total) thead th:nth-child(4){width:25%}
+.df-item .df-card-table:not(.df-table-has-total) thead th:nth-child(6){width:21%}
+.df-item .df-card-table .df-total[hidden],
+.df-item .df-card-table tbody tr.df-offer-row > .df-total[hidden]{display:none!important}
+.df-item .df-card-table tbody td.df-discount{color:#a44320;text-align:right!important;font-size:clamp(9px,.8vw,11px);white-space:nowrap;font-weight:400}
+.df-item .df-card-table tbody td.df-discount .df-amazon-discount{display:inline-block;white-space:nowrap;font-weight:400;color:inherit;font-size:inherit;padding:0;margin:0}
+.df-item .df-card-table tbody td.df-price .df-price-mainline{justify-content:flex-end}
+.df-item .df-card-table .df-diff-short{display:none}
+@container (max-width:440px){
+ .df-item .df-card-table .df-diff-long{display:none}
+ .df-item .df-card-table .df-diff-short{display:inline}
+ .df-item .df-card-table thead th.df-discount-head{font-size:9px!important;letter-spacing:-.1px}
+ .df-item .df-card-table tbody td.df-discount{font-size:9.5px!important}
+}
+@media(max-width:370px){
+ .df-item .df-card-table tbody td.df-discount{font-size:9px!important}
+}
+html[data-theme=dark] .df-item .df-card-table tbody td.df-discount{color:#ffbc9f}
+/* Informative, original editorial photos reused on the static indexable landing page. */
+.df-compare-steps{max-width:1160px;margin:1.1rem auto 2.5rem;padding:0 .35rem}
+.df-compare-steps-head{margin-bottom:1.15rem}
+.df-compare-steps h2{font-size:clamp(1.12rem,1.7vw,1.45rem);margin:0 0 .4rem;font-weight:680}
+.df-compare-steps-head p{max-width:780px;font-size:.94rem;color:#516278;line-height:1.7;margin:0}
+.df-compare-steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+.df-compare-step{overflow:hidden;border:1px solid #dbe3ec;border-radius:13px;background:#fff}
+.df-compare-step>a{display:block;overflow:hidden;aspect-ratio:640/380;background:#f2f5f8}
+.df-compare-step img{width:100%;height:100%;object-fit:cover;display:block}
+.df-compare-step a:focus-visible{outline:3px solid #1673a0;outline-offset:-3px}
+.df-compare-step-body{padding:1rem 1.1rem 1.2rem}
+.df-compare-step-body h3{font-size:1rem;line-height:1.4;margin:0 0 .45rem;font-weight:650}
+.df-compare-step-body p{font-size:.9rem;line-height:1.65;color:#53647a;margin:0}
+.df-compare-step-foot{font-size:.9rem;line-height:1.65;color:#526378;margin:1.1rem 0 0}
+@media(max-width:750px){.df-compare-steps-grid{grid-template-columns:1fr}.df-compare-step{display:grid;grid-template-columns:minmax(110px,38%) minmax(0,1fr)}.df-compare-step>a{height:100%;aspect-ratio:auto}.df-compare-step-body{padding:.85rem}}
+@media(max-width:420px){.df-compare-step{display:block}.df-compare-step>a{height:auto;aspect-ratio:640/320}}
+html[data-theme=dark] .df-compare-step{border-color:#496077;background:#263548}
+html[data-theme=dark] .df-compare-step-body p,html[data-theme=dark] .df-compare-steps-head p,html[data-theme=dark] .df-compare-step-foot{color:#d1e0ef}
+
+
+
+/* DealFinder 4.2.30 — content-first comparison landing. No distracting photo cards. */
+.df-compare-reading{max-width:1160px;margin:0 auto 1.9rem;padding:0 .35rem}
+.df-compare-reading>h2{font-size:clamp(1.08rem,1.5vw,1.3rem);font-weight:680;margin:0 0 .4rem}
+.df-compare-reading-intro{color:#506177;font-size:.91rem;line-height:1.7;max-width:880px;margin:0 0 1.1rem}
+.df-compare-reading-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.df-compare-reading-item{min-width:0;padding:0 .85rem 0 0;border-right:1px solid #dbe3ec}
+.df-compare-reading-item:last-child{border-right:0}
+.df-compare-reading-item h3{font-size:.98rem;font-weight:630;margin:0 0 .45rem}
+.df-compare-reading-item p{font-size:.88rem;line-height:1.65;color:#506177;margin:0}
+html[data-theme=dark] .df-compare-reading-intro,html[data-theme=dark] .df-compare-reading-item p{color:#d2dfed}
+html[data-theme=dark] .df-compare-reading-item{border-color:#496077}
+@media(max-width:750px){.df-compare-reading-grid{grid-template-columns:1fr;gap:.9rem}.df-compare-reading-item{border-right:0;border-bottom:1px solid #dbe3ec;padding:0 0 .7rem}.df-compare-reading-item:last-child{border-bottom:0}}
+
+/* Fit the actual table content: country badge gets priority; abbreviate headers
+   and minimize price/discount columns before resorting to horizontal panning. */
+.df-item .df-table-wrap{width:100%;max-width:100%;overflow-x:hidden!important;scrollbar-width:none}
+.df-item .df-card-table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important}
+.df-item .df-card-table thead th:nth-child(1){width:23%!important}
+.df-item .df-card-table thead th:nth-child(2){width:15%!important}
+.df-item .df-card-table thead th:nth-child(3){width:12%!important}
+.df-item .df-card-table thead th:nth-child(4){width:19%!important}
+.df-item .df-card-table thead th:nth-child(5){width:16%!important}
+.df-item .df-card-table thead th:nth-child(6){width:15%!important}
+.df-item .df-card-table:not(.df-table-has-total) thead th:nth-child(1){width:27%!important}
+.df-item .df-card-table:not(.df-table-has-total) thead th:nth-child(2){width:17%!important}
+.df-item .df-card-table:not(.df-table-has-total) thead th:nth-child(3){width:13%!important}
+.df-item .df-card-table:not(.df-table-has-total) thead th:nth-child(4){width:22%!important}
+.df-item .df-card-table:not(.df-table-has-total) thead th:nth-child(6){width:21%!important}
+.df-item .df-card-table thead th,.df-item .df-card-table tbody tr.df-offer-row>th.df-country,.df-item .df-card-table tbody tr.df-offer-row>td{padding-left:3px!important;padding-right:3px!important;min-width:0!important;box-sizing:border-box}
+.df-item .df-card-table thead th{font-size:clamp(8px,.74vw,10px)!important;letter-spacing:0!important;white-space:nowrap!important;line-height:1.15}
+.df-item .df-card-table thead th.df-country-head{text-align:left!important}
+.df-item .df-card-table .df-diff-long{display:none!important}
+.df-item .df-card-table .df-diff-short{display:inline!important}
+.df-item .df-card-table tbody td.df-shipping,.df-item .df-card-table tbody td.df-total,.df-item .df-card-table tbody td.df-price,.df-item .df-card-table tbody td.df-difference{font-size:clamp(9px,.82vw,11px)!important}
+.df-item .df-card-table tbody td.df-discount{font-size:clamp(9px,.78vw,10px)!important;letter-spacing:-.18px!important}
+.df-item .df-card-table tbody th.df-country .df-market-link{display:inline-flex;align-items:center;justify-content:flex-start;gap:5px!important;white-space:nowrap!important;font-size:clamp(9px,.88vw,11px)!important}
+.df-item .df-card-table tbody th.df-country .df-market-link img{width:14px!important;height:10px!important;flex-shrink:0}
+.df-item .df-card-table tbody .df-country .df-best-badge{display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap!important;padding:2px 3px!important;font-size:clamp(7px,.73vw,9px)!important;letter-spacing:-.2px;max-width:100%;margin:3px 0 0!important}
+.df-item .df-card-table tbody .df-country .df-best-badge-label{white-space:nowrap!important;overflow-wrap:normal!important}
+.df-item .df-card-table tbody .df-country .df-best-badge .df-bpf-icon{width:9px;height:9px;flex-shrink:0}
+.df-item .df-card-table tbody td.df-price .df-price-mainline{white-space:nowrap!important;gap:1px}
+.df-item .df-card-table tbody td.df-price .df-unit-price{white-space:nowrap!important;font-size:inherit!important}
+.df-item .df-card-table tbody td.df-shipping{overflow-wrap:normal!important;word-break:normal!important}
+.df-item .df-card-table .df-original-price{font-size:9px!important}
+.df-item .df-table-mobile-note{display:none!important}
+.df-item .df-table-mobile-note.is-visible{display:block!important}
+@media(max-width:600px){
+ .df-item .df-table-wrap{overflow-x:auto!important;scrollbar-width:none!important;overscroll-behavior-x:contain;touch-action:pan-x pan-y;border-bottom:1px solid #cedbe7}
+ .df-item .df-table-wrap::-webkit-scrollbar{display:none}
+ .df-item .df-card-table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important}
+ .df-item .df-card-table tbody tr.df-offer-row>th.df-country,.df-item .df-card-table tbody tr.df-offer-row>td{padding:8px 3px!important;font-size:clamp(9px,2.7vw,11px)!important;line-height:1.23!important;width:auto!important;max-width:none!important}
+ .df-item .df-card-table thead th{padding:8px 2px!important;font-size:clamp(8px,2.4vw,10px)!important}
+ .df-item .df-card-table thead th:first-child,.df-item .df-card-table tbody th.df-country{position:static!important;left:auto!important;min-width:0!important;box-shadow:none!important}
+ .df-item .df-card-table tbody th.df-country .df-market-link img{width:13px!important;height:9px!important}
+ .df-item .df-card-table tbody th.df-country .df-market-link{gap:4px!important}
+ .df-item .df-card-table tbody .df-country .df-best-badge{font-size:clamp(7px,2vw,9px)!important}
+}
+@media(max-width:350px){
+ /* Exception for very narrow devices: preserve readable amounts via minimal pan. */
+ .df-item .df-card-table.df-table-has-total{min-width:330px!important;width:330px!important;max-width:none!important}
+}
+/* Country abbreviations are now genuine marketplace links. */
+.df-item .df-card-table a.df-market-link[href]{cursor:pointer!important;text-decoration:none}
+.df-item .df-card-table a.df-market-link:hover,.df-item .df-card-table a.df-market-link:focus-visible{text-decoration:underline;text-underline-offset:2px}
+.df-item .df-card-table a.df-market-link:focus-visible{outline:2px solid #1673a0;outline-offset:2px}
+/* Always put the winner badge below the marketplace name, on one line. */
+.df-item .df-card-table tbody th.df-country .df-best-badge{display:flex!important;width:max-content;white-space:nowrap!important}
+
+
+/* v4.2.31 — readable comparison, intrinsic-width columns and balanced gutters.
+   Overrides the v4.2.29 compression rules without lowering text sizes. */
+.df-item .df-table-wrap{
+  width:100%;max-width:100%;overflow-x:auto!important;overflow-y:hidden;
+  scrollbar-width:thin!important;scrollbar-color:#a7b8c9 transparent;
+  border-inline:1px solid transparent;
+}
+.df-item .df-card-table{
+  table-layout:auto!important;width:100%!important;min-width:100%!important;
+  max-width:none!important;border-collapse:collapse!important;
+}
+.df-item .df-card-table thead th:nth-child(n),
+.df-item .df-card-table:not(.df-table-has-total) thead th:nth-child(n){width:auto!important}
+.df-item .df-card-table thead th,
+.df-item .df-card-table tbody tr.df-offer-row>th.df-country,
+.df-item .df-card-table tbody tr.df-offer-row>td{
+  padding:9px 6px!important;box-sizing:border-box;
+  width:auto!important;min-width:0!important;
+}
+.df-item .df-card-table thead th{
+  font-size:10.5px!important;letter-spacing:0!important;line-height:1.22!important;
+  white-space:nowrap!important;
+}
+.df-item .df-card-table tbody tr.df-offer-row>th.df-country,
+.df-item .df-card-table tbody tr.df-offer-row>td{
+  font-size:clamp(10px,.84vw,12px)!important;line-height:1.32!important;
+}
+.df-item .df-card-table tbody td.df-price{font-size:clamp(10.5px,.93vw,12.5px)!important}
+.df-item .df-card-table tbody td.df-shipping,
+.df-item .df-card-table tbody td.df-total,
+.df-item .df-card-table tbody td.df-difference{font-size:clamp(10px,.84vw,12px)!important}
+.df-item .df-card-table tbody td.df-discount{font-size:clamp(10px,.84vw,12px)!important;letter-spacing:normal!important}
+.df-item .df-card-table tbody th.df-country .df-market-link{
+  font-size:clamp(10.5px,.87vw,12px)!important;gap:6px!important;white-space:nowrap!important;
+}
+.df-item .df-card-table tbody th.df-country .df-market-link img{width:18px!important;height:13px!important}
+.df-item .df-card-table tbody th.df-country .df-best-badge{
+  display:inline-flex!important;width:max-content;max-width:none;white-space:nowrap!important;
+  font-size:10px!important;letter-spacing:normal!important;padding:3px 5px!important;
+  margin:5px 0 0!important;
+}
+.df-item .df-card-table tbody th.df-country .df-best-badge-label{white-space:nowrap!important}
+.df-item .df-card-table tbody .df-country .df-best-badge .df-bpf-icon{width:11px;height:11px}
+.df-item .df-card-table tbody td.df-discount,.df-item .df-card-table tbody td.df-price,
+.df-item .df-card-table tbody td.df-total,.df-item .df-card-table tbody td.df-difference{white-space:nowrap}
+.df-item .df-card-table .df-original-price{font-size:11px!important}
+.df-item .df-table-mobile-note.is-visible{display:block!important}
+@media(max-width:600px){
+  .df-item .df-card-table{min-width:100%!important;width:100%!important;max-width:none!important}
+  .df-item .df-card-table.df-table-has-total{min-width:100%!important;width:100%!important;max-width:none!important}
+  .df-item .df-card-table tbody tr.df-offer-row>th.df-country,
+  .df-item .df-card-table tbody tr.df-offer-row>td{padding:9px 5px!important;font-size:11px!important;line-height:1.32!important}
+  .df-item .df-card-table thead th{padding:9px 5px!important;font-size:10px!important}
+  .df-item .df-card-table tbody th.df-country .df-market-link{font-size:11px!important;gap:5px!important}
+  .df-item .df-card-table tbody th.df-country .df-market-link img{width:16px!important;height:12px!important}
+  .df-item .df-card-table tbody th.df-country .df-best-badge{font-size:9.5px!important;padding:3px 4px!important}
+  .df-item .df-card-table tbody td.df-price{font-size:11.5px!important}
+}
+/* Status is a secondary update below the more important savings message. */
+.df-item .df-savings-banner + .df-comparison-status{margin-top:4px}
+/* One cohesive guide replaces the repetitive SEO + reading stacks. */
+.df-compare-guide{max-width:1160px;margin:3.1rem auto 3.4rem;padding:0 .35rem}
+.df-compare-guide-head{margin:0 0 1.35rem;max-width:850px}
+.df-compare-guide-head h2{font-size:clamp(1.18rem,2vw,1.55rem);line-height:1.32;margin:0 0 .55rem;font-weight:700;color:#20334a}
+.df-compare-guide-head p{font-size:.98rem;line-height:1.73;color:#526477;margin:0}
+.df-compare-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem}
+.df-compare-guide-card{min-width:0;overflow:hidden;border:1px solid #d5e1ed;border-radius:15px;background:#fff;box-shadow:0 4px 16px rgba(21,43,67,.04)}
+.df-compare-guide-card img{display:block;width:100%;height:clamp(145px,17vw,215px);object-fit:cover;object-position:center}
+.df-compare-guide-card>div{padding:1.15rem 1.25rem 1.4rem}
+.df-compare-guide-card h3{font-size:1.05rem;line-height:1.4;font-weight:650;color:#20334a;margin:0 0 .6rem}
+.df-compare-guide-card p{font-size:.93rem;line-height:1.7;color:#46596d;margin:0}
+.df-compare-guide-tip{margin:1.35rem 0 0;padding:.85rem 1rem;border-left:3px solid #2d806b;background:#f2f7f6;border-radius:0 9px 9px 0;color:#344d5a;line-height:1.65;font-size:.91rem}
+.df-compare-faq{max-width:1160px;margin:0 auto 3.5rem;padding:2rem .35rem 0;border-top:1px solid #d5e1ed}
+.df-compare-faq>h2{font-size:1.2rem;line-height:1.4;font-weight:700;color:#20334a;margin:0 0 .9rem}
+.df-compare-faq-item{border-bottom:1px solid #d5e1ed;padding:0}
+.df-compare-faq-item summary{list-style-position:outside;cursor:pointer;padding:1rem .75rem;font-size:.98rem;line-height:1.5;font-weight:600;color:#283f54}
+.df-compare-faq-item summary:focus-visible{outline:2px solid #087b87;outline-offset:-2px;border-radius:4px}
+.df-compare-faq-item p{font-size:.93rem;line-height:1.72;padding:0 .75rem 1.05rem;margin:0;color:#46596d}
+.df-compare-faq-guides{margin:1.35rem 0 0;font-size:.93rem}
+@media(max-width:650px){
+ .df-compare-guide{margin:2rem auto 2.7rem}
+ .df-compare-guide-grid{grid-template-columns:1fr;gap:1.1rem}
+ .df-compare-guide-card img{height:195px}
+ .df-compare-guide-card>div{padding:1rem 1.1rem 1.3rem}
+ .df-compare-faq{margin-bottom:2.2rem;padding-top:1.45rem}
+}
+/* Explicit dark colors: text, card surfaces, separators and actionable labels. */
+html[data-theme=dark] .df-compare-guide-head h2,
+html[data-theme=dark] .df-compare-guide-card h3,
+html[data-theme=dark] .df-compare-faq>h2,
+html[data-theme=dark] .df-compare-faq-item summary{color:#edf5fc}
+html[data-theme=dark] .df-compare-guide-head p,
+html[data-theme=dark] .df-compare-guide-card p,
+html[data-theme=dark] .df-compare-faq-item p{color:#cddded}
+html[data-theme=dark] .df-compare-guide-card{background:#263548;border-color:#4f657d;box-shadow:none}
+html[data-theme=dark] .df-compare-guide-tip{background:#213c3c;color:#e1f1ee;border-left-color:#5bdbab}
+html[data-theme=dark] .df-compare-faq,
+html[data-theme=dark] .df-compare-faq-item{border-color:#4d617b}
+html[data-theme=dark] .df-compare-faq-item summary:focus-visible{outline-color:#85e0da}
+html[data-theme=dark] .df-compare-faq-guides a{color:#8bd5ff}
+/* Winner label occupies its own line, never breaks within itself. */
+.df-item .df-card-table tbody th.df-country .df-best-badge:not([hidden]){
+  display:block!important;clear:both;width:max-content;max-width:none!important;
+  white-space:nowrap!important;
+}
+
+/* v4.2.32 — comparison table aligned to the inset card blocks. */
+.df-item .df-table-wrap{box-sizing:border-box!important;width:calc(100% - 24px)!important;max-width:calc(100% - 24px)!important;margin:0 12px 2px!important;border:1px solid #dfe8f0!important;border-radius:8px!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin!important;scrollbar-color:#a7b8c9 transparent}
+.df-item .df-card-table{table-layout:auto!important;width:100%!important;min-width:100%!important;max-width:none!important;border-collapse:collapse!important}
+.df-item .df-card-table thead th:nth-child(n),.df-item .df-card-table:not(.df-table-has-total) thead th:nth-child(n){width:auto!important}
+.df-item .df-card-table thead th,.df-item .df-card-table tbody tr.df-offer-row>th.df-country,.df-item .df-card-table tbody tr.df-offer-row>td{padding-inline:6px!important;box-sizing:border-box!important}
+.df-item .df-card-table thead th:first-child,.df-item .df-card-table tbody tr.df-offer-row>th.df-country{padding-left:10px!important}
+.df-item .df-card-table thead th:last-child,.df-item .df-card-table tbody tr.df-offer-row>td:last-child{padding-right:10px!important}
+.df-item .df-card-table tbody th.df-country .df-best-badge:not([hidden]){display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;white-space:nowrap!important;width:max-content!important;max-width:none!important;min-height:20px!important;margin:5px 0 0!important;padding:3px 5px!important;line-height:1.15!important;vertical-align:middle!important}
+.df-item .df-card-table tbody th.df-country .df-best-badge .df-bpf-icon{display:block!important;width:11px!important;height:11px!important;flex:0 0 11px!important}
+.df-item .df-card-table tbody th.df-country .df-best-badge-label{white-space:nowrap!important;overflow-wrap:normal!important;display:inline-block!important}
+/* At roomy card widths there is no benefit to an uneven five/six-way split. */
+@container (min-width:620px){
+ .df-item .df-card-table{table-layout:fixed!important}
+ .df-item .df-card-table thead th:nth-child(n){width:auto!important}
+}
+@media(max-width:600px){
+ .df-item .df-table-wrap{width:calc(100% - 18px)!important;max-width:calc(100% - 18px)!important;margin-inline:9px!important}
+ .df-item .df-card-table thead th,.df-item .df-card-table tbody tr.df-offer-row>th.df-country,.df-item .df-card-table tbody tr.df-offer-row>td{padding-inline:4px!important}
+ .df-item .df-card-table thead th:first-child,.df-item .df-card-table tbody tr.df-offer-row>th.df-country{padding-left:8px!important}
+ .df-item .df-card-table thead th:last-child,.df-item .df-card-table tbody tr.df-offer-row>td:last-child{padding-right:8px!important}
+}
+html[data-theme="dark"] .df-item .df-table-wrap{border-color:#516779!important}
+html[data-theme="dark"] .df-item .df-card-table thead th{background:#304253!important;color:#e8f1fa!important}
+html[data-theme="dark"] .df-item .df-card-table tbody tr:not(.df-lowest-product-price)>th,
+html[data-theme="dark"] .df-item .df-card-table tbody tr:not(.df-lowest-product-price)>td{background:#243346!important;color:#d9e7f4!important;border-bottom-color:#44566a!important}
+html[data-theme="dark"] .df-item .df-card-table tbody tr.df-lowest-product-price>th,
+html[data-theme="dark"] .df-item .df-card-table tbody tr.df-lowest-product-price>td{background:#224639!important;border-bottom-color:#436b5d!important;color:#edf8f2!important}
+html[data-theme="dark"] .df-item .df-card-table tbody .df-market-link{color:#9fddff!important}
+html[data-theme="dark"] .df-item .df-card-table .df-price{color:#84e7b5!important}
+html[data-theme="dark"] .df-item .df-card-table tbody tr.df-offer-row[data-price-verified="true"]:is(:hover,:focus-within,:focus-visible)>*{background:#365166!important;color:#fff!important}
+/* Form panel and site-wide price policy use the same outer width and baseline. */
+#compareForm{box-sizing:border-box;width:100%!important;max-width:none!important;margin:0!important}
+main.wrap > .panel{box-sizing:border-box;width:100%;max-width:100%;padding-inline:17px}
+.df-policy-footer{box-sizing:border-box;width:min(1480px,calc(100% - 36px));margin-inline:auto}
+@media(max-width:600px){main.wrap > .panel{padding-inline:13px}.df-policy-footer{width:calc(100% - 24px)}}
+/* The form's outer edge now exactly follows the final price-policy block. */
+main.wrap > .panel{padding:0!important}
+main.wrap > .panel #compareForm{display:block;width:100%!important;padding:18px 17px!important}
+@media(max-width:600px){main.wrap > .panel #compareForm{padding:13px!important}}
+/* Contrast guard for the price-table accents in the dark theme. */
+html[data-theme="dark"] .df-item .df-card-table tbody td.df-discount{color:#ffbda4!important}
+html[data-theme="dark"] .df-item .df-card-table tbody .df-difference-cheaper{color:#8ce8b5!important}
+html[data-theme="dark"] .df-item .df-card-table tbody .df-country .df-best-badge:not([hidden]){background:#175e44!important;border-color:#65d5a1!important;color:#fff!important}
+
+/* v4.2.33: Prime status on a separate visual line below the delivery indicator. */
+.df-item .df-card-table tbody td.df-shipping .df-shipping-verified-free,
+.df-item .df-card-table tbody td.df-shipping .df-shipping-prime-option{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px!important}
+.df-item .df-card-table tbody td.df-shipping .df-prime-logo-trigger{display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;width:max-content!important;max-width:100%!important;min-height:15px!important;margin:3px 0 0!important;white-space:nowrap!important;vertical-align:top!important}
+.df-item .df-card-table tbody th.df-country .df-best-badge:not([hidden]){display:flex!important;clear:both!important;width:max-content!important;max-width:none!important;white-space:nowrap!important;margin-top:5px!important}
+
+/* v4.2.34: precisely center flag and country code and right-align ALL shipping states. */
+.df-item .df-card-table tbody th.df-country a.df-market-link{
+  display:inline-flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:flex-start!important;vertical-align:middle!important;line-height:1!important;
+  gap:5px!important;white-space:nowrap!important;
+}
+.df-item .df-card-table tbody th.df-country a.df-market-link img{
+  display:block!important;position:static!important;vertical-align:middle!important;
+  align-self:center!important;object-fit:cover!important;flex-shrink:0!important;
+}
+.df-item .df-card-table tbody th.df-country a.df-market-link .df-market-code{
+  display:inline-flex;align-items:center;line-height:1!important;align-self:center;
+}
+.df-item .df-card-table tbody td.df-shipping{text-align:right!important}
+.df-item .df-card-table tbody td.df-shipping .df-shipping-verified-free,
+.df-item .df-card-table tbody td.df-shipping .df-shipping-prime-option{
+  display:flex!important;align-items:flex-end!important;justify-content:flex-end!important;
+  text-align:right!important;
+}
+.df-item .df-card-table tbody td.df-shipping .df-shipping-free-group{
+  display:inline-flex!important;align-items:center!important;justify-content:flex-end!important;
+}
+.df-item .df-card-table tbody td.df-shipping .df-prime-logo-trigger{
+  justify-content:flex-end!important;align-self:flex-end!important;
+}
+
+/* v4.3.4 — Link Prime nella cella: nessuna modifica a costi, icone o tooltip. */
+.df-item .df-card-table tbody td.df-shipping > .df-prime-shipping-link{
+  display:block;color:inherit;text-decoration:none;cursor:pointer;
+}
+.df-item .df-card-table tbody td.df-shipping > .df-prime-shipping-link:focus-visible{
+  outline:2px solid currentColor;outline-offset:2px;border-radius:3px;
+}
+/* CTA discreta nella struttura INSIGHT esistente: VEDI mantiene la priorità. */
+.df-item .df-insight-banner .df-prime-insight-row{
+  grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:5px 11px;min-width:0;margin-top:7px;padding-top:8px;
+  border-top:1px solid rgba(39,91,71,.22);font-size:12px;line-height:1.4;
+}
+.df-item .df-prime-insight-copy{min-width:0;flex:1 1 190px;font-weight:500}
+.df-item .df-prime-insight-cta{
+  flex:0 0 auto;color:inherit;text-decoration:underline;text-underline-offset:3px;
+  font-size:12px;font-weight:700;white-space:nowrap;
+}
+.df-item .df-prime-insight-cta:hover{text-decoration-thickness:2px}
+.df-item .df-prime-insight-cta:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
+html[data-theme=dark] .df-item .df-prime-insight-row{border-top-color:rgba(183,230,204,.29)}
+html[data-theme=dark] .df-item .df-prime-insight-cta{color:#b6f4d7}
+@media(max-width:390px){
+  .df-item .df-insight-banner .df-prime-insight-row{gap:5px 8px}
+}
+
+/* v4.3.6 — CTA Prime testuale, in continuita con la frase dell'insight.
+   Nessun badge aggiuntivo: il pulsante VEDI resta l'azione principale. */
+.df-item .df-insight-banner .df-prime-insight-row{
+  justify-content:flex-start;gap:5px 10px;
+}
+.df-item .df-prime-insight-copy{flex:0 1 auto}
+.df-item .df-prime-insight-copy .df-prime-insight-word{
+  color:#00A8E1;font-weight:750;
+}
+.df-item .df-insight-banner .df-prime-insight-row .df-prime-insight-cta{
+  display:inline;color:#00A8E1;background:transparent;border:0;
+  border-radius:0;box-shadow:none;min-height:0;padding:0;
+  font-size:12px;font-weight:650;line-height:inherit;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;
+  cursor:pointer;
+}
+.df-item .df-insight-banner .df-prime-insight-row .df-prime-insight-cta:hover{
+  color:#00A8E1;text-decoration-thickness:2px;
+}
+.df-item .df-insight-banner .df-prime-insight-row .df-prime-insight-cta:focus-visible{
+  outline:2px solid #00A8E1;outline-offset:3px;border-radius:2px;
+}
+html[data-theme=dark] .df-item .df-insight-banner .df-prime-insight-row .df-prime-insight-cta,
+html[data-theme=dark] .df-item .df-insight-banner .df-prime-insight-row .df-prime-insight-cta:hover{
+  color:#00A8E1;background:transparent;border:0;
+}

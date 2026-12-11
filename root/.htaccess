@@ -1,0 +1,178 @@
+Options -Indexes
+DirectoryIndex index.php index.html
+ErrorDocument 404 /404.php
+
+<IfModule mod_rewrite.c>
+ RewriteEngine On
+ # BEGIN DF MEDIA ALIASES (generated)
+ RewriteRule ^assets/img/brand/dealfinder\-piggybank\.png$ /assets/img/brand/icon-512.png [L]
+ RewriteRule ^assets/img/portal/collection\-editorial/top\-bellezza\.webp$ /assets/img/portal/collection-editorial/bellezza-30.webp [L]
+ RewriteRule ^assets/img/portal/collection\-editorial/top\-minimo\-365\.webp$ /assets/img/portal/collection-editorial/prime-stellari.webp [L]
+ RewriteRule ^assets/img/portal/collection\-editorial/top\-sport\.webp$ /assets/img/portal/collection-editorial/sotto-50.webp [L]
+ RewriteRule ^assets/img/portal/collection\-editorial/top\-tecnologia\.webp$ /assets/img/portal/collection-editorial/offerte-lampo.webp [L]
+ RewriteRule ^assets/img/portal/collection\-editorial/top\-videogiochi\.webp$ /assets/img/portal/collection-editorial/giocattoli-30.webp [L]
+ RewriteRule ^assets/img/portal/creative\-v321/category\-tech\-photo\.webp$ /assets/img/portal/hero-v323/technology-devices.webp [L]
+ RewriteRule ^assets/img/portal/creative\-v321/collection\-3d\-tag\.webp$ /assets/img/portal/hero-v323/discount-tag-3d.webp [L]
+ RewriteRule ^assets/img/portal/creative\-v321/notfound\-3d\.webp$ /assets/img/portal/hero-v323/notfound-alternative.webp [L]
+ # END DF MEDIA ALIASES (generated)
+ # BEGIN DF HISTORICAL IMAGE REPLACEMENTS (S04)
+ RewriteRule ^assets/img/portal/hero\-v323/category\-abbigliamento\.webp$ /assets/img/portal/hero-art/category-abbigliamento.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-alimentari\.webp$ /assets/img/portal/hero-art/category-alimentari.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-animali\.webp$ /assets/img/portal/hero-art/category-animali.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-app\-giochi\.webp$ /assets/img/portal/hero-art/category-app-giochi.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-auto\-moto\.webp$ /assets/img/portal/hero-art/category-auto-moto.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-bellezza\.webp$ /assets/img/portal/hero-art/category-bellezza.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-buoni\-regalo\.webp$ /assets/img/portal/hero-art/category-buoni-regalo.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-casa\.webp$ /assets/img/portal/hero-art/category-casa.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-cucina\.webp$ /assets/img/portal/hero-art/category-cucina.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-cura\-persona\.webp$ /assets/img/portal/hero-art/category-cura-persona.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-elettrodomestici\.webp$ /assets/img/portal/hero-art/category-elettrodomestici.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-elettronica\.webp$ /assets/img/portal/hero-art/category-elettronica.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-fai\-da\-te\.webp$ /assets/img/portal/hero-art/category-fai-da-te.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-film\-tv\.webp$ /assets/img/portal/hero-art/category-film-tv.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-gaming\.webp$ /assets/img/portal/hero-art/category-gaming.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-giardino\.webp$ /assets/img/portal/hero-art/category-giardino.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-giocattoli\.webp$ /assets/img/portal/hero-art/category-giocattoli.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-gioielli\.webp$ /assets/img/portal/hero-art/category-gioielli.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-handmade\.webp$ /assets/img/portal/hero-art/category-handmade.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-illuminazione\.webp$ /assets/img/portal/hero-art/category-illuminazione.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-industria\.webp$ /assets/img/portal/hero-art/category-industria.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-informatica\.webp$ /assets/img/portal/hero-art/category-informatica.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-kindle\.webp$ /assets/img/portal/hero-art/category-kindle.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-libri\-stranieri\.webp$ /assets/img/portal/hero-art/category-libri-stranieri.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-libri\.webp$ /assets/img/portal/hero-art/category-libri.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-moda\.webp$ /assets/img/portal/hero-art/category-moda.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-musica\-digitale\.webp$ /assets/img/portal/hero-art/category-musica-digitale.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-musica\.webp$ /assets/img/portal/hero-art/category-musica.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-orologi\.webp$ /assets/img/portal/hero-art/category-orologi.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-prima\-infanzia\.webp$ /assets/img/portal/hero-art/category-prima-infanzia.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-scarpe\-borse\.webp$ /assets/img/portal/hero-art/category-scarpe-borse.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-software\.webp$ /assets/img/portal/hero-art/category-software.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-sport\.webp$ /assets/img/portal/hero-art/category-sport.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-strumenti\-musicali\.webp$ /assets/img/portal/hero-art/category-strumenti-musicali.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-ufficio\.webp$ /assets/img/portal/hero-art/category-ufficio.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/category\-valigeria\.webp$ /assets/img/portal/hero-art/category-valigeria.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-bellezza\-30\.webp$ /assets/img/portal/hero-art/collection-bellezza-30.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-casa\-25\.webp$ /assets/img/portal/hero-art/collection-casa-25.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-coupon\.webp$ /assets/img/portal/hero-art/collection-coupon.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-cura\-persona\-25\.webp$ /assets/img/portal/hero-art/collection-cura-persona-25.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-giocattoli\-30\.webp$ /assets/img/portal/hero-art/collection-giocattoli-30.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-minimo\-365\.webp$ /assets/img/portal/hero-art/collection-minimo-365.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-offerte\-lampo\.webp$ /assets/img/portal/hero-art/collection-offerte-lampo.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-offerte\-top\.webp$ /assets/img/portal/hero-art/collection-offerte-top.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-oltre\-30\.webp$ /assets/img/portal/hero-art/collection-oltre-30.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-prime\-stellari\.webp$ /assets/img/portal/hero-art/collection-prime-stellari.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-regali\-30\.webp$ /assets/img/portal/hero-art/collection-regali-30.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-sotto\-100\.webp$ /assets/img/portal/hero-art/collection-sotto-100.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-sotto\-20\.webp$ /assets/img/portal/hero-art/collection-sotto-20.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-sotto\-50\.webp$ /assets/img/portal/hero-art/collection-sotto-50.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-tecnologia\-25\.webp$ /assets/img/portal/hero-art/collection-tecnologia-25.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-top\-bellezza\.webp$ /assets/img/portal/hero-art/collection-top-bellezza.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-top\-casa\.webp$ /assets/img/portal/hero-art/collection-top-casa.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-top\-cura\-persona\.webp$ /assets/img/portal/hero-art/collection-top-cura-persona.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-top\-fai\-da\-te\.webp$ /assets/img/portal/hero-art/collection-top-fai-da-te.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-top\-giocattoli\.webp$ /assets/img/portal/hero-art/collection-top-giocattoli.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-top\-homecinema\.webp$ /assets/img/portal/hero-art/collection-top-homecinema.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-top\-informatica\.webp$ /assets/img/portal/hero-art/collection-top-informatica.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-top\-minimo\-365\.webp$ /assets/img/portal/hero-art/collection-top-minimo-365.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-top\-moda\.webp$ /assets/img/portal/hero-art/collection-top-moda.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-top\-smartphone\.webp$ /assets/img/portal/hero-art/collection-top-smartphone.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-top\-sport\.webp$ /assets/img/portal/hero-art/collection-top-sport.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-top\-tecnologia\.webp$ /assets/img/portal/hero-art/collection-top-tecnologia.webp [R=302,L,NE]
+ RewriteRule ^assets/img/portal/hero\-v323/collection\-top\-videogiochi\.webp$ /assets/img/portal/hero-art/collection-top-videogiochi.webp [R=302,L,NE]
+ # END DF HISTORICAL IMAGE REPLACEMENTS (S04)
+ RewriteBase /
+ # Protezione a piu livelli, anche se il file .htaccess della sottocartella e disattivato.
+ RewriteRule ^(?:app|data|storage|vendor|tests|docs|backups)(?:/|$) - [F,L,NC]
+ # Blocca materiali interni esposti per errore, senza interferire con la verifica .well-known.
+ RewriteRule (^|/)(?:\.git|\.svn|\.env)(?:/|$) - [F,L,NC]
+ # File locali privati e copie di database non sono risorse pubbliche.
+ RewriteRule (?:^|/)[^/]+(?:\.local\.php|\.secrets\.php|\.sqlite3?|\.db)(?:$|/) - [F,L,NC]
+ # Vecchi URL Search: conserva i collegamenti della storica applicazione /search-tool/.
+ RewriteRule ^search-tool/(?:app|docs)(?:/|$) - [F,L,NC]
+ RewriteRule ^search-tool/compare(?:/(.*))?$ /compare/$1 [R=302,L,NE]
+ RewriteRule ^search-tool/blog(?:/(.*))?$ /blog/$1 [R=302,L,NE]
+ RewriteRule ^search-tool/?$ /search/ [R=301,L,NE]
+ RewriteRule ^amz/?$ /search/ [R=301,L,NE]
+ RewriteRule ^search-tool/(.*)$ /search/$1 [R=302,L,NE]
+ # Mappa del sito generata dal modulo Search; verificarne la disponibilita prima dellindicizzazione pubblica.
+ RewriteRule ^sitemap\.xml$ search/sitemap.php [L]
+ # Il pannello amministrativo usa una propria frontiera HTTP, non il router pubblico.
+ RewriteRule ^(?:df-admin-test|test)(?:/|$) - [G,L,NC]
+ RewriteRule ^admin(?:/|$) - [L,NC]
+ # Ogni modulo gestisce le proprie rotte.
+ RewriteRule ^(?:search|compare|blog|hub)(?:/|$) - [L]
+ RewriteCond %{REQUEST_FILENAME} -f [OR]
+ RewriteCond %{REQUEST_FILENAME} -d
+ RewriteRule ^ - [L]
+ # I vecchi URL multilingua delle estensioni sono delegati al gestore principale della root.
+ RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+<IfModule mod_headers.c>
+ Header always set X-Content-Type-Options "nosniff"
+ Header always set Referrer-Policy "strict-origin-when-cross-origin"
+ Header always set X-Frame-Options "SAMEORIGIN"
+ Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+ # Accesso amministrativo protetto: non sovrascrivere le restrizioni di accesso native della directory.
+ # Impostazioni circoscritte a questo percorso; valgono anche per HTTP 401/503.
+ Header onsuccess unset Referrer-Policy "expr=%{REQUEST_URI} =~ m#^/(?:admin|df-admin-test|test)(?:/|$)#"
+ Header always set Referrer-Policy "same-origin" "expr=%{REQUEST_URI} =~ m#^/(?:admin|df-admin-test|test)(?:/|$)#"
+ Header onsuccess unset X-Frame-Options "expr=%{REQUEST_URI} =~ m#^/(?:admin|df-admin-test|test)(?:/|$)#"
+ Header always set X-Frame-Options "DENY" "expr=%{REQUEST_URI} =~ m#^/(?:admin|df-admin-test|test)(?:/|$)#"
+ Header onsuccess unset Cache-Control "expr=%{REQUEST_URI} =~ m#^/(?:admin|df-admin-test|test)(?:/|$)#"
+ Header always set Cache-Control "private, no-store, max-age=0" "expr=%{REQUEST_URI} =~ m#^/(?:admin|df-admin-test|test)(?:/|$)#"
+ Header onsuccess unset X-Robots-Tag "expr=%{REQUEST_URI} =~ m#^/(?:admin|df-admin-test|test)(?:/|$)#"
+ Header always set X-Robots-Tag "noindex, nofollow, noarchive" "expr=%{REQUEST_URI} =~ m#^/(?:admin|df-admin-test|test)(?:/|$)#"
+ # Gli alias provenienti da Search mantengono la politica cache pubblica storica.
+ <FilesMatch "\.(?:svg|png|jpe?g|webp)$">
+  Header set Cache-Control "public, max-age=604800" "expr=%{THE_REQUEST} =~ m#\s/+search/assets/img/#"
+ </FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+ AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml application/rss+xml application/manifest+json image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+ ExpiresActive On
+ ExpiresByType image/webp "access plus 7 days"
+ ExpiresByType image/png "access plus 7 days"
+ ExpiresByType image/jpeg "access plus 7 days"
+ ExpiresByType image/svg+xml "access plus 7 days"
+ ExpiresByType text/css "access plus 1 day"
+ ExpiresByType application/javascript "access plus 1 day"
+ ExpiresByType text/javascript "access plus 1 day"
+ ExpiresByType font/woff2 "access plus 7 days"
+</IfModule>
+<FilesMatch "(?i)(^\.|~$|\.(?:bak|old|orig|log|sql|ini|env|zip|tar|gz|sqlite3?|db)$|\.(?:local|secrets)\.php$)">
+ <IfModule mod_authz_core.c>
+  Require all denied
+ </IfModule>
+ <IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+ </IfModule>
+</FilesMatch>
+
+# BEGIN DF VERSIONED CACHE (generated)
+<IfModule mod_headers.c>
+ <FilesMatch "\.(?:css|js)$">
+  Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} == '/assets/css/portal-home-v2.css' && %{QUERY_STRING} == 'v=30d458e62f39'"
+  Header unset Expires "expr=%{REQUEST_URI} == '/assets/css/portal-home-v2.css' && %{QUERY_STRING} == 'v=30d458e62f39'"
+  Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} == '/assets/css/portal-mega-v1.css' && %{QUERY_STRING} == 'v=fd21223ce602'"
+  Header unset Expires "expr=%{REQUEST_URI} == '/assets/css/portal-mega-v1.css' && %{QUERY_STRING} == 'v=fd21223ce602'"
+  Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} == '/assets/css/portal-chrome-parity-v1.css' && %{QUERY_STRING} == 'v=80812bd7671b'"
+  Header unset Expires "expr=%{REQUEST_URI} == '/assets/css/portal-chrome-parity-v1.css' && %{QUERY_STRING} == 'v=80812bd7671b'"
+  Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} == '/assets/css/portal-hero-compact.css' && %{QUERY_STRING} == 'v=d71a3a8597c2'"
+  Header unset Expires "expr=%{REQUEST_URI} == '/assets/css/portal-hero-compact.css' && %{QUERY_STRING} == 'v=d71a3a8597c2'"
+  Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} == '/assets/js/portal-home-v2.js' && %{QUERY_STRING} == 'v=5be6a7e4547f'"
+  Header unset Expires "expr=%{REQUEST_URI} == '/assets/js/portal-home-v2.js' && %{QUERY_STRING} == 'v=5be6a7e4547f'"
+  Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} == '/assets/js/portal-mega-v1.js' && %{QUERY_STRING} == 'v=61fd1dffc438'"
+  Header unset Expires "expr=%{REQUEST_URI} == '/assets/js/portal-mega-v1.js' && %{QUERY_STRING} == 'v=61fd1dffc438'"
+  Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{REQUEST_URI} == '/assets/js/portal-quick-v1.js' && %{QUERY_STRING} == 'v=7fab2ce0be35'"
+  Header unset Expires "expr=%{REQUEST_URI} == '/assets/js/portal-quick-v1.js' && %{QUERY_STRING} == 'v=7fab2ce0be35'"
+ </FilesMatch>
+</IfModule>
+# END DF VERSIONED CACHE (generated)
+
+# # av:php5-engine
+AddHandler av-php84 .php

@@ -1,0 +1,1061 @@
+/* DealFinder V2.9.4 — minimal Search visual shell.
+   All Search business logic and advanced filters remain in the original app.js.
+   Only the shared portal chrome and page background are harmonised. */
+html:has(body.df-search-portal){color-scheme:light;scroll-padding-top:82px}
+body.df-search-portal{background:#fff!important;color:#18283d;font-family:Roboto,Arial,Helvetica,sans-serif;font-weight:400;overflow-x:hidden}
+body.df-search-portal .df-header,
+body.df-search-portal .df-announcement,
+body.df-search-portal .df-footer{font-family:Roboto,Arial,Helvetica,sans-serif}
+body.df-search-portal .hero-section{min-height:0!important;height:auto!important;padding:33px 0 34px!important;background:#fff!important;background-image:none!important;isolation:isolate}
+body.df-search-portal .hero-overlay{display:none!important}
+body.df-search-portal .hero-inner{max-width:1296px;width:min(1296px,calc(100% - 44px));padding:0;margin:auto;position:relative;z-index:1}
+body.df-search-portal .hero-inner>.row{margin:0}
+body.df-search-portal .hero-inner>.row>.col-xl-10{max-width:1060px;width:100%;padding:0;margin:0 auto!important}
+body.df-search-portal .hero-copy{color:#15263b;max-width:100%;margin:0 0 19px}
+body.df-search-portal .hero-copy h1{color:#18263b;font-family:Roboto,Arial,Helvetica,sans-serif;font-size:clamp(27px,2.7vw,38px);font-weight:750;line-height:1.15;letter-spacing:-.035em;margin:0 0 9px}
+body.df-search-portal .hero-copy p{color:#64748b;font-size:clamp(13px,1.1vw,16px);font-weight:400;line-height:1.55;max-width:790px}
+body.df-search-portal .tool-card{max-width:none;background:#fff;border:1px solid #e4e9ef;border-top:3px solid #ff5b0b;box-shadow:0 9px 32px rgba(18,31,49,.065);border-radius:17px;padding:23px 27px 23px}
+body.df-search-portal .tool-head h2{color:#1c293d;font-weight:700}
+body.df-search-portal .tool-kicker{color:#d94b10}
+body.df-search-portal .form-label{font-weight:500}
+body.df-search-portal main{background:#fff}
+body.df-search-portal main .container-xl,
+body.df-search-portal main .container-lg{max-width:1296px;width:min(1296px,calc(100% - 44px))}
+body.df-search-portal .tips-section,
+body.df-search-portal .feature-section,
+body.df-search-portal .utility-section,
+body.df-search-portal .how-section,
+body.df-search-portal .services-section,
+body.df-search-portal .df-learning-section,
+body.df-search-portal .faq-section{background:#fff!important;background-image:none!important}
+body.df-search-portal .section-pad{padding:36px 0}
+body.df-search-portal .tips-section{padding-top:23px}
+body.df-search-portal .hero-section svg{display:inline-block;flex:none}
+body.df-search-portal .df-search-form{background:#f5f6f8}
+body.df-search-portal .df-nav a.is-current{color:#ff5b0b}
+body.df-search-portal .df-nav a.is-current:after{background:#ff5b0b}
+body.df-search-portal .df-header-shortcuts a,
+body.df-search-portal .df-nav a{font-weight:400}
+body.df-search-portal .df-main-copy{color:#fff}
+body.df-search-portal .df-portal-version{font-weight:400}
+@media(max-width:1000px){body.df-search-portal .hero-section{padding-top:20px!important}}
+@media(max-width:760px){
+  body.df-search-portal .hero-inner{width:calc(100% - 32px)}
+  body.df-search-portal main .container-xl,body.df-search-portal main .container-lg{width:calc(100% - 32px)}
+  body.df-search-portal .hero-copy h1{font-size:28px}
+  body.df-search-portal .tool-card{padding:16px 13px;border-radius:13px}
+  body.df-search-portal .section-pad{padding:29px 0}
+}
+
+/* ==========================================================
+   DealFinder V2.9.6 — unified, compact search + inline results
+   Scope ALL rules to Search: no changes to Search's business logic.
+   ========================================================== */
+body.df-search-portal .df-header{position:sticky;top:0;z-index:110}
+body.df-search-portal .df-header .df-market-picker,
+body.df-search-portal .df-header .df-market-picker span,
+body.df-search-portal .df-header .df-market-picker select{font-weight:450!important}
+body.df-search-portal .df-header .df-search-form input{font-weight:400!important}
+body.df-search-portal .hero-inner>.row>.col-xl-10{max-width:100%!important;width:100%!important;flex:0 0 100%!important;margin:0!important}
+body.df-search-portal .hero-section{padding:24px 0 18px!important}
+body.df-search-portal .tool-card{padding:22px 23px 20px;border-top:0;border-color:#e4e9ef;box-shadow:0 3px 16px rgba(18,31,49,.055)}
+body.df-search-portal .tool-head{align-items:center;margin:0 0 19px;padding:0 0 14px}
+body.df-search-portal .tool-head h1{margin:2px 0 0;color:#18263b;font-size:clamp(23px,2.15vw,31px);font-weight:650;line-height:1.12;letter-spacing:-.55px}
+body.df-search-portal .tool-head .tool-kicker{font-weight:500;font-size:11px;letter-spacing:.1em}
+body.df-search-portal .tool-head #resetBtn{align-self:center;margin-left:auto;white-space:nowrap;font-weight:450;color:#536172}
+body.df-search-portal .df-search-core-fields{display:grid;grid-template-columns:minmax(170px,.8fr) minmax(275px,1.65fr) minmax(200px,1fr);gap:14px;align-items:start;min-width:0;margin-bottom:15px}
+body.df-search-portal .df-search-core-fields>div{min-width:0;width:100%;max-width:none;flex:none}
+body.df-search-portal .df-search-core-fields .form-label{display:block;min-height:21px;margin:0 0 6px;font-size:12px;font-weight:550}
+body.df-search-portal .df-search-core-fields .market-picker,
+body.df-search-portal .df-search-core-fields .keyword-shell,
+body.df-search-portal .df-search-core-fields .select-shell{height:45px;min-height:45px;width:100%;max-width:none}
+body.df-search-portal .df-search-core-fields .keyword-shell .form-control{height:45px;min-height:45px}
+body.df-search-portal .df-search-core-fields .tool-category-col{display:block!important}
+body.df-search-portal .df-search-core-fields .tool-category-col>.form-label{height:auto!important;min-height:21px!important;margin:0 0 6px!important;display:block!important}
+body.df-search-portal .df-search-core-fields .tool-category-col>.select-shell{height:45px!important;min-height:45px!important;width:100%!important}
+body.df-search-portal .df-search-core-fields .tool-category-col select{height:45px!important;min-height:45px!important}
+body.df-search-portal .market-menu,body.df-search-portal .suggestions-panel{z-index:120}
+/* DealFinder V2.9.7: clear three-row search, original filter controls preserved. */
+body.df-search-portal .df-search-action-row{display:grid;grid-template-columns:minmax(220px,1fr) minmax(210px,310px);align-items:stretch;gap:14px;margin:0 0 12px;padding:14px 0;border-block:1px solid #edf0f3}
+body.df-search-portal .df-search-action-row .tool-discount-col{display:flex!important;flex-direction:column!important;justify-content:center!important;min-width:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:9px 16px!important;background:#f8fafc;border:1px solid #e2e7ee;border-radius:12px}
+body.df-search-portal .df-search-action-row .discount-line{height:auto!important;margin-bottom:6px!important}
+body.df-search-portal .df-search-action-row .discount-line .form-label{font-weight:500;font-size:12px;margin:0}
+body.df-search-portal .df-search-action-row .discount-control-grid{display:grid!important;grid-template-columns:minmax(0,1fr) 70px!important;gap:16px;align-items:center!important;width:100%!important}
+body.df-search-portal .df-search-action-row .discount-track-area{min-width:0}
+body.df-search-portal .df-search-action-row .discount-range-slot{height:auto;min-height:0}
+body.df-search-portal .df-search-action-row .discount-scale{display:none!important}
+body.df-search-portal .df-search-action-row .discount-badge{font-size:13px;white-space:nowrap}
+body.df-search-portal .df-search-action-row .main-search-btn.btn{width:100%;max-width:none;min-height:58px;align-self:center;margin:0;font-size:14px;font-weight:600;border-radius:12px}
+body.df-search-portal .df-search-advanced{border:1px solid #e2e7ee;border-radius:12px;background:#fff;margin:0 0 13px;overflow:visible}
+body.df-search-portal .df-search-advanced-toggle{display:flex;align-items:center;gap:12px;cursor:pointer;padding:12px 16px;color:#223148;font-size:13px;font-weight:550;list-style:none;user-select:none}
+body.df-search-portal .df-search-advanced-toggle::-webkit-details-marker{display:none}
+body.df-search-portal .df-search-advanced-note{margin-left:auto;color:#69788a;font-size:11px;font-weight:400}
+body.df-search-portal .df-search-advanced-chevron{height:9px;width:9px;border-right:2px solid #7f8a99;border-bottom:2px solid #7f8a99;transform:rotate(45deg);transition:transform .15s;margin-left:4px}
+body.df-search-portal .df-search-advanced[open] .df-search-advanced-chevron{transform:rotate(225deg)}
+body.df-search-portal .df-search-advanced[open] .df-search-advanced-toggle{border-bottom:1px solid #e6ebef}
+body.df-search-portal .df-search-advanced-toggle:focus-visible{outline:3px solid #ffa774;outline-offset:3px}
+body.df-search-portal #primaryFilters{display:block!important;width:100%!important;max-width:none!important;min-width:0;margin:0!important;padding:14px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+body.df-search-portal #primaryFilters .unified-filter-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;width:100%!important;max-width:none!important;gap:10px!important;align-items:stretch!important}
+body.df-search-portal #primaryFilters .filter-card{display:flex!important;flex-direction:column!important;align-items:flex-start;justify-content:center;min-height:78px!important;width:100%;max-width:none;min-width:0;margin:0!important;padding:9px 12px!important;border:1px solid #e2e7ee;border-radius:10px;background:#fff!important;box-shadow:none}
+body.df-search-portal #primaryFilters .filter-card .filter-card-head{margin:0 0 6px!important;min-height:0!important;gap:6px}
+body.df-search-portal #primaryFilters .filter-card .form-label{font-size:12px!important;font-weight:500!important;line-height:1.15}
+body.df-search-portal #primaryFilters .filter-card .filter-card-icon{width:15px;height:15px}
+body.df-search-portal #primaryFilters .filter-card .filter-hint,body.df-search-portal #primaryFilters .filter-support-note{display:none!important}
+body.df-search-portal #primaryFilters .filter-card .select-shell{width:100%;min-height:34px!important;height:34px!important;margin:0}
+body.df-search-portal #primaryFilters .filter-card .form-select{width:100%;min-width:0;height:34px;min-height:34px;padding-top:3px;padding-bottom:3px;font-size:12px}
+body.df-search-portal #primaryFilters .filter-card .filter-toggle-control,body.df-search-portal #primaryFilters .filter-card .prime-filter{margin:0;min-height:31px;padding:0;gap:6px}
+body.df-search-portal #primaryFilters .filter-card label{font-weight:400}
+body.df-search-portal #primaryFilters .filter-card .filter-switch-label,body.df-search-portal #primaryFilters .filter-card .prime-switch-label{font-size:12px;white-space:normal}
+body.df-search-portal .df-compare-entry{margin-top:12px}
+body.df-search-portal .affiliate-note{font-size:11px;line-height:1.55}
+body.df-search-portal .df-inline-results[hidden]{display:none!important}
+body.df-search-portal .df-inline-results{width:min(1296px,calc(100% - 44px));max-width:1296px;margin:0 auto 22px;scroll-margin-top:115px;padding:20px 0 6px}
+body.df-search-portal .df-inline-results-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:17px}
+body.df-search-portal .df-results-eyebrow{display:block;color:#df560d;font-size:10px;font-weight:700;letter-spacing:.08em}
+body.df-search-portal .df-inline-results h2{margin:4px 0 4px;color:#16263b;font-size:clamp(22px,2vw,30px);font-weight:600}
+body.df-search-portal #df-results-summary{margin:0;color:#647084;font-size:12px;line-height:1.4}
+body.df-search-portal .df-results-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;min-height:0}
+body.df-search-portal .df-search-result-card{display:flex;flex-direction:column;min-width:0;padding:12px 12px 11px;background:#fff;border:1px solid #e2e6ed;border-radius:14px;box-shadow:0 2px 8px rgba(15,26,43,.035)}
+body.df-search-portal .df-search-result-main{display:block;min-width:0;color:#16243a!important;text-decoration:none}
+body.df-search-portal .df-search-result-image{height:165px;display:grid;place-items:center;margin-bottom:9px;background:#fff;overflow:hidden}
+body.df-search-portal .df-search-result-image img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+body.df-search-portal .df-search-result-card h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.7em;margin:0 0 7px;font-size:12.5px;line-height:1.25;font-weight:500}
+body.df-search-portal .df-search-result-info{display:flex;align-items:center;flex-wrap:wrap;gap:7px;min-height:25px;margin-bottom:9px}
+body.df-search-portal .df-search-result-price{font-size:17px;color:#142237;font-weight:750}
+body.df-search-portal .df-search-result-discount{font-size:11px;background:#d91f46;color:#fff;border-radius:4px;padding:3px 5px;font-weight:750}
+body.df-search-portal .df-search-result-buy{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:auto;background:#ffd814;border:1px solid #f4c900;color:#161d24!important;border-radius:99px;min-height:34px;padding:7px;font-size:11px;font-weight:650;text-decoration:none}
+body.df-search-portal .df-search-result-buy:hover{background:#f5c900}
+body.df-search-portal .df-search-result-buy span{font-size:17px;line-height:1}
+body.df-search-portal .df-results-actions{text-align:center;margin-top:18px}
+body.df-search-portal .df-results-actions button{background:#202733;border:0;border-radius:99px;color:#fff;min-height:39px;padding:7px 24px;font-size:12px;font-weight:600}
+body.df-search-portal .df-results-actions button[hidden]{display:none}
+@media(max-width:1050px){
+  body.df-search-portal .df-search-core-fields{grid-template-columns:minmax(170px,.8fr) minmax(230px,1.35fr);gap:11px}
+  body.df-search-portal .df-search-core-fields .tool-category-col{grid-column:1/-1}
+  body.df-search-portal .df-results-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  body.df-search-portal .hero-section{padding:15px 0 13px!important}
+  body.df-search-portal .hero-inner>.row>.col-xl-10{padding:0!important}
+  body.df-search-portal .tool-card{padding:16px 13px 15px}
+  body.df-search-portal .df-search-core-fields{grid-template-columns:1fr;gap:9px}
+  body.df-search-portal .df-search-core-fields .tool-category-col{grid-column:auto}
+  body.df-search-portal .df-inline-results{width:calc(100% - 32px);scroll-margin-top:150px}
+  body.df-search-portal .df-results-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  body.df-search-portal .df-search-result-card{padding:9px}
+  body.df-search-portal .df-search-result-image{height:132px}
+  body.df-search-portal .df-search-result-card h3{font-size:12px}
+  body.df-search-portal .df-inline-results-head{align-items:flex-start;flex-direction:column}
+}
+body.df-search-portal{overflow-x:clip!important;overflow-y:visible}
+
+/* Consistent shell and typography on the entire imported Search page. */
+body.df-search-portal main .container-xl,body.df-search-portal main .container-lg,
+body.df-search-portal main .hero-inner,body.df-search-portal main .df-inline-results{
+  width:min(1296px,calc(100% - 44px))!important;max-width:1296px!important;margin-inline:auto!important;
+}
+body.df-search-portal main .section-heading{max-width:100%;}
+body.df-search-portal .tips-shell,body.df-search-portal .df-learning-top,body.df-search-portal .df-learning-grid{max-width:none;width:100%}
+body.df-search-portal .df-footer{font-family:Roboto,Arial,Helvetica,sans-serif;font-weight:400}
+body.df-search-portal .df-footer .df-footer-brand p,body.df-search-portal .df-footer .df-footer-newsletter p,
+body.df-search-portal .df-footer .df-footer-column a,body.df-search-portal .df-footer .df-footer-bottom,
+body.df-search-portal .df-footer .df-footer-bottom small,body.df-search-portal .df-footer .df-footer-market,
+body.df-search-portal .df-footer .df-portal-version,body.df-search-portal .df-footer input{
+ font-family:Roboto,Arial,Helvetica,sans-serif!important;font-weight:400!important;
+}
+@media(max-width:1020px){body.df-search-portal #primaryFilters .unified-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:760px){
+ body.df-search-portal main .container-xl,body.df-search-portal main .container-lg,
+ body.df-search-portal main .hero-inner,body.df-search-portal main .df-inline-results{width:calc(100% - 32px)!important}
+ body.df-search-portal .df-search-action-row{grid-template-columns:1fr;gap:10px;padding:11px 0}
+ body.df-search-portal .df-search-action-row .main-search-btn.btn{min-height:44px}
+ body.df-search-portal .df-search-advanced-note{display:none}
+ body.df-search-portal #primaryFilters .unified-filter-grid{grid-template-columns:1fr!important}
+}
+/* Contain legacy entrance animations that otherwise create side scrolling on phones. */
+body.df-search-portal main{overflow-x:clip}
+
+/* ===============================================================
+   DealFinder 2.9.8 | Search refinement
+   Shared typography, predictable 2-column result layout, accessible
+   mobile filters, and original discount presets (no duplicate controls).
+   =============================================================== */
+body.df-search-portal .df-search-action-row .df-discount-filter{
+  background:transparent;border:0;border-radius:0;padding:0!important;
+  justify-content:flex-start!important;
+}
+body.df-search-portal .df-search-action-row .df-discount-outside-label{
+  display:block;min-height:21px;margin:0 0 8px!important;
+  color:#25354b;font-weight:500;font-size:12px;
+}
+body.df-search-portal .df-search-action-row .discount-control-grid{
+  background:#f8fafc;border:1px solid #e3e8f0;border-radius:12px;
+  padding:11px 17px 9px;min-height:82px;align-items:start!important;
+}
+body.df-search-portal .df-search-action-row .discount-track-area{width:100%;min-width:0}
+body.df-search-portal .df-search-action-row .discount-range-slot{height:27px!important}
+/* The centres of the 28px range thumb travel from 14px to width-14px.
+   Match the click targets/ticks to that travel rather than the input edges. */
+body.df-search-portal .df-search-action-row .discount-scale{
+  display:block!important;position:relative!important;
+  width:calc(100% - 28px)!important;max-width:none!important;
+  height:30px!important;margin:0 0 0 14px!important;
+  padding:0!important;overflow:visible!important;
+}
+body.df-search-portal .df-search-action-row .discount-scale-mark{
+  top:0!important;position:absolute!important;display:flex!important;
+  flex-direction:column;align-items:center;gap:3px;min-height:26px!important;
+  color:#657388!important;transform:translateX(-50%)!important;
+  font-size:10px!important;font-weight:400!important;
+}
+body.df-search-portal .df-search-action-row .discount-scale-mark:first-child{left:0!important;transform:translateX(-50%)!important}
+body.df-search-portal .df-search-action-row .discount-scale-mark:nth-child(2){left:25%!important}
+body.df-search-portal .df-search-action-row .discount-scale-mark:nth-child(3){left:50%!important}
+body.df-search-portal .df-search-action-row .discount-scale-mark:nth-child(4){left:75%!important}
+body.df-search-portal .df-search-action-row .discount-scale-mark:last-child{left:100%!important;transform:translateX(-50%)!important}
+body.df-search-portal .df-search-action-row .discount-scale-mark[aria-pressed="true"] b{font-weight:700!important;color:#d54e0b!important}
+body.df-search-portal .df-search-action-row .main-search-btn.btn{align-self:end;min-height:51px;margin-bottom:15px}
+
+/* Search results and filters use the exact same shell as the main tool. */
+body.df-search-portal .df-search-results-layout{
+  display:grid;grid-template-columns:minmax(0,1fr);
+  gap:22px;align-items:start;margin:18px auto 28px;
+  width:min(1296px,calc(100% - 44px))!important;
+  max-width:1296px!important;
+}
+body.df-search-portal .df-search-filters-sidebar,
+body.df-search-portal .df-search-results-column{min-width:0;width:100%}
+body.df-search-portal .df-search-filters-sidebar{position:sticky;top:112px;z-index:4}
+body.df-search-portal .df-search-advanced{margin:0!important;background:#fff;border:1px solid #e2e8f0;border-radius:14px;overflow:clip}
+body.df-search-portal .df-search-advanced-toggle{font-size:14px;font-weight:600;padding:15px 17px}
+body.df-search-portal .df-search-advanced-toggle .df-search-advanced-chevron{margin-left:auto}
+body.df-search-portal #primaryFilters{padding:12px!important}
+body.df-search-portal #primaryFilters .unified-filter-grid{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;
+}
+body.df-search-portal #primaryFilters .filter-card{
+  min-height:0!important;padding:11px 12px!important;
+  background:#fbfcfd!important;border:1px solid #e9edf3;border-radius:9px;
+}
+body.df-search-portal #primaryFilters .filter-card .form-label{font-size:12px!important}
+body.df-search-portal #primaryFilters .filter-card .filter-hint{display:none}
+body.df-search-portal .df-inline-results{
+  margin:0!important;padding:0!important;width:100%!important;
+  max-width:none!important;scroll-margin-top:130px;
+}
+body.df-search-portal .df-inline-results[hidden]{display:none!important}
+body.df-search-portal .df-results-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+body.df-search-portal .df-results-initial{
+  border:1px dashed #d8e0eb;border-radius:16px;background:#fbfcfe;
+  min-height:240px;padding:36px 24px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;color:#607086;
+}
+body.df-search-portal .df-results-initial[hidden]{display:none!important}
+body.df-search-portal .df-results-initial>span{font-size:34px;color:#f06418}
+body.df-search-portal .df-results-initial h2{margin:0;font-size:clamp(19px,2vw,25px);font-weight:600;color:#1c2d44}
+body.df-search-portal .df-results-initial p{margin:0;max-width:440px;line-height:1.6;font-size:13px}
+
+/* Matching editorial section-header design, preserving original animations. */
+body.df-search-portal .tips-heading{
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:12px;text-align:center;padding:22px 20px;
+}
+body.df-search-portal .tips-heading>div{max-width:760px;margin-inline:auto}
+body.df-search-portal .tips-heading p{margin-inline:auto}
+body.df-search-portal .tips-heading .tips-toggle{margin-inline:auto}
+body.df-search-portal .df-learning-top.section-header{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;max-width:900px!important;gap:9px;
+  padding-bottom:18px!important;margin:0 auto 28px;
+}
+body.df-search-portal .df-learning-top.section-header h2{font-weight:550;margin:0 0 2px}
+body.df-search-portal .df-learning-top.section-header p{margin:0 auto;max-width:720px}
+body.df-search-portal .df-learning-top.section-header .df-learning-all{
+  margin-top:13px;background:#202733;color:#fff!important;text-decoration:none;
+  visibility:visible;opacity:1;z-index:1;min-width:155px;
+}
+body.df-search-portal .df-learning-top.section-header .df-learning-all:hover{background:#e45b12}
+body.df-search-portal .df-contact-section-header{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;text-align:center;padding:0 0 24px;max-width:900px;margin:0 auto;
+}
+body.df-search-portal .df-contact-section-header h2{font-size:clamp(25px,3vw,36px);font-weight:550;margin:0}
+body.df-search-portal .df-contact-section-header .section-description{margin:0 auto;max-width:600px;font-size:14px}
+body.df-search-portal .df-hub-contact{padding-top:38px}
+body.df-search-portal .df-hub-contact .contact-button{margin:0 auto}
+body.df-search-portal .df-hub-contact .legacy-contact-box{margin-bottom:28px}
+
+@media(max-width:1150px){
+  body.df-search-portal .df-search-results-layout{grid-template-columns:minmax(220px,240px) minmax(0,1fr);gap:16px}
+  body.df-search-portal .df-results-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  body.df-search-portal .df-search-results-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+  body.df-search-portal .df-search-filters-sidebar{position:static;z-index:auto}
+  body.df-search-portal .df-search-advanced-toggle{font-size:13px}
+  body.df-search-portal .df-results-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:650px){
+  body.df-search-portal .df-search-results-layout{width:calc(100% - 32px)!important;margin-top:12px}
+  body.df-search-portal .df-search-action-row .discount-control-grid{grid-template-columns:minmax(0,1fr) 60px!important;gap:7px;padding:10px 14px}
+  body.df-search-portal .df-search-action-row .main-search-btn.btn{margin-bottom:0;min-height:45px}
+  body.df-search-portal .df-results-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.df-search-portal .df-results-initial{min-height:165px;padding:22px 14px}
+  body.df-search-portal .df-contact-section-header{padding-inline:14px}
+}
+
+
+/* =============================================================
+   DealFinder 2.9.9 — discount tick alignment & conditional filters
+   Do not display advanced controls without verified result cards.
+   ============================================================= */
+body.df-search-portal .df-search-results-layout:not([data-has-results="true"]){
+  grid-template-columns:minmax(0,1fr)!important;
+}
+body.df-search-portal .df-search-results-layout:not([data-has-results="true"]) .df-search-filters-sidebar{
+  display:none!important;
+}
+body.df-search-portal .df-search-results-layout[data-has-results="true"]{
+  grid-template-columns:minmax(215px,238px) minmax(0,1fr)!important;
+  gap:20px;
+}
+body.df-search-portal .df-search-advanced{border-radius:12px;box-shadow:none!important}
+body.df-search-portal .df-search-advanced-toggle{padding:13px 15px;font-size:13px}
+body.df-search-portal #primaryFilters{padding:4px 14px 12px!important;margin:0!important}
+body.df-search-portal #primaryFilters .unified-filter-grid{gap:0!important}
+body.df-search-portal #primaryFilters .filter-card{
+  display:block!important;min-height:0!important;height:auto!important;
+  margin:0!important;padding:11px 0!important;
+  border:0!important;border-bottom:1px solid #e9edf2!important;
+  border-radius:0!important;box-shadow:none!important;background:#fff!important;
+}
+body.df-search-portal #primaryFilters .filter-card:last-child{border-bottom:0!important}
+body.df-search-portal #primaryFilters .filter-card-head{
+  min-height:0!important;margin:0 0 6px!important;gap:6px!important;
+}
+body.df-search-portal #primaryFilters .filter-card-head .form-label{
+  font-size:12px!important;font-weight:550!important;line-height:1.35!important;
+}
+body.df-search-portal #primaryFilters .filter-select-shell,
+body.df-search-portal #primaryFilters .filter-toggle-control{
+  min-height:36px!important;height:36px!important;margin:0!important;
+}
+body.df-search-portal #primaryFilters .prime-filter-card{padding:12px 0!important}
+body.df-search-portal #primaryFilters .prime-filter-card .prime-filter-inline{
+  display:flex!important;min-height:34px!important;height:auto!important;
+  margin:0!important;padding:0!important;
+  border:0!important;box-shadow:none!important;background:transparent!important;
+  align-items:center!important;gap:8px!important;
+}
+body.df-search-portal #primaryFilters .prime-filter-inline .prime-switch-label{
+  font-size:12px!important;font-weight:500!important;color:#27374a;
+}
+body.df-search-portal #primaryFilters .filter-support-note{
+  font-size:11px;line-height:1.45;margin:12px 0 0!important;
+}
+@media(max-width:900px){
+ body.df-search-portal .df-search-results-layout[data-has-results="true"]{
+   grid-template-columns:minmax(0,1fr)!important;gap:12px;
+ }
+ body.df-search-portal #primaryFilters .filter-card{padding:10px 0!important}
+}
+
+/* Align Search's original informational headings to the shared portal system.
+   Override legacy .section-header padding while retaining the original content. */
+body.df-search-portal main .df-portal-section-header,
+body.df-search-portal .services .df-portal-section-header,
+body.df-search-portal .how-service-section .df-portal-section-header{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;max-width:920px!important;
+  padding:10px 14px 8px!important;margin:0 auto 22px!important;
+  gap:9px!important;text-align:center!important;
+}
+body.df-search-portal main .df-portal-section-header h2{
+  font-family:"Lane",Roboto,Arial,sans-serif!important;
+  font-size:clamp(25px,2.65vw,36px)!important;font-weight:550!important;
+  line-height:1.2!important;letter-spacing:-.035em!important;margin:0!important;
+}
+body.df-search-portal main .df-portal-section-header .colored-line{
+  width:76px!important;height:2px!important;background:#ef741b!important;
+  margin:1px auto 0!important;
+}
+body.df-search-portal main .df-portal-section-header .section-description{
+  margin:0 auto!important;padding:0!important;max-width:680px!important;
+  font-size:13px!important;line-height:1.55!important;font-weight:400!important;
+  color:#667385!important;text-align:center!important;
+}
+body.df-search-portal .tips-heading.df-portal-section-header{width:100%!important}
+body.df-search-portal .tips-heading.df-portal-section-header>div{display:flex;flex-direction:column;align-items:center;gap:9px}
+body.df-search-portal .df-learning-top.df-portal-section-header .df-learning-all{margin-top:7px}
+@media(max-width:650px){
+  body.df-search-portal main .df-portal-section-header{padding:8px 12px!important;margin-bottom:18px!important}
+  body.df-search-portal main .df-portal-section-header h2{font-size:clamp(23px,6.3vw,29px)!important}
+}
+
+/* =============================================================
+   V2.9.10 — Single Search surface, coherent input and result hierarchy.
+   Scoped to Search; the shared portal components are unchanged.
+   ============================================================= */
+body.df-search-portal .tool-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:20px;
+  margin-bottom:19px;padding-bottom:15px;
+}
+body.df-search-portal .tool-head>div{min-width:0;flex:1}
+body.df-search-portal .tool-head .df-tool-intro{
+  margin:9px 0 0;color:#687587;font-size:13px;line-height:1.6;
+  font-weight:400;max-width:750px;
+}
+body.df-search-portal .tool-head #resetBtn.df-reset-button{
+  margin:4px 0 0 auto!important;padding:8px 15px!important;
+  background:#fff!important;border:1px solid #dce4ed!important;
+  color:#334155!important;border-radius:10px!important;
+  box-shadow:none!important;min-height:39px;font-weight:500!important;
+  text-decoration:none;display:inline-flex;align-items:center;gap:7px;flex:none;
+}
+body.df-search-portal .tool-head #resetBtn.df-reset-button:hover,
+body.df-search-portal .tool-head #resetBtn.df-reset-button:focus-visible{
+  background:#fff4ec!important;border-color:#ff9b69!important;
+  color:#c94a0b!important;
+}
+/* Inputs and their labels share a quieter, consistent type scale. */
+body.df-search-portal .df-search-core-fields .form-label,
+body.df-search-portal .df-search-action-row .form-label,
+body.df-search-portal #primaryFilters .filter-card .form-label{
+  font-weight:400!important;font-size:12px!important;
+}
+/* Track, badge and their vertical centers must stay in one neutral surface. */
+body.df-search-portal .df-search-action-row{
+  grid-template-columns:minmax(0,.8fr) minmax(0,1.65fr) minmax(0,1fr)!important;
+  gap:14px!important;align-items:stretch!important;
+  background:transparent!important;border-top:0!important;
+}
+body.df-search-portal .df-search-action-row .tool-discount-col{
+  grid-column:1 / span 2;display:flex!important;flex-direction:column!important;
+  justify-content:center!important;background:transparent!important;border:0!important;
+  box-shadow:none!important;border-radius:0!important;padding:2px 0 0!important;
+}
+body.df-search-portal .df-search-action-row .discount-control-grid{
+  align-items:center!important;grid-template-columns:minmax(0,1fr) 76px!important;
+  gap:16px!important;padding:0!important;
+}
+body.df-search-portal .df-search-action-row .discount-track-area{align-self:center!important}
+body.df-search-portal .df-search-action-row .discount-badge{
+  align-self:center!important;justify-self:stretch!important;margin:0!important;
+  min-height:40px!important;height:40px!important;
+}
+body.df-search-portal .df-search-action-row .main-search-btn.btn{
+  grid-column:3;min-width:0!important;width:100%!important;max-width:none!important;
+  align-self:stretch!important;min-height:51px!important;margin:0!important;
+  font-size:17px!important;line-height:1.2!important;font-weight:650!important;
+  letter-spacing:.005em!important;
+  background:#fb690f!important;border:1px solid #e6560b!important;
+  color:#fff!important;text-shadow:none!important;
+  border-radius:11px!important;box-shadow:0 4px 11px rgba(232,91,11,.14)!important;
+}
+body.df-search-portal .df-search-action-row .main-search-btn.btn:hover,
+body.df-search-portal .df-search-action-row .main-search-btn.btn:focus-visible{
+  background:#e9580d!important;border-color:#ce4809!important;
+  box-shadow:0 5px 14px rgba(232,91,11,.2)!important;
+}
+body.df-search-portal .df-search-action-row .main-search-btn.btn:active{
+  background:#d94b09!important;
+}
+body.df-search-portal .df-search-action-row .main-search-btn.btn[disabled]{opacity:.64}
+/* Native select arrow: the click toggles the chevron without touching Search events. */
+body.df-search-portal .tool-category-col .select-chevron{transform:rotate(45deg)!important;transition:transform .18s ease}
+body.df-search-portal .tool-category-col .select-shell.df-select-open .select-chevron{transform:rotate(225deg)!important;color:#e46119}
+/* Low-emphasis compare: an optional progressive disclosure with original button IDs. */
+body.df-search-portal .df-compare-disclosure{
+  margin:9px 0 0;border-top:1px solid #eef1f5;
+  padding:10px 0 0;background:transparent;
+}
+body.df-search-portal .df-compare-disclosure>summary{
+  display:flex;align-items:center;gap:9px;cursor:pointer;list-style:none;
+  font-size:12px;line-height:1.4;color:#475569;padding:3px 0;
+}
+body.df-search-portal .df-compare-disclosure>summary::-webkit-details-marker{display:none}
+body.df-search-portal .df-compare-disclosure>summary:focus-visible{outline:2px solid #ff9a60;outline-offset:4px;border-radius:4px}
+body.df-search-portal .df-compare-disclosure-title{font-weight:550}
+body.df-search-portal .df-compare-disclosure-detail{color:#8491a1;font-size:11px;font-weight:400}
+body.df-search-portal .df-disclosure-chevron{height:8px;width:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .18s;margin:0 4px 4px auto}
+body.df-search-portal .df-compare-disclosure[open] .df-disclosure-chevron{transform:rotate(225deg);margin-bottom:0}
+body.df-search-portal .df-compare-disclosure .df-compare-entry{
+  margin:12px 0 3px;padding:12px 15px;border:1px solid #edf1f5;
+  background:#fbfcfe;border-radius:10px;box-shadow:none;
+}
+/* No separate blank results area or legal line between the tool and results.
+   Results grow naturally inside the same white tool card, just below the controls. */
+body.df-search-portal #df-search-results-layout{
+  width:100%!important;max-width:none!important;margin:19px 0 0!important;
+  padding:20px 0 0!important;border-top:1px solid #e8edf3;
+  grid-template-columns:minmax(0,1fr);gap:20px;min-width:0;
+}
+body.df-search-portal #df-search-results-layout[hidden]{display:none!important}
+body.df-search-portal #df-search-results-layout[data-has-results="true"]{
+  grid-template-columns:minmax(200px,230px) minmax(0,1fr)!important;
+}
+body.df-search-portal #df-search-results-layout .df-search-filters-sidebar{top:106px;min-width:0}
+body.df-search-portal #df-search-results{
+  width:100%!important;max-width:none!important;padding:0!important;
+  scroll-margin-top:118px;
+}
+body.df-search-portal #df-search-results .df-inline-results-head{
+  padding:0 0 14px!important;margin:0 0 14px!important;
+  border-bottom:1px solid #eef1f5;
+}
+body.df-search-portal #df-search-results .df-results-title{
+  font-size:clamp(19px,1.9vw,24px);font-weight:550;letter-spacing:-.025em;
+  margin:0 0 5px;line-height:1.2;color:#1e2e44;
+}
+body.df-search-portal #df-search-results .df-product-legal{
+  display:block;margin:16px 0 0;padding:10px 0 0;border-top:1px solid #edf0f4;
+  font-size:11px;line-height:1.55;color:#6b7686;font-weight:400;
+}
+body.df-search-portal #df-search-results .df-product-legal[hidden]{display:none!important}
+@media(max-width:1050px){
+ body.df-search-portal .df-search-action-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.df-search-portal .df-search-action-row .tool-discount-col{grid-column:1}
+ body.df-search-portal .df-search-action-row .main-search-btn.btn{grid-column:2}
+}
+@media(max-width:900px){
+ body.df-search-portal #df-search-results-layout[data-has-results="true"]{grid-template-columns:minmax(0,1fr)!important}
+ body.df-search-portal .tool-head{gap:12px}
+}
+@media(max-width:650px){
+ body.df-search-portal .df-search-action-row{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ body.df-search-portal .df-search-action-row .tool-discount-col,
+ body.df-search-portal .df-search-action-row .main-search-btn.btn{grid-column:1}
+ body.df-search-portal .df-search-action-row .main-search-btn.btn{min-height:48px!important}
+ body.df-search-portal .tool-head .df-tool-intro{font-size:12px}
+ body.df-search-portal .tool-head #resetBtn.df-reset-button{padding:7px 10px!important;font-size:12px}
+ body.df-search-portal #df-search-results-layout{margin-top:15px!important;padding-top:16px!important}
+ body.df-search-portal #df-search-results .df-inline-results-head{flex-direction:column;align-items:flex-start}
+}
+/* V2.9.10 final visual audit — remove lingering legacy gradients and frames. */
+body.df-search-portal .df-search-action-row .discount-control-grid{
+  background:transparent!important;background-image:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+body.df-search-portal .df-search-action-row .main-search-btn.btn{
+  height:51px!important;align-self:center!important;
+  background-image:none!important;top:0!important;
+}
+body.df-search-portal .tool-head #resetBtn.df-reset-button{
+  border-style:solid!important;border-width:1px!important;
+  background-image:none!important;text-shadow:none!important;
+}
+@media(max-width:1050px){
+  /* Category is full-width at this breakpoint, so its matching CTA is too. */
+  body.df-search-portal .df-search-action-row{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;
+  }
+  body.df-search-portal .df-search-action-row .tool-discount-col,
+  body.df-search-portal .df-search-action-row .main-search-btn.btn{grid-column:1!important}
+}
+@media(max-width:650px){
+ body.df-search-portal .df-search-action-row .main-search-btn.btn{height:48px!important}
+}
+
+
+/* V2.9.11 — consolidated Search refinement; scoped to this app. */
+/* Track and badge: the badge follows the centre of the 46px track, not track+scale. */
+body.df-search-portal .df-search-action-row .discount-control-grid{align-items:start!important;}
+body.df-search-portal .df-search-action-row .discount-badge{
+  align-self:start!important;justify-self:stretch!important;margin:3px 0 0!important;
+  transform:none!important;height:40px!important;min-height:40px!important;
+}
+/* Exact visual language of Compare's .df-main-search-btn. */
+body.df-search-portal .df-search-action-row .main-search-btn.btn{
+  background:linear-gradient(#f7dda0,#f0c14b)!important;border:1px solid #c99412!important;
+  color:#263243!important;text-shadow:none!important;font-weight:600!important;
+  border-radius:9px!important;box-shadow:0 2px 0 rgba(130,93,17,.13)!important;
+}
+body.df-search-portal .df-search-action-row .main-search-btn.btn:hover,
+body.df-search-portal .df-search-action-row .main-search-btn.btn:focus-visible{
+  background:linear-gradient(#f6d78b,#ecb93e)!important;border-color:#b88911!important;
+  color:#263243!important;box-shadow:0 3px 9px rgba(130,93,17,.19)!important;
+}
+body.df-search-portal .df-search-action-row .main-search-btn.btn:active{
+  background:linear-gradient(#eabf59,#e4ac2a)!important;transform:translateY(1px);
+}
+body.df-search-portal .df-search-action-row .main-search-btn.btn[disabled]{opacity:.6}
+/* Entire landing: same outer shell as the actual Search tool, not nested max-widths. */
+body.df-search-portal main .hero-inner,
+body.df-search-portal main .tips-section>.container-xl,
+body.df-search-portal main .legacy-features-section>.container-xl,
+body.df-search-portal main .services-section>.container-xl,
+body.df-search-portal main .how-section>.container-xl,
+body.df-search-portal main .df-learning-section>.container-xl,
+body.df-search-portal main .faq-section>.container-xl,
+body.df-search-portal main .utility-section>.container-xl{
+  max-width:1296px!important;width:min(1296px,calc(100% - 44px))!important;
+  padding-inline:0!important;margin-inline:auto!important;
+}
+body.df-search-portal main .hero-inner>.row>.col-xl-10{max-width:100%!important;flex-basis:100%!important;width:100%!important;}
+body.df-search-portal main .tips-shell,
+body.df-search-portal main .df-learning-grid,
+body.df-search-portal main #faqAccordion,
+body.df-search-portal main .df-learning-top,
+body.df-search-portal main .how-steps-row,
+body.df-search-portal main .services-section>.container-xl>.row{
+  max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important;
+}
+/* Compact switches: one native label, icon + title + switch; no duplicated header. */
+body.df-search-portal .df-search-filters-sidebar .switch-filter-card{padding-block:10px!important}
+body.df-search-portal .df-search-filters-sidebar .df-toggle-with-icon{
+  display:flex!important;align-items:center!important;gap:9px!important;min-height:36px;
+  cursor:pointer;padding:0!important;margin:0!important;width:100%;
+}
+body.df-search-portal .df-search-filters-sidebar .df-toggle-with-icon>.filter-card-icon,
+body.df-search-portal .df-search-filters-sidebar .df-filter-prime-icon{
+  display:flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;
+  font-size:15px;color:#de5b10;
+}
+body.df-search-portal .df-search-filters-sidebar .df-toggle-with-icon>.filter-card-icon svg{
+  width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+}
+body.df-search-portal .df-search-filters-sidebar .df-toggle-with-icon .filter-switch,
+body.df-search-portal .df-search-filters-sidebar .df-toggle-with-icon .prime-switch{margin-left:auto!important;flex:none}
+body.df-search-portal .df-search-filters-sidebar .df-toggle-with-icon .filter-switch-label,
+body.df-search-portal .df-search-filters-sidebar .df-toggle-with-icon .prime-switch-label{
+  font-size:13px!important;font-weight:400!important;min-width:0;
+}
+body.df-search-portal .df-search-filters-sidebar .switch-filter-card .filter-hint{margin:4px 0 0!important;font-size:11px;line-height:1.4;}
+/* Contact's section header already conveys title and subheading. */
+body.df-search-portal .df-contact-form-prompt{margin:0 0 14px;font-weight:500;color:#25364c;font-size:16px}
+@media(max-width:760px){
+ body.df-search-portal main .hero-inner,
+ body.df-search-portal main .tips-section>.container-xl,
+ body.df-search-portal main .legacy-features-section>.container-xl,
+ body.df-search-portal main .services-section>.container-xl,
+ body.df-search-portal main .how-section>.container-xl,
+ body.df-search-portal main .df-learning-section>.container-xl,
+ body.df-search-portal main .faq-section>.container-xl,
+ body.df-search-portal main .utility-section>.container-xl{width:calc(100% - 32px)!important;}
+}
+
+/* Verified product metadata, visually calm and responsive. */
+body.df-search-portal .df-search-result-badges{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
+body.df-search-portal .df-search-result-deal-badge{background:#b91738;color:#fff;border-radius:4px;padding:3px 6px;font-size:10px;font-weight:600;line-height:1.3}
+body.df-search-portal .df-search-result-prices{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px}
+body.df-search-portal .df-search-result-old-price{color:#8b95a5;font-size:12px;font-weight:400}
+body.df-search-portal .df-search-result-reviews{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:11px;line-height:1.35;color:#4c5f78;margin:4px 0}
+body.df-search-portal .df-search-result-stars{letter-spacing:-.7px;font-size:15px;background:linear-gradient(90deg,#ed8b22 var(--df-star-fill,0%),#c9d0da var(--df-star-fill,0%));color:transparent;background-clip:text;-webkit-background-clip:text}
+body.df-search-portal .df-search-result-merchant,body.df-search-portal .df-search-result-unit-price{display:block;font-size:10.5px;color:#667589;line-height:1.45;margin-top:4px}
+
+/* Full-width responsive rows for verified product metadata. */
+body.df-search-portal .df-search-result-info{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:0;margin:0 0 10px}
+body.df-search-portal .df-search-result-badges{margin:5px 0 2px}
+body.df-search-portal .df-search-result-prices{gap:7px}
+body.df-search-portal .df-header .df-portal-language-picker{font-weight:450!important}
+/* Wider introductory copy, still respecting the Reset control and reading length. */
+body.df-search-portal .tool-head .df-tool-intro{max-width:960px!important}
+
+/* DealFinder 2.9.12 — shared editorial disclosure and search results refinements. */
+body.df-search-portal main .df-learning-top.section-header.df-portal-section-header{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:9px!important;text-align:center!important;
+  width:100%!important;max-width:100%!important;margin:0 auto 25px!important;
+  padding:8px 16px 14px!important;
+}
+body.df-search-portal main .df-learning-top.section-header>*,
+body.df-search-portal main .df-learning-top.section-header .df-learning-all{
+  align-self:center!important;text-align:center!important;margin-left:auto!important;margin-right:auto!important;
+}
+body.df-search-portal main .df-learning-top.section-header p{max-width:720px!important}
+body.df-search-portal .df-search-guide-disclosure{
+  display:block;width:min(1296px,calc(100% - 44px));margin:24px auto 0;
+  border:1px solid #e0e7ef;border-radius:15px;background:#fff;
+  box-shadow:0 5px 20px rgba(24,37,53,.055);overflow:clip;
+}
+body.df-search-portal .df-search-guide-summary{
+  display:flex;align-items:center;gap:15px;cursor:pointer;min-height:82px;
+  padding:17px 22px;list-style:none;color:#243348;
+}
+body.df-search-portal .df-search-guide-summary::-webkit-details-marker{display:none}
+body.df-search-portal .df-search-guide-summary:hover{background:#fff8f3}
+body.df-search-portal .df-search-guide-summary:focus-visible{outline:3px solid #ffaf65;outline-offset:-3px}
+body.df-search-portal .df-search-guide-symbol{
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;
+  background:#fff1e6;color:#ec5b0b;font-size:21px;font-weight:650;
+}
+body.df-search-portal .df-search-guide-intro{display:flex;flex-direction:column;gap:4px;min-width:0}
+body.df-search-portal .df-search-guide-intro strong{font-size:17px;line-height:1.25;font-weight:560}
+body.df-search-portal .df-search-guide-intro small{font-size:12px;line-height:1.45;color:#657487}
+body.df-search-portal .df-search-guide-toggle{
+  margin-left:auto;transition:transform .2s;font-size:26px;color:#a04a18;
+}
+body.df-search-portal .df-search-guide-disclosure[open] .df-search-guide-toggle{transform:rotate(180deg)}
+body.df-search-portal .df-search-guide-content{border-top:1px solid #eef0f3}
+body.df-search-portal .df-search-guide-content > section:first-child{padding-top:24px!important}
+body.df-search-portal .df-search-guide-content .tips-shell{padding-bottom:2px}
+body.df-search-portal .df-search-guide-content .tips-heading{margin-bottom:0}
+body.df-search-portal .df-search-guide-content .tips-list{padding-bottom:20px}
+/* Sidebar: actionable switches first, price second, dropdowns thereafter. */
+body.df-search-portal #primaryFilters .unified-filter-grid{
+  display:flex!important;flex-direction:column!important;gap:0!important;align-items:stretch!important;
+}
+body.df-search-portal #primaryFilters .unified-filter-grid > .switch-filter-card{order:0!important}
+body.df-search-portal #primaryFilters .unified-filter-grid > .df-price-filter-card{order:1!important}
+body.df-search-portal #primaryFilters .unified-filter-grid > .filter-card:not(.switch-filter-card):not(.df-price-filter-card){order:2!important}
+body.df-search-portal #primaryFilters .switch-filter-card .filter-hint{display:none!important}
+body.df-search-portal #primaryFilters .switch-filter-card{padding:9px 0!important}
+body.df-search-portal #primaryFilters .switch-filter-card .df-toggle-with-icon{gap:8px;min-height:34px}
+body.df-search-portal #primaryFilters .switch-filter-card .df-toggle-with-icon .filter-switch-label,
+body.df-search-portal #primaryFilters .switch-filter-card .df-toggle-with-icon .prime-switch-label{font-size:12px!important;line-height:1.3!important}
+body.df-search-portal #primaryFilters .df-price-filter-card{padding:17px 0 20px!important;overflow:visible!important}
+body.df-search-portal #primaryFilters .df-price-filter-heading{display:flex;gap:8px;align-items:center;justify-content:space-between}
+body.df-search-portal #primaryFilters #df-price-filter-label{font-size:13px;font-weight:550;color:#233146}
+body.df-search-portal #primaryFilters .df-price-reset{
+  border:0;background:#f3f5f7;border-radius:99px;color:#64748b;padding:4px 9px;
+  font-size:11px;cursor:pointer;
+}
+body.df-search-portal #primaryFilters .df-price-reset:hover{background:#ffecdf;color:#a8491d}
+body.df-search-portal #primaryFilters .df-price-range-value{
+  display:block;margin:10px 0 13px;font-size:14px;font-weight:500;color:#1c293c;
+}
+body.df-search-portal #primaryFilters .df-price-dual-slider{
+  position:relative;height:28px;margin:0 10px 0;--min-pos:0%;--max-pos:100%;
+}
+body.df-search-portal #primaryFilters .df-price-dual-slider:before,
+body.df-search-portal #primaryFilters .df-price-progress{
+  content:"";position:absolute;top:11px;left:0;right:0;height:6px;border-radius:999px;
+  background:#e3e9f0;pointer-events:none;
+}
+body.df-search-portal #primaryFilters .df-price-progress{
+  left:var(--min-pos);right:calc(100% - var(--max-pos));background:#ff6114;z-index:1;
+}
+body.df-search-portal #primaryFilters .df-price-dual-slider input[type=range]{
+  position:absolute;top:0;left:0;width:100%;height:28px;margin:0!important;padding:0!important;
+  appearance:none;-webkit-appearance:none;border:0!important;outline:none;background:none!important;
+  pointer-events:none;z-index:2;
+}
+body.df-search-portal #primaryFilters .df-price-dual-slider input[type=range]::-webkit-slider-runnable-track{
+  background:transparent;border:none;height:6px;
+}
+body.df-search-portal #primaryFilters .df-price-dual-slider input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;
+  border:4px solid white;box-shadow:0 1px 6px rgba(32,41,56,.27);background:#ff6114;
+  margin-top:-7px;cursor:grab;pointer-events:auto;
+}
+body.df-search-portal #primaryFilters .df-price-dual-slider input[type=range]::-moz-range-track{height:6px;background:transparent}
+body.df-search-portal #primaryFilters .df-price-dual-slider input[type=range]::-moz-range-thumb{
+  width:13px;height:13px;border:4px solid white;box-shadow:0 1px 6px rgba(32,41,56,.27);
+  background:#ff6114;border-radius:50%;cursor:grab;pointer-events:auto;
+}
+body.df-search-portal #primaryFilters .df-price-filter-hint{font-size:10px;color:#66788c;line-height:1.4;display:block;margin-top:7px}
+/* Product cards: amount and verified saving on the same baseline. */
+body.df-search-portal .df-search-result-prices{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+  gap:5px 7px!important;margin-top:4px!important;
+}
+body.df-search-portal .df-search-result-prices .df-search-result-discount{
+  font-size:11px!important;font-weight:650!important;order:1!important;
+  padding:3px 6px!important;border-radius:4px!important;
+}
+body.df-search-portal .df-search-result-prices .df-search-result-old-price{order:2!important}
+body.df-search-portal .df-search-result-details{
+  width:100%;padding:7px 0 3px;margin:4px 0 0;border-top:1px solid #eef1f4;
+  display:flex;flex-direction:column;gap:3px;
+}
+body.df-search-portal .df-search-result-details>div{
+  display:grid;grid-template-columns:minmax(54px,auto) minmax(0,1fr);gap:5px 8px;
+  font-size:10.5px;line-height:1.35;color:#576b80;
+}
+body.df-search-portal .df-search-result-details dt{margin:0;font-weight:550}
+body.df-search-portal .df-search-result-details dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:760px){
+  body.df-search-portal .df-search-guide-disclosure{width:calc(100% - 32px);margin-top:16px}
+  body.df-search-portal .df-search-guide-summary{padding:14px;gap:10px;min-height:75px}
+  body.df-search-portal .df-search-guide-intro strong{font-size:15px}
+  body.df-search-portal .df-search-guide-intro small{font-size:11px}
+}
+
+/* V2.9.13 — De-duplicate Search and Compare entry points. */
+body.df-search-portal .tool-head #df-search-tool-name.tool-kicker{
+  margin:0;line-height:1.2;font-size:11px;font-weight:500;letter-spacing:.08em;color:#d9560e;
+}
+body.df-search-portal .df-compare-disclosure.df-compare-static-row{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(210px,310px);
+  gap:14px;align-items:center;margin:0 0 6px;padding:13px 0 2px;
+  border:0;border-top:1px solid #edf0f3;background:transparent;
+}
+body.df-search-portal .df-compare-static-row .df-compare-disclosure-title{
+  margin:0;font-size:13px;font-weight:400;line-height:1.55;color:#405168;
+}
+body.df-search-portal .df-compare-static-row .df-compare-entry{
+  margin:0;padding:0;border:0;box-shadow:none;background:transparent;
+  display:block;min-width:0;
+}
+body.df-search-portal .df-compare-static-row #compareLaunch.df-compare-btn.btn{
+  display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:49px;
+  margin:0;padding:10px 16px;border:1px solid #c99412!important;border-radius:9px;
+  background:linear-gradient(#f7dda0,#f0c14b)!important;color:#263243!important;
+  box-shadow:0 2px 0 rgba(130,93,17,.13)!important;
+  font-size:16px;font-weight:600;line-height:1.25;cursor:pointer;
+  transition:background .16s,box-shadow .16s,transform .16s;
+}
+body.df-search-portal .df-compare-static-row #compareLaunch.df-compare-btn.btn:is(:hover,:focus-visible):not(:disabled){
+  background:linear-gradient(#f6d78b,#ecb93e)!important;border-color:#b88911!important;
+  box-shadow:0 3px 9px rgba(130,93,17,.19)!important;transform:translateY(-1px);
+}
+body.df-search-portal .df-compare-static-row #compareLaunch.df-compare-btn.btn:active:not(:disabled){transform:translateY(0);box-shadow:none}
+body.df-search-portal .df-compare-static-row #compareLaunch.df-compare-btn.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+body.df-search-portal .df-search-guide-symbol{background:#fff5e9;overflow:hidden}
+body.df-search-portal .df-search-guide-symbol img{width:38px;height:38px;object-fit:contain;display:block}
+body.df-search-portal .df-search-guide-toggle.accordion-chevron{
+  width:11px;height:11px;border:0;border-right:2px solid currentColor;border-bottom:2px solid currentColor;
+  font-size:0;transform:rotate(45deg);margin:0 8px 5px auto;color:#d7560a;transition:transform .2s;
+}
+body.df-search-portal .df-search-guide-disclosure[open] .df-search-guide-toggle.accordion-chevron{transform:rotate(225deg);margin-bottom:-5px}
+@media(max-width:760px){
+ body.df-search-portal .df-compare-disclosure.df-compare-static-row{grid-template-columns:minmax(0,1fr);gap:12px}
+ body.df-search-portal .df-compare-static-row #compareLaunch.df-compare-btn.btn{width:100%}
+}
+
+/* DealFinder V2.9.14 — secondary European comparison and cleaner catalog UI. */
+body.df-search-portal .df-compare-disclosure.df-compare-collapsible{
+  display:block!important;grid-template-columns:none!important;border:0!important;
+  border-top:1px solid #e7ecf2!important;margin:12px 0 2px!important;
+  padding:8px 0 0!important;background:transparent!important;box-shadow:none!important;
+}
+body.df-search-portal .df-compare-collapsible > .df-compare-summary{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:0;padding:9px 3px!important;list-style:none;cursor:pointer;
+  color:#3c4d62;font-size:13px;line-height:1.45;font-weight:500;
+}
+body.df-search-portal .df-compare-collapsible > .df-compare-summary::-webkit-details-marker{display:none}
+body.df-search-portal .df-compare-collapsible > .df-compare-summary::marker{content:""}
+body.df-search-portal .df-compare-collapsible > .df-compare-summary:hover{color:#c8540e}
+body.df-search-portal .df-compare-collapsible > .df-compare-summary:focus-visible{outline:2px solid #ff9b57;outline-offset:3px;border-radius:6px}
+body.df-search-portal .df-compare-collapsible .df-compare-panel{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;
+  padding:9px 4px 13px;border-top:1px dashed #e7ecf2;
+}
+body.df-search-portal .df-compare-collapsible .df-compare-disclosure-title{
+  font-size:12px!important;color:#66768a!important;line-height:1.55!important;font-weight:400!important;margin:0!important;
+}
+body.df-search-portal .df-compare-collapsible .df-compare-entry{
+  margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;min-width:0;
+}
+body.df-search-portal .df-compare-collapsible #compareLaunch.df-compare-btn.btn{
+  width:auto!important;min-width:188px;max-width:100%;min-height:38px!important;
+  padding:8px 13px!important;border-radius:8px!important;
+  font-size:12px!important;font-weight:550!important;white-space:normal;
+  display:inline-flex!important;align-items:center;justify-content:center;gap:7px;
+  color:#39485c!important;background:#fff!important;border:1px solid #cbd4df!important;
+  box-shadow:0 1px 3px rgba(25,42,66,.055)!important;
+  transition:transform .17s ease,background .17s ease,border-color .17s ease,box-shadow .17s ease;
+}
+body.df-search-portal .df-compare-collapsible #compareLaunch.df-compare-btn.btn:is(:hover,:focus-visible):not(:disabled){
+  background:#fff5ed!important;color:#9b3f12!important;border-color:#f4a169!important;
+  box-shadow:0 3px 9px rgba(27,43,66,.09)!important;transform:translateY(-1px);
+}
+body.df-search-portal .df-compare-collapsible #compareLaunch.df-compare-btn.btn:disabled{opacity:.55!important;cursor:not-allowed;box-shadow:none!important}
+body.df-search-portal .df-compare-button-icon{width:17px;height:17px;flex:none}
+@media(max-width:760px){
+ body.df-search-portal .df-compare-collapsible .df-compare-panel{grid-template-columns:minmax(0,1fr);gap:10px}
+ body.df-search-portal .df-compare-collapsible #compareLaunch.df-compare-btn.btn{min-width:0;width:100%!important}
+}
+/* Prime matches the three other direct toggles: icon, label, switch on the right. */
+body.df-search-portal #primaryFilters .prime-filter-card .df-prime-toggle{
+  display:flex!important;align-items:center!important;gap:9px!important;
+  width:100%!important;min-height:36px!important;padding:0!important;margin:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  color:#3a4a5e!important;box-shadow:none!important;
+}
+body.df-search-portal #primaryFilters .prime-filter-card .df-filter-prime-icon{order:0!important;width:24px!important;height:24px!important;flex:none}
+body.df-search-portal #primaryFilters .prime-filter-card .df-filter-prime-icon svg{
+  width:20px!important;height:20px!important;stroke:#e36e17!important;fill:none!important;
+  stroke-width:1.8!important;stroke-linecap:round;stroke-linejoin:round;
+}
+body.df-search-portal #primaryFilters .prime-filter-card .df-prime-toggle .prime-switch-label{
+  order:1!important;flex:1 1 auto;font-size:12px!important;font-weight:400!important;min-width:0;
+}
+body.df-search-portal #primaryFilters .prime-filter-card .df-prime-toggle .prime-switch{
+  order:2!important;margin:0 0 0 auto!important;flex:none;left:auto!important;
+}
+body.df-search-portal #primaryFilters .prime-filter-card .df-prime-toggle:has(input:focus-visible){outline:2px solid #f5a060;outline-offset:2px}
+/* Distinct price block without a redundant hint. */
+body.df-search-portal #primaryFilters .df-price-filter-card{
+  border-top:1px solid #e2e7ee!important;margin-top:9px!important;
+  padding-top:19px!important;
+}
+body.df-search-portal #primaryFilters .df-price-filter-hint{display:none!important}
+/* E-commerce sort selector belongs to the results heading, never the filter sidebar. */
+body.df-search-portal .df-inline-results-head{
+  display:flex!important;align-items:flex-start!important;justify-content:space-between!important;
+  flex-wrap:wrap;gap:12px 16px;
+}
+body.df-search-portal .df-inline-results-head>div:first-child{flex:1 1 160px;min-width:0}
+body.df-search-portal .df-results-sort.filter-card{
+  display:flex!important;flex-direction:row!important;align-items:center;gap:8px;
+  min-height:0!important;height:auto!important;width:auto!important;max-width:100%;
+  padding:0!important;margin:0!important;border:0!important;background:transparent!important;
+  box-shadow:none!important;flex:none;
+}
+body.df-search-portal .df-results-sort .df-results-sort-label{
+  display:inline-block;white-space:nowrap;font-size:11px;font-weight:400;color:#657387;margin:0;
+}
+body.df-search-portal .df-results-sort .filter-select-shell{width:185px;max-width:100%;margin:0!important}
+body.df-search-portal .df-results-sort .filter-select-shell select{
+  min-height:37px!important;height:37px!important;width:100%;padding:7px 31px 7px 10px!important;
+  border:1px solid #d5dde6!important;border-radius:8px!important;background-color:#fff!important;
+  font-size:12px!important;color:#35465c!important;font-weight:400!important;
+}
+body.df-search-portal .df-results-sort .filter-select-shell select:focus-visible{border-color:#e76b18!important;box-shadow:0 0 0 2px rgba(231,107,24,.12)!important}
+/* Reference price before offer price, with readable hierarchy. */
+body.df-search-portal .df-search-result-prices .df-search-result-old-price{
+  order:0!important;font-size:12px!important;font-weight:400!important;color:#8792a2!important;
+}
+body.df-search-portal .df-search-result-prices .df-search-result-price{order:1!important}
+body.df-search-portal .df-search-result-prices .df-search-result-discount{order:2!important}
+body.df-search-portal .df-search-result-verified{
+  display:block;font-size:10px;font-weight:400;line-height:1.35;color:#98a2b2;
+  margin:3px 0 0;letter-spacing:0;
+}
+@media(max-width:575px){
+ body.df-search-portal .df-results-sort.filter-card{margin-left:auto!important}
+ body.df-search-portal .df-results-sort .filter-select-shell{width:155px}
+}
+/* Match the Prime control's border, fill and focus behavior to Shipping / Global Store. */
+body.df-search-portal #primaryFilters .prime-filter-card .df-prime-toggle{
+  border:1px solid #cbd3dc!important;border-radius:8px!important;
+  background:#fbfcfd!important;padding:7px 8px!important;min-height:37px!important;
+}
+body.df-search-portal #primaryFilters .prime-filter-card .df-prime-toggle:has(input:checked){
+  border-color:#eba263!important;background:#fff7f0!important;color:#984915!important;
+}
+
+
+/* DealFinder V2.9.15 — Sidebar layout: identical alignment for all switches. */
+body.df-search-portal #primaryFilters .switch-filter-card{
+  width:100%!important;min-width:0!important;padding-block:8px!important;
+}
+body.df-search-portal #primaryFilters .switch-filter-card > label.df-toggle-with-icon{
+  box-sizing:border-box!important;display:grid!important;
+  grid-template-columns:22px minmax(0,1fr) 40px!important;
+  column-gap:9px!important;align-items:center!important;
+  width:100%!important;min-width:0!important;min-height:38px!important;height:auto!important;
+  padding:7px 9px!important;margin:0!important;
+  border:1px solid #cbd3dc!important;border-radius:8px!important;
+  background:#fbfcfd!important;box-shadow:none!important;
+  cursor:pointer;
+}
+body.df-search-portal #primaryFilters .switch-filter-card > label.df-toggle-with-icon > .filter-card-icon{
+  grid-column:1;grid-row:1;display:flex!important;align-items:center;justify-content:center;
+  width:22px!important;height:22px!important;min-width:0!important;margin:0!important;
+}
+body.df-search-portal #primaryFilters .switch-filter-card > label.df-toggle-with-icon > .filter-switch-label{
+  grid-column:2!important;grid-row:1!important;order:unset!important;
+  min-width:0!important;margin:0!important;font-size:12px!important;
+  font-weight:400!important;line-height:1.28!important;color:#344255!important;
+}
+body.df-search-portal #primaryFilters .switch-filter-card > label.df-toggle-with-icon > .filter-switch{
+  grid-column:3!important;grid-row:1!important;order:unset!important;
+  justify-self:end!important;align-self:center!important;
+  position:relative!important;left:auto!important;right:auto!important;
+  width:40px!important;height:22px!important;min-width:40px!important;
+  margin:0!important;flex:none!important;
+}
+body.df-search-portal #primaryFilters .switch-filter-card > label.df-toggle-with-icon > .filter-switch .filter-switch-thumb{
+  top:3px!important;left:3px!important;width:16px!important;height:16px!important;
+}
+body.df-search-portal #primaryFilters .switch-filter-card > label.df-toggle-with-icon:has(input:checked){
+  border-color:#eba263!important;background:#fff7f0!important;
+}
+body.df-search-portal #primaryFilters .switch-filter-card > label.df-toggle-with-icon:has(input:focus-visible){
+  outline:2px solid #ed9252!important;outline-offset:2px!important;
+}
+/* Price heading has the same visual emphasis as the other filter labels. */
+body.df-search-portal #primaryFilters #df-price-filter-label{
+  font-weight:400!important;font-size:12px!important;color:#344255!important;
+}
+/* The secondary comparison action is a contained, unobtrusive disclosure. */
+body.df-search-portal .df-compare-disclosure.df-compare-collapsible{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+  margin:12px 0 4px!important;padding:5px 12px!important;
+  border:1px solid #e1e7ee!important;border-radius:10px!important;
+  background:#fff!important;box-shadow:0 1px 4px rgba(25,42,66,.035)!important;
+}
+body.df-search-portal .df-compare-collapsible > .df-compare-summary{
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  gap:10px!important;padding:10px 0!important;
+  width:100%!important;min-width:0!important;
+  color:#39495e!important;font-weight:600!important;font-size:13px!important;
+  line-height:1.4!important;text-align:right!important;
+}
+body.df-search-portal .df-compare-collapsible > .df-compare-summary > span:first-child{
+  max-width:100%;min-width:0;
+}
+body.df-search-portal .df-compare-collapsible > .df-compare-summary .df-disclosure-chevron{
+  flex:0 0 auto;margin-left:0!important;
+}
+body.df-search-portal .df-compare-collapsible #compareLaunch.df-compare-btn.btn{
+  background:#fff4e9!important;color:#9d4416!important;
+  border:1px solid #f2be98!important;box-shadow:0 1px 4px rgba(173,95,40,.07)!important;
+}
+body.df-search-portal .df-compare-collapsible #compareLaunch.df-compare-btn.btn:is(:hover,:focus-visible):not(:disabled){
+  background:#ffe5cf!important;border-color:#e9945c!important;color:#8c3710!important;
+}
+/* The results toolbar is devoted to sorting (no redundant Amazon-search CTA). */
+body.df-search-portal .df-inline-results-head{gap:12px!important}
+body.df-search-portal .df-results-sort.filter-card{margin-left:auto!important}
+
+@media(min-width:901px){
+  body.df-search-portal #df-search-results-layout[data-has-results="true"]{
+    grid-template-columns:minmax(245px,255px) minmax(0,1fr)!important;
+  }
+}
+
+/* DealFinder 2.9.17 — the search tool is distinct from the rest of the portal,
+   using Compare's original #f4f6fa backdrop. Tool cards remain white. */
+body.df-search-portal .hero-section{
+  background:#f4f6fa!important;background-image:none!important;
+}
+
+/* V2.9.18 — uniform pale surface through the contact section, not just the tool. */
+body.df-search-portal{background:#f4f6fa!important}
+body.df-search-portal main,body.df-search-portal .df-hub-contact{background:#f4f6fa!important}
+body.df-search-portal .df-footer{margin-top:0}
+body.df-search-portal .df-search-action-row .main-search-btn.btn{
+ background:linear-gradient(180deg,#f7dda0,#f0c14b)!important;
+ border:1px solid #c99412!important;color:#263243!important;
+ border-radius:9px!important;font-size:17px!important;font-weight:550!important;box-shadow:none!important
+}
+body.df-search-portal .df-search-action-row .main-search-btn.btn:is(:hover,:focus-visible){
+ background:linear-gradient(180deg,#f6d78b,#ecb93e)!important;border-color:#b7840c!important;box-shadow:none!important
+}
+body.df-search-portal .df-search-core-fields .form-label,
+body.df-search-portal .df-search-action-row .form-label{font-weight:400!important;font-size:13px!important}
+body.df-search-portal .tool-head .tool-kicker,
+body.df-search-portal .df-results-eyebrow{font-size:12px;font-weight:600}
+body.df-search-portal main p,body.df-search-portal main .section-description{line-height:1.6}
+
+/* V2.9.19: search page heading mirrors Compare, outside the tool card. */
+body.df-search-portal .df-search-page-head{margin:0 0 19px;padding:0;max-width:100%;color:#24364a}
+body.df-search-portal .df-search-page-overline{display:block;margin:0 0 6px;color:#e7580a;font-size:12px;font-weight:600;letter-spacing:.09em;line-height:1.4}
+body.df-search-portal .df-search-page-head h2{font:560 clamp(26px,3vw,36px)/1.2 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.012em;color:#15263c;margin:0 0 7px}
+body.df-search-portal .df-search-page-head p{font-size:16px;line-height:1.65;font-weight:400;color:#5d6f86;max-width:1100px;margin:0}
+body.df-search-portal .tool-head{justify-content:flex-end}
+body.df-search-portal .tool-head #resetBtn{margin-left:auto}
+@media(max-width:760px){body.df-search-portal .df-search-page-head{margin-bottom:16px}body.df-search-portal .df-search-page-head h2{font-size:clamp(24px,5.2vw,30px)}body.df-search-portal .df-search-page-head p{font-size:14px}}
+/* Keep the new Search landing aligned like Compare (left edge of the content column). */
+body.df-search-portal .df-search-page-head{text-align:left!important}
+/* Portal typography must not drift because of old Search-only Lane/font rules. */
+
+/* ROOT RC5: last Search panel -> Contatti spacing, no accumulated margins. */
+body.df-search-portal main#mainContent{padding-bottom:24px;}
+@media(max-width:760px){body.df-search-portal main#mainContent{padding-bottom:20px;}}
+
+/* v3.4.27: Search-only focus and secondary action hierarchy. */
+body.df-search-portal #keywordInput:focus:not([aria-invalid="true"]){
+ border-color:#d96b17!important;outline:2px solid #d96b17!important;outline-offset:1px;box-shadow:none!important;
+}
+body.df-search-portal .df-search-action-row .main-search-btn.btn,
+body.df-search-portal .df-search-action-row .main-search-btn.btn:is(:hover,:focus,:focus-visible){color:#000!important}
+body.df-search-portal .df-compare-disclosure.df-compare-collapsible{border-color:#e8ae7c!important}
+body.df-search-portal .df-compare-disclosure.df-compare-collapsible:is(:hover,[open]){border-color:#db8c50!important}
+[data-theme="dark"] body.df-search-portal #keywordInput:focus:not([aria-invalid="true"]){border-color:#ffae68!important;outline-color:#ffae68!important}

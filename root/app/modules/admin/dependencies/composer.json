@@ -1,0 +1,48 @@
+{
+  "name": "dealfinder/admin-dependencies",
+  "description": "DealFinder: dipendenze amministrative fissate, risoluzione offline da archivi forniti",
+  "type": "project",
+  "require": {
+    "php": ">=8.0.30",
+    "ext-pdo": "*",
+    "ext-openssl": "*",
+    "delight-im/auth": "9.0.0",
+    "delight-im/base64": "1.0.0",
+    "delight-im/cookie": "3.4.0",
+    "delight-im/db": "1.5.0",
+    "delight-im/http": "2.1.0",
+    "delight-im/otp": "1.0.2",
+    "paragonie/constant_time_encoding": "2.7.0"
+  },
+  "config": {
+    "allow-plugins": false,
+    "sort-packages": true,
+    "platform": {
+      "php": "8.0.30"
+    },
+    "platform-check": true
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true,
+  "repositories": [
+    {
+      "type": "path",
+      "url": "packages/*/*",
+      "options": {
+        "symlink": false,
+        "versions": {
+          "delight-im/auth": "9.0.0",
+          "delight-im/base64": "1.0.0",
+          "delight-im/cookie": "3.4.0",
+          "delight-im/db": "1.5.0",
+          "delight-im/http": "2.1.0",
+          "delight-im/otp": "1.0.2",
+          "paragonie/constant_time_encoding": "2.7.0"
+        }
+      }
+    },
+    {
+      "packagist.org": false
+    }
+  ]
+}
