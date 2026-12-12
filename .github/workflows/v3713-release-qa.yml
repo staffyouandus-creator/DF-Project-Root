@@ -28,7 +28,7 @@ permissions:
   contents: read
 concurrency:
   group: dealfinder-v3-7-13-release-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   next-contract:
     uses: ./.github/workflows/r17-engine-lab.yml
@@ -130,7 +130,7 @@ jobs:
       - name: Collect isolated HTTP and browser QA evidence
         if: always()
         run: |
-          for file in http-report.json smoke-http-report.json browser-report.json creators-vault-key-isolation.json; do
+          for file in http-report.json smoke-http-report.json browser-report.json; do
             if [ -f "$RUNNER_TEMP/df-v3713-http/$file" ]; then cp "$RUNNER_TEMP/df-v3713-http/$file" "$RUNNER_TEMP/df-v3713-qa/$file"; fi
           done
       - uses: actions/upload-artifact@v4

@@ -157,5 +157,6 @@ report = {
     "runtime_fallback": "legacy only when schema missing or authority=file; active mysql authority fails closed without dedicated key",
 }
 out = temp / "df-v3713-qa" / "v3713-vault-key-overlay.json"
+out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 print("PASS v3.7.13 dedicated Creators Vault key isolation overlay")
