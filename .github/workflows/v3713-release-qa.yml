@@ -93,6 +93,15 @@ jobs:
           test -f "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate/app/config/.df-runtime-sql-ledger"
           cp -a "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate/app/config/.df-runtime-sql-ledger" "$RUNNER_TEMP/df-v3713-http/baseline/app/config/.df-runtime-sql-ledger"
           cmp "$RUNNER_TEMP/df-v3713-http/baseline/app/config/.df-runtime-sql-ledger" "$RUNNER_TEMP/df-v3713-http/df-runtime-wiring-candidate/app/config/.df-runtime-sql-ledger"
+          # Both source trees contain the same fail-closed readers. The isolated
+          # DB has already activated all three authorities on the candidate;
+          # mirror only their public activation sentinels into the baseline
+          # fixture so both renderers read the same synthetic SQL state.
+          for marker in .df-creators-token-sql .df-discovery-sql; do
+            test -f "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate/app/config/$marker"
+            cp -a "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate/app/config/$marker" "$RUNNER_TEMP/df-v3713-http/baseline/app/config/$marker"
+            cmp "$RUNNER_TEMP/df-v3713-http/baseline/app/config/$marker" "$RUNNER_TEMP/df-v3713-http/df-runtime-wiring-candidate/app/config/$marker"
+          done
       - name: Install pinned browser tooling
         run: |
           cp ci/next-package.json ci/package.json
