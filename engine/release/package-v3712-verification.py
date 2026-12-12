@@ -21,8 +21,10 @@ old,new=inv(base),inv(root)
 assert len(old)==1516 and len(new)==1519 and len([p for p in new if p.endswith('.php')])==513
 modified={p for p in old if old[p]!=new.get(p)}
 added=set(new)-set(old)
-assert not set(old)-set(new) and len(modified)==8 and len(added)==3
+assert not set(old)-set(new) and len(modified)==10 and len(added)==3
 assert 'app/config/release-manifest.php' in modified
+assert digest(old)=='4f839cec9cb6c1896cb3bb7fc89823697cee46d3309905e4a29f67efaf0f4411'
+assert digest(new)=='4d46d2df39ad7386a05d37b69ec37fd49dadf78a361c19100f98ee8bb8c8293b'
 for suite in ('public-parity','runtime-authorities'):
  folder=evidence/('v3712-qa-'+suite)
  assert load(folder/'candidate-root.json')==new
@@ -78,9 +80,9 @@ if not match:raise ValueError('Windows verifier anchor missing')
 (out/'LEGGIMI-PRIMA.txt').write_text(
  'DealFinder v3.7.12 - KIT DI VERIFICA, NON INSTALLARE\n'
  'Generato da QA sintetica. Nessuna autorizzazione al deploy.\n'
- '11 file sorgente: 8 sostituzioni e 3 aggiunte. Nessun DDL e nessuna modifica ai dati.\n'
+ '13 file sorgente: 10 sostituzioni e 3 aggiunte. Nessun DDL e nessuna modifica ai dati.\n'
  'La pulizia automatica dei residui non è implementata. I nuovi filtri Next.js sono solo nel sorgente di sviluppo.\n'
- 'Il ripristino contiene gli 8 sorgenti originali della v3.7.11 recuperata, non quelli pre-DDL.\n'
+ 'Il ripristino contiene i 10 sorgenti originali della v3.7.11 recuperata, non quelli pre-DDL.\n'
  'Non alterare marker, lock, configurazioni private, tabelle o dati. I 3 nuovi file non sono referenziati dopo il ripristino dei sorgenti.\n'
  'Richiesta ulteriore verifica del perimetro e del backup di produzione prima di un rilascio autorizzato.\n',encoding='utf-8')
 for name,obj in [('QA-HTTP.json',http),('QA-BROWSER.json',browser),('QA-CUTOVER.json',cut),('QA-ADMIN.json',auth)]:
