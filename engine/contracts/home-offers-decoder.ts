@@ -4,7 +4,7 @@ import { type HomeOffer, type HomeOffersMarket, type HomeOffersResponse, isHomeO
 // expired wire data rather than turning a backend fault into an empty catalogue.
 export type HomeOffersDecode = { ok: true; value: HomeOffersResponse } | { ok: false; reason: 'invalid_contract' | 'expired' };
 const MARKET = { IT:['amazon.it','EUR'], DE:['amazon.de','EUR'], FR:['amazon.fr','EUR'], ES:['amazon.es','EUR'], UK:['amazon.co.uk','GBP'], NL:['amazon.nl','EUR'], PL:['amazon.pl','PLN'] } as const;
-const MAX_AGE = 3300;
+export const SNAPSHOT_MAX_AGE_SECONDS = 3300;
 const envelopeKeys=['schema_version','market','status','available','count','updated_at','offers'];
 const requiredText={title:500,image_alt:500,query:500,store:80,price:100} as const;
 const nullableText={old_price:100,deal_badge:100,brand:160,condition:40,unit_price:100,saving_display:100,saving_basis_label:100,availability_message:240,availability_type:60,deal_access_type:60,offer_type:60,merchant:160} as const;
@@ -35,7 +35,7 @@ export function decodeHomeOffers(raw:unknown,market:HomeOffersMarket,now:number=
  if(raw.status!=='ready')return raw.available===false&&raw.count===0&&raw.updated_at===null?{ok:true,value:raw as unknown as HomeOffersResponse}:invalid;
  if(raw.available!==true||raw.count===0||!int(raw.updated_at,1,now))return invalid;
  const seen=new Set<string>();let max=0;let expired=false;
- for(let i=0;i<raw.offers.length;i++){const offer:unknown=raw.offers[i];if(!validOffer(offer,market,i+1,now,allowUndiscounted)||seen.has(offer.asin))return invalid;seen.add(offer.asin);max=Math.max(max,offer.retrieved_at);if(now-offer.retrieved_at>MAX_AGE)expired=true;}
+ for(let i=0;i<raw.offers.length;i++){const offer:unknown=raw.offers[i];if(!validOffer(offer,market,i+1,now,allowUndiscounted)||seen.has(offer.asin))return invalid;seen.add(offer.asin);max=Math.max(max,offer.retrieved_at);if(now-offer.retrieved_at>SNAPSHOT_MAX_AGE_SECONDS)expired=true;}
  if(raw.updated_at!==max)return invalid;
  return expired?{ok:false,reason:'expired'}:{ok:true,value:raw as unknown as HomeOffersResponse};
 }
