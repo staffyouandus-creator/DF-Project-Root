@@ -1,34 +1,64 @@
 # DealFinder — quadro unico della versione
 
-**Produzione installata:** v3.7.10.6.  
-**Candidata in laboratorio:** v3.7.11 (RC11).  
-**Prossimo stabile previsto:** v3.7.11.
+**Produzione installata:** v3.7.12.  
+**Candidata in sviluppo:** v3.7.13, non installata e non ancora rilasciata.
 
-## Un solo prodotto, una sola versione
-Portale, Search, Compare, Hub, Blog, Administration Center, Amazon Forward, CMS, API/Cache, Newsletter, Creators, Promotion Studio, Offerte, Categorie/Collezioni e componenti React fanno parte di DealFinder e seguono la stessa release del prodotto.
-La schermata Admin non deve più elencare versioni separate di piattaforma, frontend, backend o applicazioni. Mostra una sola riga:
+## Un solo prodotto, una sola release
 
-| Prodotto | Versione |
-|---|---|
-| DealFinder | v3.7.11 (RC11) |
+Portale, Search, Compare, Hub, Blog, Administration Center, Amazon Forward, CMS, API/Cache, Newsletter, Creators, Promotion Studio, Offerte, Categorie/Collezioni e componenti React fanno parte di DealFinder e seguono una sola versione applicativa del prodotto.
 
-Le versioni tecniche di librerie, schemi dati, estensioni browser e servizi esterni restano nei rispettivi manifest tecnici soltanto se necessarie alla compatibilità. Non sono versioni autonome di DealFinder e non compaiono nella schermata ordinaria.
+- Non creare sottoversioni, RC visibili o release autonome per le normali correzioni interne.
+- Incrementare la versione di prodotto solo quando un blocco funzionale cumulativo è completato e collaudato.
+- I branch, i commit, i job CI, gli schemi e le versioni delle librerie sono metadati tecnici, non versioni di prodotto.
+- La prossima versione stabile sarà v3.7.13 solo dopo il completamento delle verifiche e il rilascio installabile.
 
-## Impostazioni operative in consolidamento
-Il perimetro tipizzato del primo blocco comprende 34 valori: 8 offers, 19 provider e 7 forward. La policy Load Balancer è codificata separatamente in righe `lb.*` nella stessa revisione provider, con codec chiuso e limiti espliciti. L'importazione è gestita dal coordinatore Admin esistente, un dominio per volta, con preflight, token legato alla revisione, lock advisory e verifica readback. Il ledger schema v2 mantiene ancora l'autorità sui file; la copia SQL è soltanto shadow e non attiva alcun cutover.
+## Inventario delle applicazioni nel cockpit Admin
 
-## Confini già migrati da preservare
-- Configurazioni tecniche e preferenze già migrate a MySQL.
-- Partner Tag e Personalizzazione.
-- SEO.
-- Blog e relative pubblicazioni.
-- Catalogo campagne HERO; file media binari conservati sul filesystem.
-- Dati commerciali e snapshot coperti dal passaggio SQL già verificato.
-Non ripetere migrazioni, DDL o cutover già completati. La matrice dei dettagli tecnici e dei test resta nel repository per gli sviluppatori, non nell'interfaccia utente.
+Il cockpit mantiene lo specchietto richiesto con le versioni effettivamente installate delle cinque applicazioni. Queste sono informazioni di inventario/compatibilità, non release autonome del prodotto.
 
-## Lavori ancora aperti
-1. Persistenza MySQL delle configurazioni e stati operativi residui, contatori, snapshot non coperti, metadati di lock, recovery e audit.
-2. CMS/Newsletter: completare i domini non ancora SQL-authoritative e i processi programmati.
-3. Creators: migrazione live protetta al vault cifrato, dopo backup, preflight e approvazione esplicita.
-4. Next.js: completare la replatform statica con API PHP same-origin e fallback, mantenendo tutte le pagine pubbliche e la SEO.
-5. QA completa e pacchetto cumulativo stabile v3.7.11 con rollback e checksum.
+| Applicazione | Versione installata |
+|---|---:|
+| Portal | v3.7.12 |
+| Blog | v3.7.12 |
+| Search | v4.3.16 |
+| Compare | v4.3.16 |
+| Hub | v9.4.0 |
+
+La tabella va aggiornata leggendo le fonti di versione effettive del runtime; non duplicare numeri in configurazioni parallele né dedurli dal numero della release DealFinder.
+
+## Impostazioni e autorità già consolidate
+
+Preservare le autorità MySQL già migrate e verificate per configurazioni, SEO, Blog, campagne HERO, stati e dati commerciali, secondo le rispettive decisioni e i test già completati. Non ripetere migrazioni, DDL, cutover o reset di tabelle già consolidati.
+
+I residui non ancora coperti vanno inventariati e classificati prima di ogni intervento. Distinguere dati persistenti da lock OS, sessioni e altri artefatti effimeri. Nessuna cancellazione automatica o modifica di autorità è implicita in questa release.
+
+## Sviluppo v3.7.13
+
+- Branch di lavoro: `work/v3.7.13`.
+- Next.js App Router, React e TypeScript in output statico.
+- API PHP same-origin e fallback PHP durante la migrazione.
+- Laboratorio catalogo: snapshot primario, filtri locali, ricerca, ordinamento, caricamento progressivo, scadenza, stato URL condivisibile e ripristino dopo reload.
+- Schede prodotto con dati commerciali e link soltanto se verificati.
+- I laboratori Next sono ambienti tecnici isolati: non sono pagine pubbliche e non vengono attivati automaticamente in produzione.
+- AlterVista resta invariato; nessun runtime Node persistente è richiesto.
+
+## QA e rilascio
+
+La QA della ROOT v3.7.12 e quella dei componenti Next sono gate distinti. I risultati di fixture/CI non equivalgono a un collaudo live.
+
+La v3.7.13 sarà consegnata solo con:
+1. parità completa delle pagine pubbliche interessate: URL, HTML/DOM, grafica desktop/mobile, lingue, SEO, metadati, link, interazioni e accessibilità;
+2. test PHP compatibile con il runtime AlterVista, contratti/API, MySQL, autenticazione, rollback e browser;
+3. PATCH ROOT cumulativa realmente installabile;
+4. ROLLBACK ROOT corrispondente;
+5. manifest SHA-256 e ZIP Windows/AlterVista verificato;
+6. istruzioni essenziali di preflight, installazione e post-check.
+
+I pacchetti di laboratorio, gli export Next, i bundle React e i kit con dicitura `NON-INSTALLARE` non devono essere caricati sul server.
+
+## Vincoli permanenti
+
+- Preservare tutte le pagine pubbliche, non soltanto homepage e Blog.
+- Nessun deploy automatico, DDL, cambio di autorità o cancellazione live.
+- Nessuna installazione di software sul PC salvo necessità dimostrata.
+- Una sola patch cumulativa per blocco funzionale, non patch intermedie da installare.
