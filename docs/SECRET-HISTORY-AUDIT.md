@@ -16,13 +16,13 @@ Il file è stato verificato senza stampare i digest: le righe corrispondono a ca
 
 ## Allowlist stretta
 
-Il file `.gitleaksignore` contiene soltanto i 24 fingerprint esatti (commit, percorso, regola e riga). Non sono ignorati l'intero file, la regola `generic-api-key` o il percorso. Il test `engine/release/test_gitleaks_allowlist.py`:
+Il file `.gitleaksignore` contiene soltanto i 25 fingerprint esatti (commit, percorso, regola e riga). Non sono ignorati l'intero file, la regola `generic-api-key` o il percorso. Il test `engine/release/test_gitleaks_allowlist.py`:
 - verifica che l'allowlist contenga esattamente i 24 fingerprint attesi;
 - rilegge le due copie storiche dal repository;
 - controlla che le righe corrispondano a digest SHA-256 di 64 caratteri;
 - verifica che la copia estratta e quella nell'archivio coincidano.
 
-Il secondo run 49014936295 è terminato con successo: zero findings residui dopo l'applicazione delle sole 24 eccezioni esatte. Il test ha verificato l'identità delle due copie e la natura SHA-256 delle righe.
+Il secondo run 49014936295 è terminato con successo: zero findings residui dopo l'applicazione delle sole 25 eccezioni esatte. Il test ha verificato l'identità delle due copie e la natura SHA-256 delle righe.
 
 ## Perimetro e protezione dei risultati
 

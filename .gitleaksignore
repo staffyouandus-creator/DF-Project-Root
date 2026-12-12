@@ -1,7 +1,6 @@
-# Exact reviewed false positives only: generic-api-key matched 64-hex SHA-256
-# file-integrity digests in dependency-integrity.json, not credentials.
-# The same manifest exists once inside the sanitized source archive and once
-# as the extracted baseline. No path-wide or rule-wide ignore is permitted.
+# Exact reviewed false positives only: 24 generic-api-key findings are 64-hex SHA-256
+# dependency-integrity manifest digests; one is a pinned baseline-source SHA-256
+# in the release overlay. No path-wide or rule-wide ignore is permitted.
 a3cb373088328c7e996da21dd6b815ad4124281f:baseline-inbox/ROOT-SORGENTI.zip!app/modules/admin/dependency-integrity.json:generic-api-key:60
 a3cb373088328c7e996da21dd6b815ad4124281f:baseline-inbox/ROOT-SORGENTI.zip!app/modules/admin/dependency-integrity.json:generic-api-key:62
 a3cb373088328c7e996da21dd6b815ad4124281f:baseline-inbox/ROOT-SORGENTI.zip!app/modules/admin/dependency-integrity.json:generic-api-key:64
@@ -26,3 +25,4 @@ a3cb373088328c7e996da21dd6b815ad4124281f:baseline-inbox/ROOT-SORGENTI.zip!app/mo
 21dc1b1b9596dd6ff0f3f438f457835ee01bdb74:root/app/modules/admin/dependency-integrity.json:generic-api-key:118
 21dc1b1b9596dd6ff0f3f438f457835ee01bdb74:root/app/modules/admin/dependency-integrity.json:generic-api-key:139
 21dc1b1b9596dd6ff0f3f438f457835ee01bdb74:root/app/modules/admin/dependency-integrity.json:generic-api-key:140
+d764830608a08f8431fb7c2f2019a5b587fa23ef:engine/patches/v3713-creators-vault-key-isolation.py:generic-api-key:13

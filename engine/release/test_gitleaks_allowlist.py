@@ -16,6 +16,9 @@ ZIP_PATH = "baseline-inbox/ROOT-SORGENTI.zip"
 ZIP_MEMBER = "app/modules/admin/dependency-integrity.json"
 ROOT_PATH = "root/app/modules/admin/dependency-integrity.json"
 LINES = [60, 62, 64, 66, 69, 74, 75, 82, 87, 118, 139, 140]
+OVERLAY_COMMIT = "d764830608a08f8431fb7c2f2019a5b587fa23ef"
+OVERLAY_PATH = "engine/patches/v3713-creators-vault-key-isolation.py"
+OVERLAY_LINE = 13
 
 def git_show(spec, output=None):
     if output is None:
@@ -46,8 +49,14 @@ def main():
     } | {
         f"{ROOT_COMMIT}:{ROOT_PATH}:generic-api-key:{n}" for n in LINES
     }
-    if len(actual) != 24 or set(actual) != expected:
-        raise AssertionError("Gitleaks allowlist is not the exact 24 reviewed fingerprints")
+    overlay_fingerprint = f"{OVERLAY_COMMIT}:{OVERLAY_PATH}:generic-api-key:{OVERLAY_LINE}"
+    expected.add(overlay_fingerprint)
+    if len(actual) != 25 or set(actual) != expected:
+        raise AssertionError("Gitleaks allowlist is not the exact 25 reviewed fingerprints")
+    overlay = git_show(f"{OVERLAY_COMMIT}:{OVERLAY_PATH}").decode("utf-8").splitlines()
+    line = overlay[OVERLAY_LINE - 1]
+    if not re.fullmatch(r'\\s*"app/modules/search-engine/services/CreatorsCredentials\\.php"\\s*:\\s*"[a-f0-9]{64}",\\s*', line):
+        raise AssertionError("Pinned overlay hash is no longer an exact source SHA-256")
 
     root_raw = git_show(f"{ROOT_COMMIT}:{ROOT_PATH}")
     root_sha = verify_digest_lines(root_raw)
@@ -61,7 +70,7 @@ def main():
     zip_sha = verify_digest_lines(zip_raw)
     if zip_sha != root_sha:
         raise AssertionError("Integrity manifest digests differ")
-    print("PASS 24 exact false-positive fingerprints: matching 64-hex SHA-256 integrity entries only")
+    print("PASS 25 exact false-positive fingerprints: 24 manifest SHA-256 entries and one pinned source SHA-256")
 
 if __name__ == "__main__":
     main()
