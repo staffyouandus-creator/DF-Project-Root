@@ -2,7 +2,9 @@
 const fs=require('node:fs');const path=require('node:path');
 const {chromium}=require(path.join(process.cwd(),'ci/node_modules/playwright'));
 (async()=>{
- const ports=process.argv.slice(2,4).map(Number),out=process.argv[4],footerVersions=process.argv.slice(5,7);\n if(ports.length!==2||!ports.every(Number.isInteger)||footerVersions.length!==2||!footerVersions.every(v=>/^[0-9]+\\.[0-9]+\\.[0-9]+(?:\\.[0-9]+)?$/.test(v)))throw Error('Two verified ports and footer versions are required');\n const browser=await chromium.launch({headless:true,args:['--disable-gpu','--disable-lcd-text','--font-render-hinting=none']});
+ const ports=process.argv.slice(2,4).map(Number),out=process.argv[4],footerVersions=process.argv.slice(5,7);
+ if(ports.length!==2||!ports.every(Number.isInteger)||footerVersions.length!==2||!footerVersions.every(v=>/^[0-9]+\.[0-9]+\.[0-9]+(?:\.[0-9]+)?$/.test(v)))throw Error('Two verified ports and footer versions are required');
+ const browser=await chromium.launch({headless:true,args:['--disable-gpu','--disable-lcd-text','--font-render-hinting=none']});
  const routes=['/','/categorie/','/collezioni/','/offerte/','/search/','/compare/','/blog/','/blog/?article=che-cosa-e-asin','/hub/'];
  const rows=[],epoch=Date.now();
  const crypto=require('node:crypto');
