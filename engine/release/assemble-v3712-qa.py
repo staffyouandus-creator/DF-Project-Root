@@ -19,6 +19,7 @@ shutil.copytree(source,base);shutil.copytree(source,candidate)
 manifest=work/'recovered-root.json'
 run('engine/release/check-v3712-root-delta.py','capture',candidate,manifest)
 run('engine/patches/apply-v3712-admin-inventory.py',candidate)
+run('engine/patches/apply-v3712-version-alignment.py',candidate)
 run('engine/release/check-v3712-root-delta.py','verify',candidate,manifest)
 def inv(root):
  return {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(root.rglob('*')) if p.is_file()}
