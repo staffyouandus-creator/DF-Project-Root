@@ -67,6 +67,11 @@ jobs:
         run: python3 engine/release/assemble-v3713-qa.py baseline-input/root "$RUNNER_TEMP/df-v3713-qa"
       - name: Seed disposable existing SQL authorities and snapshots
         run: php engine/release/full-root-seed.php "$RUNNER_TEMP/df-v3713-qa/baseline"
+      - name: Prepare clean public-page fixtures before writer-barrier lifecycle tests
+        run: |
+          mkdir -p "$RUNNER_TEMP/df-v3713-http"
+          cp -a "$RUNNER_TEMP/df-v3713-qa/baseline" "$RUNNER_TEMP/df-v3713-http/baseline"
+          cp -a "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate" "$RUNNER_TEMP/df-v3713-http/df-runtime-wiring-candidate"
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.0'
@@ -93,9 +98,15 @@ jobs:
           cd ci
           npx playwright install --with-deps chromium
       - name: HTTP and desktop/mobile DOM and visual parity smoke
-        run: python3 engine/release/full-root-http.py "$RUNNER_TEMP/df-v3713-qa" --smoke
+        run: python3 engine/release/full-root-http.py "$RUNNER_TEMP/df-v3713-http" --smoke
       - name: Full sitemap HTTP comparison
-        run: python3 engine/release/full-root-http.py "$RUNNER_TEMP/df-v3713-qa"
+        run: python3 engine/release/full-root-http.py "$RUNNER_TEMP/df-v3713-http"
+      - name: Collect isolated HTTP and browser QA evidence
+        if: always()
+        run: |
+          for file in http-report.json smoke-http-report.json browser-report.json; do
+            if [ -f "$RUNNER_TEMP/df-v3713-http/$file" ]; then cp "$RUNNER_TEMP/df-v3713-http/$file" "$RUNNER_TEMP/df-v3713-qa/$file"; fi
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
