@@ -5,9 +5,10 @@ import {CATALOG_PAGE_SIZE,DEFAULT_CATALOG_VIEW,isCatalogSort,projectCatalog,type
 import {parseCatalogViewOptions,writeCatalogViewOptions} from '../../../contracts/catalog-url-state';
 export default function CatalogResults({snapshot}:{snapshot:CatalogSnapshot}){
  const id=useId();
- const [options,setOptions]=useState<CatalogViewOptions>(()=>parseCatalogViewOptions(typeof window==='undefined'?'':window.location.search));
+ const [options,setOptions]=useState<CatalogViewOptions>({...DEFAULT_CATALOG_VIEW});
  useEffect(()=>{
   const restore=()=>setOptions(parseCatalogViewOptions(window.location.search));
+  restore();
   window.addEventListener('popstate',restore);
   return ()=>window.removeEventListener('popstate',restore);
  },[]);
