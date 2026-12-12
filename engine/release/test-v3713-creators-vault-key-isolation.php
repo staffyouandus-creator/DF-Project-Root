@@ -61,8 +61,15 @@ try {
     ]);
     writePrivateArray($configDir . '/creators.marketplace.secrets.php', ['profiles'=>[],'marketplace_profiles'=>[]]);
     if (is_file($keyPath)) unlink($keyPath);
-    $searchConfig = ['credential_version'=>'3.2'];
-    $pdo = DF_PortalRuntimeConnection::open();
+    $searchConfig = ['credential_version'=>'3.2','_test_creators_vault_pdo'=>null];
+    $pdo = new PDO('mysql:host=127.0.0.1;dbname=my_dealfinder;charset=utf8mb4', 'dfqa', 'dfqa-disposable-only', [
+        PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES=>false,
+        PDO::ATTR_PERSISTENT=>false,
+        PDO::ATTR_AUTOCOMMIT=>true,
+    ]);
+    $searchConfig['_test_creators_vault_pdo']=$pdo;
     $state = DF_CreatorsVaultRepository::inspectAuthority($pdo);
     check(($state['schema'] ?? '') === 'missing', 'Expected no Creators Vault schema before test');
     $legacy = DF_CreatorsCredentials::load($searchConfig);

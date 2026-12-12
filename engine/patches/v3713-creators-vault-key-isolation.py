@@ -94,7 +94,8 @@ new_method = r'''    private static function vault(array $config): ?DF_CreatorsV
         if(self::$vaultRepository!==null)return self::$vaultRepository;
         require_once dirname(__DIR__,3).'/services/PortalRuntimeState.php';
         require_once dirname(__DIR__,3).'/services/CreatorsVaultKeyProvider.php';
-        $pdo=DF_PortalRuntimeConnection::open();
+        $testPdo=$config['_test_creators_vault_pdo']??null;
+        $pdo=($testPdo instanceof PDO&&PHP_SAPI==='cli')?$testPdo:DF_PortalRuntimeConnection::open();
         $authority=DF_CreatorsVaultRepository::inspectAuthority($pdo);
         if(($authority['schema']??'')==='missing')return null;
         if(($authority['schema']??'')==='ready'&&($authority['authority']??'')==='file')return null;
