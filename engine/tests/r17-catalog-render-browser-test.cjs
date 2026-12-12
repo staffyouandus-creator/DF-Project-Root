@@ -57,6 +57,15 @@ const origin=process.argv[2];if(!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin))thro
   await page.getByText('7 di 7 risultati filtrati · 15 offerte nel campione',{exact:true}).waitFor();
   ck(await list.locator('li').count()===7&&await page.getByLabel('Ordina per').inputValue()==='price_asc'&&await page.getByLabel('Solo sconti verificati').isChecked(),'Filter state restored from URL after reload');
   const afterReloadHits=hits.length;
+  await page.setViewportSize({width:390,height:844});
+  const mobile390=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,toolbar:document.querySelector('[class*="filters"]')?.getBoundingClientRect().width,columns:getComputedStyle(document.querySelector('ol[aria-label="Campione primario validato"]')).gridTemplateColumns.split(' ').length}));
+  ck(mobile390.scroll<=mobile390.width,'Mobile 390px has no horizontal overflow');
+  ck(mobile390.toolbar!==undefined&&mobile390.toolbar<=mobile390.width,'Mobile filter toolbar fits viewport');
+  ck(mobile390.columns===2,'Mobile catalog uses two columns');
+  await page.setViewportSize({width:320,height:740});
+  const mobile320=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,columns:getComputedStyle(document.querySelector('ol[aria-label="Campione primario validato"]')).gridTemplateColumns.split(' ').length}));
+  ck(mobile320.scroll<=mobile320.width,'Narrow mobile 320px has no horizontal overflow');
+  ck(mobile320.columns===1,'Narrow mobile catalog switches to one column');
   await page.clock.fastForward(3302000);
   await page.getByText('Lettura non riuscita: expired',{exact:true}).waitFor();
   ck(await list.count()===0,'Expired snapshot no longer displayed');
