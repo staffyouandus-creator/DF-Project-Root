@@ -28,13 +28,20 @@ const origin=process.argv[2];if(!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin))thro
    const response=await route.fetch();const data=await response.json();
    assert.equal(data.status,'ready');assert.equal(data.count,1);
    const item=data.offers[0];
-   data.offers=Array.from({length:15},(_,i)=>{const asin='B'+String(i+1).padStart(9,'0');return {...item,id:asin,asin,rank:i+1,title:(i%2?'Caffè':'Tè')+' '+String(i+1).padStart(2,'0'),brand:i%2?'Acme':'Beta',price_amount:15-i,price:(15-i)+' EUR',discount:i%2?'-20%':'',discount_pct:i%2?20:0,review_rating:i%2?4.5:null,url:'https://www.amazon.it/dp/'+asin};});
+   data.offers=Array.from({length:15},(_,i)=>{const asin='B'+String(i+1).padStart(9,'0');return {...item,id:asin,asin,rank:i+1,title:(i%2?'Caffè':'Tè')+' '+String(i+1).padStart(2,'0'),brand:i===14?null:(i%2?'Acme':'Beta'),price_amount:15-i,price:(15-i)+' EUR',discount:i%2?'-20%':'',discount_pct:i%2?20:0,review_rating:i%2?4.5:null,url:'https://www.amazon.it/dp/'+asin};});
    data.count=data.offers.length;await route.fulfill({response,json:data});
   });
   await read();await page.getByText('ready · 15 offerte',{exact:true}).waitFor();
   const projection=page.getByTestId('catalog-projection');const initialHits=hits.length;
   ck(await list.locator('li').count()===12&&await projection.innerText()==='12 di 15 risultati filtrati · 15 offerte nel campione','Initial progressive view');
   await page.getByRole('button',{name:'Mostra altri risultati'}).click();ck(await list.locator('li').count()===15,'Reveal remaining cached offers');
+  const cards=list.getByTestId('catalog-offer-card');
+  ck(await cards.count()===15,'Render all validated offers as cards');
+  ck(await cards.nth(14).getByTestId('catalog-offer-brand').count()===0,'Do not infer missing brand');
+  ck(await cards.first().getByTestId('catalog-offer-image').getAttribute('loading')==='lazy','Lazy load product images');
+  ck((await cards.first().getByTestId('catalog-offer-cta').getAttribute('href'))?.startsWith('https://www.amazon.it/dp/'),'CTA uses validated marketplace URL');
+  ck(await cards.first().getAttribute('data-verified')==='true','Render only verified cards');
+
   await page.getByLabel('Marca',{exact:true}).selectOption('acme');ck(await list.locator('li').count()===7,'Brand filter');
   await page.getByLabel('Cerca nel campione').fill('CAFFE 02');ck(await list.locator('li').count()===1&&await list.locator('li').first().innerText().then(s=>s.includes('Caffè 02')),'Accent-insensitive search');
   await page.getByLabel('Cerca nel campione').fill('not found');ck(await list.count()===0&&await page.getByText('Nessun risultato corrisponde ai filtri locali.').count()===1,'Filtered empty state');
