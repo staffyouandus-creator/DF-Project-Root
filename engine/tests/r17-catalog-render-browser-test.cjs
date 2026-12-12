@@ -42,10 +42,17 @@ const origin=process.argv[2];if(!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin))thro
   await page.getByLabel('Ordina per').selectOption('price_asc');ck((await list.locator('li').first().innerText()).includes('Tè 15'),'Price sort');
   await page.getByLabel('Solo sconti verificati').check();ck(await list.locator('li').count()===7,'Discount-only filter');
   ck(hits.length===initialHits,'No API reads from projection controls');
+  const persisted=new URL(page.url());
+  ck(persisted.searchParams.get('sort')==='price_asc'&&persisted.searchParams.get('discount')==='1'&&!persisted.searchParams.has('q')&&!persisted.searchParams.has('brand'),'Filter state encoded in URL');
+  await page.reload({waitUntil:'networkidle'});
+  ck(await status.innerText()==='Nessuna lettura eseguita','Reload does not trigger a catalog request');
+  await read();await page.getByText('ready · 15 offerte',{exact:true}).waitFor();
+  ck(await list.locator('li').count()===7&&await page.getByLabel('Ordina per').inputValue()==='price_asc'&&await page.getByLabel('Solo sconti verificati').isChecked(),'Filter state restored from URL after reload');
+  const afterReloadHits=hits.length;
   await page.clock.fastForward(3302000);
   await page.getByText('Lettura non riuscita: expired',{exact:true}).waitFor();
   ck(await list.count()===0,'Expired snapshot no longer displayed');
-  ck(hits.length===initialHits,'Expiry does not trigger API or provider reads');
+  ck(hits.length===afterReloadHits,'Expiry does not trigger API or provider reads');
   await page.unroute(pattern);
   ck((await page.goto(origin+'/render-lab/',{waitUntil:'networkidle'})).status()===200,'render export');
   for(const [lang,html] of Object.entries(golden)){
