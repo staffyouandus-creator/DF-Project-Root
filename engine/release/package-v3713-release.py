@@ -37,7 +37,7 @@ BASELINE='4d46d2df39ad7386a05d37b69ec37fd49dadf78a361c19100f98ee8bb8c8293b'
 if len(old)!=1519 or digest(old)!=BASELINE or len(new)!=1522 or sum(p.endswith('.php') for p in new)!=516:
     raise ValueError('Exact v3.7.12/v3.7.13 ROOT inventory mismatch')
 if changed!=MODIFIED or added!=ADDED or removed:
-    raise ValueError('Release delta differs from reviewed four-file allowlist')
+    raise ValueError('Release delta differs from reviewed nine-file allowlist')
 assembly=json.loads((work/'v3713-assembly.json').read_text(encoding='utf-8'))
 ev=evidence
 if json.loads((ev/'v3713-baseline.json').read_text(encoding='utf-8'))!=old or json.loads((ev/'v3713-candidate-root.json').read_text(encoding='utf-8'))!=new:
@@ -141,7 +141,7 @@ La patch aggiunge soltanto il provider per una chiave dedicata e il comportament
 
 ## Installazione
 1. Estrai PATCH-ROOT-v3.7.13.zip mantenendo le directory.
-2. Carica i quattro file nella ROOT AlterVista sovrascrivendo i due file esistenti e aggiungendo i due nuovi.
+2. Carica i nove file nella ROOT AlterVista: sovrascrivi i sei file esistenti e aggiungi i tre nuovi.
 3. Non caricare il laboratorio Next.js: non fa parte della patch ROOT e non viene pubblicato.
 4. Verifica nel footer e nella dashboard: Portal/Blog v3.7.13, Search/Compare v4.3.16, Hub v9.4.0.
 5. Verifica che /api/v1/products/detail.php?market=IT&asin=B000000001 restituisca lo stato previsto per il prodotto se presente nello snapshot primario. L'endpoint non aggiorna i provider e non espone token.
@@ -151,8 +151,8 @@ La scheda API legge soltanto lo snapshot primario esistente. Non è il catalogo 
 """
 rollback="""# DealFinder v3.7.13 — ripristino v3.7.12
 
-1. Estrai ROLLBACK-ROOT-v3.7.13.zip mantenendo le directory e sovrascrivi i due file ripristinati.
-2. Elimina manualmente i due file introdotti dalla v3.7.13:
+1. Estrai ROLLBACK-ROOT-v3.7.13.zip mantenendo le directory e sovrascrivi i sei file ripristinati.
+2. Elimina manualmente i tre file introdotti dalla v3.7.13:
    - app/services/ProductDetailQuery.php
    - api/v1/products/detail.php
    - app/services/CreatorsVaultKeyProvider.php

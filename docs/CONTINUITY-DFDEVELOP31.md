@@ -5,7 +5,7 @@
 **Candidata:** v3.7.13, KIT-RILASCIO generato, QA CI superata, non installata.  
 **Repository:** staffyouandus-creator/dealfinder-next  
 **Branch:** work/v3.7.13  
-**HEAD precedente:** bdc4f81d54a62044d358b852e4f5c11f9caeee2d; **nuovo commit di sviluppo:** d764830608a08f8431fb7c2f2019a5b587fa23ef
+**HEAD precedente:** d764830608a08f8431fb7c2f2019a5b587fa23ef; **ultimo commit di sviluppo:** b7be044176b66f832a94502e478b234cb50c59cb
 
 ## Candidata v3.7.13
 
