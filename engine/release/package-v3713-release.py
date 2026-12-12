@@ -66,7 +66,7 @@ if smoke.get('http_passed')!=18 or smoke.get('http_total')!=18 or not smoke.get(
     raise ValueError('HTTP/desktop/mobile smoke evidence incomplete')
 if not smoke.get('product_detail_api_check',{}).get('passed'):
     raise ValueError('Product Detail smoke integration evidence incomplete')
-if browser.get('passed')!=18 or browser.get('total')!=18 or not all(x.get('passed') and x.get('dom_equal') for x in browser.get('rows',[])):
+if browser.get('expected_footer_versions')!=['3.7.12','3.7.13'] or browser.get('passed')!=18 or browser.get('total')!=18 or not all(x.get('passed') and x.get('dom_equal') for x in browser.get('rows',[])):
     raise ValueError('Desktop/mobile DOM and visual parity evidence incomplete')
 
 out.mkdir(parents=True)
