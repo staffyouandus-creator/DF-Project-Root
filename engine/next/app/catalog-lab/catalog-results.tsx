@@ -2,11 +2,23 @@
 import {useId,useState} from 'react';
 import type {CatalogSnapshot} from '../../../contracts/catalog-snapshot';
 import {CATALOG_PAGE_SIZE,DEFAULT_CATALOG_VIEW,isCatalogSort,projectCatalog,type CatalogViewOptions} from '../../../contracts/catalog-view';
+import {parseCatalogViewOptions,writeCatalogViewOptions} from '../../../contracts/catalog-url-state';
 export default function CatalogResults({snapshot}:{snapshot:CatalogSnapshot}){
  const id=useId();
- const [options,setOptions]=useState<CatalogViewOptions>({...DEFAULT_CATALOG_VIEW});
+ const [options,setOptions]=useState<CatalogViewOptions>(()=>parseCatalogViewOptions(typeof window==='undefined'?'':window.location.search));
+ useEffect(()=>{
+  const restore=()=>setOptions(parseCatalogViewOptions(window.location.search));
+  window.addEventListener('popstate',restore);
+  return ()=>window.removeEventListener('popstate',restore);
+ },[]);
  const view=projectCatalog(snapshot,options);
- function update(patch:Partial<CatalogViewOptions>){setOptions(prev=>({...prev,...patch,visible:CATALOG_PAGE_SIZE}));}
+ function update(patch:Partial<CatalogViewOptions>){
+  const next={...options,...patch,visible:CATALOG_PAGE_SIZE};
+  setOptions(next);
+  const search=writeCatalogViewOptions(window.location.search,next);
+  const url=window.location.pathname+(search?'?'+search:'')+window.location.hash;
+  window.history.replaceState(window.history.state,'',url);
+ }
  return <section aria-label="Filtri del campione">
   <p>Filtri locali sul campione primario già validato. Non rappresentano l'intero catalogo e non richiedono altre chiamate API.</p>
   <div>
@@ -14,7 +26,7 @@ export default function CatalogResults({snapshot}:{snapshot:CatalogSnapshot}){
    <label htmlFor={id+'-brand'}>Marca</label><select id={id+'-brand'} value={options.brand} onChange={e=>update({brand:e.target.value})}><option value="">Tutte le marche</option>{view.brands.map(b=><option key={b.key} value={b.key}>{b.label} ({b.count})</option>)}</select>
    <label htmlFor={id+'-sort'}>Ordina per</label><select id={id+'-sort'} value={options.sort} onChange={e=>{if(isCatalogSort(e.target.value))update({sort:e.target.value});}}><option value="recommended">Ordine originale</option><option value="price_asc">Prezzo crescente</option><option value="price_desc">Prezzo decrescente</option><option value="discount_desc">Sconto maggiore</option><option value="rating_desc">Valutazione maggiore</option></select>
    <label><input type="checkbox" checked={options.discountOnly} onChange={e=>update({discountOnly:e.target.checked})}/> Solo sconti verificati</label>
-   <button type="button" onClick={()=>setOptions({...DEFAULT_CATALOG_VIEW})}>Azzera filtri</button>
+   <button type="button" onClick={()=>update({...DEFAULT_CATALOG_VIEW})}>Azzera filtri</button>
   </div>
   <p aria-live="polite" data-testid="catalog-projection">{view.shown} di {view.matched} risultati filtrati · {view.total} offerte nel campione</p>
   {view.matched===0?<p>Nessun risultato corrisponde ai filtri locali.</p>:<ol aria-label="Campione primario validato">{view.offers.map(offer=><li key={offer.asin}><span>{offer.title}</span> · <span>{offer.price}</span>{offer.discount&&<> · <span>{offer.discount}</span></>}</li>)}</ol>}
