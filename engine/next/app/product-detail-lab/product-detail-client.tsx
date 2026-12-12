@@ -156,7 +156,8 @@ export default function ProductDetailClient() {
   async function load(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const id = asin.trim().toUpperCase();
-    if (active.current) active.current.abort();
+    if (active.current) { active.current.abort(); active.current = null; }
+    setBusy(false);
     setResult(null);
     if (!/^[A-Z0-9]{10}$/.test(id)) {
       setResult({ kind: 'failure', reason: 'invalid_contract' });

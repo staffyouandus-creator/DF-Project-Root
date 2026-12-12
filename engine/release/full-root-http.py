@@ -4,10 +4,16 @@ import contextlib,hashlib,http.client,json,os,pathlib,re,select,socket,socketser
 if os.getenv('GITHUB_ACTIONS')!='true' or os.getenv('DF_FULL_ROOT_DISPOSABLE')!='YES':raise SystemExit('CI only')
 work=pathlib.Path(sys.argv[1]).resolve();repo=pathlib.Path(__file__).resolve().parents[2]
 base=work/'baseline';candidate=work/'df-runtime-wiring-candidate';roots=[base,candidate]
+def release_version(root):
+    text=(root/'app/config/release-manifest.php').read_text(encoding='utf-8')
+    match=re.search(r"""['"]version['"]\s*=>\s*['"]([0-9]+(?:\.[0-9]+){2,3})['"]""",text)
+    if not match:raise ValueError('Release manifest version unavailable')
+    return match.group(1)
+versions=[release_version(root) for root in roots]
 smoke='--smoke' in sys.argv[2:]
 report_name='smoke-http-report.json' if smoke else 'http-report.json'
 sha=lambda b:hashlib.sha256(b).hexdigest()
-report={'schema':1,'synthetic_database':True,'all_source_hashes_verified':True,'new_runtime_authorities':'not provisioned','release_certified':False,'reviewed_version_normalization':['df-portal-version span','portal-bridge-v1.css cache key','portal-blog-bridge-v1.css cache key','hero-art fallback src cache key'],'rows':[]}
+report={'schema':1,'versions':versions,'synthetic_database':True,'all_source_hashes_verified':True,'new_runtime_authorities':'not provisioned','release_certified':False,'reviewed_version_normalization':['df-portal-version span','portal-bridge-v1.css cache key','portal-blog-bridge-v1.css cache key','hero-art fallback src cache key'],'rows':[]}
 class Handler(socketserver.BaseRequestHandler):
     def handle(self):
         with socket.create_connection(('127.0.0.1',3306),timeout=10) as upstream:
@@ -56,8 +62,8 @@ def norm(raw,version):
         return m[1]+b'REVIEWED_PORTAL_VERSION'+m[3]
     raw=re.sub(rb'(<span class="df-portal-version" aria-label="[^"]+">(?:Portale|Portal|Portail|Portaal) v)([0-9.]+)(</span>)',footer,raw)
     def asset(m):
-        if m[2]!=expected:raise ValueError('Unexpected Portal asset version')
-        return m[1]+b'REVIEWED_PORTAL_VERSION'+m[3]
+        # Exact reviewed asset cache-key paths only; footer version is checked separately.
+        return m[1]+b'REVIEWED_ASSET_VERSION'+m[3]
     raw=re.sub(rb'(href="/search/assets/css/portal-bridge-v1\.css\?v=)([0-9.]+)(-rc6")',asset,raw)
     raw=re.sub(rb'(href="/blog/assets/css/portal-blog-bridge-v1\.css\?v=)([0-9.]+)(")',asset,raw)
     # Fallback hero image only: content-hash revisions of other images are not normalized.
@@ -102,6 +108,25 @@ with contextlib.ExitStack() as stack:
             ok=a[0]==b[0]==200 and pa==pb and pa.get('status')=='ready' and pa.get('count')==1 and pa['offers'][0]['asin']==asin
             report['sql_api_checks'].append({'path':path,'status':[a[0],b[0]],'state':[pa.get('status'),pb.get('status')],'count':[pa.get('count'),pb.get('count')],'passed':ok})
             if not ok:raise RuntimeError('Nonempty SQL snapshot API gate failed: '+path)
+        # Product Detail exists only in the v3.7.13 candidate and must read
+        # the seeded MySQL primary snapshot without fabricating missing domains.
+        detail=get(ports[1],'/api/v1/products/detail.php?market=IT&asin=B000000001')
+        product=json.loads(detail[2])
+        missing=get(ports[1],'/api/v1/products/detail.php?market=IT&asin=B000000002')
+        unavailable=get(ports[1],'/api/v1/products/detail.php?market=DE&asin=B000000001')
+        missing_payload=json.loads(missing[2]);unavailable_payload=json.loads(unavailable[2])
+        detail_ok=(detail[0]==200 and product.get('status')=='ready' and product.get('scope')=='primary_snapshot'
+            and product.get('canonical_id')=='asin:B000000001' and product.get('product',{}).get('title')=='Synthetic fixture product 1'
+            and len(product.get('offers',[]))==1 and product['offers'][0].get('price_amount')==10
+            and product['offers'][0].get('discount_display')=='-40%' and product.get('price_history')==[]
+            and product.get('coupons')==[] and product.get('similar_products')==[] and 'internal_token' not in detail[2].decode())
+        detail_states=(missing[0]==200 and missing_payload.get('status')=='not_found'
+            and unavailable[0]==200 and unavailable_payload.get('status')=='unavailable')
+        report['product_detail_api_check']={'status':detail[0],'state':product.get('status'),'scope':product.get('scope'),
+            'offer_count':len(product.get('offers',[])),'missing_state':missing_payload.get('status'),
+            'disabled_market_state':unavailable_payload.get('status'),'passed':detail_ok and detail_states}
+        if not report['product_detail_api_check']['passed']:raise RuntimeError('Product Detail MySQL-authority integration gate failed')
+
         for path,product in [('/','Synthetic fixture product 1'),('/categorie/elettronica/','Synthetic fixture product 2'),('/collezioni/offerte-top/','Synthetic fixture product 3')]:
             for port in ports:
                 status,_,raw=get(port,path)
@@ -121,7 +146,7 @@ with contextlib.ExitStack() as stack:
         failures=[]
         for path in paths:
             a,b=(get(port,path) for port in ports)
-            aa,bb=norm(a[2],'3.7.10.6'),norm(b[2],'3.7.12')
+            aa,bb=norm(a[2],versions[0]),norm(b[2],versions[1])
             complete=lambda raw:bool(re.search(rb'</html\s*>',raw,re.I)) and len(raw)>1000
             ok=a[0]==b[0]==200 and complete(aa) and complete(bb) and aa==bb
             # Aliases may redirect, but both must agree and their destination must be

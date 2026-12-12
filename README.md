@@ -1,6 +1,6 @@
 # DealFinder — motore applicativo e replatform
 
-Repository privato per modernizzare il motore applicativo DealFinder e migrare progressivamente il rendering pubblico, preservando integralmente il sito esistente.
+Repository pubblico, reso tale su richiesta del proprietario, per modernizzare il motore applicativo DealFinder e migrare progressivamente il rendering pubblico preservando integralmente il sito esistente. Non inserire credenziali, segreti, configurazioni private, cache, lock o backup di produzione.
 
 Ultimo aggiornamento: **12 dicembre 2026**.
 
@@ -22,7 +22,7 @@ Ultimo aggiornamento: **12 dicembre 2026**.
 
 ### QA completa della baseline
 
-Workflow GitHub Actions **48948023401**: tutti e cinque i job completati con successo.
+Workflow GitHub Actions **48967105563**, tentativo 2: tutti e cinque i job completati con successo. La pubblicazione del repository ha permesso di assegnare runner standard gratuiti ai job prima non avviati.
 
 - ROOT: 10 file modificati, 3 aggiunti, 0 rimossi; 1.506 file originali byte-identici.
 - Sintassi PHP 8.0: 513/513.
@@ -41,13 +41,12 @@ Workflow GitHub Actions **48948023401**: tutti e cinque i job completati con suc
 - Snapshot catalogo per categorie e collezioni; filtri locali, ricerca, ordinamento, caricamento progressivo e controllo di scadenza.
 - Stato filtri catalogo condivisibile via URL (`q`, `brand`, `sort`, `discount`), ripristino dopo reload, parametri di route preservati e limite pagina non controllabile dal client.
 - Schede prodotto responsive nel laboratorio: immagini lazy, prezzo/sconto e informazioni commerciali solo se presenti nello snapshot validato, link marketplace verificati, nessuna marca/prezzo inventati. Toolbar filtri responsive con stati accessibili, ricerca, marca, ordinamento e reset.
-- Contratto Product Detail aggiunto: identità canonica separata dalle offerte per marketplace, storico prezzi, coupon e prodotti correlati. Il decoder rifiuta domini non canonici, valuta/currency errate, sconti senza prezzo di riferimento, timestamp incoerenti, duplicati e coupon scaduti/non verificati. **22 asserzioni locali superate** con TypeScript strict e Node 22. Il path API è solo il contratto previsto: endpoint PHP e pagina pubblica non sono ancora implementati.
-- Laboratorio Next `product-detail-lab`: scheda sintetica con identità prodotto, offerte verificate/non verificate, storico prezzi, coupon e prodotti correlati. Il CTA resta disabilitato per offerte non verificate. Fixture sintetica, nessun endpoint live e nessuna integrazione nelle pagine pubbliche. Il contratto e la pagina sono stati sottoposti a type-check locale; il build Next completo resta da eseguire in CI.
-- QA del commit 80bc8a2: Next build, 12 test URL-state, 37 proiezione/freschezza, 39 catalogo/browser, 72 rendering prodotto e altre suite R17 completate con successo.
-- QA ROOT/SQL più recente con artefatti completi: run **48967105563**, commit **33afa982**. I job `integration`, `next-contract`, `full-root (runtime-authorities)` e `full-root (public-parity)` hanno completato i test con successo; il solo `package-verification` non è stato assegnato a un runner, quindi il run complessivo è fallito e non ha prodotto un kit verificato. Evidenze: 513/513 PHP 8.0; 749/749 URL HTTP; 18/18 confronti browser; sitemap 749/749; 83 asserzioni di transizione SQL/rollback; 21 controlli Admin/MFA. Tutte le prove ROOT sono su fixture isolate e non certificano la produzione live.
-- Confronto Git del commit **33afa982** con la revisione UI **5836ea6**: solo quattro file README/CSS/TSX/browser-test modificati; nessun file ROOT, PHP, SQL o Admin cambiato. La QA ROOT del 33afa982 resta quindi valida per il medesimo sorgente ROOT v3.7.12, non per una nuova ROOT v3.7.13.
-- QA Next: l'ultima esecuzione completa riuscita è il commit **80bc8a2**. La toolbar CSS e le nuove asserzioni browser per 390/320 px sono successive e **non ancora collaudate**. I job Next delle run 48968524768, 48969845959 e 48970422653 sono terminati prima dell'avvio: `runner_id=0`, zero step e nessun log. I test Product Detail (22 asserzioni di contratto e browser QA di offerte/coupon/layout mobile) sono inclusi nella pipeline, ma non hanno ancora un esito CI. Anche la run più recente **48970795383** è terminata con `runner_id=0` e zero step: non ha eseguito il codice. Il build Next completo e il browser test del nuovo laboratorio restano da eseguire quando i runner saranno assegnati. Non considerarli errori del codice né test superati.
-- Per evitare saturazione dei runner, la CI è stata separata: la QA Next parte solo con modifiche a `engine/next`, `engine/contracts`, test e dipendenze; la QA ROOT parte con modifiche a ROOT, patch, migrazioni o harness condiviso. Entrambe usano concurrency per la branch e la matrice ROOT è serializzata.
+- Contratto Product Detail implementato e collegato al nuovo endpoint PHP read-only: identità ASIN, marketplace, offerte verificate, prezzo e sconto dichiarato dalla sorgente. Il perimetro è esplicitamente limitato allo snapshot primario corrente; nessun refresh provider, nessun catalogo globale presunto e nessuna sintesi di storico/coupon/relazioni non persistiti.
+- Product Detail Lab ora legge il vero endpoint PHP same-origin. La pagina laboratorio è noindex e non viene integrata nelle pagine pubbliche. Il client non effettua richieste automatiche, usa GET same-origin/no-store, gestisce stati ready/not-found/unavailable e attiva CTA solo per offerte verificate.
+- QA Next del commit **2c2d9293**: build Next.js/TypeScript superata; 24 asserzioni contratto Product Detail, 6 client API, 18 browser Product Detail live API, 40 HTTP PHP loopback; inoltre 11 Next App Router, 44 catalogo/render e 72 product rendering browser assertions. Il filtro Marca ha un nome accessibile esplicito e i viewport 390/320 px sono verificati.
+- La nuova overlay ROOT v3.7.13 è in preparazione: due file modificati (manifest release e gate Admin), due nuovi file (servizio Product Detail e API), nessuna modifica alle tabelle o alle autorità MySQL. Il footer Portal/Blog eredita la versione 3.7.13 dal manifest; Search/Compare restano v4.3.16 e Hub v9.4.0.
+- Il workflow dedicato **v3713-release-qa.yml** ricostruisce la ROOT v3.7.12 esatta, applica l'overlay v3.7.13, esegue lint PHP 8.0, test delle autorità MySQL usa-e-getta, Admin/MFA, HTTP su tutte le 749 URL e parità DOM/visual desktop-mobile. Solo dopo il successo completo crea PATCH ROOT, ROLLBACK ROOT e KIT-RILASCIO Windows/AlterVista con SHA-256. Non è ancora una release installabile e non è stata eseguita alcuna operazione su AlterVista.
+- Il precedente run **48967105563** ha completato con successo il pacchetto KIT-VERIFICA v3.7.12 dopo la riassegnazione del runner; resta distinto dal futuro KIT-RILASCIO v3.7.13.
 - Rendering React ProductCard confrontato con fixture HTML generate da PHP.
 - Navigazione Blog React con fallback PHP.
 - Rendering statico di categorie e collezioni con confronto byte-per-byte su sette lingue/marketplace.

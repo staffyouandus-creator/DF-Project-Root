@@ -11,7 +11,7 @@ if os.getenv('GITHUB_ACTIONS')!='true' or os.getenv('DF_FULL_ROOT_DISPOSABLE')!=
     raise SystemExit('Disposable CI only')
 work=pathlib.Path(sys.argv[1]).resolve();tmp=pathlib.Path(os.environ['RUNNER_TEMP']).resolve()
 root=work/'df-runtime-wiring-candidate';cfg=root/'app/config'
-if not work.is_relative_to(tmp) or work.name!='df-v3712-qa' or not root.is_dir():
+if not work.is_relative_to(tmp) or work.name not in ('df-v3712-qa','df-v3713-qa') or not root.is_dir():
     raise ValueError('Invalid fixture')
 assert json.loads((work/'cutover-report.json').read_text())['passed'] is True
 assert json.loads((work/'assembly.json').read_text())['synthetic_only'] is True
@@ -172,8 +172,12 @@ try:
         step=fresh_step(step)
         ck(c.form('mfa',factor='totp',code=totp(secret,step))[0]==303,'Real successful TOTP')
         status,_,body=c.request()
-        versions={'Portal':'v3.7.12','Blog':'v3.7.12','Search':'v4.3.16','Compare':'v4.3.16','Hub':'v9.4.0'}
-        ck(status==200 and 'v3.7.12' in body and 'Stato operativo e autorizzazioni' in body and '<h2>Versione DealFinder</h2>' not in body and '<h2>Versioni applicazioni</h2>' in body and all(f'<tr><th scope="row">{app}</th><td>{version}</td></tr>' in body for app,version in versions.items()),'Authenticated single-screen cockpit and exact five app versions')
+        manifest=(root/'app/config/release-manifest.php').read_text(encoding='utf-8')
+        match=re.search(r"'version'\s*=>\s*'([0-9]+\.[0-9]+\.[0-9]+)'",manifest)
+        if not match:raise RuntimeError('Portal release manifest version unavailable')
+        portal_version='v'+match.group(1)
+        versions={'Portal':portal_version,'Blog':portal_version,'Search':'v4.3.16','Compare':'v4.3.16','Hub':'v9.4.0'}
+        ck(status==200 and portal_version in body and 'Stato operativo e autorizzazioni' in body and '<h2>Versione DealFinder</h2>' not in body and '<h2>Versioni applicazioni</h2>' in body and all(f'<tr><th scope="row">{app}</th><td>{version}</td></tr>' in body for app,version in versions.items()),'Authenticated single-screen cockpit and exact five app versions')
         status,_,body=c.request(inventory)
         ck(status==200 and 'Manutenzione filesystem</h2>' in body and 'File regolari:' in body,'Authenticated metadata inventory')
         ck(c.form('logout')[0] in (200,303),'Normal session logout')
