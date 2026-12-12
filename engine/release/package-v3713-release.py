@@ -56,7 +56,7 @@ if not cut.get('passed') or not all(p.get('passed') for p in cut.get('phases',[]
     raise ValueError('Runtime authority regression evidence incomplete')
 if not admin_report.get('passed') or len(admin_report.get('checks',[]))<20:
     raise ValueError('Admin authentication/TOTP regression evidence incomplete')
-if http.get('versions')!=['3.7.12','3.7.13'] or smoke.get('versions')!=['3.7.12','3.7.13']:
+if http.get('versions')!=['3.7.12','3.7.13'] or smoke.get('versions')!=['3.7.12','3.7.13'] or http.get('footer_versions')!=['3.7.12','3.7.13'] or smoke.get('footer_versions')!=['3.7.12','3.7.13']:
     raise ValueError('HTTP QA did not test the expected release versions')
 if http.get('http_passed')!=749 or http.get('http_total')!=749 or http.get('sitemap_entries')!=749 or not http.get('server_errors_absent'):
     raise ValueError('Full sitemap HTTP parity evidence incomplete')
