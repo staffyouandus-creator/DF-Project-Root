@@ -55,7 +55,7 @@ def main():
         raise AssertionError("Gitleaks allowlist is not the exact 25 reviewed fingerprints")
     overlay = git_show(f"{OVERLAY_COMMIT}:{OVERLAY_PATH}").decode("utf-8").splitlines()
     line = overlay[OVERLAY_LINE - 1]
-    if not re.fullmatch(r'\\s*"app/modules/search-engine/services/CreatorsCredentials\\.php"\\s*:\\s*"[a-f0-9]{64}",\\s*', line):
+    if not re.fullmatch(r'\s*"app/modules/search-engine/services/CreatorsCredentials\.php"\s*:\s*"[a-f0-9]{64}",\s*', line):
         raise AssertionError("Pinned overlay hash is no longer an exact source SHA-256")
 
     root_raw = git_show(f"{ROOT_COMMIT}:{ROOT_PATH}")
