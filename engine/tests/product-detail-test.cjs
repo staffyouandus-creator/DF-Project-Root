@@ -6,12 +6,12 @@ const now = 2_000_000_000;
 const image = 'https://m.media-amazon.com/images/I/fixture.jpg';
 const offer = {
   offer_id: 'offer-it-001', market: 'IT', seller_id: 'seller-001', seller_name: 'Venditore verificato',
-  price_amount: 10, price_currency: 'EUR', price_display: '10,00 €', old_price_amount: 15,
-  discount_percent: 33, availability: 'in_stock', url: 'https://www.amazon.it/dp/B000000001',
+  price_amount: 10, price_currency: 'EUR', price_display: '10,00 €', old_price_amount: 15, old_price_display: '15,00 €',
+  discount_percent: 33, discount_display: '-33%', availability: 'in_stock', url: 'https://www.amazon.it/dp/B000000001',
   source: 'creators-api', status: 'verified', observed_at: now - 60, verified_at: now - 30,
 };
 const detail = () => ({
-  schema_version: 1, market: 'IT', status: 'ready', canonical_id: 'df:product-001', updated_at: now - 30,
+  schema_version: 1, scope: 'primary_snapshot', market: 'IT', status: 'ready', canonical_id: 'df:product-001', updated_at: now - 30,
   product: {
     canonical_id: 'df:product-001', title: 'Prodotto di prova', brand: 'Marca Demo', image,
     image_alt: 'Immagine prodotto demo', description: 'Descrizione verificata', category: 'Elettronica',
@@ -33,9 +33,11 @@ function check(condition, message) { assert.ok(condition, message); passed++; }
 function invalid(mutator, label) { const value = detail(); mutator(value); check(!decodeProductDetail(value, 'IT', now).ok, label); }
 
 check(decodeProductDetail(detail(), 'IT', now).ok, 'valid product detail');
-check(decodeProductDetail({ schema_version: 1, market: 'IT', status: 'not_found', canonical_id: 'df:missing', updated_at: null, product: null, offers: [], price_history: [], coupons: [], similar_products: [] }, 'IT', now).ok, 'not found envelope');
-check(decodeProductDetail({ schema_version: 1, market: 'IT', status: 'unavailable', canonical_id: 'df:offline', updated_at: null, product: null, offers: [], price_history: [], coupons: [], similar_products: [] }, 'IT', now).ok, 'unavailable envelope');
+check(decodeProductDetail({ schema_version: 1, scope: 'primary_snapshot', market: 'IT', status: 'not_found', canonical_id: 'df:missing', updated_at: null, product: null, offers: [], price_history: [], coupons: [], similar_products: [] }, 'IT', now).ok, 'not found envelope');
+check(decodeProductDetail({ schema_version: 1, scope: 'primary_snapshot', market: 'IT', status: 'unavailable', canonical_id: 'df:offline', updated_at: null, product: null, offers: [], price_history: [], coupons: [], similar_products: [] }, 'IT', now).ok, 'unavailable envelope');
 invalid(v => { v.extra = true; }, 'reject unknown response keys');
+invalid(v => { v.scope = 'global_catalog'; }, 'reject scope broader than the primary snapshot');
+invalid(v => { v.offers[0].discount_display = '20 percent'; }, 'reject invalid display discount text');
 invalid(v => { v.offers[0].price_currency = 'GBP'; }, 'reject market/currency mismatch');
 invalid(v => { v.offers[0].url = 'https://amazon.it.attacker.example/dp/B000000001'; }, 'reject lookalike marketplace domain');
 invalid(v => { v.offers.push({ ...v.offers[0] }); }, 'reject duplicate offer identity');

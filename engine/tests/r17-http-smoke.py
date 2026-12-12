@@ -82,6 +82,29 @@ final class DF_SettingsRuntime {
         for query,want,count in [('market=IT&kind=category&slug=elettronica','ready',1),('market=IT&kind=collection&slug=offerte-top','ready',1),('market=IT&kind=category&slug=moda','empty',0),('market=IT&kind=category&slug=casa','unavailable',0),('market=DE&kind=category&slug=elettronica','disabled',0)]:
             status,payload=catalog(query);ck(status==(503 if want=='unavailable' else 200) and payload['status']==want and payload['count']==count and payload['scope']=='primary_snapshot',(query,status,payload))
         ck(files()==before,'catalog GET reads leave fixture unchanged')
+
+        def detail(method='GET',query='market=IT&asin=B000000001'):
+            c=http.client.HTTPConnection('127.0.0.1',port,timeout=5)
+            try:
+                c.request(method,'/api/v1/products/detail.php?'+query);r=c.getresponse();return r.status,dict((k.lower(),v) for k,v in r.getheaders()),r.read()
+            finally:c.close()
+        status,h,b=detail();payload=json.loads(b)
+        ck(status==200 and payload['status']=='ready','Product Detail API ready')
+        ck(payload['scope']=='primary_snapshot' and payload['canonical_id']=='asin:B000000001','Product Detail identity and honest scope')
+        ck(payload['product']['title']=='Synthetic fixture' and payload['updated_at']>0,'Product identity comes from cached snapshot')
+        ck(len(payload['offers'])==1 and payload['offers'][0]['price_amount']==10,'Current verified price projection')
+        ck(payload['offers'][0]['discount_display']=='-20%' and payload['offers'][0]['discount_percent'] is None,'Display discount is not converted into an invented reference price')
+        ck(payload['price_history']==[] and payload['coupons']==[] and payload['similar_products']==[],'Unavailable history, coupons and relationships remain empty')
+        ck('internal_token' not in b.decode(),'Product Detail response allowlist')
+        ck(h.get('cache-control')=='no-store' and h.get('x-robots-tag')=='noindex, nofollow' and h.get('x-content-type-options')=='nosniff','Product Detail response headers')
+        head_status,_,head_body=detail(method='HEAD');ck(head_status==200 and head_body==b'','Product Detail HEAD no body')
+        ck(detail(method='POST')[0]==405,'Product Detail rejects POST')
+        ck(detail(query='market=US&asin=B000000001')[0]==400,'Product Detail rejects unsupported market')
+        ck(detail(query='market=IT&asin=bad')[0]==400,'Product Detail rejects invalid ASIN')
+        ck(detail(query='market=IT&asin%5B%5D=B000000001')[0]==400,'Product Detail rejects array ASIN')
+        missing=json.loads(detail(query='market=IT&asin=B000000002')[2]);ck(missing['status']=='not_found','Product Detail not-found state')
+        disabled=json.loads(detail(query='market=DE&asin=B000000001')[2]);ck(disabled['status']=='unavailable','Product Detail disabled market state')
+        ck(files()==before,'Product Detail GET/HEAD leave all fixture files unchanged')
         if next_out:
             subprocess.run(['node',str(pathlib.Path(__file__).with_name('r17-next-browser-test.cjs')),f'http://127.0.0.1:{port}'],check=True,timeout=90,env=os.environ.copy())
             subprocess.run(['node',str(pathlib.Path(__file__).with_name('r17-catalog-render-browser-test.cjs')),f'http://127.0.0.1:{port}'],check=True,timeout=90,env=os.environ.copy())

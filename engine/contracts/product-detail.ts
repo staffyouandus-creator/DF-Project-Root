@@ -28,7 +28,9 @@ export interface ProductOffer {
   price_currency: ProductCurrency;
   price_display: string;
   old_price_amount: number | null;
+  old_price_display: string | null;
   discount_percent: number | null;
+  discount_display: string | null;
   availability: 'in_stock' | 'out_of_stock' | 'unknown';
   url: string;
   source: ProductDataSource;
@@ -67,6 +69,7 @@ export interface RelatedProduct {
 
 export interface ProductDetailResponse {
   schema_version: typeof PRODUCT_DETAIL_SCHEMA_VERSION;
+  scope: 'primary_snapshot';
   market: HomeOffersMarket;
   status: ProductDetailStatus;
   canonical_id: string;
@@ -93,13 +96,13 @@ const MARKET: Record<HomeOffersMarket, { domain: string; currency: ProductCurren
 } as const;
 
 const RESPONSE_KEYS = [
-  'schema_version', 'market', 'status', 'canonical_id', 'updated_at',
+  'schema_version', 'scope', 'market', 'status', 'canonical_id', 'updated_at',
   'product', 'offers', 'price_history', 'coupons', 'similar_products',
 ];
 const PRODUCT_KEYS = ['canonical_id', 'title', 'brand', 'image', 'image_alt', 'description', 'category'];
 const OFFER_KEYS = [
   'offer_id', 'market', 'seller_id', 'seller_name', 'price_amount', 'price_currency',
-  'price_display', 'old_price_amount', 'discount_percent', 'availability', 'url',
+  'price_display', 'old_price_amount', 'old_price_display', 'discount_percent', 'discount_display', 'availability', 'url',
   'source', 'status', 'observed_at', 'verified_at',
 ];
 const HISTORY_KEYS = ['observed_at', 'price_amount', 'price_currency', 'source', 'quality'];
@@ -181,6 +184,8 @@ function validOffer(value: unknown, market: HomeOffersMarket, now: number): valu
   if (!text(value.offer_id, 128, true) || !nullableText(value.seller_id, 160) || !nullableText(value.seller_name, 160)) return false;
   if (!amount(value.price_amount, 0, 10_000_000, true) || value.price_currency !== MARKET[market].currency || !text(value.price_display, 100, true)) return false;
   if (value.old_price_amount !== null && !amount(value.old_price_amount, 0, 10_000_000, true)) return false;
+  if (!nullableText(value.old_price_display, 100)) return false;
+  if (value.discount_display !== null && (!text(value.discount_display, 8, true) || !/^-[1-9][0-9]?%$/.test(value.discount_display) || value.status !== 'verified')) return false;
   if (value.discount_percent !== null && (!integer(value.discount_percent, 1, 99) || value.old_price_amount === null || value.old_price_amount <= value.price_amount)) return false;
   if (!['in_stock', 'out_of_stock', 'unknown'].includes(String(value.availability))) return false;
   if (!amazonUrl(value.url, market) || !['creators-api', 'editorial'].includes(String(value.source))) return false;
@@ -238,7 +243,7 @@ export function decodeProductDetail(
 ): ProductDetailDecode {
   const invalid = { ok: false, reason: 'invalid_contract' } as const;
   if (!isHomeOffersMarket(market) || !integer(now) || !record(raw) || !exact(raw, RESPONSE_KEYS)) return invalid;
-  if (raw.schema_version !== PRODUCT_DETAIL_SCHEMA_VERSION || raw.market !== market || !canonicalId(raw.canonical_id)) return invalid;
+  if (raw.schema_version !== PRODUCT_DETAIL_SCHEMA_VERSION || raw.scope !== 'primary_snapshot' || raw.market !== market || !canonicalId(raw.canonical_id)) return invalid;
   if (!['ready', 'not_found', 'unavailable'].includes(String(raw.status))) return invalid;
   if (!Array.isArray(raw.offers) || !Array.isArray(raw.price_history) || !Array.isArray(raw.coupons) || !Array.isArray(raw.similar_products)) return invalid;
   if (raw.offers.length > 100 || raw.price_history.length > 1000 || raw.coupons.length > 50 || raw.similar_products.length > 24) return invalid;
