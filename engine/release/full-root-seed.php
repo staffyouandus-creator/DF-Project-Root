@@ -3,7 +3,7 @@ declare(strict_types=1);
 // Only the disposable service from the dedicated GitHub Actions workflow.
 if(PHP_SAPI!=='cli'||getenv('GITHUB_ACTIONS')!=='true'||getenv('DF_FULL_ROOT_DISPOSABLE')!=='YES')throw new RuntimeException('Disposable CI only');
 $root=realpath($argv[1]??'');$temp=realpath(getenv('RUNNER_TEMP')?:'');
-if(!$root||!$temp||!str_starts_with($root,$temp.'/')||basename($root)!=='baseline')throw new RuntimeException('Invalid fixture ROOT');
+if(!$root||!$temp||!str_starts_with($root,$temp.'/')||!in_array(basename($root),['baseline','v3712-baseline'],true))throw new RuntimeException('Invalid fixture ROOT');
 $repo=dirname(__DIR__,2);
 define('DF_ROOT',$root);define('DF_INTERNAL',true);
 require_once $root.'/app/config/ConfigLocator.php';
