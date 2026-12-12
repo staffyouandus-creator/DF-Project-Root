@@ -5,7 +5,7 @@ if os.getenv('GITHUB_ACTIONS')!='true' or os.getenv('DF_V3713_DISPOSABLE')!='YES
 root=pathlib.Path(sys.argv[1]).resolve();temp=pathlib.Path(os.environ['RUNNER_TEMP']).resolve()
 if not root.is_relative_to(temp) or root.name!='df-runtime-wiring-candidate':raise ValueError('Invalid candidate')
 files=sorted(p for p in root.rglob('*.php') if p.is_file() and not p.is_symlink())
-if len(files)!=515:raise ValueError('Expected exactly 515 PHP files')
+if len(files)!=516:raise ValueError('Expected exactly 516 PHP files')
 version=subprocess.check_output(['php','-r','echo PHP_VERSION_ID;'],text=True).strip()
 if not version.isdigit() or not 80000<=int(version)<80100:raise ValueError('PHP 8.0 required')
 failed=[]

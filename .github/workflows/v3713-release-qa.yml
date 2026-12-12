@@ -5,6 +5,9 @@ on:
     paths:
       - 'engine/patches/r17-read-api/**'
       - 'engine/patches/apply-v3713-product-detail.py'
+      - 'engine/patches/v3713-creators-vault-key-isolation.py'
+      - 'engine/src/Database/CreatorsVaultKeyProvider.php'
+      - 'engine/release/test-v3713-creators-vault-key-isolation.php'
       - 'engine/release/assemble-v3713-qa.py'
       - 'engine/release/check-v3713-root-delta.py'
       - 'engine/release/lint-v3713-root.py'
@@ -94,6 +97,8 @@ jobs:
           coverage: none
       - name: Real Admin login, MFA/TOTP and read-only maintenance regression
         run: python3 engine/release/test-v3712-admin-http.py "$RUNNER_TEMP/df-v3713-qa"
+      - name: Test Creators Vault dedicated key isolation in disposable MySQL
+        run: php engine/release/test-v3713-creators-vault-key-isolation.php "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate"
       - name: Prepare isolated public-page fixtures from activated SQL authority state
         run: |
           mkdir -p "$RUNNER_TEMP/df-v3713-http"
@@ -125,7 +130,7 @@ jobs:
       - name: Collect isolated HTTP and browser QA evidence
         if: always()
         run: |
-          for file in http-report.json smoke-http-report.json browser-report.json; do
+          for file in http-report.json smoke-http-report.json browser-report.json creators-vault-key-isolation.json; do
             if [ -f "$RUNNER_TEMP/df-v3713-http/$file" ]; then cp "$RUNNER_TEMP/df-v3713-http/$file" "$RUNNER_TEMP/df-v3713-qa/$file"; fi
           done
       - uses: actions/upload-artifact@v4
@@ -143,6 +148,7 @@ jobs:
             ${{ runner.temp }}/df-v3713-qa/smoke-http-report.json
             ${{ runner.temp }}/df-v3713-qa/browser-report.json
             ${{ runner.temp }}/df-v3713-qa/persistence-inventory.json
+            ${{ runner.temp }}/df-v3713-qa/creators-vault-key-isolation.json
           if-no-files-found: warn
           retention-days: 14
 

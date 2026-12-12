@@ -14,6 +14,7 @@ root=work/'df-runtime-wiring-candidate'
 # checks the exact delivered 13-file v3.7.12 delta before returning.
 shutil.copytree(root,work/'v3712-baseline')
 run('engine/patches/apply-v3713-product-detail.py',root)
+run('engine/patches/v3713-creators-vault-key-isolation.py',root)
 run('engine/release/check-v3713-root-delta.py',root,work/'v3713-baseline.json')
 rows=json.loads((work/'v3713-candidate-root.json').read_text(encoding='utf-8'))
 php={p:h for p,h in rows.items() if p.endswith('.php')}

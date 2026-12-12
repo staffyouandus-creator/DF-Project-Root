@@ -17,20 +17,27 @@ def inv(folder):
 def digest(rows):
     return hashlib.sha256(''.join(f'{h}  {p}\n' for p,h in sorted(rows.items())).encode()).hexdigest()
 before=json.loads(baseline_path.read_text(encoding='utf-8'));after=inv(root)
-MODIFIED={'app/config/release-manifest.php','app/modules/admin/AdminController.php'}
-ADDED={'app/services/ProductDetailQuery.php','api/v1/products/detail.php'}
+MODIFIED={
+ 'app/config/release-manifest.php',
+ 'app/modules/admin/AdminController.php',
+ 'app/config/ConfigLocator.php',
+ 'app/modules/search-engine/services/CreatorsCredentials.php',
+ 'app/modules/admin/AdminSettingsRenderer.php',
+ 'app/services/CreatorsVaultRepository.php',
+}
+ADDED={'app/services/ProductDetailQuery.php','api/v1/products/detail.php','app/services/CreatorsVaultKeyProvider.php'}
 added=set(after)-set(before);removed=set(before)-set(after)
 changed={p for p in set(before)&set(after) if before[p]!=after[p]}
 BASELINE='4d46d2df39ad7386a05d37b69ec37fd49dadf78a361c19100f98ee8bb8c8293b'
 if len(before)!=1519 or digest(before)!=BASELINE:raise ValueError('v3.7.12 baseline mismatch')
-if len(after)!=1521 or sum(p.endswith('.php') for p in after)!=515:raise ValueError('v3.7.13 inventory mismatch')
+if len(after)!=1522 or sum(p.endswith('.php') for p in after)!=516:raise ValueError('v3.7.13 inventory mismatch')
 if added!=ADDED or removed or changed!=MODIFIED:raise ValueError('ROOT delta outside exact allowlist')
 manifest=(root/'app/config/release-manifest.php').read_text(encoding='utf-8')
 admin=(root/'app/modules/admin/AdminController.php').read_text(encoding='utf-8')
 if "'version'=>'3.7.13'" not in manifest or "'channel'=>'stable'" not in manifest:raise ValueError('Release version mismatch')
 if "$m['version']==='3.7.13'&&$m['channel']==='stable'" not in admin:raise ValueError('Admin release gate mismatch')
 for p in ADDED:
-    source=repo/'engine/patches/r17-read-api'/p
+    source=(repo/'engine/src/Database/CreatorsVaultKeyProvider.php') if p=='app/services/CreatorsVaultKeyProvider.php' else (repo/'engine/patches/r17-read-api'/p)
     if not source.is_file() or after[p]!=hashlib.sha256(source.read_bytes()).hexdigest():
-        raise ValueError('New Product Detail source differs from pinned patch: '+p)
+        raise ValueError('New release source differs from pinned patch: '+p)
 print(f"PASS exact v3.7.13 ROOT delta: {len(changed)} modified, {len(added)} added, {len(removed)} removed, {len(before)-len(changed)} v3.7.12 files byte-identical; SHA256 {digest(after)}")
