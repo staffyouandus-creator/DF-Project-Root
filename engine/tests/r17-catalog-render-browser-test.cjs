@@ -6,7 +6,7 @@ const origin=process.argv[2];if(!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin))thro
  let n=0;const ck=(x,msg)=>{assert.ok(x,msg);n++};
  const browser=await chromium.launch({headless:true,...(process.env.DF_R17_CHROMIUM?{executablePath:process.env.DF_R17_CHROMIUM}:{})});
  try{
-  const ctx=await browser.newContext({serviceWorkers:'block'});const page=await ctx.newPage();let hits=[],errors=[];
+  const ctx=await browser.newContext({serviceWorkers:'block'});const page=await ctx.newPage();await page.clock.install();let hits=[],errors=[];
   page.on('pageerror',e=>errors.push(String(e)));page.on('request',req=>{if(req.url().includes('/api/v1/catalog/snapshot.php'))hits.push(req.url());});
   await ctx.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort());
   ck((await page.goto(origin+'/catalog-lab/',{waitUntil:'networkidle'})).status()===200,'catalog export');
@@ -42,6 +42,10 @@ const origin=process.argv[2];if(!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin))thro
   await page.getByLabel('Ordina per').selectOption('price_asc');ck((await list.locator('li').first().innerText()).includes('Tè 15'),'Price sort');
   await page.getByLabel('Solo sconti verificati').check();ck(await list.locator('li').count()===7,'Discount-only filter');
   ck(hits.length===initialHits,'No API reads from projection controls');
+  await page.clock.fastForward(3302000);
+  await page.getByText('Lettura non riuscita: expired',{exact:true}).waitFor();
+  ck(await list.count()===0,'Expired snapshot no longer displayed');
+  ck(hits.length===initialHits,'Expiry does not trigger API or provider reads');
   await page.unroute(pattern);
   ck((await page.goto(origin+'/render-lab/',{waitUntil:'networkidle'})).status()===200,'render export');
   for(const [lang,html] of Object.entries(golden)){
