@@ -47,6 +47,7 @@ const origin=process.argv[2];if(!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin))thro
   await page.reload({waitUntil:'networkidle'});
   ck(await status.innerText()==='Nessuna lettura eseguita','Reload does not trigger a catalog request');
   await read();await page.getByText('ready · 15 offerte',{exact:true}).waitFor();
+  await page.getByText('7 di 7 risultati filtrati · 15 offerte nel campione',{exact:true}).waitFor();
   ck(await list.locator('li').count()===7&&await page.getByLabel('Ordina per').inputValue()==='price_asc'&&await page.getByLabel('Solo sconti verificati').isChecked(),'Filter state restored from URL after reload');
   const afterReloadHits=hits.length;
   await page.clock.fastForward(3302000);
