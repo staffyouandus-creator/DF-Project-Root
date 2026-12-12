@@ -17,11 +17,18 @@ def release_version(root):
     if not match:raise ValueError('Portal release version unavailable')
     return match.group(1)
 versions=[release_version(root) for root in roots]
-print('Portal release versions:',versions)
+def footer_version(root,release):
+    # Before v3.7.12, portal.php carried the footer version directly and
+    # could lag the product manifest. v3.7.12+ derives it from that manifest.
+    portal=(root/'app/config/portal.php').read_text(encoding='utf-8')
+    match=re.search(r"""['"]version['"]\s*=>\s*['"]([0-9]+(?:\.[0-9]+){2,3})['"]""",portal)
+    return match.group(1) if match else release
+footer_versions=[footer_version(root,version) for root,version in zip(roots,versions)]
+print('Portal release versions:',versions,'footer versions:',footer_versions)
 smoke='--smoke' in sys.argv[2:]
 report_name='smoke-http-report.json' if smoke else 'http-report.json'
 sha=lambda b:hashlib.sha256(b).hexdigest()
-report={'schema':1,'versions':versions,'synthetic_database':True,'all_source_hashes_verified':True,'new_runtime_authorities':'not provisioned','release_certified':False,'reviewed_version_normalization':['df-portal-version span','portal-bridge-v1.css cache key','portal-blog-bridge-v1.css cache key','hero-art fallback src cache key'],'rows':[]}
+report={'schema':1,'versions':versions,'footer_versions':footer_versions,'synthetic_database':True,'all_source_hashes_verified':True,'new_runtime_authorities':'not provisioned','release_certified':False,'reviewed_version_normalization':['df-portal-version span','portal-bridge-v1.css cache key','portal-blog-bridge-v1.css cache key','hero-art fallback src cache key'],'rows':[]}
 class Handler(socketserver.BaseRequestHandler):
     def handle(self):
         with socket.create_connection(('127.0.0.1',3306),timeout=10) as upstream:
@@ -157,7 +164,7 @@ with contextlib.ExitStack() as stack:
         failures=[]
         for path in paths:
             a,b=(get(port,path) for port in ports)
-            aa,bb=norm(a[2],versions[0],'baseline',path),norm(b[2],versions[1],'candidate',path)
+            aa,bb=norm(a[2],footer_versions[0],'baseline',path),norm(b[2],footer_versions[1],'candidate',path)
             complete=lambda raw:bool(re.search(rb'</html\s*>',raw,re.I)) and len(raw)>1000
             ok=a[0]==b[0]==200 and complete(aa) and complete(bb) and aa==bb
             # Aliases may redirect, but both must agree and their destination must be
