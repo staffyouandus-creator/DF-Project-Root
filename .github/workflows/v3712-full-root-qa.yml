@@ -20,11 +20,9 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      strategy:
-        fail-fast: false
-        max-parallel: 1
-        matrix:
-          suite: [public-parity, runtime-authorities]
+      max-parallel: 1
+      matrix:
+        suite: [public-parity, runtime-authorities]
     env:
       DF_FULL_ROOT_DISPOSABLE: 'YES'
       DF_ASSEMBLE_STABLE: 'YES'
