@@ -1,5 +1,5 @@
 'use client';
-import {useId,useState} from 'react';
+import {useEffect,useId,useState} from 'react';
 import type {CatalogSnapshot} from '../../../contracts/catalog-snapshot';
 import {CATALOG_PAGE_SIZE,DEFAULT_CATALOG_VIEW,isCatalogSort,projectCatalog,type CatalogViewOptions} from '../../../contracts/catalog-view';
 import {parseCatalogViewOptions,writeCatalogViewOptions} from '../../../contracts/catalog-url-state';
