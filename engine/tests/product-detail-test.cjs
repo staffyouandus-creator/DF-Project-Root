@@ -1,5 +1,7 @@
 const assert = require('node:assert/strict');
-const { decodeProductDetail, PRODUCT_DETAIL_MAX_AGE_SECONDS } = require('../compiled/product-detail.js');
+const compiled = process.argv[2];
+if (!compiled) throw new Error('Compiled product-detail.js path required');
+const { decodeProductDetail, PRODUCT_DETAIL_MAX_AGE_SECONDS } = require(require('node:path').resolve(compiled));
 const now = 2_000_000_000;
 const image = 'https://m.media-amazon.com/images/I/fixture.jpg';
 const offer = {
