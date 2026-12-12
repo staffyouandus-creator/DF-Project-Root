@@ -66,7 +66,7 @@ jobs:
       - name: Assemble exact v3.7.12 baseline and apply v3.7.13 overlay
         run: python3 engine/release/assemble-v3713-qa.py baseline-input/root "$RUNNER_TEMP/df-v3713-qa"
       - name: Seed disposable existing SQL authorities and snapshots
-        run: php engine/release/full-root-seed.php "$RUNNER_TEMP/df-v3713-qa/baseline"
+        run: php engine/release/full-root-seed.php "$RUNNER_TEMP/df-v3713-qa/v3712-baseline"
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.0'
@@ -88,7 +88,7 @@ jobs:
       - name: Prepare isolated public-page fixtures from activated SQL authority state
         run: |
           mkdir -p "$RUNNER_TEMP/df-v3713-http"
-          rsync -a --exclude='app/config/portal-writers.pause' "$RUNNER_TEMP/df-v3713-qa/baseline/" "$RUNNER_TEMP/df-v3713-http/baseline/"
+          rsync -a --exclude='app/config/portal-writers.pause' "$RUNNER_TEMP/df-v3713-qa/v3712-baseline/" "$RUNNER_TEMP/df-v3713-http/baseline/"
           rsync -a --exclude='app/config/portal-writers.pause' "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate/" "$RUNNER_TEMP/df-v3713-http/df-runtime-wiring-candidate/"
           test -f "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate/app/config/.df-runtime-sql-ledger"
           cp -a "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate/app/config/.df-runtime-sql-ledger" "$RUNNER_TEMP/df-v3713-http/baseline/app/config/.df-runtime-sql-ledger"
