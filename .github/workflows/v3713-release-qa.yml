@@ -10,6 +10,8 @@ on:
       - 'engine/release/lint-v3713-root.py'
       - 'engine/release/package-v3713-release.py'
       - 'engine/release/full-root-http.py'
+      - 'engine/release/full-root-browser.cjs'
+      - 'engine/release/full-root-seed.php'
       - 'engine/release/test-v3712-admin-http.py'
       - 'engine/tests/**'
       - 'engine/contracts/**'
