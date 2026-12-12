@@ -5,9 +5,14 @@ if os.getenv('GITHUB_ACTIONS')!='true' or os.getenv('DF_FULL_ROOT_DISPOSABLE')!=
 work=pathlib.Path(sys.argv[1]).resolve();repo=pathlib.Path(__file__).resolve().parents[2]
 base=work/'baseline';candidate=work/'df-runtime-wiring-candidate';roots=[base,candidate]
 def release_version(root):
+    # The recovered v3.7.11 comparison baseline still stores the application
+    # version directly in portal.php. v3.7.12+ reads it from release-manifest.
+    portal=(root/'app/config/portal.php').read_text(encoding='utf-8')
+    match=re.search(r"""['"]version['"]\s*=>\s*['"]([0-9]+(?:\.[0-9]+){2,3})['"]""",portal)
+    if match:return match.group(1)
     text=(root/'app/config/release-manifest.php').read_text(encoding='utf-8')
     match=re.search(r"""['"]version['"]\s*=>\s*['"]([0-9]+(?:\.[0-9]+){2,3})['"]""",text)
-    if not match:raise ValueError('Release manifest version unavailable')
+    if not match:raise ValueError('Portal release version unavailable')
     return match.group(1)
 versions=[release_version(root) for root in roots]
 print('Portal release versions:',versions)
