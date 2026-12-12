@@ -83,20 +83,32 @@ const {chromium}=require(path.join(process.cwd(),'ci/node_modules/playwright'));
       page.on('pageerror',e=>errors.push(String(e.message).slice(0,200)));
       const response=await page.goto('http://127.0.0.1:'+port+route,{waitUntil:'domcontentloaded',timeout:20000});
       if(!response||response.status()!==200)throw Error('Browser HTTP error '+route);
+      // Assert the actual released value before normalizing this one text node
+      // in the disposable browser only. All other DOM and pixels are compared.
+      const expected=port===ports[1]?'3.7.12':'3.7.10.6';
+      const footerVersionCount=await page.evaluate(expected=>{
+       const nodes=[...document.querySelectorAll('footer span.df-portal-version[aria-label]')];
+       for(const el of nodes){
+        const m=/^(Portale|Portal|Portail|Portaal) v([0-9.]+)$/.exec(el.textContent);
+        if(!m||m[2]!==expected||el.children.length)throw Error('Unexpected Portal footer version');
+        el.textContent=m[1]+' v3.7.10.6';
+       }
+       return nodes.length;
+      },expected);
       const shot=await capture(page);
       const data=await page.evaluate(()=>({title:document.title,text:document.body.innerText,headings:[...document.querySelectorAll('h1,h2')].map(e=>e.innerText),width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,main:!!document.querySelector('main, [role=main]')}));
       const visual=snapshots.length?await comparePixels(page,snapshots[0].png,shot.png):null;
-      snapshots.push({visual,data,hash:crypto.createHash('sha256').update(shot.png).digest('hex'),pixels:shot.pixels,png:shot.png,stable:shot.stable,errors});
+      snapshots.push({visual,data,footerVersionCount,hash:crypto.createHash('sha256').update(shot.png).digest('hex'),pixels:shot.pixels,png:shot.png,stable:shot.stable,errors});
      }finally{await context.close();}
     }
-    const same=JSON.stringify(snapshots[0].data)===JSON.stringify(snapshots[1].data);
+    const same=JSON.stringify(snapshots[0].data)===JSON.stringify(snapshots[1].data)&&snapshots[0].footerVersionCount===snapshots[1].footerVersionCount;
     const images=snapshots[0].pixels===snapshots[1].pixels;
     const stable=snapshots.every(x=>x.stable);
     const visual=snapshots[1].visual;
     const baselineRepeat=snapshots[2].visual;
-    const baselineRepeatDom=JSON.stringify(snapshots[0].data)===JSON.stringify(snapshots[2].data);
+    const baselineRepeatDom=JSON.stringify(snapshots[0].data)===JSON.stringify(snapshots[2].data)&&snapshots[0].footerVersionCount===snapshots[2].footerVersionCount;
     const passed=same&&baselineRepeatDom&&visual.within_tolerance&&stable&&snapshots.every(x=>x.errors.length===0&&x.data.text.length>200);
-    const row={route,viewport,dom_equal:same,screenshot_equal:images,visual,baseline_repeat:baselineRepeat,baseline_repeat_dom_equal:baselineRepeatDom,png_equal:snapshots[0].hash===snapshots[1].hash,stable:snapshots.map(x=>x.stable),js_errors:snapshots.map(x=>x.errors),passed};
+    const row={route,viewport,footer_version_counts:snapshots.map(x=>x.footerVersionCount),footer_version_normalized_in_fixture:true,dom_equal:same,screenshot_equal:images,visual,baseline_repeat:baselineRepeat,baseline_repeat_dom_equal:baselineRepeatDom,png_equal:snapshots[0].hash===snapshots[1].hash,stable:snapshots.map(x=>x.stable),js_errors:snapshots.map(x=>x.errors),passed};
     if(!passed||!images){
      const dir=path.join(out,'visual-differences');fs.mkdirSync(dir,{recursive:true});
      const name=String(viewport.width)+'-'+String(rows.length).padStart(2,'0');
