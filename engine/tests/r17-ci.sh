@@ -123,6 +123,7 @@ node engine/tests/catalog-snapshot-test.cjs "$RUNNER_TEMP/r17-compiled/catalog-s
 node engine/tests/catalog-client-test.cjs "$RUNNER_TEMP/r17-compiled/catalog-snapshot-client.js"
 node engine/tests/catalog-view-test.cjs "$RUNNER_TEMP/r17-compiled/catalog-view.js"
 node engine/tests/catalog-url-state-test.cjs "$RUNNER_TEMP/r17-compiled/catalog-url-state.js"
+node engine/tests/product-detail-test.cjs "$RUNNER_TEMP/r17-compiled/product-detail.js"
 base64 -d engine/tests/fixtures/r17-http-source.tar.xz.b64 > "$RUNNER_TEMP/r17-http-source.tar.xz"
 printf '%s  %s\n' "$(cat engine/tests/fixtures/r17-http-source.sha256)" "$RUNNER_TEMP/r17-http-source.tar.xz" | sha256sum -c -
 tar -xJf "$RUNNER_TEMP/r17-http-source.tar.xz" -C "$root"
