@@ -116,24 +116,27 @@ with contextlib.ExitStack() as stack:
             ok=a[0]==b[0]==200 and pa==pb and pa.get('status')=='ready' and pa.get('count')==1 and pa['offers'][0]['asin']==asin
             report['sql_api_checks'].append({'path':path,'status':[a[0],b[0]],'state':[pa.get('status'),pb.get('status')],'count':[pa.get('count'),pb.get('count')],'passed':ok})
             if not ok:raise RuntimeError('Nonempty SQL snapshot API gate failed: '+path)
-        # Product Detail exists only in the v3.7.13 candidate and must read
-        # the seeded MySQL primary snapshot without fabricating missing domains.
-        detail=get(ports[1],'/api/v1/products/detail.php?market=IT&asin=B000000001')
-        product=json.loads(detail[2])
-        missing=get(ports[1],'/api/v1/products/detail.php?market=IT&asin=B000000002')
-        unavailable=get(ports[1],'/api/v1/products/detail.php?market=DE&asin=B000000001')
-        missing_payload=json.loads(missing[2]);unavailable_payload=json.loads(unavailable[2])
-        detail_ok=(detail[0]==200 and product.get('status')=='ready' and product.get('scope')=='primary_snapshot'
-            and product.get('canonical_id')=='asin:B000000001' and product.get('product',{}).get('title')=='Synthetic fixture product 1'
-            and len(product.get('offers',[]))==1 and product['offers'][0].get('price_amount')==10
-            and product['offers'][0].get('discount_display')=='-40%' and product.get('price_history')==[]
-            and product.get('coupons')==[] and product.get('similar_products')==[] and 'internal_token' not in detail[2].decode())
-        detail_states=(missing[0]==200 and missing_payload.get('status')=='not_found'
-            and unavailable[0]==200 and unavailable_payload.get('status')=='unavailable')
-        report['product_detail_api_check']={'status':detail[0],'state':product.get('status'),'scope':product.get('scope'),
-            'offer_count':len(product.get('offers',[])),'missing_state':missing_payload.get('status'),
-            'disabled_market_state':unavailable_payload.get('status'),'passed':detail_ok and detail_states}
-        if not report['product_detail_api_check']['passed']:raise RuntimeError('Product Detail MySQL-authority integration gate failed')
+        # Product Detail is introduced by v3.7.13. The shared v3.7.12
+        # regression workflow must not request an endpoint absent from its candidate.
+        if (candidate/'api/v1/products/detail.php').is_file():
+            detail=get(ports[1],'/api/v1/products/detail.php?market=IT&asin=B000000001')
+            product=json.loads(detail[2])
+            missing=get(ports[1],'/api/v1/products/detail.php?market=IT&asin=B000000002')
+            unavailable=get(ports[1],'/api/v1/products/detail.php?market=DE&asin=B000000001')
+            missing_payload=json.loads(missing[2]);unavailable_payload=json.loads(unavailable[2])
+            detail_ok=(detail[0]==200 and product.get('status')=='ready' and product.get('scope')=='primary_snapshot'
+                and product.get('canonical_id')=='asin:B000000001' and product.get('product',{}).get('title')=='Synthetic fixture product 1'
+                and len(product.get('offers',[]))==1 and product['offers'][0].get('price_amount')==10
+                and product['offers'][0].get('discount_display')=='-40%' and product.get('price_history')==[]
+                and product.get('coupons')==[] and product.get('similar_products')==[] and 'internal_token' not in detail[2].decode())
+            detail_states=(missing[0]==200 and missing_payload.get('status')=='not_found'
+                and unavailable[0]==200 and unavailable_payload.get('status')=='unavailable')
+            report['product_detail_api_check']={'status':detail[0],'state':product.get('status'),'scope':product.get('scope'),
+                'offer_count':len(product.get('offers',[])),'missing_state':missing_payload.get('status'),
+                'disabled_market_state':unavailable_payload.get('status'),'passed':detail_ok and detail_states}
+            if not report['product_detail_api_check']['passed']:raise RuntimeError('Product Detail MySQL-authority integration gate failed')
+        else:
+            report['product_detail_api_check']={'status':'not_in_this_release','passed':None}
 
         for path,product in [('/','Synthetic fixture product 1'),('/categorie/elettronica/','Synthetic fixture product 2'),('/collezioni/offerte-top/','Synthetic fixture product 3')]:
             for port in ports:
