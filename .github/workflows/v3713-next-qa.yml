@@ -1,0 +1,20 @@
+name: DealFinder v3.7.13 — Next.js and catalog QA
+on:
+  push:
+    branches: ['work/v3.7.13']
+    paths:
+      - 'engine/next/**'
+      - 'engine/contracts/**'
+      - 'engine/tests/**'
+      - 'ci/**'
+      - '.github/workflows/r17-engine-lab.yml'
+      - '.github/workflows/v3713-next-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dealfinder-v3-7-13-next-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  next-contract:
+    uses: ./.github/workflows/r17-engine-lab.yml
