@@ -2,6 +2,17 @@ name: DealFinder v3.7.13 development — v3.7.12 ROOT regression and Next.js QA
 on:
   push:
     branches: ['work/v3.7.13']
+    paths:
+      - 'engine/patches/**'
+      - 'engine/release/**'
+      - 'engine/src/**'
+      - 'engine/tests/**'
+      - 'root/**'
+      - 'app/**'
+      - 'admin/**'
+      - 'ci/**'
+      - '.github/workflows/v3712-integration.yml'
+      - '.github/workflows/r17-engine-lab.yml'
   workflow_dispatch:
 permissions:
   contents: read
