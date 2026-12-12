@@ -175,13 +175,23 @@ with contextlib.ExitStack() as stack:
         (work/report_name).write_text(json.dumps(report,indent=2)+'\n')
         print('HTTP',report['http_passed'],'/',len(paths),'Sitemap',len(urls),flush=True)
         if failures:raise RuntimeError('Full ROOT HTTP gate failed: '+str(failures[:15]))
-        # Equal caught errors are not commercial parity.
+        # Equal caught errors are not commercial parity. Retain only short,
+        # redacted matching lines so CI failures are diagnosable without secrets.
+        patterns=[b'DealFinder catalog [',b'DealFinder commercial state not confirmed',b'DealFinder snapshot SQL operation not confirmed',b'PHP Fatal error',b'PHP Parse error']
+        findings=[]
         for log in logs:
             log.flush();log.seek(0)
             content=log.read()
-            if re.search(rb'DealFinder catalog \[|DealFinder commercial state not confirmed|DealFinder snapshot SQL operation not confirmed|PHP Fatal error|PHP Parse error',content):
-                raise RuntimeError('Commercial or fatal errors in server log')
-        report['server_errors_absent']=True
+            for raw_line in content.splitlines():
+                if any(marker in raw_line for marker in patterns):
+                    line=raw_line.decode('utf-8','replace')[:320]
+                    line=re.sub(r'(?i)(password|token|secret|authorization)(\s*[:=]\s*)[^,\s]+',r'\1\2[redacted]',line)
+                    line=re.sub(r'://[^:/\s]+:[^@/\s]+@',r'://[redacted]@',line)
+                    findings.append({'log':pathlib.Path(log.name).name,'line':line})
+        report['server_log_findings']=findings
+        report['server_errors_absent']=not findings
+        (work/report_name).write_text(json.dumps(report,indent=2)+'\n')
+        if findings:raise RuntimeError('Commercial or fatal errors in server log: '+json.dumps(findings))
         if smoke:subprocess.run(['node',str(repo/'engine/release/full-root-browser.cjs'),str(ports[0]),str(ports[1]),str(work)],check=True,timeout=300)
     finally:
         for p in procs:p.terminate()
