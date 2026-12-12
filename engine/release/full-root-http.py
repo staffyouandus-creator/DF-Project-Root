@@ -214,7 +214,7 @@ with contextlib.ExitStack() as stack:
         (work/report_name).write_text(json.dumps(report,indent=2)+'\n')
         if failures:raise RuntimeError('Full ROOT HTTP gate failed: '+str(failures[:15]))
         if findings:raise RuntimeError('Commercial or fatal errors in server log: '+json.dumps(findings))
-        if smoke:subprocess.run(['node',str(repo/'engine/release/full-root-browser.cjs'),str(ports[0]),str(ports[1]),str(work)],check=True,timeout=300)
+        if smoke:subprocess.run(['node',str(repo/'engine/release/full-root-browser.cjs'),str(ports[0]),str(ports[1]),str(work),footer_versions[0],footer_versions[1]],check=True,timeout=300)
     finally:
         for p in procs:p.terminate()
         for p in procs:
