@@ -52,14 +52,14 @@ La scansione della ROOT esatta candidata è stata completata e inclusa nella QA:
 - artefatto limitato a metadati, senza valori segreti;
 - test automatico che impedisce la fuoriuscita di valori dal report.
 
-Il primo run della scansione è atteso dopo il commit di questo workflow. Nessuna riscrittura della cronologia, revoca credenziali o modifica di produzione viene eseguita automaticamente.
+Il primo run 49014221669 ha rilevato 24 falsi positivi: digest SHA-256 nel manifest di integrità delle dipendenze, duplicati nell'archivio e nella copia estratta. Sono stati aggiunti 24 fingerprint esatti e un test che verifica le due copie e i digest. Secondo run in attesa. Nessuna riscrittura della cronologia, revoca credenziali o modifica di produzione viene eseguita automaticamente.
 
 ## Roadmap dopo il triage
 
 1. Valutare l'esito Gitleaks e, se necessario, indicare le credenziali da ruotare senza esporre i valori.
-2. Esaminare in contesto i writer effettivi segnalati dall'inventario e distinguere persistenze applicative da lock/temporanei/cache.
-3. Completare CMS nativo e Newsletter riutilizzando le tabelle esistenti.
-4. Completare Creators Vault con chiave esterna al DB, cifratura autenticata, MFA, audit redatto e preflight.
+2. Applicare la classificazione `docs/PERSISTENCE-AUTHORITY-CLASSIFICATION.md` e verificare i writer residui senza riaprire le autorità MySQL già attive.
+3. Chiudere il Creators Credentials Vault, distinto dall'autorità SQL dei token OAuth.
+4. Verificare eventuali gap CMS/Newsletter riutilizzando tabelle e autorità già esistenti.
 5. Continuare la replatform Next.js App Router/React/TypeScript per blocchi riutilizzabili, output statico CI, API PHP same-origin e fallback.
 6. Promuovere nuove pagine pubbliche solo dopo parità globale e approvazione esplicita.
 

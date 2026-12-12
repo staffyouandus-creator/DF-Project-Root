@@ -3,35 +3,39 @@
 **Repository:** staffyouandus-creator/dealfinder-next  
 **Visibilità:** pubblico, su richiesta esplicita del proprietario.  
 **Workflow:** `.github/workflows/secret-history-audit.yml`  
-**Scanner:** Gitleaks CLI 8.30.1, installato da modulo Go fissato alla versione.  
-**Stato iniziale:** prima esecuzione attesa dopo il commit del workflow.
+**Scanner:** Gitleaks CLI 8.30.1, installato da modulo Go fissato alla versione.
 
-## Perimetro
+## Primo run — 49014221669
+
+La scansione ha rilevato 24 corrispondenze della regola `generic-api-key`, tutte riconducibili allo stesso manifest di integrità delle dipendenze:
+- 12 digest in `dependency-integrity.json` dentro `baseline-inbox/ROOT-SORGENTI.zip`;
+- le stesse 12 righe nella copia estratta `root/app/modules/admin/dependency-integrity.json`;
+- i valori delle righe segnalate sono digest SHA-256 esadecimali di 64 caratteri associati ai file vendorizzati, non credenziali.
+
+Il file è stato verificato senza stampare i digest: le righe corrispondono a campi del manifest e le due copie sono identiche. Non sono stati trovati valori segreti nel riepilogo. Il run è fallito correttamente perché Gitleaks non conosceva ancora queste eccezioni.
+
+## Allowlist stretta
+
+Il file `.gitleaksignore` contiene soltanto i 24 fingerprint esatti (commit, percorso, regola e riga). Non sono ignorati l'intero file, la regola `generic-api-key` o il percorso. Il test `engine/release/test_gitleaks_allowlist.py`:
+- verifica che l'allowlist contenga esattamente i 24 fingerprint attesi;
+- rilegge le due copie storiche dal repository;
+- controlla che le righe corrispondano a digest SHA-256 di 64 caratteri;
+- verifica che la copia estratta e quella nell'archivio coincidano.
+
+Il secondo run è necessario per attestare che, escluse solo queste corrispondenze documentate, non rimangano altri findings.
+
+## Perimetro e protezione dei risultati
 
 - Checkout GitHub Actions con `fetch-depth: 0`.
 - Tutti i ref scaricati e tutti i commit raggiungibili tramite `git log --all --full-history`.
-- Scansione degli archivi annidati fino alla profondità configurata.
-- Redazione al 100% durante la scansione.
+- Scansione archivi annidati fino alla profondità configurata.
+- Redazione al 100%.
+- Il report JSON grezzo resta nel runner temporaneo e non viene caricato.
+- L'artefatto contiene soltanto ID regola, percorso, commit, riga e fingerprint; mai `Secret`, `Match`, `Line`, messaggi o valori.
 - Nessun accesso a GitHub Secrets, configurazioni private di AlterVista, database live o account provider.
 
-## Protezione dei risultati
+## Interpretazione e limiti
 
-Il report JSON grezzo viene conservato soltanto nel runner temporaneo e non viene caricato come artefatto. Il summarizer conserva esclusivamente:
-- ID della regola;
-- percorso del file;
-- SHA del commit;
-- numero di riga;
-- fingerprint tecnico.
+Zero findings dopo l'allowlist significa che le regole Gitleaks abilitate non hanno individuato altre corrispondenze nei ref e nei contenuti raggiungibili esaminati; non è una garanzia assoluta di assenza di segreti. Lo scanner non certifica file mai versionati, credenziali esterne o dati non inclusi nella cronologia Git.
 
-Non conserva né stampa `Secret`, `Match`, `Line`, messaggi, email o altri valori di contenuto. Un test sintetico verifica che un segreto sentinella non possa entrare nel riepilogo.
-
-## Interpretazione
-
-- Zero findings: nessuna corrispondenza delle regole Gitleaks abilitate nei contenuti Git raggiungibili esaminati; non è una garanzia assoluta di assenza di segreti.
-- Uno o più findings: il workflow fallisce e rende disponibile soltanto il riepilogo redatto. Il percorso e il commit consentono di esaminare il contesto senza esporre il valore.
-- Credenziali reali eventualmente individuate: prima revoca/rotazione presso il provider; eventuale riscrittura della cronologia pubblica è un'operazione distinta, con backup e approvazione, non automatizzata.
-- Le credenziali contenute nell'archivio originale locale (password MySQL, chiave privata Google service account e token OAuth) non vanno confuse con il contenuto del repository: il kit e le configurazioni private non devono essere caricati su GitHub.
-
-## Limiti
-
-Lo scanner dipende dalle regole Gitleaks e dai contenuti effettivamente raggiungibili dai ref scaricati. Non certifica file mai versionati, credenziali esterne, segreti memorizzati negli account provider o dati non inclusi nella cronologia Git. Non sostituisce rotazione delle chiavi né verifica live dei servizi.
+Le credenziali eventualmente presenti nell'archivio originale locale (password MySQL, chiave privata Google service account e token OAuth) sono un tema separato: se ancora attive, devono essere ruotate presso i rispettivi provider. Nessuna revoca, riscrittura della cronologia pubblica o modifica live è automatica.

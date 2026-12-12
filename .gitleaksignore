@@ -1,0 +1,28 @@
+# Exact reviewed false positives only: generic-api-key matched 64-hex SHA-256
+# file-integrity digests in dependency-integrity.json, not credentials.
+# The same manifest exists once inside the sanitized source archive and once
+# as the extracted baseline. No path-wide or rule-wide ignore is permitted.
+a3cb373088328c7e996da21dd6b815ad4124281f:baseline-inbox/ROOT-SORGENTI.zip!app/modules/admin/dependency-integrity.json:generic-api-key:60
+a3cb373088328c7e996da21dd6b815ad4124281f:baseline-inbox/ROOT-SORGENTI.zip!app/modules/admin/dependency-integrity.json:generic-api-key:62
+a3cb373088328c7e996da21dd6b815ad4124281f:baseline-inbox/ROOT-SORGENTI.zip!app/modules/admin/dependency-integrity.json:generic-api-key:64
+a3cb373088328c7e996da21dd6b815ad4124281f:baseline-inbox/ROOT-SORGENTI.zip!app/modules/admin/dependency-integrity.json:generic-api-key:66
+a3cb373088328c7e996da21dd6b815ad4124281f:baseline-inbox/ROOT-SORGENTI.zip!app/modules/admin/dependency-integrity.json:generic-api-key:69
+a3cb373088328c7e996da21dd6b815ad4124281f:baseline-inbox/ROOT-SORGENTI.zip!app/modules/admin/dependency-integrity.json:generic-api-key:74
+a3cb373088328c7e996da21dd6b815ad4124281f:baseline-inbox/ROOT-SORGENTI.zip!app/modules/admin/dependency-integrity.json:generic-api-key:75
+a3cb373088328c7e996da21dd6b815ad4124281f:baseline-inbox/ROOT-SORGENTI.zip!app/modules/admin/dependency-integrity.json:generic-api-key:82
+a3cb373088328c7e996da21dd6b815ad4124281f:baseline-inbox/ROOT-SORGENTI.zip!app/modules/admin/dependency-integrity.json:generic-api-key:87
+a3cb373088328c7e996da21dd6b815ad4124281f:baseline-inbox/ROOT-SORGENTI.zip!app/modules/admin/dependency-integrity.json:generic-api-key:118
+a3cb373088328c7e996da21dd6b815ad4124281f:baseline-inbox/ROOT-SORGENTI.zip!app/modules/admin/dependency-integrity.json:generic-api-key:139
+a3cb373088328c7e996da21dd6b815ad4124281f:baseline-inbox/ROOT-SORGENTI.zip!app/modules/admin/dependency-integrity.json:generic-api-key:140
+21dc1b1b9596dd6ff0f3f438f457835ee01bdb74:root/app/modules/admin/dependency-integrity.json:generic-api-key:60
+21dc1b1b9596dd6ff0f3f438f457835ee01bdb74:root/app/modules/admin/dependency-integrity.json:generic-api-key:62
+21dc1b1b9596dd6ff0f3f438f457835ee01bdb74:root/app/modules/admin/dependency-integrity.json:generic-api-key:64
+21dc1b1b9596dd6ff0f3f438f457835ee01bdb74:root/app/modules/admin/dependency-integrity.json:generic-api-key:66
+21dc1b1b9596dd6ff0f3f438f457835ee01bdb74:root/app/modules/admin/dependency-integrity.json:generic-api-key:69
+21dc1b1b9596dd6ff0f3f438f457835ee01bdb74:root/app/modules/admin/dependency-integrity.json:generic-api-key:74
+21dc1b1b9596dd6ff0f3f438f457835ee01bdb74:root/app/modules/admin/dependency-integrity.json:generic-api-key:75
+21dc1b1b9596dd6ff0f3f438f457835ee01bdb74:root/app/modules/admin/dependency-integrity.json:generic-api-key:82
+21dc1b1b9596dd6ff0f3f438f457835ee01bdb74:root/app/modules/admin/dependency-integrity.json:generic-api-key:87
+21dc1b1b9596dd6ff0f3f438f457835ee01bdb74:root/app/modules/admin/dependency-integrity.json:generic-api-key:118
+21dc1b1b9596dd6ff0f3f438f457835ee01bdb74:root/app/modules/admin/dependency-integrity.json:generic-api-key:139
+21dc1b1b9596dd6ff0f3f438f457835ee01bdb74:root/app/modules/admin/dependency-integrity.json:generic-api-key:140

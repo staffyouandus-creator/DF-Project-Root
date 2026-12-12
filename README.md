@@ -48,7 +48,7 @@ Il precedente artefatto `DealFinder-v3.7.12-kit-verifica-NON-INSTALLARE` resta u
 
 ### Sicurezza della cronologia Git
 
-Il repository è pubblico su richiesta del proprietario. Il workflow `.github/workflows/secret-history-audit.yml` usa il CLI open-source Gitleaks 8.30.1, checkout a cronologia completa, scansione di tutti i ref e redazione al 100%. Il report caricato come artefatto contiene soltanto metadati (regola, percorso, commit, riga e fingerprint), mai i valori rilevati. Il primo esito di questa nuova scansione è in attesa.
+Il repository è pubblico su richiesta del proprietario. Il workflow `.github/workflows/secret-history-audit.yml` usa il CLI open-source Gitleaks 8.30.1, checkout a cronologia completa, scansione di tutti i ref e redazione al 100%. Il report caricato come artefatto contiene soltanto metadati (regola, percorso, commit, riga e fingerprint), mai i valori rilevati. Il primo run 49014221669 ha rilevato 24 falsi positivi, tutti hash SHA-256 di integrità nel manifest delle dipendenze (12 righe duplicate tra archivio sorgente e copia estratta). Sono stati aggiunti soltanto i 24 fingerprint esatti in `.gitleaksignore` e un test che verifica sia i digest sia l'assenza di esclusioni generiche. Il secondo run è in corso.
 
 ## Laboratori Next.js già presenti
 
@@ -75,9 +75,9 @@ Il repository è pubblico su richiesta del proprietario. Il workflow `.github/wo
 
 ## Roadmap prioritaria
 
-1. **Chiudere la ricognizione delle persistenze:** esaminare in contesto i writer effettivi segnalati dall'inventario statico; separare le autorità SQL già attive da file legacy, cache TTL, lock OS e file temporanei. Non dedurre l'autorità da un semplice indicatore di scrittura.
+1. **Chiudere la ricognizione delle persistenze:** usare la classificazione `docs/PERSISTENCE-AUTHORITY-CLASSIFICATION.md`; verificare i writer effettivi e distinguere fallback, repliche, lock, temporanei e media. Non ripetere i cutover R6/R7/R8/R10/R11/R16 né la promozione runtime/token/discovery già confermata.
 2. **Verificare la sicurezza dell'intera cronologia Git:** attendere e valutare l'audit Gitleaks su tutti i ref. Eventuali findings richiedono rotazione delle credenziali reali e una decisione separata prima di qualsiasi riscrittura della cronologia pubblica.
-3. **Completare CMS nativo e Newsletter**, evitando duplicazioni di contenuti, configurazioni e fallback silenziosi. Le tabelle newsletter e Blog già esistenti vanno riutilizzate, non ricreate.
+3. **Verificare i residui CMS e Newsletter**, riutilizzando le autorità R7/R10 e le tabelle `df_newsletter_*` già esistenti; non ricreare tabelle né migrare di nuovo i domini già attivi.
 4. **Completare l'integrazione sicura del vault Creators:** chiave esterna al database, importazione esplicita, MFA, audit redatto e nessuna esposizione dei segreti. La CI usa ambienti isolati; non implica una migrazione dell'autorità di produzione.
 5. **Proseguire la replatform Next.js App Router, React e TypeScript**, in output statico e per blocchi riutilizzabili: catalogo, categorie/collezioni, schede prodotto, Blog, Search, Compare e homepage. API PHP same-origin e fallback PHP restano disponibili durante la transizione.
 6. **Promuovere le pagine solo dopo parità completa:** URL, HTML/DOM, grafica desktop/mobile, lingue, SEO, metadati, link, interazioni, accessibilità e prestazioni. Migrazione reversibile pagina per pagina.
