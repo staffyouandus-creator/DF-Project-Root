@@ -5,13 +5,15 @@ if os.getenv('GITHUB_ACTIONS')!='true' or os.getenv('DF_FULL_ROOT_DISPOSABLE')!=
 work=pathlib.Path(sys.argv[1]).resolve();repo=pathlib.Path(__file__).resolve().parents[2]
 base=work/'baseline';candidate=work/'df-runtime-wiring-candidate';roots=[base,candidate]
 def release_version(root):
-    # The recovered v3.7.11 comparison baseline still stores the application
-    # version directly in portal.php. v3.7.12+ reads it from release-manifest.
+    # The v3.7.12+ manifest is authoritative. Only recovered legacy sources
+    # without a manifest fall back to the version embedded in portal.php.
+    manifest=root/'app/config/release-manifest.php'
+    if manifest.is_file():
+        text=manifest.read_text(encoding='utf-8')
+        match=re.search(r"""['"]version['"]\s*=>\s*['"]([0-9]+(?:\.[0-9]+){2,3})['"]""",text)
+        if match:return match.group(1)
     portal=(root/'app/config/portal.php').read_text(encoding='utf-8')
     match=re.search(r"""['"]version['"]\s*=>\s*['"]([0-9]+(?:\.[0-9]+){2,3})['"]""",portal)
-    if match:return match.group(1)
-    text=(root/'app/config/release-manifest.php').read_text(encoding='utf-8')
-    match=re.search(r"""['"]version['"]\s*=>\s*['"]([0-9]+(?:\.[0-9]+){2,3})['"]""",text)
     if not match:raise ValueError('Portal release version unavailable')
     return match.group(1)
 versions=[release_version(root) for root in roots]
@@ -161,6 +163,9 @@ with contextlib.ExitStack() as stack:
                 loc=urllib.parse.urlsplit(a[1]);target=loc.path+('?' + loc.query if loc.query else '')
                 ok=loc.netloc in ('','dealfinder.altervista.org') and target in paths
             row={'path':path,'status':[a[0],b[0]],'equal':aa==bb,'complete':[complete(aa),complete(bb)],'passed':ok,'sha256':[sha(aa),sha(bb)]}
+            if not ok:
+                row['body_lengths']=[len(a[2]),len(b[2])]
+                row['response_preview']=[re.sub(rb'[\x00-\x08\x0b\x0c\x0e-\x1f]',b'?',body[:240]).decode('utf-8','replace') if len(body)<=512 else '[omitted: response over 512 bytes]' for body in (a[2],b[2])]
             report['rows'].append(row)
             if not ok:
                 failures.append(path)
@@ -174,23 +179,30 @@ with contextlib.ExitStack() as stack:
         report['http_passed']=sum(x['passed'] for x in report['rows']);report['http_total']=len(paths);report['failed']=failures
         (work/report_name).write_text(json.dumps(report,indent=2)+'\n')
         print('HTTP',report['http_passed'],'/',len(paths),'Sitemap',len(urls),flush=True)
-        if failures:raise RuntimeError('Full ROOT HTTP gate failed: '+str(failures[:15]))
-        # Equal caught errors are not commercial parity. Retain only short,
-        # redacted matching lines so CI failures are diagnosable without secrets.
+        # Capture bounded, redacted server diagnostics before raising the parity
+        # gate so a failing isolated route can be fixed from evidence, not guesses.
         patterns=[b'DealFinder catalog [',b'DealFinder commercial state not confirmed',b'DealFinder snapshot SQL operation not confirmed',b'PHP Fatal error',b'PHP Parse error']
-        findings=[]
+        diagnostic_markers=[b'PHP Fatal error',b'PHP Parse error',b'PHP Warning',b'PHP Notice',b'Uncaught ',b'SQLSTATE[',b'Call to undefined',b'Failed to open stream',b'Allowed memory size',b'Maximum execution time']
+        findings=[];diagnostics=[]
         for log in logs:
             log.flush();log.seek(0)
             content=log.read()
             for raw_line in content.splitlines():
+                if any(marker in raw_line for marker in diagnostic_markers):
+                    line=raw_line.decode('utf-8','replace')[:320]
+                    line=re.sub(r'(?i)(password|token|secret|authorization)(\s*[:=]\s*)[^,\s]+',r'\1\2[redacted]',line)
+                    line=re.sub(r'://[^:/\s]+:[^@/\s]+@',r'://[redacted]@',line)
+                    diagnostics.append({'log':pathlib.Path(log.name).name,'line':line})
                 if any(marker in raw_line for marker in patterns):
                     line=raw_line.decode('utf-8','replace')[:320]
                     line=re.sub(r'(?i)(password|token|secret|authorization)(\s*[:=]\s*)[^,\s]+',r'\1\2[redacted]',line)
                     line=re.sub(r'://[^:/\s]+:[^@/\s]+@',r'://[redacted]@',line)
                     findings.append({'log':pathlib.Path(log.name).name,'line':line})
         report['server_log_findings']=findings
+        report['server_log_diagnostics']=diagnostics[-40:]
         report['server_errors_absent']=not findings
         (work/report_name).write_text(json.dumps(report,indent=2)+'\n')
+        if failures:raise RuntimeError('Full ROOT HTTP gate failed: '+str(failures[:15]))
         if findings:raise RuntimeError('Commercial or fatal errors in server log: '+json.dumps(findings))
         if smoke:subprocess.run(['node',str(repo/'engine/release/full-root-browser.cjs'),str(ports[0]),str(ports[1]),str(work)],check=True,timeout=300)
     finally:
