@@ -1,10 +1,15 @@
-name: DealFinder v3.7.13 development - baseline QA and Next catalog URL state
+name: DealFinder v3.7.13 development — v3.7.12 ROOT regression and Next.js QA
 on:
   push:
     branches: ['work/v3.7.13']
   workflow_dispatch:
 permissions:
   contents: read
+# Prevent every intermediate commit from launching a full parallel ROOT matrix.
+# Only the newest candidate for this branch should consume hosted runners.
+concurrency:
+  group: dealfinder-v3-7-13-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   integration:
     uses: ./.github/workflows/v3712-integration.yml
@@ -15,8 +20,11 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      matrix:
-        suite: [public-parity, runtime-authorities]
+      strategy:
+        fail-fast: false
+        max-parallel: 1
+        matrix:
+          suite: [public-parity, runtime-authorities]
     env:
       DF_FULL_ROOT_DISPOSABLE: 'YES'
       DF_ASSEMBLE_STABLE: 'YES'
