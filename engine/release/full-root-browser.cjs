@@ -2,7 +2,7 @@
 const fs=require('node:fs');const path=require('node:path');
 const {chromium}=require(path.join(process.cwd(),'ci/node_modules/playwright'));
 (async()=>{
- const ports=process.argv.slice(2,4).map(Number),out=process.argv[4],browser=await chromium.launch({headless:true,args:['--disable-gpu','--disable-lcd-text','--font-render-hinting=none']});
+ const ports=process.argv.slice(2,4).map(Number),out=process.argv[4],footerVersions=process.argv.slice(5,7);\n if(ports.length!==2||!ports.every(Number.isInteger)||footerVersions.length!==2||!footerVersions.every(v=>/^[0-9]+\\.[0-9]+\\.[0-9]+(?:\\.[0-9]+)?$/.test(v)))throw Error('Two verified ports and footer versions are required');\n const browser=await chromium.launch({headless:true,args:['--disable-gpu','--disable-lcd-text','--font-render-hinting=none']});
  const routes=['/','/categorie/','/collezioni/','/offerte/','/search/','/compare/','/blog/','/blog/?article=che-cosa-e-asin','/hub/'];
  const rows=[],epoch=Date.now();
  const crypto=require('node:crypto');
@@ -85,13 +85,13 @@ const {chromium}=require(path.join(process.cwd(),'ci/node_modules/playwright'));
       if(!response||response.status()!==200)throw Error('Browser HTTP error '+route);
       // Assert the actual released value before normalizing this one text node
       // in the disposable browser only. All other DOM and pixels are compared.
-      const expected=port===ports[1]?'3.7.12':'3.7.10.6';
+      const expected=port===ports[1]?footerVersions[1]:footerVersions[0];
       const footerVersionCount=await page.evaluate(expected=>{
        const nodes=[...document.querySelectorAll('footer span.df-portal-version[aria-label]')];
        for(const el of nodes){
         const m=/^(Portale|Portal|Portail|Portaal) v([0-9.]+)$/.exec(el.textContent);
         if(!m||m[2]!==expected||el.children.length)throw Error('Unexpected Portal footer version');
-        el.textContent=m[1]+' v3.7.10.6';
+        el.textContent=m[1]+' v3.7.12';
        }
        return nodes.length;
       },expected);
@@ -120,7 +120,7 @@ const {chromium}=require(path.join(process.cwd(),'ci/node_modules/playwright'));
    }
   }
  }finally{
-  await browser.close();fs.writeFileSync(path.join(out,'browser-report.json'),JSON.stringify({rows,passed:rows.filter(x=>x.passed).length,total:rows.length,exact_pixels:rows.filter(x=>x.screenshot_equal).length,tolerance:{max_differing_percent:0.1,max_rgb_delta:8,alpha_equal:true,sparse_raster:{max_differing_percent:0.02,max_strong_percent:0.005,max_rgb_delta:24,max_mean_rgb_delta:0.001}},release_certified:false},null,2)+'\n');
+  await browser.close();fs.writeFileSync(path.join(out,'browser-report.json'),JSON.stringify({rows,expected_footer_versions:footerVersions,passed:rows.filter(x=>x.passed).length,total:rows.length,exact_pixels:rows.filter(x=>x.screenshot_equal).length,tolerance:{max_differing_percent:0.1,max_rgb_delta:8,alpha_equal:true,sparse_raster:{max_differing_percent:0.02,max_strong_percent:0.005,max_rgb_delta:24,max_mean_rgb_delta:0.001}},release_certified:false},null,2)+'\n');
  }
  if(rows.length!==routes.length*2||rows.some(x=>!x.passed))throw Error('Full ROOT browser parity gate failed');
  console.log('PASS '+rows.length+' desktop/mobile browser comparisons');
