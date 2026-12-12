@@ -67,11 +67,6 @@ jobs:
         run: python3 engine/release/assemble-v3713-qa.py baseline-input/root "$RUNNER_TEMP/df-v3713-qa"
       - name: Seed disposable existing SQL authorities and snapshots
         run: php engine/release/full-root-seed.php "$RUNNER_TEMP/df-v3713-qa/baseline"
-      - name: Prepare clean public-page fixtures before writer-barrier lifecycle tests
-        run: |
-          mkdir -p "$RUNNER_TEMP/df-v3713-http"
-          cp -a "$RUNNER_TEMP/df-v3713-qa/baseline" "$RUNNER_TEMP/df-v3713-http/baseline"
-          cp -a "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate" "$RUNNER_TEMP/df-v3713-http/df-runtime-wiring-candidate"
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.0'
@@ -90,6 +85,14 @@ jobs:
           coverage: none
       - name: Real Admin login, MFA/TOTP and read-only maintenance regression
         run: python3 engine/release/test-v3712-admin-http.py "$RUNNER_TEMP/df-v3713-qa"
+      - name: Prepare isolated public-page fixtures from activated SQL authority state
+        run: |
+          mkdir -p "$RUNNER_TEMP/df-v3713-http"
+          rsync -a --exclude='app/config/portal-writers.pause' "$RUNNER_TEMP/df-v3713-qa/baseline/" "$RUNNER_TEMP/df-v3713-http/baseline/"
+          rsync -a --exclude='app/config/portal-writers.pause' "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate/" "$RUNNER_TEMP/df-v3713-http/df-runtime-wiring-candidate/"
+          test -f "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate/app/config/.df-runtime-sql-ledger"
+          cp -a "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate/app/config/.df-runtime-sql-ledger" "$RUNNER_TEMP/df-v3713-http/baseline/app/config/.df-runtime-sql-ledger"
+          cmp "$RUNNER_TEMP/df-v3713-http/baseline/app/config/.df-runtime-sql-ledger" "$RUNNER_TEMP/df-v3713-http/df-runtime-wiring-candidate/app/config/.df-runtime-sql-ledger"
       - name: Install pinned browser tooling
         run: |
           cp ci/next-package.json ci/package.json
