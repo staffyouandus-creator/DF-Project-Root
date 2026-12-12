@@ -7,7 +7,7 @@ base=work/'baseline';candidate=work/'df-runtime-wiring-candidate';roots=[base,ca
 smoke='--smoke' in sys.argv[2:]
 report_name='smoke-http-report.json' if smoke else 'http-report.json'
 sha=lambda b:hashlib.sha256(b).hexdigest()
-report={'schema':1,'synthetic_database':True,'all_source_hashes_verified':True,'new_runtime_authorities':'not provisioned','release_certified':False,'reviewed_version_normalization':['df-portal-version span','portal-bridge-v1.css cache key','hero-art fallback src cache key'],'rows':[]}
+report={'schema':1,'synthetic_database':True,'all_source_hashes_verified':True,'new_runtime_authorities':'not provisioned','release_certified':False,'reviewed_version_normalization':['df-portal-version span','portal-bridge-v1.css cache key','portal-blog-bridge-v1.css cache key','hero-art fallback src cache key'],'rows':[]}
 class Handler(socketserver.BaseRequestHandler):
     def handle(self):
         with socket.create_connection(('127.0.0.1',3306),timeout=10) as upstream:
@@ -59,6 +59,7 @@ def norm(raw,version):
         if m[2]!=expected:raise ValueError('Unexpected Portal asset version')
         return m[1]+b'REVIEWED_PORTAL_VERSION'+m[3]
     raw=re.sub(rb'(href="/search/assets/css/portal-bridge-v1\.css\?v=)([0-9.]+)(-rc6")',asset,raw)
+    raw=re.sub(rb'(href="/blog/assets/css/portal-blog-bridge-v1\.css\?v=)([0-9.]+)(")',asset,raw)
     # Fallback hero image only: content-hash revisions of other images are not normalized.
     raw=re.sub(rb'(src="/assets/img/portal/hero-art/[^"?]+\?v=)(3\.7\.10\.6|3\.7\.12)(")',asset,raw)
     return raw
