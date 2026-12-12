@@ -1,7 +1,7 @@
 # R15 — Confini di sicurezza e contenuti esclusi
 
 ## Regola
-Il repository privato contiene sorgenti, asset pubblici, contratti e migrazioni. Non contiene configurazioni compilate, segreti, token, dati di produzione o stato runtime.
+Il repository GitHub è **pubblico** dal 12 dicembre 2026, su esplicita richiesta del proprietario. Tutti i branch e la cronologia raggiungibile sono quindi leggibili e scaricabili. Il repository deve contenere esclusivamente sorgenti, asset pubblici, contratti e migrazioni; mai configurazioni private, segreti, token, dati di produzione o stato runtime.
 
 ## Esito sicurezza dell'archivio ricevuto
 L'archivio originale contiene ancora:
@@ -31,3 +31,11 @@ La configurazione del database deve rimanere privata e locale al server. Il nuov
 
 ## Logging
 Non registrare access token, refresh token, client secret, password, chiavi private, indirizzi email in chiaro non necessari, payload di autenticazione o dati sensibili. Usare codici evento e identificativi tecnici minimizzati.
+
+## Audit della cronologia pubblica
+
+È stato aggiunto `.github/workflows/secret-history-audit.yml`, che esegue Gitleaks CLI open-source 8.30.1 con checkout a cronologia completa, tutti i ref, `--all --full-history`, scansione archivi annidati fino al livello configurato e redazione al 100%. Non usa l'azione commerciale Gitleaks né richiede una licenza esterna.
+
+Il workflow non stampa né carica il report grezzo. L'artefatto contiene esclusivamente regola, percorso, commit, riga e fingerprint; il test del summarizer verifica che i campi Secret/Match/Line non possano fuoriuscire. Il primo esito è in attesa del completamento del workflow sul branch di sviluppo.
+
+Un risultato senza findings significa soltanto che le regole Gitleaks abilitate non hanno individuato corrispondenze nei ref e nei contenuti raggiungibili esaminati; non dimostra l'assenza assoluta di segreti. Le credenziali trovate nell'archivio originale fornito dall'utente sono un tema separato: se ancora attive, devono essere ruotate presso i rispettivi provider. Nessuna revoca, riscrittura della cronologia pubblica o modifica live è automatica.

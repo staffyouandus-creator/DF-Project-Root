@@ -2,7 +2,7 @@
 
 **Baseline di produzione:** DealFinder v3.7.12, confermata funzionante dall'utente il 12 dicembre 2026.  
 **Candidata corrente:** v3.7.13, KIT-RILASCIO cumulativo generato e QA CI superata, non installata.  
-**Sviluppo:** branch work/v3.7.13, HEAD 2b84ac15a29a9e3e8c41f21db4b2babc9428be43.  
+**Sviluppo:** branch work/v3.7.13, HEAD bdc4f81d54a62044d358b852e4f5c11f9caeee2d.  
 Le decisioni R17 storiche restano riferimenti tecnici; i numeri R17/R18 non sono versioni pubbliche del prodotto. R16 MySQL è già autorevole per snapshot/stati commerciali; non ripetere il cutover.
 
 Il documento normativo corrente è [ADR R17.4 — Persistenza MySQL e replatform cumulativa](R17.4-MYSQL-PERSISTENCE-AND-CUMULATIVE-RELEASES.md). Le decisioni storiche R13–R15 che congelavano il renderer PHP o indicavano solo mirror SQL sono superate; rimangono valide le cautele di sicurezza e il vincolo di parità pubblica.

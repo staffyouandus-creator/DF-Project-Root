@@ -22,28 +22,34 @@ Ultimo aggiornamento: **12 dicembre 2026**.
 
 ### QA completa della candidata v3.7.13
 
-Due workflow GitHub Actions sul commit 2b84ac15a29a9e3e8c41f21db4b2babc9428be43 sono completati con successo:
+Le due esecuzioni GitHub Actions sul commit `bdc4f81d54a62044d358b852e4f5c11f9caeee2d` sono terminate con successo:
 
-- Full ROOT, MySQL e release QA: run 48997877030.
-- Sviluppo e integrazione: run 48997877040.
+- [Full ROOT, MySQL e release QA — run 49009224818](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49009224818).
+- [Sviluppo, regressione v3.7.12 e Next.js QA — run 49009224838](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49009224838).
 
 Risultati verificati in ambienti isolati:
 
-- ROOT v3.7.12 ricostruita: 1.519 file, 513 PHP; ROOT candidata v3.7.13: 1.521 file, 515 PHP.
+- ROOT v3.7.12 ricostruita: 1.519 file / 513 PHP; ROOT candidata: 1.521 file / 515 PHP.
 - PHP 8.0 lint: 515/515.
 - Regressione autorità runtime MySQL: 83 asserzioni su database usa-e-getta.
 - Admin login, MFA/TOTP e manutenzione read-only: 21 controlli.
 - HTTP e sitemap: 749/749 URL.
-- Parità DOM/visual desktop-mobile: 18/18.
+- Parità DOM/visual desktop-mobile: 18/18; 12 screenshot pixel-identici e gli altri entro le tolleranze dichiarate.
 - Product Detail: 24 asserzioni contratto, 6 client API, 18 browser con API e 40 HTTP PHP loopback.
 - Build Next.js/TypeScript e contratti: superati nei job obbligatori.
 
 I risultati CI non sono un collaudo live AlterVista: la pipeline dichiara database sintetico, nessuna certificazione live e nessun deploy.
 
-**Stato del KIT-RILASCIO:** il workflow 48997877030 ha generato DealFinder-v3.7.13-KIT-RILASCIO. La PATCH ROOT contiene quattro file (due sostituzioni e due aggiunte); il ROLLBACK ripristina i due file sostituiti e richiede la rimozione dei due nuovi. Il manifest non prevede DDL, migrazioni, cambi di autorità o file SQL da eseguire. Il pacchetto è una candidata installabile, ma non risulta installata: la produzione resta v3.7.12.
+**Inventario persistenze:** 387 sorgenti PHP first-party analizzati nella ROOT esatta; 75 contengono indicatori di scrittura. Il report redatto rileva 129 righe con mutazioni file, 55 aperture file, 83 indicatori di lock, 122 transazioni SQL e 141 mutazioni SQL. Sono riferimenti per il censimento dei writer, non prova di copertura o autorità MySQL. Nessuna configurazione privata, token o payload runtime è stato letto.
 
-Il precedente artefatto DealFinder-v3.7.12-kit-verifica-NON-INSTALLARE resta un pacchetto di verifica/ricostruzione e non deve essere caricato su AlterVista.
- 
+**Stato del KIT-RILASCIO:** il workflow 49009224818 ha generato `DealFinder-v3.7.13-KIT-RILASCIO`. La PATCH ROOT contiene quattro file (due sostituzioni e due aggiunte); il ROLLBACK ripristina i due file sostituiti e richiede la rimozione dei due nuovi. Il manifest non prevede DDL, migrazioni, cambi di autorità o file SQL da eseguire. Il pacchetto è una candidata installabile, ma non risulta installata: la produzione resta v3.7.12.
+
+Il precedente artefatto `DealFinder-v3.7.12-kit-verifica-NON-INSTALLARE` resta un pacchetto di verifica/ricostruzione e non deve essere caricato su AlterVista.
+
+### Sicurezza della cronologia Git
+
+Il repository è pubblico su richiesta del proprietario. Il workflow `.github/workflows/secret-history-audit.yml` usa il CLI open-source Gitleaks 8.30.1, checkout a cronologia completa, scansione di tutti i ref e redazione al 100%. Il report caricato come artefatto contiene soltanto metadati (regola, percorso, commit, riga e fingerprint), mai i valori rilevati. Il primo esito di questa nuova scansione è in attesa.
+
 ## Laboratori Next.js già presenti
 
 - Home offers e contratti di lettura same-origin.
@@ -55,7 +61,6 @@ Il precedente artefatto DealFinder-v3.7.12-kit-verifica-NON-INSTALLARE resta un 
 - QA Next del commit **2c2d9293**: build Next.js/TypeScript superata; 24 asserzioni contratto Product Detail, 6 client API, 18 browser Product Detail live API, 40 HTTP PHP loopback; inoltre 11 Next App Router, 44 catalogo/render e 72 product rendering browser assertions. Il filtro Marca ha un nome accessibile esplicito e i viewport 390/320 px sono verificati.
 - Overlay ROOT v3.7.13 assemblata: due file modificati (manifest release e gate Admin), due nuovi file (servizio Product Detail e API), nessuna modifica alle tabelle o alle autorità MySQL. Il footer Portal/Blog eredita la versione 3.7.13 dal manifest; Search/Compare restano v4.3.16 e Hub v9.4.0.
 - Il workflow **v3713-release-qa.yml** ha ricostruito la ROOT v3.7.12 esatta, applicato l'overlay v3.7.13 e superato lint PHP 8.0, test delle autorità MySQL usa-e-getta, Admin/MFA, HTTP su tutte le 749 URL e parità DOM/visual desktop-mobile. Ha quindi creato PATCH ROOT, ROLLBACK ROOT e KIT-RILASCIO Windows/AlterVista con SHA-256. Il pacchetto è pronto per una eventuale installazione, ma non è stato caricato su AlterVista.
-- Il precedente run **48967105563** ha completato con successo il pacchetto KIT-VERIFICA v3.7.12 dopo la riassegnazione del runner; resta distinto dal futuro KIT-RILASCIO v3.7.13.
 - Rendering React ProductCard confrontato con fixture HTML generate da PHP.
 - Navigazione Blog React con fallback PHP.
 - Rendering statico di categorie e collezioni con confronto byte-per-byte su sette lingue/marketplace.
@@ -70,12 +75,13 @@ Il precedente artefatto DealFinder-v3.7.12-kit-verifica-NON-INSTALLARE resta un 
 
 ## Roadmap prioritaria
 
-1. **Chiudere la persistenza e l'inventario delle autorità:** eseguire nella CI una ricognizione statica read-only della ROOT esatta, limitata al codice PHP first-party e redatta, per mappare i domini e gli indicatori di scrittura. Il report non prova copertura dei writer né autorità MySQL: occorre poi verificare i percorsi effettivi e i residui di configurazioni Admin, stati operativi, contatori, snapshot, lock metadata, recovery e audit. Distinguere i lock OS effimeri dai dati persistenti e non migrare alla cieca file che devono restare lock di sistema.
-2. **Completare CMS nativo e Newsletter**, evitando duplicazioni di contenuti, configurazioni e fallback silenziosi.
-3. **Completare l'integrazione sicura del vault Creators:** chiave esterna al database, importazione esplicita, MFA, audit redatto e nessuna esposizione dei segreti. La CI usa ambienti isolati; non implica una migrazione dell'autorità di produzione.
-4. **Proseguire la replatform Next.js App Router, React e TypeScript**, in output statico e per blocchi riutilizzabili: catalogo, categorie/collezioni, schede prodotto, Blog, Search, Compare e homepage. API PHP same-origin e fallback PHP restano disponibili durante la transizione.
-5. **Promuovere le pagine solo dopo parità completa:** URL, HTML/DOM, grafica desktop/mobile, lingue, SEO, metadati, link, interazioni, accessibilità e prestazioni. Migrazione reversibile pagina per pagina.
-6. **Rilascio unico cumulativo:** patch ROOT, rollback ROOT, manifest SHA-256, ZIP compatibile AlterVista/Windows, test installazione e istruzioni essenziali.
+1. **Chiudere la ricognizione delle persistenze:** esaminare in contesto i writer effettivi segnalati dall'inventario statico; separare le autorità SQL già attive da file legacy, cache TTL, lock OS e file temporanei. Non dedurre l'autorità da un semplice indicatore di scrittura.
+2. **Verificare la sicurezza dell'intera cronologia Git:** attendere e valutare l'audit Gitleaks su tutti i ref. Eventuali findings richiedono rotazione delle credenziali reali e una decisione separata prima di qualsiasi riscrittura della cronologia pubblica.
+3. **Completare CMS nativo e Newsletter**, evitando duplicazioni di contenuti, configurazioni e fallback silenziosi. Le tabelle newsletter e Blog già esistenti vanno riutilizzate, non ricreate.
+4. **Completare l'integrazione sicura del vault Creators:** chiave esterna al database, importazione esplicita, MFA, audit redatto e nessuna esposizione dei segreti. La CI usa ambienti isolati; non implica una migrazione dell'autorità di produzione.
+5. **Proseguire la replatform Next.js App Router, React e TypeScript**, in output statico e per blocchi riutilizzabili: catalogo, categorie/collezioni, schede prodotto, Blog, Search, Compare e homepage. API PHP same-origin e fallback PHP restano disponibili durante la transizione.
+6. **Promuovere le pagine solo dopo parità completa:** URL, HTML/DOM, grafica desktop/mobile, lingue, SEO, metadati, link, interazioni, accessibilità e prestazioni. Migrazione reversibile pagina per pagina.
+7. **Rilascio unico cumulativo:** patch ROOT, rollback ROOT, manifest SHA-256, ZIP compatibile AlterVista/Windows, test installazione e istruzioni essenziali.
 
 ## Vincoli permanenti
 
