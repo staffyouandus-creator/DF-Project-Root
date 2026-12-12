@@ -39,7 +39,8 @@ Workflow GitHub Actions **48948023401**: tutti e cinque i job completati con suc
 
 - Home offers e contratti di lettura same-origin.
 - Snapshot catalogo per categorie e collezioni; filtri locali, ricerca, ordinamento, caricamento progressivo e controllo di scadenza.
-- Stato filtri catalogo condivisibile via URL (`q`, `brand`, `sort`, `discount`), ripristino dopo reload, parametri di route preservati e limite pagina non controllabile dal client. Test unitari e browser aggiunti; in attesa del prossimo giro CI.
+- Stato filtri catalogo condivisibile via URL (`q`, `brand`, `sort`, `discount`), ripristino dopo reload, parametri di route preservati e limite pagina non controllabile dal client.
+- Schede prodotto responsive nel laboratorio: immagini lazy, prezzo/sconto e informazioni commerciali solo se presenti nello snapshot validato, link marketplace verificati, nessuna marca/prezzo inventati. Test unitari URL-state e controlli browser aggiunti; in attesa della prossima CI.
 - Rendering React ProductCard confrontato con fixture HTML generate da PHP.
 - Navigazione Blog React con fallback PHP.
 - Rendering statico di categorie e collezioni con confronto byte-per-byte su sette lingue/marketplace.
