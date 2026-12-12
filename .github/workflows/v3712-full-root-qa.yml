@@ -1,7 +1,7 @@
-name: DealFinder v3.7.12 integrated QA
+name: DealFinder v3.7.13 development - exact v3.7.12 baseline and Next lab
 on:
   push:
-    branches: ['work/v3.7.12']
+    branches: ['work/v3.7.13']
   workflow_dispatch:
 permissions:
   contents: read
