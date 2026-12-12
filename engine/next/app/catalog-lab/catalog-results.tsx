@@ -3,6 +3,8 @@ import {useEffect,useId,useState} from 'react';
 import type {CatalogSnapshot} from '../../../contracts/catalog-snapshot';
 import {CATALOG_PAGE_SIZE,DEFAULT_CATALOG_VIEW,isCatalogSort,projectCatalog,type CatalogViewOptions} from '../../../contracts/catalog-view';
 import {parseCatalogViewOptions,writeCatalogViewOptions} from '../../../contracts/catalog-url-state';
+import CatalogOfferCard from './catalog-offer-card';
+import styles from './catalog-results.module.css';
 export default function CatalogResults({snapshot}:{snapshot:CatalogSnapshot}){
  const id=useId();
  const [options,setOptions]=useState<CatalogViewOptions>({...DEFAULT_CATALOG_VIEW});
@@ -30,7 +32,7 @@ export default function CatalogResults({snapshot}:{snapshot:CatalogSnapshot}){
    <button type="button" onClick={()=>update({...DEFAULT_CATALOG_VIEW})}>Azzera filtri</button>
   </div>
   <p aria-live="polite" data-testid="catalog-projection">{view.shown} di {view.matched} risultati filtrati · {view.total} offerte nel campione</p>
-  {view.matched===0?<p>Nessun risultato corrisponde ai filtri locali.</p>:<ol aria-label="Campione primario validato">{view.offers.map(offer=><li key={offer.asin}><span>{offer.title}</span> · <span>{offer.price}</span>{offer.discount&&<> · <span>{offer.discount}</span></>}</li>)}</ol>}
+  {view.matched===0?<p>Nessun risultato corrisponde ai filtri locali.</p>:<ol className={styles.grid} aria-label="Campione primario validato">{view.offers.map(offer=><li className={styles.item} key={offer.asin}><CatalogOfferCard offer={offer}/></li>)}</ol>}
   {view.hasMore&&<button type="button" onClick={()=>setOptions(prev=>({...prev,visible:prev.visible+CATALOG_PAGE_SIZE}))}>Mostra altri risultati</button>}
  </section>;
 }
