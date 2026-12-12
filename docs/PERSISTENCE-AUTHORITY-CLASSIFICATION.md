@@ -53,7 +53,7 @@ L'autorità SQL dei token OAuth non equivale alla persistenza sicura dei client 
 - AAD vincolata almeno a profilo, campo e versione;
 - revisioni CAS, autorizzazione Admin e MFA recente;
 - audit senza valori, importazione esplicita, preflight e rollback controllato;
-- nessuna attivazione live finché schema, chiave esterna, connessione e tutti i reader/writer non sono verificati.
+- nessuna attivazione live finché schema, chiave esterna dedicata (non TOTP), connessione e tutti i reader/writer non sono verificati. La candidata v3.7.13 separa il provider chiave e preserva il fallback legacy soltanto quando lo schema manca o l'autorità è file; con autorità mysql, chiave assente/errata significa fail-closed.
 
 Il codice di laboratorio/repository già presente non dimostra che il vault sia attivo in produzione. Non confonderlo con `.df-creators-token-sql`.
 

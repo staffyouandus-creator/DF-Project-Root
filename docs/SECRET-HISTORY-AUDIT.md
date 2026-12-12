@@ -22,7 +22,7 @@ Il file `.gitleaksignore` contiene soltanto i 24 fingerprint esatti (commit, per
 - controlla che le righe corrispondano a digest SHA-256 di 64 caratteri;
 - verifica che la copia estratta e quella nell'archivio coincidano.
 
-Il secondo run è necessario per attestare che, escluse solo queste corrispondenze documentate, non rimangano altri findings.
+Il secondo run 49014936295 è terminato con successo: zero findings residui dopo l'applicazione delle sole 24 eccezioni esatte. Il test ha verificato l'identità delle due copie e la natura SHA-256 delle righe.
 
 ## Perimetro e protezione dei risultati
 

@@ -5,18 +5,22 @@
 **Candidata:** v3.7.13, KIT-RILASCIO generato, QA CI superata, non installata.  
 **Repository:** staffyouandus-creator/dealfinder-next  
 **Branch:** work/v3.7.13  
-**HEAD verificato:** bdc4f81d54a62044d358b852e4f5c11f9caeee2d
+**HEAD precedente:** bdc4f81d54a62044d358b852e4f5c11f9caeee2d; **nuovo commit di sviluppo:** d764830608a08f8431fb7c2f2019a5b587fa23ef
 
 ## Candidata v3.7.13
 
 - ROOT baseline: 1.519 file / 513 PHP.
-- ROOT candidata: 1.521 file / 515 PHP.
-- Delta: due sostituzioni, due aggiunte, nessuna eliminazione.
+- ROOT candidata dopo l'overlay Vault: 1.522 file / 516 PHP.
+- Delta cumulativo previsto: sei sostituzioni, tre aggiunte, nessuna eliminazione.
 - Nessun DDL, migrazione, cambio di autorità o file SQL da eseguire.
 - Endpoint Product Detail read-only sullo snapshot MySQL primario; nessun refresh provider.
 - KIT-RILASCIO Windows/AlterVista generato dal workflow 49009224818.
 - QA full ROOT e integrazione superate nei workflow 49009224818 e 49009224838.
 - Nessun test o deploy live AlterVista eseguito dalla CI.
+
+## Incremento chiave dedicata Creators Vault
+
+Il commit d764830608a08f8431fb7c2f2019a5b587fa23ef aggiunge il provider privato/env, la verifica read-only dello schema e il fail-closed runtime. Il test dedicato usa MySQL usa-e-getta, credenziali sintetiche e rimuove in finally le sei tabelle create. Il vault non viene attivato in produzione e non viene eseguito DDL sulla ROOT patch.
 
 ## QA verificata
 
@@ -52,13 +56,13 @@ La scansione della ROOT esatta candidata è stata completata e inclusa nella QA:
 - artefatto limitato a metadati, senza valori segreti;
 - test automatico che impedisce la fuoriuscita di valori dal report.
 
-Il primo run 49014221669 ha rilevato 24 falsi positivi: digest SHA-256 nel manifest di integrità delle dipendenze, duplicati nell'archivio e nella copia estratta. Sono stati aggiunti 24 fingerprint esatti e un test che verifica le due copie e i digest. Secondo run in attesa. Nessuna riscrittura della cronologia, revoca credenziali o modifica di produzione viene eseguita automaticamente.
+Il primo run 49014221669 ha rilevato 24 falsi positivi: digest SHA-256 nel manifest di integrità delle dipendenze, duplicati nell'archivio e nella copia estratta. Sono stati aggiunti 24 fingerprint esatti e un test che verifica le due copie e i digest. Il secondo run 49014936295 è riuscito con zero findings residui. Nessuna riscrittura della cronologia, revoca credenziali o modifica di produzione viene eseguita automaticamente.
 
 ## Roadmap dopo il triage
 
 1. Valutare l'esito Gitleaks e, se necessario, indicare le credenziali da ruotare senza esporre i valori.
 2. Applicare la classificazione `docs/PERSISTENCE-AUTHORITY-CLASSIFICATION.md` e verificare i writer residui senza riaprire le autorità MySQL già attive.
-3. Chiudere il Creators Credentials Vault, distinto dall'autorità SQL dei token OAuth.
+3. Completare il test della chiave dedicata del Creators Credentials Vault; la candidata separa il materiale crittografico dal TOTP, mantiene il fallback file solo quando schema manca o authority=file e fallisce chiusa con authority=mysql senza chiave. Non attiva il vault né esegue DDL.
 4. Verificare eventuali gap CMS/Newsletter riutilizzando tabelle e autorità già esistenti.
 5. Continuare la replatform Next.js App Router/React/TypeScript per blocchi riutilizzabili, output statico CI, API PHP same-origin e fallback.
 6. Promuovere nuove pagine pubbliche solo dopo parità globale e approvazione esplicita.

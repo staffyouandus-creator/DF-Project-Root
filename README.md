@@ -29,8 +29,8 @@ Le due esecuzioni GitHub Actions sul commit `bdc4f81d54a62044d358b852e4f5c11f9ca
 
 Risultati verificati in ambienti isolati:
 
-- ROOT v3.7.12 ricostruita: 1.519 file / 513 PHP; ROOT candidata: 1.521 file / 515 PHP.
-- PHP 8.0 lint: 515/515.
+- ROOT v3.7.12 ricostruita: 1.519 file / 513 PHP; ROOT candidata: 1.522 file / 516 PHP.
+- PHP 8.0 lint: 516/516.
 - Regressione autorità runtime MySQL: 83 asserzioni su database usa-e-getta.
 - Admin login, MFA/TOTP e manutenzione read-only: 21 controlli.
 - HTTP e sitemap: 749/749 URL.
@@ -40,15 +40,15 @@ Risultati verificati in ambienti isolati:
 
 I risultati CI non sono un collaudo live AlterVista: la pipeline dichiara database sintetico, nessuna certificazione live e nessun deploy.
 
-**Inventario persistenze:** 387 sorgenti PHP first-party analizzati nella ROOT esatta; 75 contengono indicatori di scrittura. Il report redatto rileva 129 righe con mutazioni file, 55 aperture file, 83 indicatori di lock, 122 transazioni SQL e 141 mutazioni SQL. Sono riferimenti per il censimento dei writer, non prova di copertura o autorità MySQL. Nessuna configurazione privata, token o payload runtime è stato letto.
+**Inventario persistenze:** 388 sorgenti PHP first-party analizzati nella ROOT esatta; 75 contengono indicatori di scrittura. Il report redatto rileva 129 righe con mutazioni file, 55 aperture file, 83 indicatori di lock, 122 transazioni SQL e 141 mutazioni SQL. Sono riferimenti per il censimento dei writer, non prova di copertura o autorità MySQL. Nessuna configurazione privata, token o payload runtime è stato letto.
 
-**Stato del KIT-RILASCIO:** il workflow 49009224818 ha generato `DealFinder-v3.7.13-KIT-RILASCIO`. La PATCH ROOT contiene quattro file (due sostituzioni e due aggiunte); il ROLLBACK ripristina i due file sostituiti e richiede la rimozione dei due nuovi. Il manifest non prevede DDL, migrazioni, cambi di autorità o file SQL da eseguire. Il pacchetto è una candidata installabile, ma non risulta installata: la produzione resta v3.7.12.
+**Stato del KIT-RILASCIO:** la candidata v3.7.13 è in aggiornamento cumulativo. Il delta precedente (Product Detail) è stato ampliato con l'isolamento della chiave Creators Vault; la nuova PATCH ROOT avrà sei sostituzioni e tre aggiunte, con rollback corrispondente. Non installare il vecchio kit finché la nuova QA e il nuovo KIT-RILASCIO non sono confermati. Il manifest non prevede DDL, migrazioni, cambi di autorità o file SQL da eseguire. Il pacchetto è una candidata installabile, ma non risulta installata: la produzione resta v3.7.12.
 
 Il precedente artefatto `DealFinder-v3.7.12-kit-verifica-NON-INSTALLARE` resta un pacchetto di verifica/ricostruzione e non deve essere caricato su AlterVista.
 
 ### Sicurezza della cronologia Git
 
-Il repository è pubblico su richiesta del proprietario. Il workflow `.github/workflows/secret-history-audit.yml` usa il CLI open-source Gitleaks 8.30.1, checkout a cronologia completa, scansione di tutti i ref e redazione al 100%. Il report caricato come artefatto contiene soltanto metadati (regola, percorso, commit, riga e fingerprint), mai i valori rilevati. Il primo run 49014221669 ha rilevato 24 falsi positivi, tutti hash SHA-256 di integrità nel manifest delle dipendenze (12 righe duplicate tra archivio sorgente e copia estratta). Sono stati aggiunti soltanto i 24 fingerprint esatti in `.gitleaksignore` e un test che verifica sia i digest sia l'assenza di esclusioni generiche. Il secondo run è in corso.
+Il repository è pubblico su richiesta del proprietario. Il workflow `.github/workflows/secret-history-audit.yml` usa il CLI open-source Gitleaks 8.30.1, checkout a cronologia completa, scansione di tutti i ref e redazione al 100%. Il report caricato come artefatto contiene soltanto metadati (regola, percorso, commit, riga e fingerprint), mai i valori rilevati. Il primo run 49014221669 ha rilevato 24 falsi positivi, tutti hash SHA-256 di integrità nel manifest delle dipendenze (12 righe duplicate tra archivio sorgente e copia estratta). Sono stati aggiunti soltanto i 24 fingerprint esatti in `.gitleaksignore` e un test che verifica sia i digest sia l'assenza di esclusioni generiche. Il secondo run 49014936295 è terminato con successo: zero findings residui dopo le 24 eccezioni puntuali verificate. Il test dell'allowlist, la corrispondenza delle due copie del manifest e i digest SHA-256 sono stati verificati.
 
 ## Laboratori Next.js già presenti
 
@@ -78,7 +78,7 @@ Il repository è pubblico su richiesta del proprietario. Il workflow `.github/wo
 1. **Chiudere la ricognizione delle persistenze:** usare la classificazione `docs/PERSISTENCE-AUTHORITY-CLASSIFICATION.md`; verificare i writer effettivi e distinguere fallback, repliche, lock, temporanei e media. Non ripetere i cutover R6/R7/R8/R10/R11/R16 né la promozione runtime/token/discovery già confermata.
 2. **Verificare la sicurezza dell'intera cronologia Git:** attendere e valutare l'audit Gitleaks su tutti i ref. Eventuali findings richiedono rotazione delle credenziali reali e una decisione separata prima di qualsiasi riscrittura della cronologia pubblica.
 3. **Verificare i residui CMS e Newsletter**, riutilizzando le autorità R7/R10 e le tabelle `df_newsletter_*` già esistenti; non ricreare tabelle né migrare di nuovo i domini già attivi.
-4. **Completare l'integrazione sicura del vault Creators:** chiave esterna al database, importazione esplicita, MFA, audit redatto e nessuna esposizione dei segreti. La CI usa ambienti isolati; non implica una migrazione dell'autorità di produzione.
+4. **Completare l'attivazione sicura del vault Creators:** la candidata introduce la chiave AES-256-GCM dedicata, separata dal TOTP e dalle credenziali DB; lo schema e l'autorità MySQL restano inattivi finché non saranno approvati chiave esterna, migrazione manuale, MFA e preflight. La CI usa ambienti isolati; non implica una migrazione dell'autorità di produzione.
 5. **Proseguire la replatform Next.js App Router, React e TypeScript**, in output statico e per blocchi riutilizzabili: catalogo, categorie/collezioni, schede prodotto, Blog, Search, Compare e homepage. API PHP same-origin e fallback PHP restano disponibili durante la transizione.
 6. **Promuovere le pagine solo dopo parità completa:** URL, HTML/DOM, grafica desktop/mobile, lingue, SEO, metadati, link, interazioni, accessibilità e prestazioni. Migrazione reversibile pagina per pagina.
 7. **Rilascio unico cumulativo:** patch ROOT, rollback ROOT, manifest SHA-256, ZIP compatibile AlterVista/Windows, test installazione e istruzioni essenziali.
