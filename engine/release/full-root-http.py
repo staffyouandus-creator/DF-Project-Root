@@ -10,6 +10,7 @@ def release_version(root):
     if not match:raise ValueError('Release manifest version unavailable')
     return match.group(1)
 versions=[release_version(root) for root in roots]
+print('Portal release versions:',versions)
 smoke='--smoke' in sys.argv[2:]
 report_name='smoke-http-report.json' if smoke else 'http-report.json'
 sha=lambda b:hashlib.sha256(b).hexdigest()
@@ -52,13 +53,13 @@ def setup(root):
     (root/'app/config/.df-r16-authority-initialized').touch()
     (root/'app/config/providers.local.php').write_text("<?php return ['creators'=>['approved_marketplaces'=>['IT'],'eligible_marketplaces'=>['IT'],'blocked_marketplaces'=>[],'budget'=>['enabled'=>true]],'public_comparators'=>['enabled'=>false]];")
     (root/'app/config/creators.secrets.php').write_text("<?php return ['client_id'=>'SYNTHETIC_NOT_VALID','client_secret'=>'SYNTHETIC_NOT_VALID','credential_version'=>'3.2'];")
-def norm(raw,version):
+def norm(raw,version,source,path):
     # Only the existing CSRF field and exact, reviewed Portal release tokens
     # may differ. The surrounding markup, translated labels and paths remain.
     raw=re.sub(rb'(name=["\']csrf["\']\s+value=["\'])[a-f0-9]{48,128}(["\'])',rb'\1CSRF\2',raw)
     expected=version.encode('ascii')
     def footer(m):
-        if m[2]!=expected:raise ValueError('Unexpected Portal footer version')
+        if m[2]!=expected:raise ValueError(f'Unexpected Portal footer version {m[2].decode()} expected {version} in {source} at {path}')
         return m[1]+b'REVIEWED_PORTAL_VERSION'+m[3]
     raw=re.sub(rb'(<span class="df-portal-version" aria-label="[^"]+">(?:Portale|Portal|Portail|Portaal) v)([0-9.]+)(</span>)',footer,raw)
     def asset(m):
@@ -146,7 +147,7 @@ with contextlib.ExitStack() as stack:
         failures=[]
         for path in paths:
             a,b=(get(port,path) for port in ports)
-            aa,bb=norm(a[2],versions[0]),norm(b[2],versions[1])
+            aa,bb=norm(a[2],versions[0],'baseline',path),norm(b[2],versions[1],'candidate',path)
             complete=lambda raw:bool(re.search(rb'</html\s*>',raw,re.I)) and len(raw)>1000
             ok=a[0]==b[0]==200 and complete(aa) and complete(bb) and aa==bb
             # Aliases may redirect, but both must agree and their destination must be
