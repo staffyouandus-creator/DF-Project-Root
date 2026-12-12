@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Read-only, local DealFinder ROOT persistence inventory.
 
-Inspect code only, never extract or read private config, token/cache data, or
-database dumps. Report source paths and line numbers, not excerpts or values.
-This is a triage tool, not proof of writer coverage or database authority.
+Inspect eligible first-party PHP code only. Never open private configuration,
+token/cache data, database dumps, uploads, lock contents or runtime payloads.
+Report source paths and line numbers, not excerpts or values. This is triage,
+not proof of writer coverage or database authority.
 """
 import argparse, collections, json, pathlib, re, stat, zipfile
 from build_cumulative_candidate import pathcheck, MAX_ENTRIES, MAX_BYTES, REQUIRED, SERVICES
@@ -11,7 +12,6 @@ from build_cumulative_candidate import pathcheck, MAX_ENTRIES, MAX_BYTES, REQUIR
 MAX_SOURCE=2*1024*1024
 MAX_SCAN=128*1024*1024
 MAX_MATCHES=30000
-# Explicit known modules from the historical persistence inventory.
 DOMAINS={
     'newsletter':r'\b(?:df_newsletter_subscribers|df_newsletter_audit|DF_Newsletter\w*|Newsletter|AdminNewsletter\w*)\b',
     'browse_nodes':r'\b(?:DF_)?BrowseNodeRegistry\b|browse[-_]nodes',
@@ -38,72 +38,139 @@ CODE_ROOTS=('app/','api/','cron/','admin/','search/','compare/','blog/','hub/','
 SAFE_CONFIG={'app/config/Config.php','app/config/portal.php','app/config/ConfigLocator.php'}
 
 def eligible(path):
-    if not path.endswith('.php') or PRIVATE.search(path):return False
-    if any(p.startswith('.') or p.lower() in MUTABLE_DIRS for p in path.split('/')[:-1]):return False
-    if path.startswith('app/config/') and path not in SAFE_CONFIG:return False
+    if not path.endswith('.php') or PRIVATE.search(path):
+        return False
+    if any(p.startswith('.') or p.lower() in MUTABLE_DIRS for p in path.split('/')[:-1]):
+        return False
+    if path.startswith('app/config/') and path not in SAFE_CONFIG:
+        return False
     return path=='index.php' or path.startswith(CODE_ROOTS)
 
-def inventory(archive):
-    with zipfile.ZipFile(archive) as z:
+def _scan(files, read, source_kind):
+    if len(files)>MAX_ENTRIES or sum(size for size,_ in files.values())>MAX_BYTES:
+        raise ValueError('ROOT inventory limit')
+    if 'app/bootstrap.php' not in files:
+        raise ValueError('ROOT bootstrap missing')
+    missing=[p for p in REQUIRED if p not in files or files[p][0]==0]
+    service_paths={s:[p for p,(size,_) in sorted(files.items()) if eligible(p) and p.rsplit('/',1)[-1]==s and size] for s in SERVICES}
+    patterns={k:re.compile(v,re.I) for k,v in DOMAINS.items()}
+    writers={k:re.compile(v,re.I) for k,v in WRITERS.items()}
+    hits=collections.defaultdict(list)
+    counts=collections.Counter()
+    writer_counts=collections.Counter()
+    total=0
+    matches=0
+    skipped=0
+    unreadable=[]
+    for path,(size,_) in sorted(files.items()):
+        if not eligible(path):
+            continue
+        if size>MAX_SOURCE or total+size>MAX_SCAN:
+            skipped+=1
+            continue
+        total+=size
+        try:
+            source=read(path).decode('utf-8-sig')
+        except UnicodeDecodeError:
+            unreadable.append(path)
+            continue
+        counts['php_scanned']+=1
+        by_domain=collections.defaultdict(list)
+        by_writer=collections.defaultdict(list)
+        for line,source_line in enumerate(source.splitlines(),1):
+            for key,pattern in patterns.items():
+                if pattern.search(source_line):
+                    by_domain[key].append(line)
+                    matches+=1
+            for key,pattern in writers.items():
+                if pattern.search(source_line):
+                    by_writer[key].append(line)
+                    writer_counts[key]+=1
+                    matches+=1
+            if matches>MAX_MATCHES:
+                raise ValueError('Static match limit exceeded')
+        if by_writer:
+            counts['php_with_writer_indicators']+=1
+        for domain,lines in by_domain.items():
+            hits[domain].append({'path':path,'reference_lines':lines,'writer_indicators':dict(by_writer)})
+    data_counts={d:sum(p.startswith(d+'/') for p in files) for d in (
+        'app/cache','app/modules/search-engine/cache','app/modules/search-engine/runtime')}
+    return {
+        'schema':1,
+        'kind':'static-root-persistence-triage',
+        'source_kind':source_kind,
+        'release_certified':False,
+        'database_authority_verified':False,
+        'writer_coverage_verified':False,
+        'read_private_config_files':False,
+        'scan_scope':'eligible first-party PHP source only; private config and mutable payload contents excluded',
+        'root_file_count':len(files),
+        'missing_required_sources':missing,
+        'service_paths':service_paths,
+        'php_scanned':counts['php_scanned'],
+        'php_with_writer_indicators':counts['php_with_writer_indicators'],
+        'writer_indicator_line_counts':dict(writer_counts),
+        'source_files_skipped_by_size':skipped,
+        'non_utf8_sources':unreadable,
+        'mutable_directory_counts':data_counts,
+        'domain_file_counts':{k:len(hits[k]) for k in DOMAINS},
+        'domains':{k:hits[k] for k in DOMAINS},
+        'remaining_gates':['inspect reported source locations in context','verify existing SQL schema and authority on server',
+                           'test all actual writers under admission fence','review dynamic calls and excluded sources','full ROOT QA']
+    }
+
+def inventory(source):
+    source=pathlib.Path(source)
+    if source.is_dir():
+        root=source.resolve(strict=True)
+        files={}
+        folded=set()
+        for p in root.rglob('*'):
+            if p.is_symlink():
+                raise ValueError('Symlink in ROOT directory')
+            if not p.is_file():
+                continue
+            rel=p.relative_to(root).as_posix()
+            pathcheck(rel)
+            key=rel.casefold()
+            if key in folded:
+                raise ValueError('Duplicate ROOT path')
+            folded.add(key)
+            files[rel]=(p.stat().st_size,p)
+        return _scan(files,lambda path:files[path][1].read_bytes(),'directory')
+    with zipfile.ZipFile(source) as z:
         infos=z.infolist()
-        if len(infos)>MAX_ENTRIES or sum(i.file_size for i in infos)>MAX_BYTES:raise ValueError('ROOT inventory limit')
-        entries={};fold=set()
+        if len(infos)>MAX_ENTRIES or sum(i.file_size for i in infos)>MAX_BYTES:
+            raise ValueError('ROOT inventory limit')
+        entries={}
+        folded=set()
         for i in infos:
-            p=i.filename.rstrip('/');pathcheck(p)
-            if p.casefold() in fold:raise ValueError('Duplicate ROOT path')
-            fold.add(p.casefold())
+            p=i.filename.rstrip('/')
+            pathcheck(p)
             mode=(i.external_attr>>16)&0o170000
-            if (i.create_system==3 and mode not in (0,stat.S_IFREG,stat.S_IFDIR)) or i.flag_bits&1:raise ValueError('Unsafe ROOT entry')
-            if not i.is_dir():entries[p]=i
+            if (i.create_system==3 and mode not in (0,stat.S_IFREG,stat.S_IFDIR)) or i.flag_bits&1:
+                raise ValueError('Unsafe ROOT entry')
+            if p.casefold() in folded:
+                raise ValueError('Duplicate ROOT path')
+            folded.add(p.casefold())
+            if not i.is_dir():
+                entries[p]=i
         prefixes=[p[:-len('app/bootstrap.php')] for p in entries if p=='app/bootstrap.php' or p.endswith('/app/bootstrap.php')]
-        if len(prefixes)!=1:raise ValueError('ROOT bootstrap missing or ambiguous')
+        if len(prefixes)!=1:
+            raise ValueError('ROOT bootstrap missing or ambiguous')
         prefix=prefixes[0]
-        if any(not p.startswith(prefix) for p in entries):raise ValueError('Files outside ROOT')
-        files={p[len(prefix):]:i for p,i in entries.items()}
-        missing=[p for p in REQUIRED if p not in files or files[p].file_size==0]
-        service_paths={s:[p for p,i in sorted(files.items()) if eligible(p) and p.rsplit('/',1)[-1]==s and i.file_size] for s in SERVICES}
-        patterns={k:re.compile(v,re.I) for k,v in DOMAINS.items()}
-        writers={k:re.compile(v,re.I) for k,v in WRITERS.items()}
-        hits=collections.defaultdict(list);counts=collections.Counter()
-        total=0;matches=0;skipped=0;unreadable=[]
-        for path,i in sorted(files.items()):
-            if not eligible(path):continue
-            if i.file_size>MAX_SOURCE or total+i.file_size>MAX_SCAN:
-                skipped+=1;continue
-            total+=i.file_size
-            try:source=z.read(i).decode('utf-8-sig')
-            except UnicodeDecodeError:
-                unreadable.append(path);continue
-            counts['php_scanned']+=1
-            by_domain=collections.defaultdict(list);by_writer=collections.defaultdict(list)
-            for line,text in enumerate(source.splitlines(),1):
-                for key,pattern in patterns.items():
-                    if pattern.search(text):by_domain[key].append(line);matches+=1
-                for key,pattern in writers.items():
-                    if pattern.search(text):by_writer[key].append(line);matches+=1
-                if matches>MAX_MATCHES:raise ValueError('Static match limit exceeded')
-            if by_writer:counts['php_with_writer_indicators']+=1
-            # Retain exact locations only for known domains; no code or values.
-            for domain,lines in by_domain.items():
-                hits[domain].append({'path':path,'reference_lines':lines,'writer_indicators':dict(by_writer)})
-        # Count mutable data by directory only. Never open or list token filenames.
-        data_counts={d:sum(p.startswith(d+'/') for p in files) for d in (
-            'app/cache','app/modules/search-engine/cache','app/modules/search-engine/runtime')}
-        return {'schema':1,'kind':'static-root-persistence-triage','release_certified':False,
-                'database_authority_verified':False,'writer_coverage_verified':False,
-                'root_file_count':len(files),'missing_required_sources':missing,
-                'service_paths':service_paths,'php_scanned':counts['php_scanned'],
-                'php_with_writer_indicators':counts['php_with_writer_indicators'],
-                'source_files_skipped_by_size':skipped,'non_utf8_sources':unreadable,
-                'mutable_directory_counts':data_counts,
-                'domains':{k:hits[k] for k in DOMAINS},
-                'remaining_gates':['inspect reported source locations in context','verify existing SQL schema and authority on server','test all actual writers under admission fence','review dynamic calls and excluded sources','full ROOT QA']}
- 
+        if any(not p.startswith(prefix) for p in entries):
+            raise ValueError('Files outside ROOT')
+        files={p[len(prefix):]:(i.file_size,i) for p,i in entries.items()}
+        return _scan(files,lambda path:z.read(files[path][1]),'zip')
+
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('archive',type=pathlib.Path)
+    p.add_argument('source',type=pathlib.Path,help='Exact ROOT directory or sanitized ROOT ZIP')
     p.add_argument('--output',type=pathlib.Path,required=True)
     args=p.parse_args()
-    report=inventory(args.archive)
-    with args.output.open('x',encoding='utf-8') as f:json.dump(report,f,indent=2);f.write('\n')
-    print('ROOT inventory written locally; no deployment or database verification performed')
+    report=inventory(args.source)
+    with args.output.open('x',encoding='utf-8') as f:
+        json.dump(report,f,indent=2)
+        f.write('\n')
+    print('ROOT inventory written locally; no private config read, deployment or database verification performed')

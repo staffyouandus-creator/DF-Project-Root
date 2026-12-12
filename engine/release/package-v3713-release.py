@@ -50,6 +50,7 @@ admin_report=json.loads((ev/'admin-http-report.json').read_text(encoding='utf-8'
 http=json.loads((ev/'http-report.json').read_text(encoding='utf-8'))
 smoke=json.loads((ev/'smoke-http-report.json').read_text(encoding='utf-8'))
 browser=json.loads((ev/'browser-report.json').read_text(encoding='utf-8'))
+persistence=json.loads((ev/'persistence-inventory.json').read_text(encoding='utf-8'))
 if php.get('total')!=515 or php.get('passed')!=515 or php.get('failed') or not 80000<=php.get('php_version_id',0)<80100:
     raise ValueError('PHP 8.0 lint evidence incomplete')
 if not cut.get('passed') or not all(p.get('passed') for p in cut.get('phases',[])) or sum(p.get('assertions',0) for p in cut.get('phases',[]))!=83:
@@ -68,6 +69,10 @@ if not smoke.get('product_detail_api_check',{}).get('passed'):
     raise ValueError('Product Detail smoke integration evidence incomplete')
 if browser.get('expected_footer_versions')!=['3.7.12','3.7.13'] or browser.get('passed')!=18 or browser.get('total')!=18 or not all(x.get('passed') and x.get('dom_equal') for x in browser.get('rows',[])):
     raise ValueError('Desktop/mobile DOM and visual parity evidence incomplete')
+if persistence.get('schema')!=1 or persistence.get('kind')!='static-root-persistence-triage' or persistence.get('root_file_count')!=1521 or persistence.get('missing_required_sources') or persistence.get('source_files_skipped_by_size') or persistence.get('non_utf8_sources') or persistence.get('read_private_config_files') is not False or persistence.get('database_authority_verified') is not False or persistence.get('writer_coverage_verified') is not False:
+    raise ValueError('Redacted static persistence triage evidence incomplete or mis-scoped')
+if any(len(paths)!=1 for paths in persistence.get('service_paths',{}).values()):
+    raise ValueError('Persistence triage service-source inventory incomplete')
 
 out.mkdir(parents=True)
 patch_paths=sorted(MODIFIED|ADDED)
@@ -108,7 +113,7 @@ manifest_out={
  'public_pages':{'templates_changed':False,'footer_version_aligned':True,'seo_urls_languages_and_interactions_preserved_by_full_root_qa':True},
  'product_detail':{'endpoint':'/api/v1/products/detail.php','method':'GET/HEAD','source':'existing primary MySQL snapshot','provider_refresh':False,'price_history_persisted':False,'coupons_persisted':False,'related_products_persisted':False,'Next_lab_shipped_to_ROOT':False},
  'zip':{'compression':'DEFLATE','zip64':False,'dos_compatible':True,'crc_verified':True},
- 'qa':{'php80_lint':'515/515','runtime_authority_assertions':83,'admin_http_checks':len(admin_report['checks']),'full_sitemap_http':'749/749','desktop_mobile_dom_visual':'18/18','product_detail_sql_api':http['product_detail_api_check']},
+ 'qa':{'php80_lint':'515/515','runtime_authority_assertions':83,'admin_http_checks':len(admin_report['checks']),'full_sitemap_http':'749/749','desktop_mobile_dom_visual':'18/18','product_detail_sql_api':http['product_detail_api_check'],'static_persistence_triage':{'php_scanned':persistence.get('php_scanned'),'php_with_writer_indicators':persistence.get('php_with_writer_indicators'),'writer_indicator_line_counts':persistence.get('writer_indicator_line_counts'),'domain_file_counts':persistence.get('domain_file_counts')}},
 }
 (out/'MANIFEST-ROOT-v3.7.13.json').write_text(json.dumps(manifest_out,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 install="""# DealFinder v3.7.13 — istruzioni di installazione
@@ -168,6 +173,7 @@ qaFiles={
  'QA/browser-report.json':(ev/'browser-report.json').read_bytes(),
  'QA/v3713-baseline.json':(work/'v3713-baseline.json').read_bytes(),
  'QA/v3713-candidate-root.json':(work/'v3713-candidate-root.json').read_bytes(),
+ 'QA/persistence-inventory.json':(ev/'persistence-inventory.json').read_bytes(),
 }
 (out/'README-INSTALLAZIONE.md').write_text(install,encoding='utf-8')
 (out/'README-ROLLBACK.md').write_text(rollback,encoding='utf-8')

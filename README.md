@@ -14,27 +14,36 @@ Ultimo aggiornamento: **12 dicembre 2026**.
 ## Sviluppo corrente
 
 - Branch operativo: `work/v3.7.13`.
-- Versione applicativa candidata: **v3.7.13**, ancora in sviluppo e **non installata**.
+- Versione candidata: **v3.7.13**, assemblata nel KIT-RILASCIO cumulativo e con QA CI superata; **non installata**.
 - Baseline di partenza: ricostruzione verificata della ROOT consegnata per v3.7.12.
 - Stack di laboratorio: Next.js 16.5.1, React 19.2.1 e TypeScript 5.9.3.
 - Next.js viene compilato in output statico; AlterVista non deve richiedere un processo Node persistente. Le letture dati restano same-origin verso API PHP, con fallback PHP durante la migrazione.
 - Nessun deploy automatico, DDL, cambio di autorità o modifica alle pagine pubbliche.
 
-### QA completa della baseline
+### QA completa della candidata v3.7.13
 
-Workflow GitHub Actions **48967105563**, tentativo 2: tutti e cinque i job completati con successo. La pubblicazione del repository ha permesso di assegnare runner standard gratuiti ai job prima non avviati.
+Due workflow GitHub Actions sul commit 2b84ac15a29a9e3e8c41f21db4b2babc9428be43 sono completati con successo:
 
-- ROOT: 10 file modificati, 3 aggiunti, 0 rimossi; 1.506 file originali byte-identici.
-- Sintassi PHP 8.0: 513/513.
+- Full ROOT, MySQL e release QA: run 48997877030.
+- Sviluppo e integrazione: run 48997877040.
+
+Risultati verificati in ambienti isolati:
+
+- ROOT v3.7.12 ricostruita: 1.519 file, 513 PHP; ROOT candidata v3.7.13: 1.521 file, 515 PHP.
+- PHP 8.0 lint: 515/515.
+- Regressione autorità runtime MySQL: 83 asserzioni su database usa-e-getta.
+- Admin login, MFA/TOTP e manutenzione read-only: 21 controlli.
 - HTTP e sitemap: 749/749 URL.
-- Parità browser desktop/mobile: 18/18 confronti.
-- Autorità runtime: integrazione, preflight SQL, autenticazione Admin/MFA, riconciliazione MySQL e rollback su fixture isolate.
-- Next.js: build TypeScript e test dei contratti, API catalogo, rendering, navigazione Blog e ProductCard.
-- Catalogo: 37 test di proiezione/freschezza e 31 test browser.
-- Il parametro di versione dei CSS Portal e Blog viene normalizzato solo nei punti esplicitamente autorizzati; il resto del contenuto e del DOM resta confrontato.
+- Parità DOM/visual desktop-mobile: 18/18.
+- Product Detail: 24 asserzioni contratto, 6 client API, 18 browser con API e 40 HTTP PHP loopback.
+- Build Next.js/TypeScript e contratti: superati nei job obbligatori.
 
-**Attenzione ai pacchetti:** l'artefatto `DealFinder-v3.7.12-kit-verifica-NON-INSTALLARE` è un pacchetto di verifica/ricostruzione. Non è la patch installabile v3.7.13 e non deve essere caricato su AlterVista. La release v3.7.13 sarà consegnata soltanto dopo la QA della patch cumulativa, con ZIP compatibile Windows/AlterVista, PATCH ROOT, ROLLBACK ROOT e manifest SHA-256.
+I risultati CI non sono un collaudo live AlterVista: la pipeline dichiara database sintetico, nessuna certificazione live e nessun deploy.
 
+**Stato del KIT-RILASCIO:** il workflow 48997877030 ha generato DealFinder-v3.7.13-KIT-RILASCIO. La PATCH ROOT contiene quattro file (due sostituzioni e due aggiunte); il ROLLBACK ripristina i due file sostituiti e richiede la rimozione dei due nuovi. Il manifest non prevede DDL, migrazioni, cambi di autorità o file SQL da eseguire. Il pacchetto è una candidata installabile, ma non risulta installata: la produzione resta v3.7.12.
+
+Il precedente artefatto DealFinder-v3.7.12-kit-verifica-NON-INSTALLARE resta un pacchetto di verifica/ricostruzione e non deve essere caricato su AlterVista.
+ 
 ## Laboratori Next.js già presenti
 
 - Home offers e contratti di lettura same-origin.
@@ -44,8 +53,8 @@ Workflow GitHub Actions **48967105563**, tentativo 2: tutti e cinque i job compl
 - Contratto Product Detail implementato e collegato al nuovo endpoint PHP read-only: identità ASIN, marketplace, offerte verificate, prezzo e sconto dichiarato dalla sorgente. Il perimetro è esplicitamente limitato allo snapshot primario corrente; nessun refresh provider, nessun catalogo globale presunto e nessuna sintesi di storico/coupon/relazioni non persistiti.
 - Product Detail Lab ora legge il vero endpoint PHP same-origin. La pagina laboratorio è noindex e non viene integrata nelle pagine pubbliche. Il client non effettua richieste automatiche, usa GET same-origin/no-store, gestisce stati ready/not-found/unavailable e attiva CTA solo per offerte verificate.
 - QA Next del commit **2c2d9293**: build Next.js/TypeScript superata; 24 asserzioni contratto Product Detail, 6 client API, 18 browser Product Detail live API, 40 HTTP PHP loopback; inoltre 11 Next App Router, 44 catalogo/render e 72 product rendering browser assertions. Il filtro Marca ha un nome accessibile esplicito e i viewport 390/320 px sono verificati.
-- La nuova overlay ROOT v3.7.13 è in preparazione: due file modificati (manifest release e gate Admin), due nuovi file (servizio Product Detail e API), nessuna modifica alle tabelle o alle autorità MySQL. Il footer Portal/Blog eredita la versione 3.7.13 dal manifest; Search/Compare restano v4.3.16 e Hub v9.4.0.
-- Il workflow dedicato **v3713-release-qa.yml** ricostruisce la ROOT v3.7.12 esatta, applica l'overlay v3.7.13, esegue lint PHP 8.0, test delle autorità MySQL usa-e-getta, Admin/MFA, HTTP su tutte le 749 URL e parità DOM/visual desktop-mobile. Solo dopo il successo completo crea PATCH ROOT, ROLLBACK ROOT e KIT-RILASCIO Windows/AlterVista con SHA-256. Non è ancora una release installabile e non è stata eseguita alcuna operazione su AlterVista.
+- Overlay ROOT v3.7.13 assemblata: due file modificati (manifest release e gate Admin), due nuovi file (servizio Product Detail e API), nessuna modifica alle tabelle o alle autorità MySQL. Il footer Portal/Blog eredita la versione 3.7.13 dal manifest; Search/Compare restano v4.3.16 e Hub v9.4.0.
+- Il workflow **v3713-release-qa.yml** ha ricostruito la ROOT v3.7.12 esatta, applicato l'overlay v3.7.13 e superato lint PHP 8.0, test delle autorità MySQL usa-e-getta, Admin/MFA, HTTP su tutte le 749 URL e parità DOM/visual desktop-mobile. Ha quindi creato PATCH ROOT, ROLLBACK ROOT e KIT-RILASCIO Windows/AlterVista con SHA-256. Il pacchetto è pronto per una eventuale installazione, ma non è stato caricato su AlterVista.
 - Il precedente run **48967105563** ha completato con successo il pacchetto KIT-VERIFICA v3.7.12 dopo la riassegnazione del runner; resta distinto dal futuro KIT-RILASCIO v3.7.13.
 - Rendering React ProductCard confrontato con fixture HTML generate da PHP.
 - Navigazione Blog React con fallback PHP.
@@ -61,7 +70,7 @@ Workflow GitHub Actions **48967105563**, tentativo 2: tutti e cinque i job compl
 
 ## Roadmap prioritaria
 
-1. **Chiudere la persistenza e l'inventario delle autorità:** verificare eventuali residui di configurazioni Admin, stati operativi, contatori, snapshot, lock metadata, recovery e audit; MySQL resta la fonte autorevole. Distinguere i lock OS effimeri dai dati persistenti e non migrare alla cieca file che devono restare lock di sistema.
+1. **Chiudere la persistenza e l'inventario delle autorità:** eseguire nella CI una ricognizione statica read-only della ROOT esatta, limitata al codice PHP first-party e redatta, per mappare i domini e gli indicatori di scrittura. Il report non prova copertura dei writer né autorità MySQL: occorre poi verificare i percorsi effettivi e i residui di configurazioni Admin, stati operativi, contatori, snapshot, lock metadata, recovery e audit. Distinguere i lock OS effimeri dai dati persistenti e non migrare alla cieca file che devono restare lock di sistema.
 2. **Completare CMS nativo e Newsletter**, evitando duplicazioni di contenuti, configurazioni e fallback silenziosi.
 3. **Completare l'integrazione sicura del vault Creators:** chiave esterna al database, importazione esplicita, MFA, audit redatto e nessuna esposizione dei segreti. La CI usa ambienti isolati; non implica una migrazione dell'autorità di produzione.
 4. **Proseguire la replatform Next.js App Router, React e TypeScript**, in output statico e per blocchi riutilizzabili: catalogo, categorie/collezioni, schede prodotto, Blog, Search, Compare e homepage. API PHP same-origin e fallback PHP restano disponibili durante la transizione.

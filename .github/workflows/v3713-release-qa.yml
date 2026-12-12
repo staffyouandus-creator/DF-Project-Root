@@ -9,6 +9,9 @@ on:
       - 'engine/release/check-v3713-root-delta.py'
       - 'engine/release/lint-v3713-root.py'
       - 'engine/release/package-v3713-release.py'
+      - 'engine/release/audit_root_persistence.py'
+      - 'engine/release/test_root_persistence.py'
+      - 'engine/release/build_cumulative_candidate.py'
       - 'engine/release/full-root-http.py'
       - 'engine/release/full-root-browser.cjs'
       - 'engine/release/full-root-seed.php'
@@ -67,6 +70,10 @@ jobs:
           node-version: '22'
       - name: Assemble exact v3.7.12 baseline and apply v3.7.13 overlay
         run: python3 engine/release/assemble-v3713-qa.py baseline-input/root "$RUNNER_TEMP/df-v3713-qa"
+      - name: Test redacted persistence triage on ZIP and directory fixtures
+        run: python3 engine/release/test_root_persistence.py
+      - name: Inventory persistence and writer indicators in exact v3.7.13 ROOT
+        run: python3 engine/release/audit_root_persistence.py "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate" --output "$RUNNER_TEMP/df-v3713-qa/persistence-inventory.json"
       - name: Seed disposable existing SQL authorities and snapshots
         run: php engine/release/full-root-seed.php "$RUNNER_TEMP/df-v3713-qa/v3712-baseline"
       - uses: shivammathur/setup-php@v2
@@ -135,6 +142,7 @@ jobs:
             ${{ runner.temp }}/df-v3713-qa/http-report.json
             ${{ runner.temp }}/df-v3713-qa/smoke-http-report.json
             ${{ runner.temp }}/df-v3713-qa/browser-report.json
+            ${{ runner.temp }}/df-v3713-qa/persistence-inventory.json
           if-no-files-found: warn
           retention-days: 14
 
