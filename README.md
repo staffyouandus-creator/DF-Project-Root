@@ -40,7 +40,9 @@ Workflow GitHub Actions **48948023401**: tutti e cinque i job completati con suc
 - Home offers e contratti di lettura same-origin.
 - Snapshot catalogo per categorie e collezioni; filtri locali, ricerca, ordinamento, caricamento progressivo e controllo di scadenza.
 - Stato filtri catalogo condivisibile via URL (`q`, `brand`, `sort`, `discount`), ripristino dopo reload, parametri di route preservati e limite pagina non controllabile dal client.
-- Schede prodotto responsive nel laboratorio: immagini lazy, prezzo/sconto e informazioni commerciali solo se presenti nello snapshot validato, link marketplace verificati, nessuna marca/prezzo inventati. I 12 test unitari URL-state passano nell'harness locale TypeScript/Node; build Next completa e nuovi controlli browser restano da rieseguire in CI.
+- Schede prodotto responsive nel laboratorio: immagini lazy, prezzo/sconto e informazioni commerciali solo se presenti nello snapshot validato, link marketplace verificati, nessuna marca/prezzo inventati. Toolbar filtri responsive con stati accessibili, ricerca, marca, ordinamento e reset.
+- QA del commit 80bc8a2: Next build, 12 test URL-state, 37 proiezione/freschezza, 39 catalogo/browser, 72 rendering prodotto e altre suite R17 completate con successo.
+- La pipeline integrale dei commit successivi (48967216683 e 48968420038) non ha reso disponibili i log dei job PHP/ROOT e non ha prodotto un esito valido per tali job; non attribuire il fallimento a un errore del codice senza log. La QA Next precedente resta valida solo per il commit 80bc8a2, non per il successivo restyling CSS.
 - Rendering React ProductCard confrontato con fixture HTML generate da PHP.
 - Navigazione Blog React con fallback PHP.
 - Rendering statico di categorie e collezioni con confronto byte-per-byte su sette lingue/marketplace.
