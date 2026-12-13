@@ -39,3 +39,7 @@ Pipeline 49090070417 (commit 7c4a8bee5db8bc349b272e9b5d58eae8d1bc3b88): tutti gl
 ## Conferma installazione live v3.7.15
 
 L'utente conferma che la patch v3.7.15 sembra funzionare correttamente. Nuova baseline operativa confermata dall'utente, non certificazione indipendente del server. Prossimo gate: backup aggiornato, nuova verifica di sola lettura gruppo 12 (0/6), esistenza chiave dedicata senza divulgarne contenuto, preparazione privata della chiave se assente. Solo dopo preflight e pausa drenata, DDL separato e doppia conferma Admin. Nessuna migrazione live o attivazione eseguita da questa sessione. Conservare file legacy e chiavi.
+
+## Preflight live successivo all'installazione v3.7.15
+
+Screenshot phpMyAdmin dell'utente: 38/45 tabelle censite, 38/38 InnoDB, 10/12 domini completi; snapshot 2/3 (registro storico migrazioni assente), Vault 0/6. L'utente riferisce assenza di app/config/creators-vault-key.local.php. Non dimostrata l'assenza di eventuale variabile DF_CREATORS_VAULT_KEY_HEX; non sovrascrivere una chiave esistente o confliggente. Backup non ancora esplicitamente confermato. Prossimo passo: verificare eventuale chiave ambiente; se assente generazione privata locale con script certificato, backup sicuro e caricamento del solo file privato su AlterVista. DDL separato soltanto dopo backup, verifica chiave e pausa drenata. Nessuna credenziale o chiave reale ricevuta o creata in chat; nessuna modifica al database live.
