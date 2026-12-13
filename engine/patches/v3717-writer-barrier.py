@@ -103,12 +103,6 @@ insert="""    /** Read-only Admin status. Never creates or removes a marker or l
 s=replace_once(s,needle,insert+needle,'PortalWriterBarrier insertion')
 write(path,s)
 
-path='app/modules/admin/AdminApiCacheOperational.php'
-s=read(path)
-s=replace_once(s,"        $root=dirname(__DIR__,2);\n","        $root=dirname(__DIR__,2);\n        require_once $root.'/services/PortalWriterBarrier.php';\n",'Admin API barrier include')
-s=replace_once(s,"        $report=DF_ApiCacheSnapshotReader::snapshot($state,$root.'/cache',$provider,true,$balancer->accounting(),$aliases);\n","        $report=DF_ApiCacheSnapshotReader::snapshot($state,$root.'/cache',$provider,true,$balancer->accounting(),$aliases);\n        $report['writer_barrier']=DF_PortalWriterBarrier::adminStatus(dirname($root));\n",'Admin API barrier status')
-write(path,s)
-
 path='app/modules/admin/AdminController.php'
 s=read(path)
 gate_old="return $m['version']==='3.7.16'&&$m['channel']==='stable';"
@@ -260,22 +254,6 @@ new="""        $body.='</div></div><a class="btn btn-outline-secondary btn-sm" h
 if segment.count(old)!=1:raise RuntimeError('Runtime maintenance resume placement anchor mismatch')
 segment=segment.replace(old,new,1)
 s=s[:start]+segment+s[end]
-start=s.index('function apiCache(')
-end=s.index('\n    }',start)
-segment=s[start:end]
-if 'writerBarrierPanel' in segment:raise RuntimeError('API cache status panel already wired')
-pos=segment.find('$body')
-if pos<0:raise RuntimeError('API cache renderer body anchor missing')
-line_start=segment.rfind('\n',0,pos)+1
-line_end=segment.find('\n',pos)
-if line_end<0:raise RuntimeError('API cache renderer line missing')
-line=segment[line_start:line_end]
-eq=line.find('=',pos-line_start)
-if eq<0:raise RuntimeError('API cache body assignment missing')
-line=line[:eq]+'.'+line[eq:]
-prefix="        $body='';\n        if(is_array($r['writer_barrier']??null))$body.=self::writerBarrierPanel($r['writer_barrier'],false,false);\n"
-segment=segment[:line_start]+prefix+line+segment[line_end:]
-s=s[:start]+segment+s[end:]
 write(path,s)
 
 path='app/config/release-manifest.php'
