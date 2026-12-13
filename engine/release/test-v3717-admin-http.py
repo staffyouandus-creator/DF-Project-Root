@@ -33,6 +33,13 @@ addition=r"""
         release={k:v for k,(t,v) in release_forms[0]['inputs'].items() if t=='hidden'}
         release['runtime_password']=password
         release['runtime_pause_release_confirmed']='1'
+        ck(c.request(entry,dict(release,csrf='invalid'))[0]==403 and pause.is_file(),'Writer release rejects invalid CSRF')
+        ck(c.request(entry,dict(release,runtime_phase='preview'))[0]!=303 and pause.is_file(),'Writer release rejects non-execute phase')
+        status,_,body=c.request(maintenance)
+        fresh=[f for f in Forms(body).forms if f['inputs'].get('runtime_operation',('',None))[1]=='resume-writers']
+        ck(len(fresh)==1,'Writer release form remains after denied phase')
+        release={k:v for k,(t,v) in fresh[0]['inputs'].items() if t=='hidden'}
+        release.update(runtime_password=password,runtime_pause_release_confirmed='1')
         status,location,_=c.request(entry,release)
         ck(status==303 and not pause.exists(),'Authenticated release removes only pause marker')
         lock_after=lock_path.stat()
