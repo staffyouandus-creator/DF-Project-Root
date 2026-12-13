@@ -39,6 +39,7 @@ edit(cred,[
                     return self::fromVault($repo->resolveForMarketplace($marketCode));
                 }catch(Throwable $e){return self::emptyVault('invalid_mysql_vault');}
             }"""),
+("if(!in_array($id,$allowed,true))throw new RuntimeException('Unsupported Creators profile identifier');","if(!in_array($id,$allowed,true)||array_key_exists($id,$profiles))throw new RuntimeException('Unsupported or ambiguous Creators profile identifier');"),
 ("$allowed=['default','shared','it','de','fr','es','uk','nl','pl'];","$allowed=['shared','it','de','fr','es','uk','nl','pl'];\n        // A named legacy default profile is not the top-level default; refuse ambiguous migration.\n        foreach($raw['marketplace_profiles'] as $market=>$route)if(!in_array($market,['IT','DE','FR','ES','UK','NL','PL'],true))throw new RuntimeException('Unsupported Creators marketplace mapping');"),
 ("$resolved=self::resolveMarketplace($config,$base,$raw,$market);","// Preserve routing provenance independently of request-specific policy.\n            // Runtime applies required-profile and portal restrictions again in SQL mode.\n            $resolved=self::selectForMarketplace($base,$raw,$market);"),
 ("""}elseif($mapped===null||$mapped==='@default'){
@@ -71,6 +72,9 @@ edit(admin,[
 ])
 controller='app/modules/admin/AdminController.php'
 edit(controller,[
+("!in_array($_POST['action']??null,['authority_transition','runtime_authority_transition'],true)","!in_array($_POST['action']??null,['authority_transition','runtime_authority_transition','settings_creators_vault_authority'],true)"),
+("$action=$this->input('action',32);","$action=$this->input('action',40);"),
+("    private function settingsCreatorsVaultAuthority():void {\n        $this->store->locked(function():void{","    private function settingsCreatorsVaultAuthority():void {\n        if(!self::runtimeReleaseReady()){http_response_code(403);DF_AdminScreen::message('Accesso non disponibile','Verifica il rilascio amministrativo.');return;}\n        $this->store->locked(function():void{"),
 ("    private function creatorsVaultAdmin(): DF_CreatorsVaultAdmin {",r"""    private function creatorsVaultAuthority(): string {
         require_once dirname(__DIR__,2).'/services/CreatorsVaultRepository.php';
         $state=DF_CreatorsVaultRepository::inspectAuthority($this->pdo);
