@@ -33,6 +33,10 @@ ck(DF_AdminLogMaintenance::sameDatabase($a,$p),'Separate connections to same sch
 $none=new PDO('mysql:host=127.0.0.1;port=3306;charset=utf8mb4','dfqa','dfqa-disposable-only',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
 ck(!DF_AdminLogMaintenance::sameDatabase($none,$p),'No selected schema cannot match');
 rejected(fn()=>DF_Newsletter::subscribe($p,'fixture@example.invalid','it','/'),'Unadmitted writer rejected');
+// The sanitized ROOT intentionally excludes all mutable runtime files.
+if(!is_dir($root.'/app/cache')&&!mkdir($root.'/app/cache',0700,true))throw new RuntimeException('Fixture cache directory unavailable');
+if(is_file($root.'/app/config/portal-writers.pause'))throw new RuntimeException('Unexpected fixture maintenance pause');
+if(!is_file($root.'/app/cache/portal-writer-barrier.lock')&&!touch($root.'/app/cache/portal-writer-barrier.lock'))throw new RuntimeException('Fixture barrier unavailable');
 ck(DF_PortalWriterAdmission::admitCli($root),'Real shared writer admission');
 DF_Newsletter::subscribe($p,'Fixture@example.invalid','it','/');
 DF_Newsletter::subscribe($p,'fixture@example.invalid','en','/search');
@@ -53,10 +57,12 @@ ck(is_string($export)&&str_contains($export,'fixture@example.invalid')&&!str_con
 $before=(int)$p->query('SELECT COUNT(*) FROM df_newsletter_audit')->fetchColumn();
 rejected(fn()=>DF_AdminNewsletterOperational::execute($p,'delete','all',null,$f,1,99),'Stale expected selection rejected');
 ck((int)$p->query('SELECT COUNT(*) FROM df_newsletter_subscribers')->fetchColumn()===2&&(int)$p->query('SELECT COUNT(*) FROM df_newsletter_audit')->fetchColumn()===$before,'Failed selection leaves rows and audit unchanged');
-$p->exec("CREATE TRIGGER df_newsletter_fixture_reject_audit BEFORE INSERT ON df_newsletter_audit FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='fixture'");
+// Force a strict-mode audit INSERT failure without requiring global trigger privileges.
+$p->exec("SET SESSION sql_mode='STRICT_ALL_TABLES'");
+$p->exec('ALTER TABLE df_newsletter_audit ADD COLUMN fixture_required INT NOT NULL');
 rejected(fn()=>DF_AdminNewsletterOperational::execute($p,'delete','all',null,$f,1,2),'Audit failure rolls back mutation');
 ck((int)$p->query('SELECT COUNT(*) FROM df_newsletter_subscribers')->fetchColumn()===2,'Subscribers survive audit error');
-$p->exec('DROP TRIGGER df_newsletter_fixture_reject_audit');
+$p->exec('ALTER TABLE df_newsletter_audit DROP COLUMN fixture_required');
 DF_AdminNewsletterOperational::execute($p,'unsubscribe','all',null,$f,1,2);
 ck((int)$p->query("SELECT COUNT(*) FROM df_newsletter_subscribers WHERE status='unsubscribed'")->fetchColumn()===2,'Admin unsubscribe SQL');
 DF_AdminNewsletterOperational::execute($p,'delete','all',null,$f,1,2);
