@@ -41,3 +41,12 @@ Nessun nuovo sviluppo funzionale finché 1–6 non sono chiusi. Poi catalogo, ca
 
 ## Prima azione operativa
 Non ripetere il rilascio: v3.7.13 è la baseline operativa. Proseguire con punto 2, senza nuovi cutover non autorizzati; verificare i writer effettivi e i residui. Conservare il 403 e i riscontri puntuali delle versioni come gate rispettivamente dei punti 5 e 6. La CI non accede al server reale.
+
+
+## Aggiornamento live successivo alla v3.7.16 — 13 dicembre 2026
+
+- Il punto 1 resta chiuso per perimetro architetturale.
+- Punto 2: l'utente ha installato v3.7.16 e il pannello Admin conferma la riconciliazione read-only di tutti i sette residui, revisione 2, tutti classificati "Differente, SQL autorevole". Nessuna cancellazione eseguita o autorizzata; i sette file restano conservati. Questo chiude il sotto-gate di riconciliazione residui, non l'intero punto 2.
+- Controllo live browser: homepage con footer v3.7.16, Blog e Hub funzionanti; Search e Compare mostrano "Servizio temporaneamente non disponibile.". Le entrypoint Search/Compare usano la barriera cooperativa prima del bootstrap. Prima ipotesi da verificare: marker di manutenzione app/config/portal-writers.pause ancora presente; alternativa: lock inode della barriera non ammissibile. Nessun bypass o rimozione del lock è consentito.
+- Gate immediato: rimuovere soltanto il marker di pausa creato per l'installazione, quando la finestra esclusiva è terminata e non vi sono transizioni/writer attivi; quindi ripetere verifica Search, Compare e API same-origin. Se il marker non esiste, diagnosticare in sola lettura la barriera e il suo inode stabile. Nessuna pulizia dei sette residui e nessun purge dei 5203 lock legacy.
+- Non avviare il punto 3 o il punto 7 finché il punto 2 non è chiuso con le evidenze live mancanti. Il CI v3.7.16 è verde, ma non sostituisce la verifica sul server reale.
