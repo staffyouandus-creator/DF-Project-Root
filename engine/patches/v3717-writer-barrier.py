@@ -260,7 +260,7 @@ new="""        $body.='</div></div><a class="btn btn-outline-secondary btn-sm" h
 if segment.count(old)!=1:raise RuntimeError('Runtime maintenance resume placement anchor mismatch')
 segment=segment.replace(old,new,1)
 s=s[:start]+segment+s[end]
-start=s.index('public static function apiCache(array $m,array $r): void {')
+start=s.index('function apiCache(')
 end=s.index('\n    }',start)
 segment=s[start:end]
 if 'writerBarrierPanel' in segment:raise RuntimeError('API cache status panel already wired')
