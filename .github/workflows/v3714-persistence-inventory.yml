@@ -1,0 +1,63 @@
+name: DealFinder v3.7.14 — persistence source census
+on:
+  push:
+    branches: ['work/v3.7.14']
+    paths:
+      - 'engine/release/audit_root_persistence.py'
+      - 'engine/release/test_root_persistence.py'
+      - '.github/workflows/v3714-persistence-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DF_FULL_ROOT_DISPOSABLE: 'YES'
+      DF_ASSEMBLE_STABLE: 'YES'
+      DF_V3713_DISPOSABLE: 'YES'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test directory and ZIP census fixtures before assembly
+        run: |
+          python3 -m py_compile engine/release/audit_root_persistence.py engine/release/test_root_persistence.py
+          python3 engine/release/test_root_persistence.py
+      - uses: actions/checkout@v4
+        with:
+          ref: 21dc1b1b9596dd6ff0f3f438f457835ee01bdb74
+          path: baseline-input
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reassemble exact installed-source v3.7.13 (no live server)
+        run: python3 engine/release/assemble-v3713-qa.py baseline-input/root "$RUNNER_TEMP/df-v3713-qa"
+      - name: Inventory every detected writer without reading private configuration
+        run: |
+          mkdir -p "$RUNNER_TEMP/df-persistence-census"
+          python3 engine/release/audit_root_persistence.py "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate" --output "$RUNNER_TEMP/df-persistence-census/persistence-inventory.json"
+          python3 - "$RUNNER_TEMP/df-persistence-census/persistence-inventory.json" <<'PY'
+          import json,sys,collections
+          r=json.load(open(sys.argv[1],encoding='utf-8'))
+          assert r['root_file_count']==1522
+          assert not r['missing_required_sources'] and not r['source_files_skipped_by_size'] and not r['non_utf8_sources']
+          rows=r['writer_files']
+          assert len(rows)==len({x['path'] for x in rows})==r['php_with_writer_indicators']
+          counts=collections.Counter()
+          for row in rows:
+              for kind,lines in row['writer_indicators'].items():
+                  counts[kind]+=len(lines)
+          assert dict(counts)==r['writer_indicator_line_counts']
+          assert r['writer_files_without_domain']==[x['path'] for x in rows if not x['domains']]
+          assert r['read_private_config_files'] is False
+          assert r['database_authority_verified'] is False and r['writer_coverage_verified'] is False
+          print('PASS inventory completeness:',r['php_scanned'],'PHP sources;',len(rows),'writer files;',len(r['writer_files_without_domain']),'unclassified by domain')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v3714-persistence-census-NOT-INSTALLABLE
+          path: ${{ runner.temp }}/df-persistence-census/persistence-inventory.json
+          if-no-files-found: error
