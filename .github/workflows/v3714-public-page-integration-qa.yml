@@ -1,0 +1,105 @@
+name: DealFinder v3.7.14 — exact ROOT fallback integration QA
+on:
+  push:
+    branches: ['work/v3.7.14']
+    paths:
+      - 'engine/patches/v3714-public-page-cache-wiring.py'
+      - 'engine/src/Database/SqlPublicPageCache.php'
+      - 'engine/src/Database/PublicPageCacheDrain.php'
+      - 'engine/release/test-v3714-public-page-integration.php'
+      - '.github/workflows/v3714-public-page-integration-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      DF_FULL_ROOT_DISPOSABLE: 'YES'
+      DF_ASSEMBLE_STABLE: 'YES'
+      DF_V3713_DISPOSABLE: 'YES'
+      DF_V3714_DISPOSABLE: 'YES'
+      DF_R17_DISPOSABLE_MYSQL: 'YES'
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: disposable-root
+          MYSQL_DATABASE: my_dealfinder
+          MYSQL_USER: dfqa
+          MYSQL_PASSWORD: dfqa-disposable-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pdisposable-root"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 21dc1b1b9596dd6ff0f3f438f457835ee01bdb74
+          path: baseline-input
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, mbstring, dom, openssl, curl
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild exact v3.7.13 and apply isolated fallback overlay
+        run: |
+          python3 engine/release/assemble-v3713-qa.py baseline-input/root "$RUNNER_TEMP/df-v3713-qa"
+          python3 engine/patches/v3714-public-page-cache-wiring.py "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate"
+      - name: Seed original synthetic SQL fixture
+        run: php engine/release/full-root-seed.php "$RUNNER_TEMP/df-v3713-qa/v3712-baseline"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+          extensions: pdo_mysql, mbstring, dom, openssl, curl
+          coverage: none
+      - name: PHP 8.0 lint and existing authority transition regression
+        run: |
+          ROOT="$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate"
+          php -l "$ROOT/app/services/SqlPublicPageCache.php"
+          php -l "$ROOT/app/services/DiscoveryPersistence.php"
+          php -l "$ROOT/app/modules/search-engine/services/PublicPagePriceFallback.php"
+          python3 engine/release/full-root-cutover.py "$RUNNER_TEMP/df-v3713-qa"
+      - name: Actual fallback consumer with local MySQL socket and synthetic transport only
+        run: |
+          python3 - <<'PY'
+          import contextlib,os,pathlib,select,socket,socketserver,subprocess,tempfile,threading
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'df-v3713-qa/df-runtime-wiring-candidate'
+          class Handler(socketserver.BaseRequestHandler):
+              def handle(self):
+                  with socket.create_connection(('127.0.0.1',3306),timeout=10) as upstream:
+                      upstream.settimeout(None);self.request.settimeout(None)
+                      peers={self.request:upstream,upstream:self.request}
+                      while True:
+                          ready,_,_=select.select(list(peers),[],[],30)
+                          if not ready:return
+                          for s in ready:
+                              data=s.recv(65536)
+                              if not data:return
+                              peers[s].sendall(data)
+          class Proxy(socketserver.ThreadingUnixStreamServer):
+              daemon_threads=True
+          with contextlib.ExitStack() as stack:
+              sock=str(pathlib.Path(stack.enter_context(tempfile.TemporaryDirectory(prefix='dfpdp-')))/'mysql.sock')
+              proxy=Proxy(sock,Handler);stack.callback(proxy.server_close)
+              threading.Thread(target=proxy.serve_forever,daemon=True).start();stack.callback(proxy.shutdown)
+              r=subprocess.run(['php','-d',f'pdo_mysql.default_socket={sock}','-d','allow_url_fopen=0','-d','disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client,mail,exec,shell_exec,system,passthru,popen,proc_open','engine/release/test-v3714-public-page-integration.php',str(root)],check=True,capture_output=True,text=True,timeout=60)
+              print(r.stdout)
+              (root.parent/'v3714-public-page-integration-report.json').write_text(r.stdout.strip().splitlines()[-1]+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v3714-public-page-integration-NOT-INSTALLABLE
+          path: |
+            ${{ runner.temp }}/df-v3713-qa/v3714-public-page-overlay.json
+            ${{ runner.temp }}/df-v3713-qa/v3714-public-page-integration-report.json
+            ${{ runner.temp }}/df-v3713-qa/cutover-report.json
+          if-no-files-found: error
