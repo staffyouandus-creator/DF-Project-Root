@@ -30,7 +30,7 @@ final class DF_SqlPublicPageCache {
     public function assertReady():void{
         $this->guard();
         $row=$this->one('SELECT revision,CASE WHEN OCTET_LENGTH(payload)<=256 THEN payload ELSE NULL END AS payload,payload_sha256 FROM df_discovery_registry WHERE domain=?',[self::DOMAIN]);
-        if(!$row||(int)$row['revision']!==1||$row['payload']!==self::READY||!is_string($row['payload_sha256'])||!hash_equals(hash('sha256',self::READY,true),$row['payload_sha256']))throw new RuntimeException('Public page cache cutover not confirmed');
+        if(!$row||!preg_match('/^[1-9][0-9]{0,17}$/D',(string)$row['revision'])||$row['payload']!==self::READY||!is_string($row['payload_sha256'])||!hash_equals(hash('sha256',self::READY,true),$row['payload_sha256']))throw new RuntimeException('Public page cache cutover not confirmed');
     }
     private static function kind(string $key):string{
         if(preg_match('/^robots:www\.amazon\.(?:it|de|fr|es|nl|pl|se|ie|co\.uk|com\.be|com\.tr)$/D',$key))return 'robots';
