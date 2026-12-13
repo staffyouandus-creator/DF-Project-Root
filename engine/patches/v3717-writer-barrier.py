@@ -111,7 +111,10 @@ write(path,s)
 
 path='app/modules/admin/AdminController.php'
 s=read(path)
-s=replace_once(s,"return $m['version']==='3.7.16'&&$m['channel']==='stable';","return $m['version']==='3.7.17'&&$m['channel']==='stable';",'Admin stable release gate')
+gate_old="return $m['version']==='3.7.16'&&$m['channel']==='stable';"
+gate_new="return $m['version']==='3.7.17'&&$m['channel']==='stable';"
+if s.count(gate_old)==1:s=s.replace(gate_old,gate_new,1)
+elif s.count(gate_new)!=1:raise RuntimeError('Admin stable release gate: unexpected source version')
 old="""            if($this->input('runtime_external_stopped',1)!=='1')throw new InvalidArgumentException();
             if(!defined('DF_INTERNAL'))define('DF_INTERNAL',true);
             require_once dirname(__DIR__,2).'/services/PortalOperationalStateMigration.php';
