@@ -246,7 +246,7 @@ needle="    /** Existing API & Cache dashboard maintenance view, independent of 
 s=replace_once(s,needle,resume_helper+needle,'Admin writer resume form helper')
 old="        $body.='</div></div><p class=\"mt-3\"><a class=\"btn btn-outline-secondary\" href=\"/admin/index.php?section=api-cache&amp;dataset=real&amp;runtime_maintenance=1\">Torna alla manutenzione runtime</a></p></div></section>';\n        self::shell('API & Cache Dashboard',$body,$m,'api-cache');\n"
 new="        $body.='</div></div><p class=\"mt-3\"><a class=\"btn btn-outline-secondary\" href=\"/admin/index.php?section=api-cache&amp;dataset=real&amp;runtime_maintenance=1\">Torna alla manutenzione runtime</a></p></div></section>';\n        $body.=self::writerBarrierResumeForm($barrier,$ready);\n        self::shell('API & Cache Dashboard',$body,$m,'api-cache');\n"
-if s.count(old)!=2:raise RuntimeError('Admin writer resume form placement: expected two known anchors')
+if s.count(old) not in (1,2):raise RuntimeError('Admin writer resume form placement: unexpected anchor count')
 s=s.replace(old,new,1)
 old="""        $body=self::apiCacheRenderer()->apiCache($m,$r);
         if(($r['runtime_maintenance_allowed']??false)===true)$body.='<div class="card mb-3"><div class="card-body"><a class="btn btn-outline-primary btn-sm" href="/admin/index.php?section=api-cache&amp;dataset=real&amp;runtime_maintenance=1">Autorità runtime MySQL</a> <a class="btn btn-outline-primary btn-sm" href="/admin/index.php?section=api-cache&amp;dataset=real&amp;filesystem_inventory=1">Manutenzione filesystem</a></div></div>';
