@@ -67,7 +67,7 @@ Solo dopo QA e packaging verdi:
 1. Backup aggiornato di ROOT e database.
 2. Arrestare cron/writer esterni, creare `app/config/portal-writers.pause` e verificare nel cockpit che la barriera sia «Pausa attiva · writer drenati».
 3. Caricare la sola patch v3.7.17 nella ROOT, senza eseguire SQL.
-4. Verificare Admin, stato barriera, Search, Compare e API same-origin mantenendo sospesi i writer esterni.
+4. Verificare Admin e stato barriera mantenendo sospesi i writer esterni. Search e Compare restano intenzionalmente bloccati fino al rilascio del marker.
 5. In API & Cache > Autorità runtime MySQL, usare «Ripristina operatività» solo se la barriera è drenata e tutti i controlli sono conclusi.
 6. Verificare che il marker sia assente e che il lock stabile sia conservato; quindi riattivare manualmente i writer esterni.
 
@@ -76,3 +76,7 @@ Se il rilascio è bloccato o non verificabile, non cancellare file manualmente e
 ## Roadmap sequenziale
 
 Il punto 2 (Persistenza MySQL) resta aperto. Il sotto-gate di riconciliazione dei sette residui è superato; restano le verifiche di writer effettivi, CMS/Newsletter e autorità live. I punti 3–6 restano in attesa. Il punto 7 (replatform Next.js) non deve iniziare prima della chiusura verificata dei primi sei punti.
+
+## Rettifica collaudo del 13 dicembre 2026 — ultima sessione
+
+Il run 49126512957 ha superato otto contratti ma ha fallito il test HTTP Admin con stato 503 nella vista dei residui legacy. L'analisi dei sorgenti v3.7.16 distribuiti (quattro file confrontati con i rispettivi SHA-256 nel manifest di QA, tutti coincidenti) ha identificato un inserimento del modulo di ripristino nella vista residuale anziché nella sola runtimeMaintenance. Corretto il selettore del corpo del metodo; aggiunto un gate di assemblaggio che richiede uguaglianza byte-per-byte dei quattro metodi Admin adiacenti e un'unica chiamata al modulo di ripristino dentro runtimeMaintenance. Aggiunti test HTTP negativi per CSRF e fase diversa da execute. Rimossa dal packaging la richiesta di un report lint storico non prodotto dal run corrente. Installazione: verificare Search/Compare dopo il rilascio del marker, prima di riattivare writer esterni. Il delta resta quattro file e nessun DDL. Nessun aggiornamento live. La QA corrente è [49141119925](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49141119925), commit `7f9601ca2c4a36bdf69abceb726b38420d723d41`; non certificata al momento di questa annotazione. Non distribuire ZIP di run falliti o superati.
