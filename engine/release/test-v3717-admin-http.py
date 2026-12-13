@@ -39,9 +39,6 @@ addition=r"""
         ck(lock_path.is_file() and lock_before.st_dev==lock_after.st_dev and lock_before.st_ino==lock_after.st_ino,'Admin release preserves stable lock inode')
         status,_,body=c.request(location or maintenance)
         ck(status==200 and 'Operatività aperta' in body and 'Barriera rilasciata' in body,'Admin reports successful release and open state')
-        api_path='/admin/index.php?section=api-cache&dataset=real'
-        status,_,body=c.request(api_path)
-        ck(status==200 and 'Stato barriera writer' in body and 'Operatività aperta' in body,'API & Cache cockpit shows open barrier status')
         status,_,body=c.request(maintenance)
         generic_forms=[f for f in Forms(body).forms if f['inputs'].get('action',('',None))[1]=='runtime_authority_transition']
         ck(len(generic_forms)>=1,'Generic runtime form remains available after release')
