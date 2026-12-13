@@ -24,7 +24,7 @@ extension=r'''        import hashlib
         def residual_preview(op):
             status,_,body=c.request(residual)
             title_present='Residui legacy e pulizia controllata</h2>' in body
-    ck(status==200 and title_present,f'Authenticated residual view status={status} title_present={title_present} body_length={len(body)}')
+            ck(status==200 and title_present,f'Authenticated residual view status={status} title_present={title_present} body_length={len(body)}')
             f=Forms(body).action('runtime_authority_transition')
             values={k:v for k,(t,v) in f['inputs'].items() if t=='hidden'}
             values.update(runtime_operation=op,runtime_external_stopped='1',runtime_password=password)
