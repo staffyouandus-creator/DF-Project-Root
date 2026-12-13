@@ -15,13 +15,6 @@ Ultimo aggiornamento: **13 dicembre 2026**.
 
 ## Sviluppo corrente
 
-- Branch operativo: `work/v3.7.13`.
-- Versione candidata: **v3.7.13**, assemblata nel KIT-RILASCIO cumulativo e con QA CI superata; **non installata**.
-- Baseline di partenza: ricostruzione verificata della ROOT consegnata per v3.7.12.
-- Stack di laboratorio: Next.js 16.5.1, React 19.2.1 e TypeScript 5.9.3.
-- Next.js viene compilato in output statico; AlterVista non deve richiedere un processo Node persistente. Le letture dati restano same-origin verso API PHP, con fallback PHP durante la migrazione.
-- Nessun deploy automatico, DDL, cambio di autorità o modifica alle pagine pubbliche.
-
 - Branch operativo: `work/v3.7.17`.
 - Versione candidata: **v3.7.17**, in QA cumulativa; **non installata**.
 - Baseline: v3.7.16 confermata in produzione; ROOT di laboratorio ricostruita dal baseline esatto e dal delta v3.7.16.
