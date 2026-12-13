@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Cumulative authenticated Admin regression plus controlled v3.7.17 writer-barrier release."""
-import os,pathlib,subprocess,sys
+import os,pathlib,shutil,subprocess,sys
 if os.getenv('GITHUB_ACTIONS')!='true' or os.getenv('DF_V3717_DISPOSABLE')!='YES':
     raise SystemExit('Disposable CI only')
 work=pathlib.Path(sys.argv[1]).resolve()
@@ -49,4 +49,11 @@ if source.count(needle)!=1:
 source=source.replace(needle,needle+addition,1)
 runner=work/'test-v3717-admin-http-wrapper.py'
 runner.write_text(source,encoding='utf-8')
-subprocess.run([sys.executable,str(runner),str(work)],check=True)
+base=here/'test-v3712-admin-http.py'
+if not base.is_file():raise RuntimeError('Base Admin HTTP test missing')
+copy=work/'test-v3712-admin-http.py'
+shutil.copy2(base,copy)
+try:
+    subprocess.run([sys.executable,str(runner),str(work)],check=True)
+finally:
+    copy.unlink(missing_ok=True)
