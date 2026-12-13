@@ -4,12 +4,12 @@ Data: 13 dicembre 2026. Decisione del proprietario: chiudere definitivamente i p
 ## Regola di chiusura
 Il 100% significa soddisfare criteri di accettazione definiti e verificabili per il perimetro concordato, non assenza di ogni possibile miglioramento futuro. Stati: aperto, verificato in ambiente isolato, verificato live, chiuso. L'ordine è vincolante. Gli elementi già collaudati non si rifanno senza regressioni o nuove evidenze. I lavori funzionali dei punti 7–10 non sono prerequisiti dei primi sei. Una sola patch cumulativa per un blocco concluso, versionamento pubblico semplice. Ogni gate live resta distinto dal test CI. Nessun dato sensibile nei report.
 
-## 1. Architettura e infrastruttura — decisioni congelate, verifica live residua
+## 1. Architettura e infrastruttura — riscontro operativo positivo
 - Stack: Next.js App Router, React, TypeScript, static export via CI; PHP same-origin + MySQL/InnoDB su AlterVista. Nessun Node persistente, secondo CMS, staging aggiuntivo o software PC obbligatorio. Separare API/servizi, persistenza, frontend e asset.
 - Evidenza sorgente: engine/next/package.json (Next 16.5.1, React 19.2.1, TS 5.9.3), engine/next/next.config.mjs (output export), engine/next/tsconfig.json (strict); workflow r17-engine-lab.yml (Node 22, PHP 8.4, MySQL 8.0), v3713-release-qa.yml (PHP 8.0 lint, fixture MySQL, browser).
-- Evidenza applicativa: run 49023135733 job next-contract e root riusciti; baseline 1519 file, candidata 1522; PHP 516/516; 749/749 HTTP; 18/18 DOM/visual. Produzione v3.7.12 confermata funzionante dal proprietario, v3.7.13 consegnata ma non confermata installata.
+- Evidenza applicativa: run 49023135733 job next-contract e root riusciti; baseline 1519 file, candidata 1522; PHP 516/516; 749/749 HTTP; 18/18 DOM/visual. Produzione v3.7.13 confermata dal proprietario il 13 dicembre 2026: «La v3.7.13 appena rilasciata sembra funzioni correttamente». Riscontro operativo generale positivo, non collaudo analitico indipendente.
 - Chiusura: confermare su AlterVista runtime compatibile e funzionamento release, 5 versioni, connessione MySQL, API same-origin e assenza di dipendenze Node server. Non richiedere replatform completa in questo gate; è il punto 7.
-- Stato: progettazione chiusa; collaudo operativo v3.7.13 aperto.
+- Stato: progettazione chiusa e funzionamento generale live confermato dal proprietario. Restano da documentare i riscontri puntuali delle cinque versioni, runtime PHP/MySQL e API same-origin; nessuna reinstallazione.
 
 ## 2. Persistenza MySQL
 - Preservare configurazioni tecniche, CMS/partner tag, SEO, Blog, HERO, snapshot/stato commerciale, runtime/cache/budget, token e discovery già promossi. Non ripetere cutover. Inventario statico 388 sorgenti first-party, 75 con indicatori, non prova dei percorsi effettivi. 83 asserzioni CI runtime passate.
@@ -33,10 +33,10 @@ Il 100% significa soddisfare criteri di accettazione definiti e verificabili per
 ## 6. Automazione QA e rilasci
 - Chiusura: build riproducibile, lint, test DB, autenticazione, interazioni/SEO/URL/lingue e parità; confronto manifest finali dopo tutti gli overlay; packaging automatico riuscito, patch/rollback SHA-256, CRC, DOS DEFLATE no ZIP64 e installazione live confermata. Gate CI obbligatorio, nessun deploy automatico.
 - Evidenze: run 49023135733 next-contract e root superati; package fallito per SyntaxError. Correzioni dei due script in 6a6233919ac3898ea3a8a15fb466fbc2d8341e68; run 49071589293 pending al checkpoint. Kit locale v3.7.13 a nove file ricostruito dal digest ROOT CI 93665f2e3e7f3be681c08991141055c458353b0924a696aa7c0c351f6221d0b6; ricontrollati 17 hash del kit, CRC e formato DOS/DEFLATE di patch (9) e rollback (6). Non equivalgono a pipeline packaging verde né installazione live.
-- Stato: aperto per pipeline e collaudo live.
+- Stato: aperto per pipeline di confezionamento; riscontro generale live positivo del proprietario, verifiche puntuali ancora da documentare.
 
 ## 7. Replatform Next.js — in attesa di gate 1–6
 Nessun nuovo sviluppo funzionale finché 1–6 non sono chiusi. Poi catalogo, categorie/collezioni, dettaglio, home, Blog, Search, Compare, Hub in sequenza, conservando URL/SEO/lingue/interazioni/parità e fallback. Il prodotto mantiene le priorità DealSeek già concordate.
 
 ## Prima azione operativa
-Non ripetere il rilascio. Confermare che v3.7.13 sia installata secondo README-INSTALLAZIONE (hash dei sei originali, backup, Vault non già attivo con vecchia chiave); usare evidenze live redatte di versioni, Admin/MFA, autorità e rotte pubbliche. Se già installata, non reinstallarla. La CI non accede al server reale. Il passaggio successivo è la verifica sequenziale della persistenza, senza nuovi cutover non autorizzati.
+Non ripetere il rilascio: la v3.7.13 è la nuova baseline operativa in base al riscontro del proprietario. Raccogliere solo evidenze live redatte dei controlli puntuali mancanti (versioni, runtime, autorità e API), senza modifiche o reinstallazioni. La CI non accede al server reale. Dopo la chiusura del gate 1, procedere alla verifica sequenziale della persistenza, senza nuovi cutover non autorizzati.
