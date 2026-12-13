@@ -1,0 +1,91 @@
+name: DealFinder v3.7.14 — disposable MySQL schema probe QA
+on:
+  push:
+    branches: ['work/v3.7.14']
+    paths:
+      - 'engine/tools/v3714-persistence-schema-check.sql'
+      - '.github/workflows/v3714-persistence-schema-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  schema-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: disposable-root
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pdisposable-root"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate read-only schema probe on disposable MySQL 8
+        env:
+          MYSQL_CONTAINER: ${{ job.services.mysql.id }}
+        run: |
+          python3 - <<'PY'
+          import os,pathlib,re,subprocess
+          sql=pathlib.Path('engine/tools/v3714-persistence-schema-check.sql').read_text(encoding='utf-8')
+          # The deployed SQL is read-only. DDL below is solely a synthetic fixture
+          # in the isolated service container; no production host or credentials.
+          body='\n'.join(l for l in sql.splitlines() if not l.lstrip().startswith('--')).strip()
+          assert body.upper().startswith('SELECT ') and body.count(';')==1 and body.endswith(';')
+          assert not re.search(r'\b(?:INSERT|UPDATE|DELETE|REPLACE|CREATE|ALTER|DROP|TRUNCATE|CALL|INTO\s+(?:OUTFILE|DUMPFILE))\b',body,re.I)
+          pairs=re.findall(r"SELECT\s+'([0-9]{2}_[a-z_]+)'(?:\s+AS\s+dominio)?\s*,\s*'(df_[a-z0-9_]+)'",body,re.I)
+          expected_counts=[4,2,3,4,3,3,6,2,4,2,6,6]
+          domains=sorted({d for d,_ in pairs})
+          assert len(pairs)==45 and len({t for _,t in pairs})==45
+          assert [sum(d==x for d,_ in pairs) for x in domains]==expected_counts
+          container=os.environ['MYSQL_CONTAINER']
+          assert re.fullmatch(r'[0-9a-f]{12,64}',container)
+          def mysql(statement,db=None):
+              cmd=['docker','exec','-e','MYSQL_PWD=disposable-root','-i',container,
+                   'mysql','--batch','--skip-column-names','-uroot']
+              if db is not None:
+                  assert db in ('df_gate2_probe','df_gate2_other')
+                  cmd.append(db)
+              return subprocess.run(cmd,input=statement,text=True,stdout=subprocess.PIPE,check=True).stdout
+          def probe(db):
+              rows=[line.split('\t') for line in mysql(sql,db).splitlines()]
+              assert len(rows)==12 and [r[0] for r in rows]==domains
+              assert [int(r[1]) for r in rows]==expected_counts
+              return {r[0]:(int(r[2]),int(r[3]),r[4]) for r in rows}
+          def all_state(rows,state):
+              assert all(x[2]==state for x in rows.values()), rows
+          def fixture_table(table,engine='InnoDB'):
+              assert table in {t for _,t in pairs}
+              assert engine in ('InnoDB','MyISAM')
+              return f'CREATE TABLE {table} (id INT NOT NULL PRIMARY KEY) ENGINE={engine};'
+          mysql('CREATE DATABASE df_gate2_probe; CREATE DATABASE df_gate2_other;')
+          all_state(probe(None),'DATABASE_NON_SELEZIONATO')
+          all_state(probe('df_gate2_probe'),'ASSENTE')
+          mysql('\n'.join(fixture_table(t) for _,t in pairs),'df_gate2_other')
+          all_state(probe('df_gate2_probe'),'ASSENTE')
+          mysql('\n'.join(fixture_table(t) for _,t in pairs),'df_gate2_probe')
+          full=probe('df_gate2_probe')
+          all_state(full,'COMPLETO')
+          assert all(full[d][:2]==(n,n) for d,n in zip(domains,expected_counts))
+          target=domains[0]
+          table=next(t for d,t in pairs if d==target)
+          n=expected_counts[0]
+          mysql(f'DROP TABLE {table};','df_gate2_probe')
+          assert probe('df_gate2_probe')[target]==(n-1,n-1,'PARZIALE')
+          mysql(fixture_table(table,'MyISAM'),'df_gate2_probe')
+          assert probe('df_gate2_probe')[target]==(n,n-1,'INCOMPATIBILE')
+          mysql(f'DROP TABLE {table}; CREATE VIEW {table} AS SELECT 1 AS id;','df_gate2_probe')
+          assert probe('df_gate2_probe')[target]==(n,n-1,'INCOMPATIBILE')
+          mysql(f'DROP VIEW {table};'+fixture_table(table),'df_gate2_probe')
+          all_state(probe('df_gate2_probe'),'COMPLETO')
+          vault=domains[-1]
+          mysql('\n'.join(f'DROP TABLE {t};' for d,t in pairs if d==vault),'df_gate2_probe')
+          rows=probe('df_gate2_probe')
+          assert rows[vault]==(0,0,'ASSENTE')
+          assert all(rows[d][2]=='COMPLETO' for d in domains if d!=vault)
+          print('PASS 45 tables / 12 domains; empty, wrong DB, full, partial, wrong engine, view, no selected DB and absent Vault')
+          print('Synthetic MySQL metadata only. No live authority or full schema certification.')
+          PY
