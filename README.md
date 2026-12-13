@@ -26,10 +26,10 @@ Ultimo aggiornamento: **13 dicembre 2026**.
 
 La candidata aggiunge soltanto il controllo operativo della barriera writer:
 
-- Stato read-only del marker e del lock stabile nel cockpit Admin API & Cache e nella pagina Autorità runtime.
+- Stato read-only del marker e del lock stabile nella pagina Autorità runtime, raggiungibile dalla sezione Admin API & Cache.
 - Rilascio esplicito di `portal-writers.pause` solo da Admin, con CSRF, MFA, password riconfermata, conferma esplicita, lock esclusivo e audit intento/esito.
 - Il rilascio rimuove soltanto un marker regolare a collegamento singolo; il file `portal-writer-barrier.lock` e il suo inode sono conservati. Marker symlink, hardlink, directory, lock assente/non sicuro o writer ancora attivi bloccano l'operazione.
-- Delta previsto: cinque file sostituiti, zero file aggiunti/rimossi, nessun DDL e nessuna modifica ai template pubblici.
+- Delta previsto: quattro file sostituiti, zero file aggiunti/rimossi, nessun DDL e nessuna modifica ai template pubblici.
 - Test locale del nuovo servizio: 21 asserzioni sintetiche superate; lint PHP mirato superato. Questi test non sostituiscono la QA completa della ROOT.
 - GitHub Actions v3.7.17: run [49121313712](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49121313712), in corso; audit cronologia [49121313688](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49121313688), superato. Nessun kit installabile va usato prima del completamento e della verifica degli artefatti.
 
