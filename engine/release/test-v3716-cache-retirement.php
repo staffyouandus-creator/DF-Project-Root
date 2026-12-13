@@ -20,7 +20,7 @@ $authority=new DF_RuntimeAuthority($root,$connect,static fn()=>false);
 $authorized=true;$n=0;
 function ck(bool $b,string $label):void{global $n;if(!$b)throw new RuntimeException('FAIL '.$label);$n++;}
 function rejected(callable $f,string $label):void{try{$f();}catch(Throwable){ck(true,$label);return;}ck(false,$label);}
-$tx=new DF_ExpiredLegacyCacheRetirement($root,$p,$authority,static function(int $id)use(&$authorized):bool{return $authorized&&$id===1;},random_bytes(32));
+$tx=new DF_ExpiredLegacyCacheRetirement($root,$p,static function(int $id)use(&$authorized):bool{return $authorized&&$id===1;},random_bytes(32));
 $run=static fn(callable $f)=>DF_PortalWriterBarrier::withExclusive($root,$f);
 $preview=static fn()=> $run(static fn()=>$tx->preview(1));
 $execute=static fn(array $plan)=>$run(static fn()=>$tx->execute(1,$plan['valid_until'],$plan['approval']));
