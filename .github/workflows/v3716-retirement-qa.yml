@@ -1,0 +1,73 @@
+name: DealFinder v3.7.16 — expired legacy cache retirement lab
+on:
+  push:
+    branches: ['work/v3.7.16']
+    paths:
+      - 'engine/src/Database/ExpiredLegacyCacheRetirement.php'
+      - 'engine/release/test-v3716-cache-retirement.php'
+      - '.github/workflows/v3716-retirement-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      DF_FULL_ROOT_DISPOSABLE: 'YES'
+      DF_ASSEMBLE_STABLE: 'YES'
+      DF_V3713_DISPOSABLE: 'YES'
+      DF_V3714_DISPOSABLE: 'YES'
+      DF_V3715_DISPOSABLE: 'YES'
+      DF_V3716_DISPOSABLE: 'YES'
+      DF_R17_DISPOSABLE_MYSQL: 'YES'
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: disposable-root
+          MYSQL_DATABASE: df_retirement_fixture
+          MYSQL_USER: dfqa
+          MYSQL_PASSWORD: dfqa-disposable-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pdisposable-root"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 21dc1b1b9596dd6ff0f3f438f457835ee01bdb74
+          path: baseline-input
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, mbstring, dom, openssl, curl
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild exact delivered v3.7.15 ROOT
+        run: |
+          python3 engine/release/assemble-v3715-qa.py baseline-input/root "$RUNNER_TEMP/df-v3713-qa"
+          test ! -e "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate/app/services/ExpiredLegacyCacheRetirement.php"
+          cp engine/src/Database/ExpiredLegacyCacheRetirement.php "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate/app/services/"
+          mkdir "$RUNNER_TEMP/df-retirement-fixture"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+          extensions: pdo_mysql, mbstring, dom, openssl, curl
+          coverage: none
+      - name: Lint and test retirement using real MySQL and barrier
+        run: |
+          php -l "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate/app/services/ExpiredLegacyCacheRetirement.php"
+          php -d allow_url_fopen=0 -d disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client,mail,exec,shell_exec,system,passthru,popen,proc_open engine/release/test-v3716-cache-retirement.php "$RUNNER_TEMP/df-retirement-fixture" "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v3716-retirement-NOT-INSTALLABLE
+          path: ${{ runner.temp }}/v3716-retirement-report.json
+          if-no-files-found: warn
