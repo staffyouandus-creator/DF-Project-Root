@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exercise actual Admin Vault actions with normal login and TOTP.
 All keys/credentials are randomly generated fixtures. Never print them."""
-import os,pathlib,subprocess,sys
+import ast,os,pathlib,subprocess,sys
 if os.getenv('GITHUB_ACTIONS')!='true' or os.getenv('DF_V3715_DISPOSABLE')!='YES':
     raise SystemExit('Disposable CI only')
 work=pathlib.Path(sys.argv[1]).resolve();temp=pathlib.Path(os.environ['RUNNER_TEMP']).resolve()
@@ -88,5 +88,12 @@ $sql=file_get_contents($argv[1]);foreach(explode(';',preg_replace('/^--.*$/m',''
 '''
 if base.count(anchor)!=1:raise RuntimeError('Admin test anchor mismatch')
 runner=work/'test-v3715-admin-vault-http.py'
-runner.write_text(base.replace(anchor,addition+anchor,1),encoding='utf-8')
+# Include the already certified v3.7.14 cache transition regression in
+# the same authenticated session, after the base maintenance tests.
+# Parse the literal only; do not execute or import the historical wrapper.
+legacy=ast.parse(pathlib.Path(__file__).with_name('test-v3714-public-page-admin-http.py').read_text(encoding='utf-8'))
+extensions=[ast.literal_eval(node.value) for node in legacy.body if isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='extension' for t in node.targets)]
+end="        report['passed']=True\n"
+if len(extensions)!=1 or not isinstance(extensions[0],str) or base.count(end)!=1:raise RuntimeError('Cache regression anchor mismatch')
+runner.write_text(base.replace(anchor,addition+anchor,1).replace(end,extensions[0]+end,1),encoding='utf-8')
 subprocess.run([sys.executable,str(runner),str(work)],check=True)
