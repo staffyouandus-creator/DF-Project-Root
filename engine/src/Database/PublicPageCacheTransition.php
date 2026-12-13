@@ -49,6 +49,10 @@ final class DF_PublicPageCacheTransition {
             if($mode!=='quiescing'||$now<$state['not_before'])throw new RuntimeException('SQL cache drain incomplete');
             $drain=DF_PublicPageCacheDrain::inspect($this->root,$now);
             if(!$drain['drained'])throw new RuntimeException('Legacy cache not drained');
+        }elseif($operation==='verify-rollback'){
+            if($mode!=='legacy_rollback_ready'||$now<$state['not_before'])throw new RuntimeException('Version rollback not confirmed');
+            $drain=DF_PublicPageCacheDrain::inspect($this->root,$now);
+            if(!$drain['drained'])throw new RuntimeException('Legacy cache not drained');
         }else throw new InvalidArgumentException('Unknown cache transition');
         return ['state'=>$state,'legacy'=>$drain];
     }
@@ -59,10 +63,17 @@ final class DF_PublicPageCacheTransition {
         $this->guard($actor);
         if($this->pdo->inTransaction())throw new RuntimeException('Unexpected transaction');
         $plan=$this->plan($operation,$this->state(),$this->now());
-        return ['operation'=>$operation,'revision'=>$plan['state']['revision'],'mode'=>$plan['state']['mode'],'not_before'=>$plan['state']['not_before'],'legacy'=>$plan['legacy'],'approval'=>$this->token($actor,$operation,$plan)];
+        $result=['operation'=>$operation,'revision'=>$plan['state']['revision'],'mode'=>$plan['state']['mode'],'not_before'=>$plan['state']['not_before'],'legacy'=>$plan['legacy']];
+        if($operation==='verify-rollback'){
+            $this->guard($actor);
+            if($plan['state']!==$this->state())throw new RuntimeException('Rollback authority changed');
+            return $result+['version_rollback_ready'=>true];
+        }
+        return $result+['approval'=>$this->token($actor,$operation,$plan)];
     }
     public function execute(int $actor,string $operation,string $approval):array{
         $this->guard($actor);
+        if($operation==='verify-rollback')throw new LogicException('Read-only rollback verification');
         if(!preg_match('/^[a-f0-9]{64}$/D',$approval)||$this->pdo->inTransaction()||!$this->pdo->beginTransaction())throw new RuntimeException('Cache transition unavailable');
         try{
             $now=$this->now();$state=$this->state(true);$plan=$this->plan($operation,$state,$now);
