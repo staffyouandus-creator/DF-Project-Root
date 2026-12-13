@@ -107,4 +107,4 @@ for name in ['v3717-assembly.json','v3717-baseline.json','v3717-candidate-root.j
 files['SHA256SUMS.txt']=''.join(sha(b)+'  '+p+'\n' for p,b in sorted(files.items())).encode()
 kit=zipout('DealFinder-v3.7.17-KIT-RILASCIO.zip',files)
 (out/'SHA256SUMS-ARTIFACTS.txt').write_text(''.join(sha(p.read_bytes())+'  '+p.name+'\n' for p in (kit,patch,rollback)),encoding='utf-8')
-print(json.dumps({'status':'PASS','release':'v3.7.16','patch_files':7,'rollback_files':4,'kit_sha256':sha(kit.read_bytes()),'production_deployed':False,'live_preflight_required':True}))
+print(json.dumps({'status':'PASS','release':'v3.7.17','patch_files':5,'rollback_files':5,'kit_sha256':sha(kit.read_bytes()),'production_deployed':False,'live_preflight_required':True}))
