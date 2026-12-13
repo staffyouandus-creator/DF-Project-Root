@@ -18,7 +18,7 @@ def inv(root):
 def digest(rows):return sha(''.join(f'{h}  {p}\n' for p,h in sorted(rows.items())).encode())
 def load(name):return json.loads((ev/name).read_text(encoding='utf-8'))
 old,new=inv(baseline),inv(root)
-modified={'app/config/release-manifest.php','app/modules/admin/AdminController.php','app/modules/admin/AdminScreen.php','app/modules/admin/AdminApiCacheOperational.php','app/services/PortalWriterBarrier.php'}
+modified={'app/config/release-manifest.php','app/modules/admin/AdminController.php','app/modules/admin/AdminScreen.php','app/services/PortalWriterBarrier.php'}
 added=set()
 assert len(old)==1528 and digest(old)=='7b091094b222b312d12a6a45ba39d8aa473289e88e4beb681468f78b5bd85bdd'
 assert len(new)==1528 and sum(p.endswith('.php') for p in new)==522
@@ -66,7 +66,7 @@ writer=load('v3717-writer-barrier-report.json')
 assert retire=={'passed':True,'checks':29,'production_changed':False,'synthetic_only':True}
 assert state=={'passed':True,'checks':22,'production_changed':False,'synthetic_only':True}
 assert pool=={'passed':True,'checks':19,'catalog_slots':1024,'token_slots':64,'production_changed':False,'synthetic_only':True}
-assert all(x in admin['checks'] for x in ['Actual state reconciliation read-only','Actual retirement confirmed','Lock and pause unchanged','Durable intent and outcome audit pair verified','Admin exposes drained writer barrier and reason','Explicit resume control rendered only for drained regular marker','Missing explicit release confirmation is rejected','Authenticated release removes only pause marker','Admin release preserves stable lock inode','Admin reports successful release and open state','API & Cache cockpit shows open barrier status','Repeated release cannot delete any other file','Repeated release is explicitly reported as blocked','Durable intent/outcome audit and harmless repeat verified'])
+assert all(x in admin['checks'] for x in ['Actual state reconciliation read-only','Actual retirement confirmed','Lock and pause unchanged','Durable intent and outcome audit pair verified','Admin exposes drained writer barrier and reason','Explicit resume control rendered only for drained regular marker','Missing explicit release confirmation is rejected','Authenticated release removes only pause marker','Admin release preserves stable lock inode','Admin reports successful release and open state','Repeated release cannot delete any other file','Repeated release is explicitly reported as blocked','Durable intent/outcome audit and harmless repeat verified'])
 assert writer=={'passed':True,'checks':21,'production_changed':False,'synthetic_only':True}
 out.mkdir()
 def zipout(name,files):
@@ -107,4 +107,4 @@ for name in ['v3717-assembly.json','v3717-baseline.json','v3717-candidate-root.j
 files['SHA256SUMS.txt']=''.join(sha(b)+'  '+p+'\n' for p,b in sorted(files.items())).encode()
 kit=zipout('DealFinder-v3.7.17-KIT-RILASCIO.zip',files)
 (out/'SHA256SUMS-ARTIFACTS.txt').write_text(''.join(sha(p.read_bytes())+'  '+p.name+'\n' for p in (kit,patch,rollback)),encoding='utf-8')
-print(json.dumps({'status':'PASS','release':'v3.7.17','patch_files':5,'rollback_files':5,'kit_sha256':sha(kit.read_bytes()),'production_deployed':False,'live_preflight_required':True}))
+print(json.dumps({'status':'PASS','release':'v3.7.17','patch_files':4,'rollback_files':4,'kit_sha256':sha(kit.read_bytes()),'production_deployed':False,'live_preflight_required':True}))
