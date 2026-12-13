@@ -136,7 +136,7 @@ s=replace_once(s,old,new,'Admin transition dispatch')
 s=replace_once(s,"            $publicOp=$this->input('runtime_operation',32);\n            if(in_array($publicOp,['inspect-legacy-state','retire-expired-cache'],true)){","            if(in_array($publicOp,['inspect-legacy-state','retire-expired-cache'],true)){",'Admin transition operation reuse')
 needle="    private function legacyResidualMaintenance(string $root,Closure $actor,Closure $gate,string $key,string $op,int $id):void {\n"
 method="""    private function resumeWriterBarrier(string $root,int $id):void {
-        if($this->input('runtime_pause_release_confirmed',1)!=='1')throw new InvalidArgumentException();
+        if($this->input('runtime_phase',8)!=='execute'||$this->input('runtime_pause_release_confirmed',1)!=='1')throw new InvalidArgumentException();
         $this->auth->reconfirmOwnPassword($this->input('runtime_password',256));
         $m=$this->cacheStateMember();
         if(!$m||(int)$m['id']!==$id||!self::runtimeReleaseReady())throw new RuntimeException('Writer release denied');
