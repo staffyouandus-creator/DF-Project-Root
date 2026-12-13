@@ -36,7 +36,7 @@ edit(cred,[
                     if(($route==='implicit'&&in_array($marketCode,$required,true))||
                         (!empty($config['_df_portal_market_credentials'])&&$marketCode!=='IT'&&in_array($route,['default','implicit'],true)))
                         return self::emptyVault('invalid_marketplace_profile');
-                    return self::fromVault($repo->resolveForMarketplace($marketCode));
+                    return self::fromVault($row);
                 }catch(Throwable $e){return self::emptyVault('invalid_mysql_vault');}
             }"""),
 ("if(!in_array($id,$allowed,true))throw new RuntimeException('Unsupported Creators profile identifier');","if(!in_array($id,$allowed,true)||array_key_exists($id,$profiles))throw new RuntimeException('Unsupported or ambiguous Creators profile identifier');"),
@@ -87,7 +87,10 @@ edit(controller,[
 ("try{$vault=$this->creatorsVaultAdmin();$authority=$vault->authorityStatus();if($authority['authority']==='mysql')$status['creators']=$vault->operationalStatus();}","try{if($this->creatorsVaultAuthority()==='mysql')$status['creators']=$this->creatorsVaultAdmin()->operationalStatus();}"),
 ("!in_array($op,['import_activate','activate','deactivate'],true)","!in_array($op,['import','activate','deactivate'],true)"),
 ("""                $this->creatorsVaultAdmin()->transition($op,$token,(int)$m['id'],DF_ConfigRegistry::load('search'));
-                $result=$op==='deactivate'?'deactivated':'activated';""",r"""                $root=realpath(dirname(__DIR__,3))?:throw new RuntimeException('Root unavailable');
+                $result=$op==='deactivate'?'deactivated':'activated';""",r"""                // Match runtimeAuthorityTransition: establish the internal context only
+                // after session/MFA, CSRF, release gate and password verification.
+                if(!defined('DF_INTERNAL'))define('DF_INTERNAL',true);
+                $root=realpath(dirname(__DIR__,3))?:throw new RuntimeException('Root unavailable');
                 if($this->input('confirm_vault_writers_stopped',1)!=='1')throw new RuntimeException('External writers not confirmed stopped');
                 require_once dirname(__DIR__,2).'/services/PortalWriterBarrier.php';
                 DF_PortalWriterBarrier::withExclusiveAdmin($root,function()use($root,$op,$token,$m):void{
