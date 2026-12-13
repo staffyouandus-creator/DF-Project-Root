@@ -40,4 +40,34 @@ for p in ADDED:
     source=(repo/'engine/src/Database/CreatorsVaultKeyProvider.php') if p=='app/services/CreatorsVaultKeyProvider.php' else (repo/'engine/patches/r17-read-api'/p)
     if not source.is_file() or after[p]!=hashlib.sha256(source.read_bytes()).hexdigest():
         raise ValueError('New release source differs from pinned patch: '+p)
+
+# Product Detail generated an intermediate manifest before the Vault overlay.
+# Publish the final, validated inventory before any later test can mutate ROOT.
+work=root.parent
+if baseline_path != work/'v3713-baseline.json':
+    raise ValueError('Unexpected baseline manifest location')
+if inv(work/'v3712-baseline') != before:
+    raise ValueError('Reconstructed v3.7.12 baseline differs from pinned manifest')
+final_report={
+    'schema':1,'version':'3.7.13','baseline_version':'3.7.12',
+    'baseline_sha256':digest(before),'candidate_sha256':digest(after),
+    'baseline_files':len(before),'candidate_files':len(after),
+    'php_files':sum(p.endswith('.php') for p in after),
+    'modified':sorted(changed),'added':sorted(added),'removed':sorted(removed),
+    'new_ddl':False,'public_page_templates_changed':False,
+    'public_footer_version_aligned':True,'next_product_detail_lab_public':False,
+    'production_deployed':False,'synthetic_only':True,'release_certified':False,
+}
+for name, data in (
+    ('v3713-candidate-root.json',after),
+    ('v3713-assembly.json',final_report),
+):
+    target=work/name
+    temporary=work/(name+'.tmp')
+    if target.is_symlink() or temporary.exists() or temporary.is_symlink():
+        raise ValueError('Unsafe manifest output path')
+    with temporary.open('x',encoding='utf-8') as stream:
+        stream.write(json.dumps(data,sort_keys=True,indent=2)+'\n')
+    temporary.replace(target)
+
 print(f"PASS exact v3.7.13 ROOT delta: {len(changed)} modified, {len(added)} added, {len(removed)} removed, {len(before)-len(changed)} v3.7.12 files byte-identical; SHA256 {digest(after)}")
