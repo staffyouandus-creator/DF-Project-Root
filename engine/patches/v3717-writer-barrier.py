@@ -261,19 +261,19 @@ if segment.count(old)!=1:raise RuntimeError('Runtime maintenance resume placemen
 segment=segment.replace(old,new,1)
 s=s[:start]+segment+s[end]
 start=s.index('public static function apiCache(array $m,array $r): void {')
-end=s.index('\\n    }',start)
+end=s.index('\n    }',start)
 segment=s[start:end]
 if 'writerBarrierPanel' in segment:raise RuntimeError('API cache status panel already wired')
 pos=segment.find('$body')
 if pos<0:raise RuntimeError('API cache renderer body anchor missing')
-line_start=segment.rfind('\\n',0,pos)+1
-line_end=segment.find('\\n',pos)
+line_start=segment.rfind('\n',0,pos)+1
+line_end=segment.find('\n',pos)
 if line_end<0:raise RuntimeError('API cache renderer line missing')
 line=segment[line_start:line_end]
 eq=line.find('=',pos-line_start)
 if eq<0:raise RuntimeError('API cache body assignment missing')
 line=line[:eq]+'.'+line[eq:]
-prefix="        $body='';\\n        if(is_array($r['writer_barrier']??null))$body.=self::writerBarrierPanel($r['writer_barrier'],false,false);\\n"
+prefix="        $body='';\n        if(is_array($r['writer_barrier']??null))$body.=self::writerBarrierPanel($r['writer_barrier'],false,false);\n"
 segment=segment[:line_start]+prefix+line+segment[line_end:]
 s=s[:start]+segment+s[end:]
 write(path,s)
