@@ -260,9 +260,22 @@ new="""        $body.='</div></div><a class="btn btn-outline-secondary btn-sm" h
 if segment.count(old)!=1:raise RuntimeError('Runtime maintenance resume placement anchor mismatch')
 segment=segment.replace(old,new,1)
 s=s[:start]+segment+s[end]
-old="$body=self::apiCacheRenderer()->apiCache($m,$r);"
-new="$body='';\n        if(is_array($r['writer_barrier']??null))$body.=self::writerBarrierPanel($r['writer_barrier'],false,false);\n        $body.=self::apiCacheRenderer()->apiCache($m,$r);"
-s=replace_once(s,old,new,'Admin API cache dashboard panel')
+start=s.index('public static function apiCache(array $m,array $r): void {')
+end=s.index('\\n    }',start)
+segment=s[start:end]
+if 'writerBarrierPanel' in segment:raise RuntimeError('API cache status panel already wired')
+pos=segment.find('$body')
+if pos<0:raise RuntimeError('API cache renderer body anchor missing')
+line_start=segment.rfind('\\n',0,pos)+1
+line_end=segment.find('\\n',pos)
+if line_end<0:raise RuntimeError('API cache renderer line missing')
+line=segment[line_start:line_end]
+eq=line.find('=',pos-line_start)
+if eq<0:raise RuntimeError('API cache body assignment missing')
+line=line[:eq]+'.'+line[eq:]
+prefix="        $body='';\\n        if(is_array($r['writer_barrier']??null))$body.=self::writerBarrierPanel($r['writer_barrier'],false,false);\\n"
+segment=segment[:line_start]+prefix+line+segment[line_end:]
+s=s[:start]+segment+s[end:]
 write(path,s)
 
 path='app/config/release-manifest.php'
