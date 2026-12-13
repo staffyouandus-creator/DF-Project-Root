@@ -260,14 +260,8 @@ new="""        $body.='</div></div><a class="btn btn-outline-secondary btn-sm" h
 if segment.count(old)!=1:raise RuntimeError('Runtime maintenance resume placement anchor mismatch')
 segment=segment.replace(old,new,1)
 s=s[:start]+segment+s[end]
-old="""        $body=self::apiCacheRenderer()->apiCache($m,$r);
-        if(($r['runtime_maintenance_allowed']??false)===true)$body.='<div class="card mb-3"><div class="card-body"><a class="btn btn-outline-primary btn-sm" href="/admin/index.php?section=api-cache&amp;dataset=real&amp;runtime_maintenance=1">Autorità runtime MySQL</a> <a class="btn btn-outline-primary btn-sm" href="/admin/index.php?section=api-cache&amp;dataset=real&amp;filesystem_inventory=1">Manutenzione filesystem</a></div></div>';
-"""
-new="""        $body='';
-        if(is_array($r['writer_barrier']??null))$body.=self::writerBarrierPanel($r['writer_barrier'],false,false);
-        $body.=self::apiCacheRenderer()->apiCache($m,$r);
-        if(($r['runtime_maintenance_allowed']??false)===true)$body.='<div class="card mb-3"><div class="card-body"><a class="btn btn-outline-primary btn-sm" href="/admin/index.php?section=api-cache&amp;dataset=real&amp;runtime_maintenance=1">Autorità runtime MySQL</a> <a class="btn btn-outline-primary btn-sm" href="/admin/index.php?section=api-cache&amp;dataset=real&amp;filesystem_inventory=1">Manutenzione filesystem</a></div></div>';
-"""
+old="$body=self::apiCacheRenderer()->apiCache($m,$r);"
+new="$body='';\n        if(is_array($r['writer_barrier']??null))$body.=self::writerBarrierPanel($r['writer_barrier'],false,false);\n        $body.=self::apiCacheRenderer()->apiCache($m,$r);"
 s=replace_once(s,old,new,'Admin API cache dashboard panel')
 write(path,s)
 
