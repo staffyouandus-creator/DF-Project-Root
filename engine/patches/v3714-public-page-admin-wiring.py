@@ -30,7 +30,7 @@ controller='app/modules/admin/AdminController.php'
 screen='app/modules/admin/AdminScreen.php'
 s=(root/controller).read_text(encoding='utf-8')
 s=swap(s,"            $coordinator=new DF_RuntimeImportCoordinator($this->pdo,$root,$auth,static fn()=>false,hash_hkdf('sha256',$key,32,'DealFinder Runtime Admin Approval v1'));",r'''            $publicOp=$this->input('runtime_operation',32);
-            if(in_array($publicOp,['public-page-activate','public-page-quiesce','public-page-confirm-rollback'],true)){
+            if(in_array($publicOp,['public-page-activate','public-page-quiesce','public-page-confirm-rollback','public-page-verify-rollback'],true)){
                 // Reuse the existing authenticated transition entry and lock order.
                 // No new public endpoint, bypass or authority flag.
                 $this->publicPageCacheTransition($root,$actor,$gate,$key,$publicOp,(int)$m['id']);
@@ -40,6 +40,7 @@ s=swap(s,"            $coordinator=new DF_RuntimeImportCoordinator($this->pdo,$r
 s=swap(s,'    private function settingsCandidateMember():?array {',r'''    private function publicPageCacheTransition(string $root,Closure $actor,Closure $gate,string $key,string $publicOp,int $id):void {
         $phase=$this->input('runtime_phase',8);
         if(!in_array($phase,['preview','execute'],true)||!DF_AdminSecurity::csrfValid($_POST['csrf']??null)||$actor()!==$id||!$gate())throw new InvalidArgumentException();
+        if($publicOp==='public-page-verify-rollback'&&$phase!=='preview')throw new InvalidArgumentException();
         $approval=$phase==='execute'?$this->input('runtime_approval',64):null;
         $password=$this->input('runtime_password',256);
         $this->auth->reconfirmOwnPassword($password);
@@ -74,7 +75,7 @@ anchor="        if(!$ready)$body.='<p class=\"alert alert-secondary\">Operazioni
 v=swap(v,anchor,anchor+r'''
         if($ready)$body.='<p><a class="btn btn-outline-primary btn-sm" href="/admin/index.php?section=api-cache&amp;dataset=real&amp;runtime_maintenance=1&amp;public_page_cache=1">Cache fallback commerciale MySQL</a></p>';''','maintenance navigation')
 v=swap(v,'    public static function apiCache(array $m,array $r): void {',r'''    public static function publicPageCacheMaintenance(array $m,bool $ready,array $result):void {
-        $ops=['public-page-activate'=>'Attiva cache SQL','public-page-quiesce'=>'Sospendi il solo fallback per rollback','public-page-confirm-rollback'=>'Verifica idoneità rollback'];
+        $ops=['public-page-activate'=>'Attiva cache SQL','public-page-quiesce'=>'Sospendi il solo fallback per rollback','public-page-confirm-rollback'=>'Conferma idoneità rollback','public-page-verify-rollback'=>'Verifica attuale idoneità (sola lettura)'];
         $modes=['unprovisioned'=>'Non attivata','mysql'=>'MySQL','quiescing'=>'In attesa di scadenza','legacy_rollback_ready'=>'Rollback sorgenti idoneo'];
         $body='<section class="card"><div class="card-header"><h2 class="card-title">Cache fallback commerciale MySQL</h2></div><div class="card-body"><div class="df-cache-operation-grid"><div class="df-cache-operation-data"><p>Non attiva il provider commerciale. Le operazioni richiedono la pausa di manutenzione e l’arresto dei writer esterni. Nessun file viene cancellato.</p><p>Prima di ripristinare la versione precedente, sospendi il fallback, attendi la scadenza completa e conferma l’idoneità. Non rimuovere la pausa durante il ripristino dei sorgenti.</p>';
         $op=$result['operation']??null;
@@ -84,6 +85,7 @@ v=swap(v,'    public static function apiCache(array $m,array $r): void {',r'''  
         if($valid&&in_array($status,['preview','confirmed'],true)){
             $body.='<p><strong>'.self::e($status==='preview'?'Anteprima confermata':'Transizione confermata').'</strong> · '.self::e($ops[$op]).'</p>';
             if(isset($modes[$result['mode']??'']))$body.='<p>Autorità: '.self::e($modes[$result['mode']]).' · Revisione: '.(int)($result['revision']??0).'</p>';
+            if($op==='public-page-verify-rollback'&&($result['version_rollback_ready']??null)===true)$body.='<p class="alert alert-secondary">Idoneità verificata in sola lettura. Mantieni la pausa e arrestati i writer esterni durante il ripristino.</p>';
             if(is_int($result['not_before']??null))$body.='<p>Non prima di: '.self::e(gmdate('Y-m-d H:i:s',$result['not_before'])).' UTC</p>';
             if(is_array($result['legacy']??null))$body.='<p>File legacy: '.(int)($result['legacy']['files']??0).' · Ancora validi: '.(int)($result['legacy']['fresh']??0).'</p>';
         }elseif($valid&&in_array($status,['preview-unavailable','outcome-unconfirmed'],true)){
