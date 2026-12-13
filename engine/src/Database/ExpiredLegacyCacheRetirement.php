@@ -11,8 +11,12 @@ final class DF_ExpiredLegacyCacheRetirement {
     private const LIMIT=10000;
     private const MAX_FILE=4194304;
     private const MAX_TOTAL=16777216;
-    public function __construct(private string $root,private PDO $pdo,private DF_RuntimeAuthority $authority,private Closure $authorize,private string $approvalKey){
+    private DF_RuntimeAuthority $authority;
+    public function __construct(private string $root,private PDO $pdo,private Closure $authorize,private string $approvalKey){
         if(strlen($approvalKey)<32||realpath($root)!==$root||is_link($root)||$pdo->getAttribute(PDO::ATTR_DRIVER_NAME)!=='mysql'||(int)$pdo->getAttribute(PDO::ATTR_ERRMODE)!==PDO::ERRMODE_EXCEPTION||$pdo->getAttribute(PDO::ATTR_PERSISTENT)||$pdo->getAttribute(PDO::ATTR_EMULATE_PREPARES)||!$pdo->getAttribute(PDO::ATTR_AUTOCOMMIT)||$pdo->inTransaction())throw new LogicException('Invalid observation context');
+        // Observe the ledger and query cache rows through the very same PDO.
+        // A different database cannot accidentally authorize SQL absence.
+        $this->authority=new DF_RuntimeAuthority($root,static fn()=>$pdo,static fn()=>false);
     }
     private function guard(int $actor):array{
         DF_PortalWriterBarrier::assertExclusive($this->root);
