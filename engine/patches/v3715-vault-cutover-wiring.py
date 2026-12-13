@@ -27,9 +27,10 @@ def edit(rel,changes):
     subprocess.run(['php','-l',str(p)],check=True)
 cred='app/modules/search-engine/services/CreatorsCredentials.php'
 edit(cred,[
-("if($state['authority']==='mysql'){try{return self::fromVault($repo->resolveForMarketplace($marketCode));}catch(Throwable $e){return self::emptyVault('invalid_mysql_vault');}}",r"""if($state['authority']==='mysql'){
+("if($state['authority']==='mysql'){try{return self::fromVault($row);}catch(Throwable $e){return self::emptyVault('invalid_mysql_vault');}}",r"""if($state['authority']==='mysql'){
                 try{
-                    $route=$repo->marketplaceAssignments()[$marketCode]['profile_id']??null;
+                    $row=$repo->resolveForMarketplace($marketCode);
+                    $route=$row['route_profile_id']??null;
                     if(!is_string($route))return self::emptyVault('invalid_mysql_vault');
                     $required=array_map('strtoupper',(array)($config['require_marketplace_profiles']??[]));
                     if(($route==='implicit'&&in_array($marketCode,$required,true))||
@@ -51,11 +52,11 @@ repo='app/services/CreatorsVaultRepository.php'
 edit(repo,[
 ("private const PROFILES = ['default','shared','it','de','fr','es','uk','nl','pl','disabled'];","private const PROFILES = ['default','shared','it','de','fr','es','uk','nl','pl','disabled','implicit'];"),
 ("$profile=$assignments[$marketplace]['profile_id'];\n        $resolved=$this->resolveProfile($profile);","$profile=$assignments[$marketplace]['profile_id'];\n        // Implicit default is a route alias, not a second copy of credentials.\n        $resolved=$this->resolveProfile($profile==='implicit'?'default':$profile);"),
+("return $resolved===null?null:['marketplace'=>$marketplace]+$resolved;","return $resolved===null?null:['marketplace'=>$marketplace,'route_profile_id'=>$profile]+$resolved;"),
 ])
 admin='app/modules/admin/CreatorsVaultAdmin.php'
 edit(admin,[
 ("private const PROFILES=['default','shared','it','de','fr','es','uk','nl','pl','disabled'];","private const PROFILES=['default','shared','it','de','fr','es','uk','nl','pl','disabled','implicit'];"),
-("$canImport=$authority==='file'&&$empty&&$defaultReady;","$canImport=$authority==='file'&&$empty&&$defaultReady;"),
 # Import and activation are separate explicit actions: compare the source
 # again before activating, not just the snapshot captured before import.
 ("$operation=$canImport?'import_activate':","$operation=$canImport?'import':"),
