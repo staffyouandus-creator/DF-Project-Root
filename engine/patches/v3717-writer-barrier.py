@@ -242,18 +242,18 @@ resume_helper="    private static function writerBarrierResumeForm(array $barrie
 needle="    /** Existing API & Cache dashboard maintenance view, independent of paused readers. */\n"
 s=replace_once(s,needle,resume_helper+needle,'Admin writer resume form helper')
 start=s.index('public static function runtimeMaintenance(')
-end=s.index('public static function filesystemInventory(',start)
+end=s.index('public static function publicPageCacheMaintenance(',start)
 segment=s[start:end]
-old="""        $body.='</div></div><a class="btn btn-outline-secondary btn-sm" href="/admin/index.php?section=api-cache&amp;dataset=real">Torna al dashboard</a></div></section>';
+old="""        $body.='</div></div><p class="mt-3"><a class="btn btn-outline-secondary" href="/admin/index.php?section=api-cache&amp;dataset=real&amp;runtime_maintenance=1">Torna alla manutenzione runtime</a></p></div></section>';
         self::shell('API & Cache Dashboard',$body,$m,'api-cache');
 """
-new="""        $body.='</div></div><a class="btn btn-outline-secondary btn-sm" href="/admin/index.php?section=api-cache&amp;dataset=real">Torna al dashboard</a></div></section>';
+new="""        $body.='</div></div><p class="mt-3"><a class="btn btn-outline-secondary" href="/admin/index.php?section=api-cache&amp;dataset=real&amp;runtime_maintenance=1">Torna alla manutenzione runtime</a></p></div></section>';
         $body.=self::writerBarrierResumeForm($barrier,$ready);
         self::shell('API & Cache Dashboard',$body,$m,'api-cache');
 """
 if segment.count(old)!=1:raise RuntimeError('Runtime maintenance resume placement anchor mismatch')
 segment=segment.replace(old,new,1)
-s=s[:start]+segment+s[end]
+s=s[:start]+segment+s[end:]
 write(path,s)
 
 path='app/config/release-manifest.php'
