@@ -32,6 +32,17 @@ new=inventory(root)
 changed={p for p in old if old[p]!=new.get(p)}
 expected={'app/config/release-manifest.php','app/modules/admin/AdminController.php','app/modules/admin/AdminScreen.php','app/services/PortalWriterBarrier.php'}
 assert changed==expected and set(new)==set(old)
+# Exact isolation: adjacent Admin views must remain byte-identical.
+screen='app/modules/admin/AdminScreen.php'
+before=(work/'v3716-baseline'/screen).read_text(encoding='utf-8')
+after=(root/screen).read_text(encoding='utf-8')
+def method(src,name):
+    start=src.index('    public static function '+name+'(')
+    end=src.index('\n    }',start)+len('\n    }')
+    return src[start:end]
+for name in ('legacyResidualMaintenance','publicPageCacheMaintenance','filesystemInventory','apiCache'):
+    assert method(before,name)==method(after,name), 'Unexpected regression in Admin '+name
+assert method(after,'runtimeMaintenance').count('self::writerBarrierResumeForm($barrier,$ready)')==1
 assert len(new)==1528 and sum(p.endswith('.php') for p in new)==522
 assert "'version'=>'3.7.17'" in (root/'app/config/release-manifest.php').read_text(encoding='utf-8')
 assert "$m['version']==='3.7.17'&&$m['channel']==='stable'" in (root/'app/modules/admin/AdminController.php').read_text(encoding='utf-8')
