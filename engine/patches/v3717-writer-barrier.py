@@ -247,10 +247,19 @@ s=replace_once(s,old,new,'Admin result explanation')
 resume_helper="    private static function writerBarrierResumeForm(array $barrier,bool $ready):string {\n        if(!$ready||($barrier['can_resume']??false)!==true)return '';\n        $fields='<input type=\"hidden\" name=\"runtime_phase\" value=\"execute\"><input type=\"hidden\" name=\"runtime_operation\" value=\"resume-writers\"><label class=\"form-check mb-3\"><input class=\"form-check-input\" type=\"checkbox\" name=\"runtime_pause_release_confirmed\" value=\"1\" required> Confermo che backup e verifiche sono conclusi, non ci sono writer esterni in esecuzione e autorizzo la riapertura.</label>'.self::field('runtime_password','Conferma password amministrativa','password','current-password',256);\n        return '<section class=\"card mb-3\"><div class=\"card-header\"><h2 class=\"card-title\">Ripristino operatività</h2></div><div class=\"card-body\">'.self::form('runtime_authority_transition',$fields,'Ripristina operatività').'</div></section>';\n    }\n"
 needle="    /** Existing API & Cache dashboard maintenance view, independent of paused readers. */\n"
 s=replace_once(s,needle,resume_helper+needle,'Admin writer resume form helper')
-old="        $body.='</div></div><p class=\"mt-3\"><a class=\"btn btn-outline-secondary\" href=\"/admin/index.php?section=api-cache&amp;dataset=real&amp;runtime_maintenance=1\">Torna alla manutenzione runtime</a></p></div></section>';\n        self::shell('API & Cache Dashboard',$body,$m,'api-cache');\n"
-new="        $body.='</div></div><p class=\"mt-3\"><a class=\"btn btn-outline-secondary\" href=\"/admin/index.php?section=api-cache&amp;dataset=real&amp;runtime_maintenance=1\">Torna alla manutenzione runtime</a></p></div></section>';\n        $body.=self::writerBarrierResumeForm($barrier,$ready);\n        self::shell('API & Cache Dashboard',$body,$m,'api-cache');\n"
-if s.count(old) not in (1,2):raise RuntimeError('Admin writer resume form placement: unexpected anchor count')
-s=s.replace(old,new,1)
+start=s.index('public static function runtimeMaintenance(')
+end=s.index('public static function filesystemInventory(',start)
+segment=s[start:end]
+old="""        $body.='</div></div><a class="btn btn-outline-secondary btn-sm" href="/admin/index.php?section=api-cache&amp;dataset=real">Torna al dashboard</a></div></section>';
+        self::shell('API & Cache Dashboard',$body,$m,'api-cache');
+"""
+new="""        $body.='</div></div><a class="btn btn-outline-secondary btn-sm" href="/admin/index.php?section=api-cache&amp;dataset=real">Torna al dashboard</a></div></section>';
+        $body.=self::writerBarrierResumeForm($barrier,$ready);
+        self::shell('API & Cache Dashboard',$body,$m,'api-cache');
+"""
+if segment.count(old)!=1:raise RuntimeError('Runtime maintenance resume placement anchor mismatch')
+segment=segment.replace(old,new,1)
+s=s[:start]+segment+s[end]
 old="""        $body=self::apiCacheRenderer()->apiCache($m,$r);
         if(($r['runtime_maintenance_allowed']??false)===true)$body.='<div class="card mb-3"><div class="card-body"><a class="btn btn-outline-primary btn-sm" href="/admin/index.php?section=api-cache&amp;dataset=real&amp;runtime_maintenance=1">Autorità runtime MySQL</a> <a class="btn btn-outline-primary btn-sm" href="/admin/index.php?section=api-cache&amp;dataset=real&amp;filesystem_inventory=1">Manutenzione filesystem</a></div></div>';
 """
