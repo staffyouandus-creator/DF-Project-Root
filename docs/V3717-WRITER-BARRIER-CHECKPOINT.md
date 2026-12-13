@@ -18,7 +18,7 @@ Rendere il blocco manutentivo osservabile e il suo rilascio amministrativo espli
 
 ### Modifiche previste
 
-Delta cumulativo: **cinque file sostituiti, nessuna aggiunta o rimozione, nessun DDL**.
+Delta cumulativo: **quattro file sostituiti, nessuna aggiunta o rimozione, nessun DDL**.
 
 1. `app/services/PortalWriterBarrier.php`
    - `adminStatus()` osserva marker e lock senza crearli o modificarli.
@@ -27,22 +27,19 @@ Delta cumulativo: **cinque file sostituiti, nessuna aggiunta o rimozione, nessun
    - Acquisisce il lock stabile in esclusiva, verifica che il marker sia ancora lo stesso file (device/inode), rimuove soltanto il marker e verifica che il lock stabile sia rimasto invariato.
    - Rifiuta symlink, directory, hardlink, lock assente/non sicuro, marker cambiato e richieste cooperative ancora attive.
 
-2. `app/modules/admin/AdminApiCacheOperational.php`
-   - Aggiunge al report del cockpit uno stato read-only della barriera writer.
-
-3. `app/modules/admin/AdminController.php`
+2. `app/modules/admin/AdminController.php`
    - Sposta il gate di manutenzione alla release stabile v3.7.17.
    - Aggiunge l'operazione `resume-writers` nel percorso amministrativo protetto.
    - Richiede sessione Admin valida, MFA, CSRF, password riconfermata e conferma esplicita che backup/verifiche siano conclusi e non ci siano writer esterni in esecuzione.
    - Registra audit SQL di intento prima del rilascio e di esito dopo, correlati da operation ID casuale. Se l'audit dell'esito non è confermato, la UI lo segnala senza suggerire un replay automatico.
 
-4. `app/modules/admin/AdminScreen.php`
-   - Mostra stato e motivazione nel cockpit API & Cache e nella pagina Autorità runtime.
+3. `app/modules/admin/AdminScreen.php`
+   - Mostra stato e motivazione nella pagina Autorità runtime, raggiungibile dalla sezione API & Cache.
    - Il comando «Ripristina operatività» compare soltanto quando il marker è un file regolare e la barriera è drenata.
    - Il modulo di rilascio è separato dal modulo runtime preesistente, mantenendo invariata la selezione dei form e delle operazioni già presenti.
    - Dopo il rilascio ricorda di verificare Search/Compare prima di riattivare cron o writer esterni.
 
-5. `app/config/release-manifest.php`
+4. `app/config/release-manifest.php`
    - Aggiorna la release Portal/Blog a v3.7.17.
 
 ## Regole di sicurezza permanenti
@@ -57,7 +54,7 @@ Delta cumulativo: **cinque file sostituiti, nessuna aggiunta o rimozione, nessun
 ## QA disponibile
 
 - Overlay v3.7.17 applicato localmente al candidato ricostruito dal kit v3.7.16.
-- PHP lint mirato dei cinque file modificati: superato nell'ambiente locale disponibile.
+- PHP lint mirato dei quattro file modificati: superato nell'ambiente locale disponibile.
 - Test sintetico dedicato `test-v3717-writer-barrier.php`: **21/21 asserzioni superate**, incluse richieste ancora attive, rilascio corretto, conservazione dell'inode, marker symlink/directory/hardlink, lock symlink/assente e directory config mancante.
 - Test HTTP Admin cumulativo `test-v3717-admin-http.py`: predisposto per eseguire le regressioni precedenti e verificare rilascio, replay innocuo, audit e stato nel cockpit.
 - Workflow GitHub Actions v3.7.17: [run 49121313712](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49121313712), in corso. Audit cronologia: [run 49121313688](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49121313688), superato.
