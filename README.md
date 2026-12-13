@@ -2,14 +2,16 @@
 
 Repository pubblico, reso tale su richiesta del proprietario, per modernizzare il motore applicativo DealFinder e migrare progressivamente il rendering pubblico preservando integralmente il sito esistente. Non inserire credenziali, segreti, configurazioni private, cache, lock o backup di produzione.
 
-Ultimo aggiornamento: **12 dicembre 2026**.
+Ultimo aggiornamento: **13 dicembre 2026**.
 
 ## Produzione AlterVista
 
-- Baseline di produzione confermata dall'utente: **Portale v3.7.12**.
-- Riepilogo versioni Admin verificato via HTTP: Portal **v3.7.12**, Blog **v3.7.12**, Search **v4.3.16**, Compare **v4.3.16**, Hub **v9.4.0**.
-- Le autorità MySQL già consolidate (configurazioni, SEO, Blog, campagne HERO, stati e dati commerciali) devono essere riutilizzate: non ripetere cutover o migrazioni già completate.
-- La produzione non è stata modificata dalle attività di questa branch.
+- Baseline di produzione confermata dall'utente: **Portale v3.7.16**.
+- Riepilogo versioni Admin: Portal **v3.7.16**, Blog **v3.7.16**, Search **v4.3.16**, Compare **v4.3.16**, Hub **v9.4.0**.
+- Il Vault Creators e le autorità MySQL già consolidate restano attivi; non ripetere cutover, migrazioni o importazioni già completate.
+- Il 13 dicembre 2026 la riconciliazione live read-only ha osservato sette residui, tutti classificati «Differente, SQL autorevole», revisione 2. Nessuna cancellazione eseguita o autorizzata; i sette file restano conservati.
+- Search e Compare hanno restituito il messaggio fail-closed durante una manutenzione perché il marker `app/config/portal-writers.pause` era ancora presente. Il proprietario ha chiarito che il marker non era stato ancora rimosso: non è una regressione dei motori Search/Compare e non richiede modifiche ai loro endpoint.
+- Nessun deploy o modifica live è stata eseguita dall'assistente. L'installazione v3.7.16 è stata confermata dall'utente.
 
 ## Sviluppo corrente
 
@@ -20,31 +22,23 @@ Ultimo aggiornamento: **12 dicembre 2026**.
 - Next.js viene compilato in output statico; AlterVista non deve richiedere un processo Node persistente. Le letture dati restano same-origin verso API PHP, con fallback PHP durante la migrazione.
 - Nessun deploy automatico, DDL, cambio di autorità o modifica alle pagine pubbliche.
 
-### QA completa della candidata v3.7.13
+- Branch operativo: `work/v3.7.17`.
+- Versione candidata: **v3.7.17**, in QA cumulativa; **non installata**.
+- Baseline: v3.7.16 confermata in produzione; ROOT di laboratorio ricostruita dal baseline esatto e dal delta v3.7.16.
+- Stack di laboratorio: Next.js 16.5.1, React 19.2.1 e TypeScript 5.9.3.
+- Next.js viene compilato in output statico; AlterVista non deve richiedere un processo Node persistente. Le letture dati restano same-origin verso API PHP, con fallback PHP durante la migrazione.
+- Nessun deploy automatico, DDL, cambio di autorità o modifica alle pagine pubbliche.
 
-Le due esecuzioni GitHub Actions sul commit `bdc4f81d54a62044d358b852e4f5c11f9caeee2d` sono terminate con successo:
+### QA cumulativa della candidata v3.7.17
 
-- [Full ROOT, MySQL e release QA — run 49009224818](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49009224818).
-- [Sviluppo, regressione v3.7.12 e Next.js QA — run 49009224838](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49009224838).
+La candidata aggiunge soltanto il controllo operativo della barriera writer:
 
-Risultati verificati in ambienti isolati:
-
-- ROOT v3.7.12 ricostruita: 1.519 file / 513 PHP; ROOT candidata: 1.522 file / 516 PHP.
-- PHP 8.0 lint: 516/516.
-- Regressione autorità runtime MySQL: 83 asserzioni su database usa-e-getta.
-- Admin login, MFA/TOTP e manutenzione read-only: 21 controlli.
-- HTTP e sitemap: 749/749 URL.
-- Parità DOM/visual desktop-mobile: 18/18; 12 screenshot pixel-identici e gli altri entro le tolleranze dichiarate.
-- Product Detail: 24 asserzioni contratto, 6 client API, 18 browser con API e 40 HTTP PHP loopback.
-- Build Next.js/TypeScript e contratti: superati nei job obbligatori.
-
-I risultati CI non sono un collaudo live AlterVista: la pipeline dichiara database sintetico, nessuna certificazione live e nessun deploy.
-
-**Inventario persistenze:** 388 sorgenti PHP first-party analizzati nella ROOT esatta; 75 contengono indicatori di scrittura. Il report redatto rileva 129 righe con mutazioni file, 55 aperture file, 83 indicatori di lock, 122 transazioni SQL e 141 mutazioni SQL. Sono riferimenti per il censimento dei writer, non prova di copertura o autorità MySQL. Nessuna configurazione privata, token o payload runtime è stato letto.
-
-**Stato del KIT-RILASCIO:** la candidata v3.7.13 è in aggiornamento cumulativo. Il delta precedente (Product Detail) è stato ampliato con l'isolamento della chiave Creators Vault; la nuova PATCH ROOT avrà sei sostituzioni e tre aggiunte, con rollback corrispondente. Non installare il vecchio kit finché la nuova QA e il nuovo KIT-RILASCIO non sono confermati. Il manifest non prevede DDL, migrazioni, cambi di autorità o file SQL da eseguire. Il pacchetto è una candidata installabile, ma non risulta installata: la produzione resta v3.7.12.
-
-Il precedente artefatto `DealFinder-v3.7.12-kit-verifica-NON-INSTALLARE` resta un pacchetto di verifica/ricostruzione e non deve essere caricato su AlterVista.
+- Stato read-only del marker e del lock stabile nel cockpit Admin API & Cache e nella pagina Autorità runtime.
+- Rilascio esplicito di `portal-writers.pause` solo da Admin, con CSRF, MFA, password riconfermata, conferma esplicita, lock esclusivo e audit intento/esito.
+- Il rilascio rimuove soltanto un marker regolare a collegamento singolo; il file `portal-writer-barrier.lock` e il suo inode sono conservati. Marker symlink, hardlink, directory, lock assente/non sicuro o writer ancora attivi bloccano l'operazione.
+- Delta previsto: cinque file sostituiti, zero file aggiunti/rimossi, nessun DDL e nessuna modifica ai template pubblici.
+- Test locale del nuovo servizio: 21 asserzioni sintetiche superate; lint PHP mirato superato. Questi test non sostituiscono la QA completa della ROOT.
+- GitHub Actions v3.7.17: run [49118346821](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49118346821) e audit cronologia [49118346748](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49118346748), in corso al momento dell'aggiornamento. Nessun kit installabile va usato prima del completamento e della verifica degli artefatti.
 
 ### Sicurezza della cronologia Git
 
@@ -68,20 +62,23 @@ Il repository è pubblico su richiesta del proprietario. Il workflow `.github/wo
 
 ## Versionamento
 
-- Versioni di prodotto semplici e sequenziali: **v3.7.12** installata, **v3.7.13** in sviluppo.
+- Versioni di prodotto semplici e sequenziali: **v3.7.16** installata, **v3.7.17** in sviluppo.
 - Non creare sottoversioni o RC visibili per le normali correzioni interne.
 - Identificativi di branch, commit, job e fixture sono metadati tecnici, non versioni da mostrare agli utenti.
 - Incrementare la versione di prodotto solo per un blocco funzionale completato e collaudato.
 
-## Roadmap prioritaria
+## Roadmap prioritaria — chiusura sequenziale
 
-1. **Chiudere la ricognizione delle persistenze:** usare la classificazione `docs/PERSISTENCE-AUTHORITY-CLASSIFICATION.md`; verificare i writer effettivi e distinguere fallback, repliche, lock, temporanei e media. Non ripetere i cutover R6/R7/R8/R10/R11/R16 né la promozione runtime/token/discovery già confermata.
-2. **Verificare la sicurezza dell'intera cronologia Git:** attendere e valutare l'audit Gitleaks su tutti i ref. Eventuali findings richiedono rotazione delle credenziali reali e una decisione separata prima di qualsiasi riscrittura della cronologia pubblica.
-3. **Verificare i residui CMS e Newsletter**, riutilizzando le autorità R7/R10 e le tabelle `df_newsletter_*` già esistenti; non ricreare tabelle né migrare di nuovo i domini già attivi.
-4. **Completare l'attivazione sicura del vault Creators:** la candidata introduce la chiave AES-256-GCM dedicata, separata dal TOTP e dalle credenziali DB; lo schema e l'autorità MySQL restano inattivi finché non saranno approvati chiave esterna, migrazione manuale, MFA e preflight. La CI usa ambienti isolati; non implica una migrazione dell'autorità di produzione.
-5. **Proseguire la replatform Next.js App Router, React e TypeScript**, in output statico e per blocchi riutilizzabili: catalogo, categorie/collezioni, schede prodotto, Blog, Search, Compare e homepage. API PHP same-origin e fallback PHP restano disponibili durante la transizione.
-6. **Promuovere le pagine solo dopo parità completa:** URL, HTML/DOM, grafica desktop/mobile, lingue, SEO, metadati, link, interazioni, accessibilità e prestazioni. Migrazione reversibile pagina per pagina.
-7. **Rilascio unico cumulativo:** patch ROOT, rollback ROOT, manifest SHA-256, ZIP compatibile AlterVista/Windows, test installazione e istruzioni essenziali.
+1. **Architettura e infrastruttura** — chiusa per perimetro architetturale.
+2. **Persistenza MySQL** — in corso: completare verifica writer effettivi, residui CMS/Newsletter, autorità e retention; preservare i sette residui già riconciliati.
+3. **Sicurezza applicativa** — in attesa della chiusura del punto 2.
+4. **Backend e CMS nativo** — in attesa della chiusura del punto 3.
+5. **API e servizi applicativi** — in attesa della chiusura del punto 4.
+6. **Automazione QA e rilasci** — in attesa della chiusura del punto 5 e della verifica live della prossima patch.
+7. **Replatform Next.js** — non avviare prima della chiusura dei punti 1–6.
+8. **Evoluzione frontend stile DealSeek**.
+9. **Catalogo commerciale evoluto**.
+10. **Storico prezzi, coupon e funzionalità commerciali aggiuntive**.
 
 ## Vincoli permanenti
 
