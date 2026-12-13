@@ -1,0 +1,87 @@
+<?php
+declare(strict_types=1);
+if(PHP_SAPI!=='cli'||getenv('GITHUB_ACTIONS')!=='true'||getenv('DF_V3716_DISPOSABLE')!=='YES')throw new RuntimeException('Disposable CI only');
+$root=realpath($argv[1]??'');$source=realpath($argv[2]??'');$temp=realpath(getenv('RUNNER_TEMP')?:'');
+if(!$root||!$source||!$temp||!str_starts_with($root,$temp.'/')||!str_starts_with($source,$temp.'/')||basename($root)!=='df-retirement-fixture'||basename($source)!=='df-runtime-wiring-candidate'||scandir($root)!==['.','..'])throw new RuntimeException('Fresh fixture required');
+require_once $source.'/app/services/ExpiredLegacyCacheRetirement.php';
+$connect=static fn()=>new PDO('mysql:host=127.0.0.1;port=3306;dbname=df_retirement_fixture;charset=utf8mb4','dfqa','dfqa-disposable-only',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false,PDO::ATTR_PERSISTENT=>false,PDO::ATTR_AUTOCOMMIT=>true,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
+$p=$connect();
+if($p->query('SELECT DATABASE()')->fetchColumn()!=='df_retirement_fixture'||$p->query('SELECT CURRENT_USER()')->fetchColumn()!=='dfqa@%'||(int)$p->query('SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE()')->fetchColumn()!==0)throw new RuntimeException('Fresh DB required');
+foreach(['runtime-authority-candidate-NOT-FOR-DEPLOY.sql','api-cache-candidate-NOT-FOR-DEPLOY.sql'] as $name){
+    $sql=file_get_contents(dirname(__DIR__).'/migrations/mysql/'.$name);
+    foreach(explode(';',preg_replace('/^--.*$/m','',$sql)) as $stmt)if(trim($stmt)!=='')$p->exec($stmt);
+}
+$p->exec("INSERT INTO df_runtime_authority VALUES(1,1,'mysql',2)");
+$cfg=$root.'/app/config';$pc=$root.'/app/cache';$base=$root.'/app/modules/search-engine/cache';$state=$root.'/app/modules/search-engine/runtime/state';
+foreach([$cfg,$pc,$base.'/creators',$base.'/suggestions',$state] as $dir)mkdir($dir,0700,true);
+$pause=$cfg.'/portal-writers.pause';touch($pc.'/portal-writer-barrier.lock');
+file_put_contents($cfg.'/'.DF_RuntimeAuthority::GUARD,DF_RuntimeAuthority::GUARD_BYTES);
+$authority=new DF_RuntimeAuthority($root,$connect,static fn()=>false);
+$authorized=true;$n=0;
+function ck(bool $b,string $label):void{global $n;if(!$b)throw new RuntimeException('FAIL '.$label);$n++;}
+function rejected(callable $f,string $label):void{try{$f();}catch(Throwable){ck(true,$label);return;}ck(false,$label);}
+$tx=new DF_ExpiredLegacyCacheRetirement($root,$p,$authority,static function(int $id)use(&$authorized):bool{return $authorized&&$id===1;},random_bytes(32));
+$run=static fn(callable $f)=>DF_PortalWriterBarrier::withExclusive($root,$f);
+$preview=static fn()=> $run(static fn()=>$tx->preview(1));
+$execute=static fn(array $plan)=>$run(static fn()=>$tx->execute(1,$plan['valid_until'],$plan['approval']));
+$now=time();$old=$now-3*86400;
+function fixture(string $dir,string $namespace,string $key,int $stored,int $expires,int $mtime):string{
+    $file=$dir.'/'.$namespace.'-'.hash('sha256',$key).'.json';
+    file_put_contents($file,json_encode(['expires_at'=>$expires,'value'=>['synthetic'=>true],'stored_at'=>$stored],JSON_THROW_ON_ERROR));touch($file,$mtime);return $file;
+}
+$one=fixture($base.'/creators','creators-search','one',$old,$old+60,$old);
+$two=fixture($base.'/suggestions','autocomplete','two',$old,$old+60,$old);
+$fresh=fixture($base.'/creators','creators-search','fresh',$now-60,$now+60,$now-60);
+$recentExpiry=fixture($base.'/creators','creators-search','recent-expiry',$old,$now-60,$old);
+$recentMtime=fixture($base.'/creators','creators-items','recent-mtime',$old,$old+60,$now-60);
+$present=fixture($base.'/creators','creators-items','sql-present',$old,$old+60,$old);
+$raw=json_encode(['expires_at'=>$old+60,'value'=>['synthetic'=>true]],JSON_THROW_ON_ERROR);
+$q=$p->prepare('INSERT INTO df_api_cache(namespace,key_hash,stored_at,expires_at,payload,payload_sha256) VALUES(?,?,?,?,?,?)');
+$q->execute(['creators-items',hash('sha256','sql-present',true),$old,$old+60,$raw,hash('sha256',$raw,true)]);$q->closeCursor();
+$protected=[$one.'.lock',$base.'/creators/.cleanup-state',$base.'/creators/.mutation-state',$base.'/creators/creators-token-'.hash('sha256','synthetic').'.json',$base.'/creators/other-'.hash('sha256','synthetic').'.json',$base.'/suggestions/creators-search-'.hash('sha256','wrong-dir').'.json',$state.'/creators-budget.json',$cfg.'/creators-vault-key.local.php',$pc.'/portal-writer-barrier.lock'];
+foreach($protected as $file)if(!file_exists($file))file_put_contents($file,'SYNTHETIC_PROTECTED');
+$hashes=array_map('hash_file',array_fill(0,count($protected),'sha256'),$protected);
+rejected(fn()=>$tx->preview(1),'exclusive fence required');
+rejected($preview,'maintenance pause required');
+touch($pause);
+$authorized=false;rejected($preview,'authorization required');$authorized=true;
+$plan=$preview();
+ck($plan['eligible']===2&&$plan['batch_files']===2&&$plan['retained']===4&&$plan['deletion_executed']===false,'Strict eligibility and read-only preview');
+ck(is_file($one)&&is_file($two),'Preview preserves both candidates');
+ck(!str_contains(json_encode($plan),'creators-search-')&&!str_contains(json_encode($plan),'synthetic'),'Redacted report');
+rejected(fn()=>$run(fn()=>$tx->execute(2,$plan['valid_until'],$plan['approval'])),'Actor bound approval');
+rejected(fn()=>$run(fn()=>$tx->execute(1,time()-1,$plan['approval'])),'Expired approval');
+rejected(fn()=>$run(fn()=>$tx->execute(1,$plan['valid_until'],str_repeat('0',64))),'Wrong approval');
+$authorized=false;rejected(fn()=>$execute($plan),'Revoked authorization');$authorized=true;
+$p->exec("UPDATE df_runtime_authority SET revision=3 WHERE id=1");rejected(fn()=>$execute($plan),'Changed authority revision');
+$p->exec("UPDATE df_runtime_authority SET revision=2,authority='legacy' WHERE id=1");rejected($preview,'Legacy mode blocked');
+$p->exec("UPDATE df_runtime_authority SET authority='mysql' WHERE id=1");
+$plan=$preview();$q->execute(['creators-search',hash('sha256','one',true),$old,$old+60,$raw,hash('sha256',$raw,true)]);$q->closeCursor();
+rejected(fn()=>$execute($plan),'New SQL record invalidates approval');
+$p->exec("DELETE FROM df_api_cache WHERE namespace='creators-search'");
+$plan=$preview();file_put_contents($one,json_encode(['expires_at'=>$old+60,'value'=>['changed'=>true],'stored_at'=>$old]));touch($one,$old);
+rejected(fn()=>$execute($plan),'Changed content invalidates approval');
+$bad=$base.'/creators/creators-search-'.hash('sha256','bad').'.json';file_put_contents($bad,'{bad');touch($bad,$old);
+rejected($preview,'Malformed ordinary cache stops plan');unlink($bad);
+$link=$base.'/creators/creators-search-'.hash('sha256','symlink').'.json';symlink($one,$link);
+rejected($preview,'Symlink rejected');unlink($link);
+$link=$base.'/creators/creators-search-'.hash('sha256','hardlink').'.json';link($one,$link);
+rejected($preview,'Hardlink rejected');unlink($link);
+$p->exec("UPDATE df_api_cache SET payload_sha256=REPEAT(CHAR(0),32) WHERE namespace='creators-items'");
+rejected($preview,'Corrupt SQL is not absence');
+$p->exec("UPDATE df_api_cache SET payload_sha256=UNHEX(SHA2(payload,256)) WHERE namespace='creators-items'");
+$plan=$preview();$expectedBytes=filesize($one)+filesize($two);$r=$execute($plan);
+ck($r['status']==='confirmed'&&$r['removed']===2&&$r['bytes']===$expectedBytes,'Bounded retirement confirmed');
+ck(!file_exists($one)&&!file_exists($two),'Only eligible files retired');
+ck(is_file($fresh)&&is_file($recentExpiry)&&is_file($recentMtime)&&is_file($present),'Fresh or SQL-present files retained');
+ck($hashes===array_map('hash_file',array_fill(0,count($protected),'sha256'),$protected),'All protected files byte-identical');
+ck((int)$p->query('SELECT COUNT(*) FROM df_api_cache')->fetchColumn()===1&&$p->query('SELECT authority FROM df_runtime_authority')->fetchColumn()==='mysql','SQL rows and authority unchanged');
+rejected(fn()=>$execute($plan),'Replay rejected');
+ck($preview()['approval']===null,'Empty batch has no approval');
+for($i=0;$i<102;$i++)fixture($base.'/creators','creators-search','batch-'.$i,$old,$old+60,$old);
+$plan=$preview();ck($plan['eligible']===102&&$plan['batch_files']===100,'Batch cap 100');
+$r=$execute($plan);ck($r['status']==='confirmed'&&$r['removed']===100,'Bounded batch confirmed');
+$plan=$preview();ck($plan['eligible']===2&&$plan['batch_files']===2,'Remaining candidates need new approval');
+ck(is_file($pause)&&is_file($cfg.'/'.DF_RuntimeAuthority::GUARD),'Maintenance and authority markers retained');
+echo "PASS $n expired legacy cache retirement assertions; synthetic only\n";
+file_put_contents($root.'/../v3716-retirement-report.json',json_encode(['passed'=>true,'checks'=>$n,'production_changed'=>false,'synthetic_only'=>true],JSON_THROW_ON_ERROR)."\n");
