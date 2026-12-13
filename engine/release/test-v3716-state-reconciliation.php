@@ -1,0 +1,81 @@
+<?php
+declare(strict_types=1);
+if(PHP_SAPI!=='cli'||getenv('GITHUB_ACTIONS')!=='true'||getenv('DF_V3716_DISPOSABLE')!=='YES')throw new RuntimeException('Disposable CI only');
+$root=realpath($argv[1]??'');$source=realpath($argv[2]??'');$temp=realpath(getenv('RUNNER_TEMP')?:'');
+if(!$root||!$source||!$temp||!str_starts_with($root,$temp.'/')||!str_starts_with($source,$temp.'/')||basename($root)!=='df-state-fixture'||basename($source)!=='df-runtime-wiring-candidate'||scandir($root)!==['.','..'])throw new RuntimeException('Fresh fixture required');
+require_once $source.'/app/services/LegacyStateReconciliation.php';
+$p=new PDO('mysql:host=127.0.0.1;port=3306;dbname=df_state_fixture;charset=utf8mb4','dfqa','dfqa-disposable-only',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false,PDO::ATTR_PERSISTENT=>false,PDO::ATTR_AUTOCOMMIT=>true,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
+if($p->query('SELECT DATABASE()')->fetchColumn()!=='df_state_fixture'||$p->query('SELECT CURRENT_USER()')->fetchColumn()!=='dfqa@%'||(int)$p->query('SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE()')->fetchColumn()!==0)throw new RuntimeException('Fresh fixture DB required');
+foreach(['runtime-authority-candidate-NOT-FOR-DEPLOY.sql','api-cache-candidate-NOT-FOR-DEPLOY.sql','runtime-protection-candidate-NOT-FOR-DEPLOY.sql','discovery-registry-candidate-NOT-FOR-DEPLOY.sql','public-comparator-candidate-NOT-FOR-DEPLOY.sql'] as $name){
+    $sql=file_get_contents(dirname(__DIR__).'/migrations/mysql/'.$name);
+    foreach(explode(';',preg_replace('/^--.*$/m','',$sql)) as $stmt)if(trim($stmt)!=='')$p->exec($stmt);
+}
+$p->exec('CREATE TABLE df_users_audit_log(id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,user_id BIGINT UNSIGNED NOT NULL,event_at BIGINT UNSIGNED NOT NULL,event_type VARCHAR(100) NOT NULL,details_json TEXT NOT NULL) ENGINE=InnoDB');
+$p->exec('CREATE TABLE df_cache_operational_state(state_key VARBINARY(255) PRIMARY KEY,kind VARCHAR(16) NOT NULL,payload MEDIUMBLOB NOT NULL,payload_sha256 BINARY(32) NOT NULL,file_mtime BIGINT UNSIGNED NOT NULL,copied_at BIGINT UNSIGNED NOT NULL) ENGINE=InnoDB');
+$p->exec("INSERT INTO df_runtime_authority VALUES(1,1,'mysql',2)");
+$cfg=$root.'/app/config';$pc=$root.'/app/cache';$state=$root.'/app/modules/search-engine/runtime/state';
+foreach([$cfg,$pc,$state] as $dir)mkdir($dir,0700,true);
+$pause=$cfg.'/portal-writers.pause';touch($pc.'/portal-writer-barrier.lock');
+file_put_contents($cfg.'/'.DF_RuntimeAuthority::GUARD,DF_RuntimeAuthority::GUARD_BYTES);
+file_put_contents($cfg.'/'.DF_DiscoveryPersistence::GUARD,DF_DiscoveryPersistence::GUARD_BYTES);
+$now=time();$old=$now-86400;
+function enc(array $v):string{return json_encode($v,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);}
+function put(string $path,array $v):void{file_put_contents($path,enc($v));}
+$q=$p->prepare('INSERT INTO df_discovery_registry(domain,revision,payload,payload_sha256) VALUES(?,?,?,?)');
+$ledger='{"schema":1,"authority":"mysql"}';$q->execute(['authority',1,$ledger,hash('sha256',$ledger,true)]);$q->closeCursor();
+$a=$p->prepare('INSERT INTO df_users_audit_log(user_id,event_at,event_type,details_json) VALUES(?,?,?,?)');$a->execute([1,$now,'runtime.discovery.authority.activate','{}']);$a->closeCursor();
+$rate='endpoint-rate-limit.json';$hash=hash('sha256','synthetic-client');
+put($state.'/'.$rate,[$hash=>['window_start'=>$old,'count'=>3]]);
+$p->prepare('INSERT INTO df_runtime_rate_scope VALUES(?)')->execute([$rate]);
+$p->prepare('INSERT INTO df_runtime_rate_bucket VALUES(?,?,?,?)')->execute([$rate,hex2bin($hash),$old,3]);
+$circuit='creators-circuit-it.json';
+put($state.'/'.$circuit,['reason'=>'throttled','open_until'=>$old+60,'updated_at'=>$old]);
+$p->prepare('INSERT INTO df_runtime_circuit VALUES(?,?,?,?)')->execute([$circuit,'',0,$now]);
+$fx=['fetched_at'=>$old,'date'=>gmdate('Y-m-d',$old),'rates'=>['EUR'=>1,'GBP'=>0.85,'USD'=>1.1,'CAD'=>1.4,'AUD'=>1.5,'JPY'=>155,'CHF'=>0.95,'PLN'=>4.2,'SEK'=>11,'NOK'=>11]];
+put($state.'/ecb-eur-rates.json',$fx);
+$raw=enc(['expires_at'=>$old+6*86400,'value'=>$fx]);
+$p->prepare('INSERT INTO df_api_cache(namespace,key_hash,stored_at,expires_at,payload,payload_sha256) VALUES(?,?,?,?,?,?)')->execute(['ecb-eur-rates',hash('sha256','daily',true),$old,$old+6*86400,$raw,hash('sha256',$raw,true)]);
+$budget=['day'=>gmdate('Y-m-d',$old),'day_count'=>10,'last_at'=>$old];
+put($state.'/creators-budget.json',$budget);
+$budget['day_count']=11;
+$op=$p->prepare('INSERT INTO df_cache_operational_state VALUES(?,?,?,?,?,?)');
+$raw=enc($budget);$op->execute(['search:creators-budget.json','budget',$raw,hash('sha256',$raw,true),$old,$now]);$op->closeCursor();
+$diag=['schema'=>1,'since'=>$old,'updated'=>$now,'events'=>[]];put($pc.'/portal-runtime-diagnostics.json',$diag);
+$raw=enc($diag);$op->execute(['portal-runtime-diagnostics.json','diagnostics',$raw,hash('sha256',$raw,true),$now,$now]);$op->closeCursor();
+$nodes=['version'=>1,'markets'=>[]];put($state.'/creators-browse-nodes.json',$nodes);
+$raw=DF_SqlDiscoveryRegistry::canonical('browse_nodes',$nodes);$q->execute(['browse_nodes',1,$raw,hash('sha256',$raw,true)]);$q->closeCursor();
+put($state.'/creators-capabilities.json',['version'=>1,'marketplaces'=>[]]);
+file_put_contents($state.'/unrelated.json','SYNTHETIC_PROTECTED');
+$auth=true;$n=0;
+function ck(bool $b,string $label):void{global $n;if(!$b)throw new RuntimeException('FAIL '.$label);$n++;}
+function rejected(callable $f,string $label):void{try{$f();}catch(Throwable){ck(true,$label);return;}ck(false,$label);}
+$tx=new DF_LegacyStateReconciliation($root,$p,static function(int $id)use(&$auth):bool{return $auth&&$id===1;});
+$run=static fn(callable $f)=>DF_PortalWriterBarrier::withExclusive($root,$f);
+$observe=static fn()=>$run(static fn()=>$tx->observe(1));
+rejected(fn()=>$tx->observe(1),'Exclusive fence required');
+rejected($observe,'Pause required');
+touch($pause);
+$auth=false;rejected($observe,'Authorization required');$auth=true;
+$paths=[$state.'/'.$rate,$state.'/'.$circuit,$state.'/ecb-eur-rates.json',$state.'/creators-budget.json',$pc.'/portal-runtime-diagnostics.json',$state.'/creators-browse-nodes.json',$state.'/creators-capabilities.json',$state.'/unrelated.json'];
+$hashes=array_map('hash_file',array_fill(0,count($paths),'sha256'),$paths);
+$snapshot=static function()use($p):array{$out=[];foreach(['df_runtime_authority','df_runtime_rate_scope','df_runtime_rate_bucket','df_runtime_circuit','df_api_cache','df_discovery_registry','df_cache_operational_state','df_users_audit_log'] as $table)$out[$table]=$p->query('SELECT * FROM '.$table)->fetchAll(PDO::FETCH_ASSOC);return $out;};
+$before=$snapshot();
+$r=$observe();
+ck($r['complete']&&$r['revision']===2&&$r['files']===7&&!$r['deletion_authorized'],'Complete seven-file observation');
+ck($r['counts']===['equal'=>4,'different_sql_authoritative'=>2,'missing_sql'=>1,'unconfirmed'=>0],'Expected comparisons');
+foreach([$rate=>'equal',$circuit=>'different_sql_authoritative','ecb-eur-rates.json'=>'equal','creators-budget.json'=>'different_sql_authoritative','portal-runtime-diagnostics.json'=>'equal','creators-browse-nodes.json'=>'equal','creators-capabilities.json'=>'missing_sql'] as $name=>$status)ck($r['rows'][$name]['status']===$status,'Classification '.$name);
+$report=enc($r);
+ck(!str_contains($report,$hash)&&!str_contains($report,'day_count')&&!str_contains($report,'SYNTHETIC_PROTECTED'),'Report redacted');
+ck($before===$snapshot(),'SQL unchanged');
+ck($hashes===array_map('hash_file',array_fill(0,count($paths),'sha256'),$paths),'Files byte identical');
+$p->exec("UPDATE df_runtime_authority SET authority='legacy' WHERE id=1");rejected($observe,'Runtime authority required');$p->exec("UPDATE df_runtime_authority SET authority='mysql' WHERE id=1");
+unlink($cfg.'/'.DF_DiscoveryPersistence::GUARD);rejected($observe,'Discovery authority required');file_put_contents($cfg.'/'.DF_DiscoveryPersistence::GUARD,DF_DiscoveryPersistence::GUARD_BYTES);
+$p->exec("UPDATE df_discovery_registry SET payload_sha256=REPEAT(CHAR(0),32) WHERE domain='browse_nodes'");
+$r=$observe();ck(!$r['complete']&&$r['rows']['creators-browse-nodes.json']['status']==='unconfirmed','Corrupt SQL is unconfirmed');
+$p->exec("UPDATE df_discovery_registry SET payload_sha256=UNHEX(SHA2(payload,256)) WHERE domain='browse_nodes'");
+file_put_contents($state.'/'.$rate,'{broken');$r=$observe();ck(!$r['complete']&&$r['rows'][$rate]['status']==='unconfirmed','Malformed local file retained');
+ck(file_get_contents($state.'/'.$rate)==='{broken','No repair');
+unlink($state.'/'.$rate);symlink($state.'/unrelated.json',$state.'/'.$rate);$r=$observe();ck(!$r['complete']&&$r['rows'][$rate]['status']==='unconfirmed'&&is_link($state.'/'.$rate),'Symlink rejected and preserved');
+ck(is_file($pause)&&is_file($cfg.'/'.DF_RuntimeAuthority::GUARD)&&is_file($cfg.'/'.DF_DiscoveryPersistence::GUARD),'All markers preserved');
+echo "PASS $n read-only residual state comparison assertions; synthetic only\n";
+file_put_contents($root.'/../v3716-state-report.json',enc(['passed'=>true,'checks'=>$n,'production_changed'=>false,'synthetic_only'=>true])."\n");
