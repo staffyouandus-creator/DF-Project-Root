@@ -30,7 +30,7 @@ shutil.copytree(root,work/'v3716-baseline')
 run('engine/patches/v3717-writer-barrier.py',root)
 new=inventory(root)
 changed={p for p in old if old[p]!=new.get(p)}
-expected={'app/config/release-manifest.php','app/modules/admin/AdminController.php','app/modules/admin/AdminScreen.php','app/modules/admin/AdminApiCacheOperational.php','app/services/PortalWriterBarrier.php'}
+expected={'app/config/release-manifest.php','app/modules/admin/AdminController.php','app/modules/admin/AdminScreen.php','app/services/PortalWriterBarrier.php'}
 assert changed==expected and set(new)==set(old)
 assert len(new)==1528 and sum(p.endswith('.php') for p in new)==522
 assert "'version'=>'3.7.17'" in (root/'app/config/release-manifest.php').read_text(encoding='utf-8')
