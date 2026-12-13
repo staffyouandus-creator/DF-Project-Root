@@ -27,7 +27,7 @@ def edit(rel,changes):
     subprocess.run(['php','-l',str(p)],check=True)
 cred='app/modules/search-engine/services/CreatorsCredentials.php'
 edit(cred,[
-("if($state['authority']==='mysql'){try{return self::fromVault($row);}catch(Throwable $e){return self::emptyVault('invalid_mysql_vault');}}",r"""if($state['authority']==='mysql'){
+("if($state['authority']==='mysql'){try{return self::fromVault($repo->resolveForMarketplace($marketCode));}catch(Throwable $e){return self::emptyVault('invalid_mysql_vault');}}",r"""if($state['authority']==='mysql'){
                 try{
                     $row=$repo->resolveForMarketplace($marketCode);
                     $route=$row['route_profile_id']??null;
