@@ -1,0 +1,455 @@
+name: DealFinder v3.7.15 — cumulative full ROOT candidate QA
+# Package only after all isolated QA jobs succeed. No production deployment.
+on:
+  push:
+    branches: ['work/v3.7.15']
+    paths:
+      - 'engine/patches/v3715-*.py'
+      - 'engine/release/assemble-v3715-qa.py'
+      - 'engine/release/lint-v3715-root.py'
+      - 'engine/release/package-v3715-release.py'
+      - 'engine/release/test-v3715-*.php'
+      - 'engine/release/test-v3715-*.py'
+      - 'engine/tools/create-vault-key-local.ps1'
+      - 'engine/migrations/mysql/r17-creators-vault-v1.sql'
+      - '.github/workflows/v3715-cumulative-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dealfinder-v3-7-15-cumulative-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  next-contract:
+    uses: ./.github/workflows/r17-engine-lab.yml
+
+  root:
+    needs: [next-contract]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DF_FULL_ROOT_DISPOSABLE: 'YES'
+      DF_ASSEMBLE_STABLE: 'YES'
+      DF_V3713_DISPOSABLE: 'YES'
+      DF_V3714_DISPOSABLE: 'YES'
+      DF_V3715_DISPOSABLE: 'YES'
+      DF_R17_DISPOSABLE_MYSQL: 'YES'
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: disposable-root
+          MYSQL_DATABASE: my_dealfinder
+          MYSQL_USER: dfqa
+          MYSQL_PASSWORD: dfqa-disposable-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pdisposable-root"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 21dc1b1b9596dd6ff0f3f438f457835ee01bdb74
+          path: baseline-input
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, mbstring, dom, openssl, curl
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Assemble exact v3.7.14 baseline and cumulative v3.7.15 overlay
+        run: python3 engine/release/assemble-v3715-qa.py baseline-input/root "$RUNNER_TEMP/df-v3713-qa"
+      - name: Test redacted persistence triage on ZIP and directory fixtures
+        run: python3 engine/release/test_root_persistence.py
+      - name: Inventory persistence and writer indicators in exact v3.7.15 candidate
+        run: python3 engine/release/audit_root_persistence.py "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate" --output "$RUNNER_TEMP/df-v3713-qa/persistence-inventory.json"
+      - name: Seed disposable existing SQL authorities and snapshots
+        run: php engine/release/full-root-seed.php "$RUNNER_TEMP/df-v3713-qa/v3712-baseline"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+          extensions: pdo_mysql, mbstring, dom, openssl, curl
+          coverage: none
+      - name: Lint exact complete v3.7.15 ROOT
+        run: python3 engine/release/lint-v3715-root.py "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate"
+      - name: Rehearse existing runtime authorities in disposable MySQL
+        run: python3 engine/release/full-root-cutover.py "$RUNNER_TEMP/df-v3713-qa"
+      - name: Execute read-only upgrade preflight against disposable migrated fixture
+        run: php engine/release/test-v3712-preflight.php
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, mbstring, dom, openssl, curl
+          coverage: none
+      - name: Test Creators Vault dedicated key and encrypted roundtrip in disposable MySQL
+        run: |
+          set -o pipefail
+          python3 engine/release/test-v3714-vault-roundtrip.py "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate" | tee "$RUNNER_TEMP/vault-roundtrip.log"
+          grep -Fx 'PASS 11 actual Creators Vault encrypted factory roundtrip assertions' "$RUNNER_TEMP/vault-roundtrip.log"
+          printf '%s\n' '{"roundtrip_checks":11,"production_changed":false}' > "$RUNNER_TEMP/df-v3713-qa/v3715-vault-roundtrip-report.json"
+      - name: Real Admin login, MFA, staged Vault cutover and cache transitions
+        run: python3 engine/release/test-v3715-admin-vault-http.py "$RUNNER_TEMP/df-v3713-qa"
+      - name: Prepare isolated public-page fixtures from activated SQL authority state
+        run: |
+          mkdir -p "$RUNNER_TEMP/df-v3713-http"
+          rsync -a --exclude='app/config/portal-writers.pause' "$RUNNER_TEMP/df-v3713-qa/v3714-baseline/" "$RUNNER_TEMP/df-v3713-http/baseline/"
+          rsync -a --exclude='app/config/portal-writers.pause' "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate/" "$RUNNER_TEMP/df-v3713-http/df-runtime-wiring-candidate/"
+          test -f "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate/app/config/.df-runtime-sql-ledger"
+          cp -a "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate/app/config/.df-runtime-sql-ledger" "$RUNNER_TEMP/df-v3713-http/baseline/app/config/.df-runtime-sql-ledger"
+          cmp "$RUNNER_TEMP/df-v3713-http/baseline/app/config/.df-runtime-sql-ledger" "$RUNNER_TEMP/df-v3713-http/df-runtime-wiring-candidate/app/config/.df-runtime-sql-ledger"
+          # Both source trees contain the same fail-closed readers. The isolated
+          # DB has already activated all three authorities on the candidate;
+          # mirror only their public activation sentinels into the baseline
+          # fixture so both renderers read the same synthetic SQL state.
+          for marker in .df-creators-token-sql .df-discovery-sql; do
+            test -f "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate/app/config/$marker"
+            cp -a "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate/app/config/$marker" "$RUNNER_TEMP/df-v3713-http/baseline/app/config/$marker"
+            cmp "$RUNNER_TEMP/df-v3713-http/baseline/app/config/$marker" "$RUNNER_TEMP/df-v3713-http/df-runtime-wiring-candidate/app/config/$marker"
+          done
+      - name: Install pinned browser tooling
+        run: |
+          cp ci/next-package.json ci/package.json
+          cp ci/next-package-lock.json ci/package-lock.json
+          npm ci --prefix ci --ignore-scripts
+          cd ci
+          npx playwright install --with-deps chromium
+      - name: HTTP and desktop/mobile DOM and visual parity smoke
+        run: python3 engine/release/full-root-http.py "$RUNNER_TEMP/df-v3713-http" --smoke
+      - name: Full sitemap HTTP comparison
+        run: python3 engine/release/full-root-http.py "$RUNNER_TEMP/df-v3713-http"
+      - name: Collect isolated HTTP and browser QA evidence
+        if: always()
+        run: |
+          for file in http-report.json smoke-http-report.json browser-report.json; do
+            if [ -f "$RUNNER_TEMP/df-v3713-http/$file" ]; then cp "$RUNNER_TEMP/df-v3713-http/$file" "$RUNNER_TEMP/df-v3713-qa/$file"; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v3715-cumulative-qa-NOT-INSTALLABLE
+          path: |
+            ${{ runner.temp }}/df-v3713-qa/v3715-assembly.json
+            ${{ runner.temp }}/df-v3713-qa/v3715-baseline.json
+            ${{ runner.temp }}/df-v3713-qa/v3715-candidate-root.json
+            ${{ runner.temp }}/df-v3713-qa/v3715-php80-lint.json
+            ${{ runner.temp }}/df-v3713-qa/cutover-report.json
+            ${{ runner.temp }}/df-v3713-qa/admin-http-report.json
+            ${{ runner.temp }}/df-v3713-qa/http-report.json
+            ${{ runner.temp }}/df-v3713-qa/smoke-http-report.json
+            ${{ runner.temp }}/df-v3713-qa/browser-report.json
+            ${{ runner.temp }}/df-v3713-qa/persistence-inventory.json
+            ${{ runner.temp }}/df-v3713-qa/creators-vault-key-isolation.json
+            ${{ runner.temp }}/df-v3713-qa/v3715-vault-roundtrip-report.json
+          if-no-files-found: warn
+          retention-days: 14
+
+
+  cache-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DF_V3714_DISPOSABLE_MYSQL: 'YES'
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: disposable-root
+          MYSQL_DATABASE: df_public_page_fixture
+          MYSQL_USER: dfqa
+          MYSQL_PASSWORD: dfqa-disposable-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pdisposable-root"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+          extensions: pdo_mysql
+          coverage: none
+      - name: Lint PHP 8.0 and run actual MySQL cache contract without network transport
+        run: |
+          php -l engine/src/Database/SqlPublicPageCache.php
+          php -l engine/release/test-v3714-public-page-cache.php
+          php -d allow_url_fopen=0 -d disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client,mail,exec,shell_exec,system,passthru,popen,proc_open engine/release/test-v3714-public-page-cache.php | tee "$RUNNER_TEMP/cache.log"
+          grep -Fx 'PASS 34 public-page cache assertions (isolated MySQL, no provider calls)' "$RUNNER_TEMP/cache.log"
+      - name: Validate read-only legacy cache drain on synthetic filesystem
+        run: |
+          php -l engine/src/Database/PublicPageCacheDrain.php
+          php -l engine/release/test-v3714-public-page-drain.php
+          mkdir "$RUNNER_TEMP/df-public-page-drain-fixture"
+          php engine/release/test-v3714-public-page-drain.php "$RUNNER_TEMP/df-public-page-drain-fixture" | tee "$RUNNER_TEMP/drain.log"
+          grep -Fx 'PASS 13 read-only public-page drain assertions' "$RUNNER_TEMP/drain.log"
+      - name: Record verified isolated contract assertions
+        run: printf '%s\n' '{"cache":34,"drain":13}' > "$RUNNER_TEMP/cache-contracts.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v3715-cache-contracts
+          path: ${{ runner.temp }}/cache-contracts.json
+          if-no-files-found: error
+
+
+  transition-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DF_V3714_DISPOSABLE_MYSQL: 'YES'
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: disposable-root
+          MYSQL_DATABASE: df_public_page_fixture
+          MYSQL_USER: dfqa
+          MYSQL_PASSWORD: dfqa-disposable-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pdisposable-root"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 21dc1b1b9596dd6ff0f3f438f457835ee01bdb74
+          path: baseline-input
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+          extensions: pdo_mysql
+          coverage: none
+      - name: PHP 8.0 lint and cache transition against real writer barrier and isolated MySQL
+        run: |
+          php -l engine/src/Database/PublicPageCacheTransition.php
+          php -l engine/release/test-v3714-public-page-transition.php
+          mkdir "$RUNNER_TEMP/df-public-page-transition-fixture"
+          php -d allow_url_fopen=0 -d disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client,mail,exec,shell_exec,system,passthru,popen,proc_open engine/release/test-v3714-public-page-transition.php "$RUNNER_TEMP/df-public-page-transition-fixture" baseline-input/root/app/services/PortalWriterBarrier.php | tee "$RUNNER_TEMP/transition.log"
+          grep -Fx 'PASS 31 fenced public-page transition assertions; synthetic authorization and clock, no live deploy' "$RUNNER_TEMP/transition.log"
+      - name: Record verified isolated contract assertions
+        run: printf '%s\n' '{"transition":31}' > "$RUNNER_TEMP/transition-contract.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v3715-transition-contract
+          path: ${{ runner.temp }}/transition-contract.json
+          if-no-files-found: error
+
+
+  newsletter-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      DF_FULL_ROOT_DISPOSABLE: 'YES'
+      DF_ASSEMBLE_STABLE: 'YES'
+      DF_V3713_DISPOSABLE: 'YES'
+      DF_V3714_DISPOSABLE: 'YES'
+      DF_V3715_DISPOSABLE: 'YES'
+      DF_R17_DISPOSABLE_MYSQL: 'YES'
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: disposable-root
+          MYSQL_DATABASE: my_dealfinder
+          MYSQL_USER: dfqa
+          MYSQL_PASSWORD: dfqa-disposable-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pdisposable-root"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 21dc1b1b9596dd6ff0f3f438f457835ee01bdb74
+          path: baseline-input
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, mbstring, dom, openssl, curl
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild exact v3.7.15 candidate
+        run: |
+          python3 engine/release/assemble-v3715-qa.py baseline-input/root "$RUNNER_TEMP/df-v3713-qa"
+      - name: Seed original synthetic SQL fixture
+        run: php engine/release/full-root-seed.php "$RUNNER_TEMP/df-v3713-qa/v3712-baseline"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+          extensions: pdo_mysql, mbstring, dom, openssl, curl
+          coverage: none
+      - name: Actual Newsletter SQL contract on isolated fixture
+        run: |
+          set -o pipefail
+          php -d allow_url_fopen=0 -d disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client,mail,exec,shell_exec,system,passthru,popen,proc_open engine/release/test-v3714-newsletter-sql.php "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate" | tee "$RUNNER_TEMP/newsletter.log"
+          grep -Fx 'PASS 19 Newsletter SQL contract assertions; isolated synthetic records only' "$RUNNER_TEMP/newsletter.log"
+      - name: Record verified isolated contract assertions
+        run: printf '%s\n' '{"newsletter":19}' > "$RUNNER_TEMP/newsletter-contract.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v3715-newsletter-contract
+          path: ${{ runner.temp }}/newsletter-contract.json
+          if-no-files-found: error
+
+
+  vault-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      DF_FULL_ROOT_DISPOSABLE: 'YES'
+      DF_ASSEMBLE_STABLE: 'YES'
+      DF_V3713_DISPOSABLE: 'YES'
+      DF_V3714_DISPOSABLE: 'YES'
+      DF_V3715_DISPOSABLE: 'YES'
+      DF_R17_DISPOSABLE_MYSQL: 'YES'
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: disposable-root
+          MYSQL_DATABASE: my_dealfinder
+          MYSQL_USER: dfqa
+          MYSQL_PASSWORD: dfqa-disposable-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pdisposable-root"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 21dc1b1b9596dd6ff0f3f438f457835ee01bdb74
+          path: baseline-input
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, mbstring, dom, openssl, curl
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild exact v3.7.15 candidate
+        run: |
+          python3 engine/release/assemble-v3715-qa.py baseline-input/root "$RUNNER_TEMP/df-v3713-qa"
+      - name: Seed original synthetic SQL fixture
+        run: php engine/release/full-root-seed.php "$RUNNER_TEMP/df-v3713-qa/v3712-baseline"
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+          extensions: pdo_mysql, mbstring, dom, openssl, curl
+          coverage: none
+      - name: Actual staged Vault migration and runtime policy regression
+        run: php -d allow_url_fopen=0 -d disable_functions=curl_exec,curl_multi_exec,fsockopen,pfsockopen,stream_socket_client,mail,exec,shell_exec,system,passthru,popen,proc_open engine/release/test-v3715-vault-cutover.php "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v3715-vault-contract
+          path: ${{ runner.temp }}/df-v3713-qa/v3715-vault-cutover-report.json
+          if-no-files-found: error
+
+
+  keygen-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test native PowerShell generator with disposable secret only
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = Join-Path $env:RUNNER_TEMP 'df-keygen-fixture'
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          $path = Join-Path $dir 'creators-vault-key.local.php'
+          try {
+            $output = & ./engine/tools/create-vault-key-local.ps1 -PrivateDirectory $dir 6>&1 | Out-String
+            $raw = [IO.File]::ReadAllText($path)
+            $match = [regex]::Match($raw, "key_hex' => '([a-f0-9]{64})'")
+            if (-not $match.Success) { throw 'Key format invalid' }
+            if ($output.Contains($match.Groups[1].Value)) { throw 'Key exposed in output' }
+            if (-not $raw.Contains("!defined('DF_INTERNAL')")) { throw 'Guard missing' }
+            $before = (Get-FileHash -LiteralPath $path).Hash
+            $refused = $false
+            try { & ./engine/tools/create-vault-key-local.ps1 -PrivateDirectory $dir 6>&1 | Out-Null } catch { $refused = $true }
+            if (-not $refused) { throw 'Existing key not refused' }
+            if ((Get-FileHash -LiteralPath $path).Hash -ne $before) { throw 'Existing key modified' }
+            '{"passed":true,"checks":5,"production_changed":false}' | Set-Content -Encoding utf8NoBOM (Join-Path $env:RUNNER_TEMP 'v3715-keygen-report.json')
+          } finally {
+            if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v3715-keygen-contract
+          path: ${{ runner.temp }}/v3715-keygen-report.json
+          if-no-files-found: error
+
+  package:
+    needs: [next-contract, root, cache-contracts, transition-contract, newsletter-contract, vault-contract, keygen-contract]
+    runs-on: ubuntu-latest
+    env:
+      DF_FULL_ROOT_DISPOSABLE: 'YES'
+      DF_ASSEMBLE_STABLE: 'YES'
+      DF_V3713_DISPOSABLE: 'YES'
+      DF_V3714_DISPOSABLE: 'YES'
+      DF_V3715_DISPOSABLE: 'YES'
+      DF_PACKAGE_V3715: 'YES'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 21dc1b1b9596dd6ff0f3f438f457835ee01bdb74
+          path: baseline-input
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, mbstring, dom, openssl, curl
+          coverage: none
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v3715-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/df-v3715-evidence
+      - name: Combine successful same-run contract reports
+        run: |
+          python3 - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'df-v3715-evidence'
+          report={'production_changed':False}
+          for n in ('cache-contracts','transition-contract','newsletter-contract'):
+              data=json.loads((p/(n+'.json')).read_text())
+              assert not (set(data)&set(report))
+              report.update(data)
+          assert report=={'cache':34,'drain':13,'transition':31,'newsletter':19,'production_changed':False}
+          (p/'v3715-contracts-report.json').write_text(json.dumps(report)+'\n')
+          PY
+      - name: Reassemble byte-identical tested ROOT and package allowlisted delta
+        run: |
+          python3 engine/release/assemble-v3715-qa.py baseline-input/root "$RUNNER_TEMP/df-v3713-qa"
+          python3 engine/release/package-v3715-release.py "$RUNNER_TEMP/df-v3713-qa" "$RUNNER_TEMP/df-v3715-evidence" "$RUNNER_TEMP/df-v3715-kit"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DealFinder-v3.7.15-KIT-RILASCIO
+          path: |
+            ${{ runner.temp }}/df-v3715-kit/DealFinder-v3.7.15-KIT-RILASCIO.zip
+            ${{ runner.temp }}/df-v3715-kit/PATCH-ROOT-v3.7.15.zip
+            ${{ runner.temp }}/df-v3715-kit/ROLLBACK-ROOT-v3.7.15.zip
+            ${{ runner.temp }}/df-v3715-kit/SHA256SUMS-ARTIFACTS.txt
+          if-no-files-found: error
+          retention-days: 14
