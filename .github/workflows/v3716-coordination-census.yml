@@ -1,0 +1,45 @@
+name: DealFinder v3.7.16 — coordination source census
+on:
+  push:
+    branches: ['work/v3.7.16']
+    paths:
+      - 'engine/release/audit-v3716-coordination.py'
+      - '.github/workflows/v3716-coordination-census.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      DF_FULL_ROOT_DISPOSABLE: 'YES'
+      DF_ASSEMBLE_STABLE: 'YES'
+      DF_V3713_DISPOSABLE: 'YES'
+      DF_V3714_DISPOSABLE: 'YES'
+      DF_V3715_DISPOSABLE: 'YES'
+      DF_V3716_DISPOSABLE: 'YES'
+      DF_R17_DISPOSABLE_MYSQL: 'YES'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 21dc1b1b9596dd6ff0f3f438f457835ee01bdb74
+          path: baseline-input
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, mbstring, dom, openssl, curl
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild exact delivered v3.7.15 ROOT
+        run: python3 engine/release/assemble-v3715-qa.py baseline-input/root "$RUNNER_TEMP/df-v3713-qa"
+      - name: Coordination source census
+        run: python3 engine/release/audit-v3716-coordination.py "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v3716-coordination-census-NOT-INSTALLABLE
+          path: ${{ runner.temp }}/df-v3713-qa/v3716-coordination-census.json
+          if-no-files-found: error
