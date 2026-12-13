@@ -599,8 +599,8 @@ jobs:
           name: DealFinder-v3.7.17-KIT-RILASCIO
           path: |
             ${{ runner.temp }}/df-v3717-kit/DealFinder-v3.7.17-KIT-RILASCIO.zip
-            ${{ runner.temp }}/df-v3717-kit/PATCH-ROOT-v3.7.16.zip
-            ${{ runner.temp }}/df-v3717-kit/ROLLBACK-ROOT-v3.7.16.zip
+            ${{ runner.temp }}/df-v3717-kit/PATCH-ROOT-v3.7.17.zip
+            ${{ runner.temp }}/df-v3717-kit/ROLLBACK-ROOT-v3.7.17.zip
             ${{ runner.temp }}/df-v3717-kit/SHA256SUMS-ARTIFACTS.txt
           if-no-files-found: error
           retention-days: 14
