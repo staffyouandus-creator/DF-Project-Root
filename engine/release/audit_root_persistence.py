@@ -13,6 +13,13 @@ MAX_SOURCE=2*1024*1024
 MAX_SCAN=128*1024*1024
 MAX_MATCHES=30000
 DOMAINS={
+    'creators_vault':r'\b(?:DF_)?(?:CreatorsCredentials|CreatorsVaultRepository|CreatorsVaultKeyProvider|CreatorsVaultAdmin)\b|\bdf_creators_(?:vault_\w+|marketplace_profiles|marketplace_revisions)\b',
+    'creators_token':r'\b(?:DF_)?(?:CreatorsTokenAuthority|SqlCreatorsTokenCache)\b|\bdf_creators_token_\w+\b',
+    'technical_settings':r'\b(?:DF_)?(?:SettingsRuntime|SettingsRepository|AdminOperationalConfig)\b',
+    'cms_settings':r'\b(?:DF_)?(?:CmsSettingsRuntime|CmsSettingsRepository|Personalization)\b',
+    'seo_settings':r'\b(?:DF_)?(?:SeoMetadataOverrides|SeoSettingsRepository|SeoSettingsRuntime)\b',
+    'hero_campaigns':r'\b(?:DF_)?(?:HeroCampaigns|HeroCampaignRepository|HeroCampaignRuntime)\b',
+    'admin_accounts':r'\b(?:DF_)?(?:AdminAccounts|AdminStore|AdminMfaStepUp)\b|\bdf_users(?:_\w+)?\b',
     'newsletter':r'\b(?:df_newsletter_subscribers|df_newsletter_audit|DF_Newsletter\w*|Newsletter|AdminNewsletter\w*)\b',
     'browse_nodes':r'\b(?:DF_)?BrowseNodeRegistry\b|browse[-_]nodes',
     'marketplace_capabilities':r'\b(?:DF_)?MarketplaceCapabilityRegistry\b|marketplace[-_]capabilities',
@@ -34,8 +41,10 @@ WRITERS={
 }
 PRIVATE=re.compile(r'(?i)(?:^|[/._-])(?:local|secrets?|private|credentials?|tokens?|sessions?|backup|uploads?|dumps?)(?:[/._-]|$)')
 MUTABLE_DIRS={'cache','runtime','state','logs','log','uploads','sessions','backups','backup','private','secrets','vendor','node_modules'}
-CODE_ROOTS=('app/','api/','cron/','admin/','search/','compare/','blog/','hub/','categorie/','collezioni/')
-SAFE_CONFIG={'app/config/Config.php','app/config/portal.php','app/config/ConfigLocator.php'}
+CODE_ROOTS=('app/','api/','cron/','admin/','search/','compare/','blog/','hub/','categorie/','collezioni/','forward/','tools/')
+ROOT_ENTRYPOINTS={'index.php','404.php','hero-media.php'}
+SAFE_CONFIG={'app/config/Config.php','app/config/portal.php','app/config/ConfigLocator.php',
+             'app/config/HeroCampaigns.php','app/config/Personalization.php'}
 
 def eligible(path):
     if not path.endswith('.php') or PRIVATE.search(path):
@@ -44,7 +53,7 @@ def eligible(path):
         return False
     if path.startswith('app/config/') and path not in SAFE_CONFIG:
         return False
-    return path=='index.php' or path.startswith(CODE_ROOTS)
+    return path in ROOT_ENTRYPOINTS or path.startswith(CODE_ROOTS)
 
 def _scan(files, read, source_kind):
     if len(files)>MAX_ENTRIES or sum(size for size,_ in files.values())>MAX_BYTES:
@@ -58,6 +67,7 @@ def _scan(files, read, source_kind):
     hits=collections.defaultdict(list)
     counts=collections.Counter()
     writer_counts=collections.Counter()
+    writer_files=[]
     total=0
     matches=0
     skipped=0
@@ -91,8 +101,16 @@ def _scan(files, read, source_kind):
                 raise ValueError('Static match limit exceeded')
         if by_writer:
             counts['php_with_writer_indicators']+=1
+            writer_files.append({'path':path,'domains':sorted(by_domain),'writer_indicators':dict(by_writer)})
         for domain,lines in by_domain.items():
             hits[domain].append({'path':path,'reference_lines':lines,'writer_indicators':dict(by_writer)})
+    # Every detected source must be individually represented, even if it matches no domain.
+    derived=collections.Counter()
+    for row in writer_files:
+        for kind,lines in row['writer_indicators'].items():
+            derived[kind]+=len(lines)
+    if len(writer_files)!=counts['php_with_writer_indicators'] or derived!=writer_counts:
+        raise ValueError('Writer inventory cardinality mismatch')
     data_counts={d:sum(p.startswith(d+'/') for p in files) for d in (
         'app/cache','app/modules/search-engine/cache','app/modules/search-engine/runtime')}
     return {
@@ -110,6 +128,8 @@ def _scan(files, read, source_kind):
         'php_scanned':counts['php_scanned'],
         'php_with_writer_indicators':counts['php_with_writer_indicators'],
         'writer_indicator_line_counts':dict(writer_counts),
+        'writer_files':writer_files,
+        'writer_files_without_domain':[row['path'] for row in writer_files if not row['domains']],
         'source_files_skipped_by_size':skipped,
         'non_utf8_sources':unreadable,
         'mutable_directory_counts':data_counts,
