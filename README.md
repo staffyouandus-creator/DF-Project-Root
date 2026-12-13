@@ -31,7 +31,7 @@ La candidata aggiunge soltanto il controllo operativo della barriera writer:
 - Il rilascio rimuove soltanto un marker regolare a collegamento singolo; il file `portal-writer-barrier.lock` e il suo inode sono conservati. Marker symlink, hardlink, directory, lock assente/non sicuro o writer ancora attivi bloccano l'operazione.
 - Delta previsto: cinque file sostituiti, zero file aggiunti/rimossi, nessun DDL e nessuna modifica ai template pubblici.
 - Test locale del nuovo servizio: 21 asserzioni sintetiche superate; lint PHP mirato superato. Questi test non sostituiscono la QA completa della ROOT.
-- GitHub Actions v3.7.17: run [49118897080](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49118897080), in corso; audit cronologia [49118897111](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49118897111), superato. Nessun kit installabile va usato prima del completamento e della verifica degli artefatti.
+- GitHub Actions v3.7.17: run [49121313712](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49121313712), in corso; audit cronologia [49121313688](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49121313688), superato. Nessun kit installabile va usato prima del completamento e della verifica degli artefatti.
 
 ### Sicurezza della cronologia Git
 
