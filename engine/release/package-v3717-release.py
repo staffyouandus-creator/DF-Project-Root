@@ -87,7 +87,7 @@ patch=zipout('PATCH-ROOT-v3.7.17.zip',{p:(root/p).read_bytes() for p in modified
 rollback=zipout('ROLLBACK-ROOT-v3.7.17.zip',{p:(baseline/p).read_bytes() for p in modified})
 manifest={'schema':1,'release':'v3.7.17','baseline_version':'v3.7.16','installation_requires_live_preflight':True,'production_deployed':False,'baseline_sha256':digest(old),'candidate_sha256':digest(new),'modified':sorted(modified),'added':[],'removed':[],'patch_files':[{'path':p,'sha256':new[p]} for p in sorted(modified|added)],'rollback_files':[{'path':p,'sha256':old[p]} for p in sorted(modified)],'delete_on_rollback':[],'database':{'ddl':False,'authority_changes_on_install':False},'application_versions':{'Portal':'v3.7.17','Blog':'v3.7.17','Search':'v4.3.16','Compare':'v4.3.16','Hub':'v9.4.0'},'qa':{'php80':522,'http':749,'browser':18,'runtime':83,'admin_http':len(admin['checks']),'vault_key':8,'vault_roundtrip':11,'vault_cutover':54,'keygen':5,'retirement':29,'state_reconciliation':22,'bounded_lock_pool':pool['checks'],'writer_barrier':writer['checks'],**contracts},'zip':{'compression':'DEFLATE','zip64':False,'dos_compatible':True,'crc_verified':True}}
 install="""# DealFinder v3.7.17 — patch cumulativa
-1. Esegui un backup aggiornato di ROOT e database. La patch sostituisce cinque file PHP e non aggiunge o elimina file.
+1. Esegui un backup aggiornato di ROOT e database. La patch sostituisce quattro file PHP e non aggiunge o elimina file.
 2. Arresta cron e writer esterni, crea il marker app/config/portal-writers.pause e verifica nel pannello Admin che la barriera sia drenata. Non procedere se risultano richieste in corso o un lock non verificabile.
 3. Carica esclusivamente PATCH-ROOT-v3.7.17.zip nella ROOT. Nessun DDL, nessun cambio di autorità MySQL, nessuna modifica a Vault, quote, credenziali o pagine pubbliche.
 4. Verifica nel cockpit API & Cache lo stato della barriera. Completa i controlli funzionali e le verifiche di Search, Compare e API same-origin mentre i writer esterni restano sospesi.
@@ -96,7 +96,7 @@ install="""# DealFinder v3.7.17 — patch cumulativa
 """
 rollback_text="""# Ripristino v3.7.16
 - Esegui un backup corrente, arresta i writer esterni, mantieni portal-writers.pause e verifica che la barriera sia drenata.
-- Ripristina i cinque file del ROLLBACK-ROOT-v3.7.17.zip. Non rimuovere portal-writer-barrier.lock, altri lock, marker o chiavi.
+- Ripristina i quattro file del ROLLBACK-ROOT-v3.7.17.zip. Non rimuovere portal-writer-barrier.lock, altri lock, marker o chiavi.
 - Nessun DDL, nessuna disattivazione Vault e nessun ripristino indiscriminato del database. Le autorità MySQL restano invariate.
 - Dopo il ripristino e la verifica della versione v3.7.16, rimuovi esclusivamente il marker di pausa soltanto dopo aver accertato che non vi siano writer in esecuzione; poi verifica Search e Compare e riattiva i writer esterni.
 """
