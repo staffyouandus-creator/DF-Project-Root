@@ -25,6 +25,13 @@ addition=r"""
         release['runtime_password']=password
         status,_,_=c.request(entry,release)
         ck(status not in (303,) and pause.is_file(),'Missing explicit release confirmation is rejected')
+        status,_,body=c.request(maintenance)
+        release_forms=[f for f in Forms(body).forms
+            if f['inputs'].get('action',('',None))[1]=='runtime_authority_transition'
+            and f['inputs'].get('runtime_operation',('',None))[1]=='resume-writers']
+        ck(len(release_forms)==1,'Release form remains available after rejected confirmation')
+        release={k:v for k,(t,v) in release_forms[0]['inputs'].items() if t=='hidden'}
+        release['runtime_password']=password
         release['runtime_pause_release_confirmed']='1'
         status,location,_=c.request(entry,release)
         ck(status==303 and not pause.exists(),'Authenticated release removes only pause marker')
@@ -35,7 +42,12 @@ addition=r"""
         api_path='/admin/index.php?section=api-cache&dataset=real'
         status,_,body=c.request(api_path)
         ck(status==200 and 'Stato barriera writer' in body and 'Operatività aperta' in body,'API & Cache cockpit shows open barrier status')
-        status,location,_=c.request(entry,release)
+        status,_,body=c.request(maintenance)
+        generic_forms=[f for f in Forms(body).forms if f['inputs'].get('action',('',None))[1]=='runtime_authority_transition']
+        ck(len(generic_forms)>=1,'Generic runtime form remains available after release')
+        replay={k:v for k,(t,v) in generic_forms[0]['inputs'].items() if t=='hidden'}
+        replay.update(runtime_phase='execute',runtime_operation='resume-writers',runtime_pause_release_confirmed='1',runtime_password=password)
+        status,location,_=c.request(entry,replay)
         ck(status==303 and not pause.exists() and lock_path.is_file(),'Repeated release cannot delete any other file')
         status,_,body=c.request(location or maintenance)
         ck(status==200 and 'Pausa non rilasciata' in body and 'già assente' in body,'Repeated release is explicitly reported as blocked')
