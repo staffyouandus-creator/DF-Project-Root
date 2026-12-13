@@ -95,6 +95,7 @@ if($phase==='activate'){
     ck($fx->rates()['rates']['GBP']===0.85,'Actual FX cache consumer');
     ck($cache->get('creators-search','initial-query')===['items'=>['synthetic']],'Actual imported cache consumer');
     if($phase==='mysql-consumers'){
+        if(getenv('DF_V3716_LOCK_QA')==='YES')require __DIR__.'/test-v3716-lock-pool.php';
         ck($budget->status()['used_today']===3,'Imported quota');ck($budget->tryConsume('search','IT')['ok']===true,'Real ApiBudget consumes through SQL');$budget->recordOutcome(true,'search','IT');ck($budget->status()['used_today']===4,'Quota persisted');
         ck($rate->check($key)['remaining']===1,'Real rate consumes imported bucket');
         ck($circuit->status()['open']===true,'Imported cooldown');$circuit->clear();ck($circuit->status()['open']===false,'Real circuit clear');
