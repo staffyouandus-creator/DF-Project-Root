@@ -53,6 +53,8 @@ extension=r'''        public_cache=maintenance+'&public_page_cache=1'
         ck(status==200 and 'Transizione confermata' in body and 'In attesa di scadenza' in body and 'Revisione: 2' in body,'Real protected quiescence')
         status,body=post_view(cache_form('public-page-confirm-rollback'))
         ck(status==200 and 'Operazione non confermata' in body,'Premature rollback rejected')
+        status,body=post_view(cache_form('public-page-verify-rollback'))
+        ck(status==200 and 'Operazione non confermata' in body,'Read-only downgrade eligibility refuses quiescing state')
         ck(pause.is_file() and (root/'app/cache/portal-writer-barrier.lock').is_file(),'Transition did not release maintenance fence')
 '''
 if base.count(anchor)!=1:raise RuntimeError('Admin test anchor mismatch')
