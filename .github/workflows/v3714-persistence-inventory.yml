@@ -56,8 +56,76 @@ jobs:
           assert r['database_authority_verified'] is False and r['writer_coverage_verified'] is False
           print('PASS inventory completeness:',r['php_scanned'],'PHP sources;',len(rows),'writer files;',len(r['writer_files_without_domain']),'unclassified by domain')
           PY
+      - name: Trace persistence references against the exact reconstructed manifest
+        run: |
+          PYTHONPATH=engine/release python3 - "$RUNNER_TEMP/df-v3713-qa" "$RUNNER_TEMP/df-persistence-census" <<'PY'
+          import hashlib,json,pathlib,re,sys
+          from audit_root_persistence import eligible,MAX_SOURCE
+          work,out=map(pathlib.Path,sys.argv[1:])
+          root=work/'df-runtime-wiring-candidate'
+          manifest=json.loads((work/'v3713-candidate-root.json').read_text(encoding='utf-8'))
+          assembly=json.loads((work/'v3713-assembly.json').read_text(encoding='utf-8'))
+          digest=hashlib.sha256(''.join(f'{h}  {p}\n' for p,h in sorted(manifest.items())).encode()).hexdigest()
+          assert len(manifest)==1522 and digest==assembly['candidate_sha256']
+          census=json.loads((out/'persistence-inventory.json').read_text(encoding='utf-8'))
+          targets={
+              'price_fallback':r'PublicPagePriceFallback',
+              'file_cache_repository':r'PortalFileCacheRepository',
+              'snapshot_reader':r'PortalSnapshotReader',
+              'snapshot_storage':r'PortalSnapshotStorage',
+              'sql_file_replica':r'PortalSqlFileReplica',
+              'newsletter':r'(?:AdminNewsletter\w*|Newsletter\w*)',
+              'vault':r'(?:CreatorsCredentials|CreatorsVault\w*)',
+              'blog_archive':r'(?:BlogArchiveRuntime|AdminBlogDrafts)',
+              'authority_mode':r'PortalAuthorityMode',
+          }
+          patterns={k:re.compile(r'(?<![A-Za-z0-9_])(?:DF_)?(?:'+v+r')(?![A-Za-z0-9_])',re.I) for k,v in targets.items()}
+          assert patterns['price_fallback'].search('new DF_PublicPagePriceFallback($config)')
+          assert patterns['price_fallback'].search("require 'PublicPagePriceFallback.php';")
+          assert not patterns['price_fallback'].search('OtherPublicPagePriceFallback')
+          assert not patterns['price_fallback'].search('PublicPagePriceFallbackTest')
+          assert not eligible('app/config/example.local.php')
+          assert not eligible('app/cache/entry.php')
+          references={k:[] for k in patterns}
+          verified={}
+          unresolved=set(census['writer_files_without_domain'])
+          for p,h in sorted(manifest.items()):
+              if not eligible(p):
+                  continue
+              f=root/p
+              assert not f.is_symlink() and f.is_file() and f.stat().st_size<=MAX_SOURCE
+              raw=f.read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==h, f'Source manifest mismatch: {p}'
+              verified[p]=h
+              hits={k:[] for k in patterns}
+              for n,line in enumerate(raw.decode('utf-8-sig').splitlines(),1):
+                  for k,pattern in patterns.items():
+                      if pattern.search(line):
+                          hits[k].append(n)
+              for k,lines in hits.items():
+                  if lines:
+                      references[k].append({'path':p,'lines':lines})
+          assert len(verified)==census['php_scanned']
+          assert unresolved<=verified.keys(), 'Unverified residual source'
+          report={
+              'schema':1,'kind':'static-persistence-reference-triage',
+              'candidate_sha256':digest,'manifest_verified_php_count':len(verified),
+              'residual_source_sha256':{p:verified[p] for p in sorted(unresolved)},
+              'references':references,
+              'limitations':['Lexical references include declarations, strings and comments; not a call graph.',
+                             'Dynamic dispatch and excluded paths require separate review.',
+                             'No production connection, runtime authority proof or writer coverage proof.'],
+              'read_private_config_files':False,'production_deployed':False,
+              'database_authority_verified':False,'writer_coverage_verified':False,
+          }
+          with (out/'persistence-reference-audit.json').open('x',encoding='utf-8') as f:
+              json.dump(report,f,indent=2,sort_keys=True)
+              f.write('\n')
+          print('PASS manifest-verified sources:',len(verified),'residual paths:',len(unresolved))
+          print('Reference source counts:',{k:len(v) for k,v in references.items()})
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: v3714-persistence-census-NOT-INSTALLABLE
-          path: ${{ runner.temp }}/df-persistence-census/persistence-inventory.json
+          path: ${{ runner.temp }}/df-persistence-census/
           if-no-files-found: error
