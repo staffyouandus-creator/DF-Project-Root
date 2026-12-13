@@ -60,7 +60,7 @@ Delta cumulativo: **cinque file sostituiti, nessuna aggiunta o rimozione, nessun
 - PHP lint mirato dei cinque file modificati: superato nell'ambiente locale disponibile.
 - Test sintetico dedicato `test-v3717-writer-barrier.php`: **21/21 asserzioni superate**, incluse richieste ancora attive, rilascio corretto, conservazione dell'inode, marker symlink/directory/hardlink, lock symlink/assente e directory config mancante.
 - Test HTTP Admin cumulativo `test-v3717-admin-http.py`: predisposto per eseguire le regressioni precedenti e verificare rilascio, replay innocuo, audit e stato nel cockpit.
-- Workflow GitHub Actions v3.7.17: [run 49118346821](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49118346821), avviato il 13 dicembre 2026. Audit cronologia: [run 49118346748](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49118346748), avviato in parallelo.
+- Workflow GitHub Actions v3.7.17: [run 49118897080](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49118897080), in corso. Audit cronologia: [run 49118897111](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49118897111), superato.
 - Il run deve terminare verde in tutti i job, compreso packaging, prima di generare o usare il KIT-RILASCIO. I test sintetici locali non sostituiscono la QA completa della ROOT, il collaudo live o la conferma dell'utente.
 
 ## Installazione futura
