@@ -49,11 +49,15 @@ if source.count(needle)!=1:
 source=source.replace(needle,needle+addition,1)
 runner=work/'test-v3717-admin-http-wrapper.py'
 runner.write_text(source,encoding='utf-8')
-base=here/'test-v3712-admin-http.py'
-if not base.is_file():raise RuntimeError('Base Admin HTTP test missing')
-copy=work/'test-v3712-admin-http.py'
-shutil.copy2(base,copy)
+support=['test-v3712-admin-http.py','test-v3714-public-page-admin-http.py','test-v3715-admin-vault-http.py']
+copies=[]
+for name in support:
+    base=here/name
+    if not base.is_file():raise RuntimeError('Base Admin HTTP test missing: '+name)
+    copy=work/name
+    shutil.copy2(base,copy)
+    copies.append(copy)
 try:
     subprocess.run([sys.executable,str(runner),str(work)],check=True)
 finally:
-    copy.unlink(missing_ok=True)
+    for copy in copies:copy.unlink(missing_ok=True)
