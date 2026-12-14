@@ -1,0 +1,77 @@
+name: DealFinder v3.7.18 — package from passed QA evidence
+
+on:
+  push:
+    branches:
+      - work/v3.7.18
+    paths:
+      - .github/workflows/v3718-package-reuse.yml
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: dealfinder-v3-7-18-package-reuse
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DF_FULL_ROOT_DISPOSABLE: 'YES'
+      DF_ASSEMBLE_STABLE: 'YES'
+      DF_V3713_DISPOSABLE: 'YES'
+      DF_V3714_DISPOSABLE: 'YES'
+      DF_V3715_DISPOSABLE: 'YES'
+      DF_V3716_DISPOSABLE: 'YES'
+      DF_V3717_DISPOSABLE: 'YES'
+      DF_V3718_DISPOSABLE: 'YES'
+      DF_PACKAGE_V3718: 'YES'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 21dc1b1b9596dd6ff0f3f438f457835ee01bdb74
+          path: baseline-input
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, mbstring, dom, openssl, curl
+          coverage: none
+      - name: Download the already-passed v3.7.18 ROOT QA and same-run contracts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: v371*-*
+          merge-multiple: true
+          run-id: 49241678178
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/df-v3716-evidence
+      - name: Combine successful same-run contract reports
+        run: |
+          python3 - <<'PY'
+          import json,os,pathlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'df-v3716-evidence'
+          report={'production_changed':False}
+          for n in ('cache-contracts','transition-contract','newsletter-contract'):
+              data=json.loads((p/(n+'.json')).read_text())
+              assert not (set(data)&set(report))
+              report.update(data)
+          assert report=={'cache':34,'drain':13,'transition':31,'newsletter':19,'production_changed':False}
+          (p/'v3716-contracts-report.json').write_text(json.dumps(report)+'\\n')
+          PY
+      - name: Reassemble byte-identical tested ROOT and package allowlisted v3.7.18 delta
+        run: |
+          python3 engine/release/assemble-v3718-qa.py baseline-input/root "$RUNNER_TEMP/df-v3713-qa"
+          python3 engine/release/package-v3718-release.py "$RUNNER_TEMP/df-v3713-qa" "$RUNNER_TEMP/df-v3716-evidence" "$RUNNER_TEMP/df-v3718-kit"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DealFinder-v3.7.18-KIT-RILASCIO-REUSED-QA
+          path: |
+            ${{ runner.temp }}/df-v3718-kit/DealFinder-v3.7.18-KIT-RILASCIO.zip
+            ${{ runner.temp }}/df-v3718-kit/PATCH-ROOT-v3.7.18.zip
+            ${{ runner.temp }}/df-v3718-kit/ROLLBACK-ROOT-v3.7.18.zip
+            ${{ runner.temp }}/df-v3718-kit/SHA256SUMS-ARTIFACTS.txt
+          if-no-files-found: error
+          retention-days: 14
