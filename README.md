@@ -61,8 +61,9 @@ L'artifact `v3717-cumulative-qa-NOT-INSTALLABLE` (ID `16690310114`) contiene sol
 Il workflow `.github/workflows/secret-history-audit.yml` usa Gitleaks 8.30.1, checkout completo e redazione al 100%. Il report caricato contiene soltanto metadati, mai i valori rilevati.
 
 - Il run 49014936295 è terminato con successo: zero finding residui dopo 25 eccezioni puntuali verificate per digest SHA-256 del manifest delle dipendenze.
-- Il successivo run 49141119834 è stato cancellato dalla concorrenza GitHub, non è un esito negativo né una nuova certificazione.
-- La scansione completa deve essere verificata sul commit più recente prima di considerare concluso il gate di sicurezza del repository pubblico.
+- Il run 49141119834 ha avuto un primo tentativo cancellato durante l'installazione dello scanner; il job è stato rieseguito e completato con successo il 14 dicembre 2026.
+- Esito finale: **0 finding** su tutti i ref e la cronologia raggiungibile, con report redatto al 100% e senza valori segreti nel riepilogo. Artifact riepilogo metadata-only: ID `16722551971`.
+- Il controllo non certifica file mai versionati, credenziali esterne o segreti non riconosciuti dalle regole Gitleaks; le chiavi e credenziali esterne restano da gestire separatamente.
 
 ## Architettura e laboratori Next.js
 
