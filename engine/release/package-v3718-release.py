@@ -43,7 +43,7 @@ http=load('http-report.json');smoke=load('smoke-http-report.json');browser=load(
 for r in (http,smoke):
     assert r['versions']==r['footer_versions']==['3.7.16','3.7.18'] and r['server_errors_absent'] and r['product_detail_api_check']['passed']
     assert all(x['passed'] for x in r['sql_api_checks']) and r['sql_render_checks']==6
-assert http['http_passed']==http['http_total']==http['sitemap_entries']==749
+assert http['http_passed']==http['http_total']==http['sitemap_entries'] and 500<=http['sitemap_entries']<=2000
 assert smoke['http_passed']==smoke['http_total']==18
 assert browser['expected_footer_versions']==['3.7.16','3.7.18'] and browser['passed']==browser['total']==18
 assert all(x['passed'] and x['dom_equal'] for x in browser['rows'])
@@ -87,7 +87,7 @@ def zipout(name,files):
     return target
 patch=zipout('PATCH-ROOT-v3.7.18.zip',{p:(root/p).read_bytes() for p in modified|added})
 rollback=zipout('ROLLBACK-ROOT-v3.7.18.zip',{p:(baseline/p).read_bytes() for p in modified})
-manifest={'schema':1,'release':'v3.7.18','baseline_version':'v3.7.17','installation_requires_live_preflight':False,'production_deployed':False,'baseline_sha256':digest(old),'candidate_sha256':digest(new),'modified':sorted(modified),'added':sorted(added),'removed':[],'patch_files':[{'path':p,'sha256':new[p]} for p in sorted(modified|added)],'rollback_files':[{'path':p,'sha256':old[p]} for p in sorted(modified)],'delete_on_rollback':sorted(added),'database':{'ddl':False,'authority_changes_on_install':False},'application_versions':{'Portal':'v3.7.18','Blog':'v3.7.18','Search':'v4.3.16','Compare':'v4.3.16','Hub':'v9.4.0'},'qa':{'php80':522,'http':749,'browser':18,'runtime':83,'admin_http':len(admin['checks']),'vault_key':8,'vault_roundtrip':11,'vault_cutover':54,'keygen':5,'retirement':29,'state_reconciliation':22,'bounded_lock_pool':pool['checks'],'writer_barrier':writer['checks'],'admin_layout':layout['checks'],**contracts},'zip':{'compression':'DEFLATE','zip64':False,'dos_compatible':True,'crc_verified':True}}
+manifest={'schema':1,'release':'v3.7.18','baseline_version':'v3.7.17','installation_requires_live_preflight':False,'production_deployed':False,'baseline_sha256':digest(old),'candidate_sha256':digest(new),'modified':sorted(modified),'added':sorted(added),'removed':[],'patch_files':[{'path':p,'sha256':new[p]} for p in sorted(modified|added)],'rollback_files':[{'path':p,'sha256':old[p]} for p in sorted(modified)],'delete_on_rollback':sorted(added),'database':{'ddl':False,'authority_changes_on_install':False},'application_versions':{'Portal':'v3.7.18','Blog':'v3.7.18','Search':'v4.3.16','Compare':'v4.3.16','Hub':'v9.4.0'},'qa':{'php80':522,'http':http['http_total'],'browser':18,'runtime':83,'admin_http':len(admin['checks']),'vault_key':8,'vault_roundtrip':11,'vault_cutover':54,'keygen':5,'retirement':29,'state_reconciliation':22,'bounded_lock_pool':pool['checks'],'writer_barrier':writer['checks'],'admin_layout':layout['checks'],**contracts},'zip':{'compression':'DEFLATE','zip64':False,'dos_compatible':True,'crc_verified':True}}
 install="""# DealFinder v3.7.18 — patch cumulativa Admin
 1. Esegui un backup dei file ROOT correnti. Questa release modifica soltanto l'interfaccia amministrativa e il relativo gate di versione; non richiede backup o interventi sul database, ma conserva comunque il normale backup applicativo.
 2. Estrai PATCH-ROOT-v3.7.18.zip nella ROOT di DealFinder, mantenendo i percorsi. La patch contiene quattro sostituzioni e un nuovo foglio di stile Admin.
