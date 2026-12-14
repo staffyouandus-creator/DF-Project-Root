@@ -6,18 +6,18 @@ Ultimo aggiornamento: **14 dicembre 2026**.
 
 ## Produzione AlterVista
 
-- Baseline installata e confermata dall'utente: **Portale v3.7.16**.
-- Riepilogo versioni Admin: Portal **v3.7.16**, Blog **v3.7.16**, Search **v4.3.16**, Compare **v4.3.16**, Hub **v9.4.0**.
+- Baseline installata e confermata dall'utente: **Portale v3.7.17**.
+- Riepilogo versioni Admin: Portal **v3.7.17**, Blog **v3.7.17**, Search **v4.3.16**, Compare **v4.3.16**, Hub **v9.4.0**.
 - Creators Credentials Vault attivo in MySQL: credenziali cifrate AES-256-GCM, nove profili (sette associazioni marketplace), revisione autorità 1 e audit verificato. Non ripetere importazioni, cutover o migrazioni già concluse.
 - La riconciliazione live read-only v3.7.16 ha classificato sette residui come «Differente, SQL autorevole», revisione 2. Nessuna cancellazione eseguita o autorizzata: i sette file restano conservati.
 - La precedente verifica di Search e Compare era stata eseguita mentre era ancora presente il marker temporaneo `app/config/portal-writers.pause`. L'utente lo ha poi rimosso e ha confermato il ripristino dei due motori: non era una regressione degli endpoint.
-- Non sono stati eseguiti deploy, DDL, cambi di autorità o cancellazioni live da parte dell'assistente dopo la v3.7.16.
+- L'utente ha installato v3.7.17 e ha confermato il corretto funzionamento di homepage, Blog, Search, Compare e Hub. Nessun DDL, cambio di autorità o cancellazione live è stato eseguito.
 
-## Sviluppo corrente — v3.7.17
+## Release in produzione — v3.7.17
 
 - Branch operativo: `work/v3.7.17`.
-- Baseline: v3.7.16 confermata in produzione.
-- Candidata: **v3.7.17**, QA cumulativa GitHub superata e KIT-RILASCIO generato; **non installata**.
+- Baseline di partenza: v3.7.16, ora sostituita dalla v3.7.17 installata e confermata dall'utente.
+- Stato: **v3.7.17 installata in produzione**; QA cumulativa CI superata e KIT-RILASCIO verificato.
 - Commit di codice sottoposto alla QA: `7f9601ca2c4a36bdf69abceb726b38420d723d41`.
 - Workflow: [run 49141119925](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49141119925), tutti i job obbligatori completati con successo.
 - Artifact kit: `DealFinder-v3.7.17-KIT-RILASCIO`, ID `16690236548`.
@@ -52,7 +52,7 @@ Delta esatto: **4 file sostituiti, 0 aggiunti, 0 rimossi, nessun DDL, nessuna mo
 - Barriera writer: 21/21.
 - Packaging: CRC, SHA-256, DEFLATE DOS compatibile Windows/AlterVista, senza ZIP64.
 
-**Limite del collaudo:** la QA è stata eseguita in ambiente isolato con database sintetico. I report HTTP/browser riportano `release_certified: false`; il manifest richiede un preflight live. Il pacchetto è generato e integro, ma non è una certificazione del server AlterVista e non è stato installato. Prima dell'installazione occorrono backup, sospensione dei writer esterni e verifica live della barriera usando la v3.7.16.
+**Limite del collaudo e nota installazione live:** la QA CI è stata eseguita in ambiente isolato con database sintetico e non certifica da sola la concorrenza live. L'utente ha installato la patch e ha verificato il funzionamento di tutte e cinque le aree pubbliche principali. Lo screenshot Admin mostra v3.7.17, MFA verificata, stato Operativo, barriera «Operatività aperta» e nessun marker di pausa. L'utente ha precisato che cron e writer esterni non sono stati sospesi durante la sostituzione dei quattro file. Questa è una deviazione dalla procedura controllata prevista; non sono stati segnalati errori o regressioni, ma non si può dichiarare dimostrato il drenaggio dei writer durante il caricamento. Non eseguire una pausa retroattiva né interventi correttivi sui lock. Non risultano DDL, modifiche di schema o cambi di autorità.
 
 L'artifact `v3717-cumulative-qa-NOT-INSTALLABLE` (ID `16690310114`) contiene soltanto evidenze di test: non è un pacchetto da installare.
 
@@ -96,3 +96,8 @@ Il workflow `.github/workflows/secret-history-audit.yml` usa Gitleaks 8.30.1, ch
 - Non chiedere installazioni intermedie: una sola patch cumulativa per blocco funzionale.
 - Distinguere sempre CI/fixture, QA della ROOT completa e collaudo live.
 - Non cancellare chiavi private, lock stabili, marker di altri servizi, residui SQL-autorevoli o copie di recupero.
+
+
+## Aggiornamento live — 14 dicembre 2026
+
+La v3.7.17 è stata installata dall'utente. Il pannello Admin mostra MFA verificata, stato Operativo, barriera aperta e nessun marker di pausa. L'utente ha confermato il funzionamento di homepage, Blog, Search, Compare e Hub. Cron e writer esterni non sono stati sospesi durante la sostituzione dei quattro file: registrare come deviazione dalla procedura prevista, senza inferire un errore effettivo né certificare il drenaggio durante il deploy. Non effettuare una pausa retroattiva. Il punto 2 MySQL resta aperto: il rapporto statico di triage v3.7.17 copre 402 sorgenti PHP, rileva indicatori di scrittura in 84 file e 14 file con indicatori senza dominio assegnato; autorità DB e copertura writer non sono ancora verificate.
