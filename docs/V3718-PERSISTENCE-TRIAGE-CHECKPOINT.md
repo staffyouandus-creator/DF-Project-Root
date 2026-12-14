@@ -34,7 +34,7 @@ The scanner explicitly reports `release_certified=false`, `database_authority_ve
 | `app/services/PublicPageCacheDrain.php` | Inspects the canonical public-page cache directory and blocks when entries may still be fresh or unsafe. | Read-only preflight/drain inventory; no deletion or mutation. |
 | `app/services/SqlPublicComparator.php` | SQL-backed comparator cache/events. | Existing Discovery/Public Comparator SQL authority. This is a genuine SQL adapter, not an unknown filesystem store; preserve its current table and selector. |
 | `app/services/SqlPublicPageCache.php` | Candidate SQL cache adapter over the existing Discovery cache table; the optional fallback path selects it only when explicitly enabled and the separate readiness record is valid. | Candidate/feature-gated writer, not evidence of an activated production cutover. The live fallback flag/readiness are not verified here. Do not enable the optional fallback, create readiness, or migrate data as part of this triage. |
-| `app/services/SqlRequestProtection.php` | SQL-backed rate-limit and circuit-breaker state using bounded transactions. | Existing runtime-protection SQL authority. Preserve the existing schema, admission and fail-closed behavior; no new migration is needed. |
+| `engine/src/Database/SqlRequestProtection.php` | Candidate SQL storage for rate-limit buckets and circuit-breaker state. Its source explicitly requires pre-provisioned/imported scopes; the associated DDL is marked `NOT-FOR-DEPLOY`. | Candidate only, not proof of a runtime factory or active SQL authority. Keep legacy file writers authoritative until an explicit fence, import/readiness proof, runtime integration and full QA are completed. Do not execute candidate DDL. |
 
 ## Result
 
