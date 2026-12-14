@@ -45,7 +45,7 @@ Required gates:
 - PHP 8.0 lint across the complete ROOT.
 - Existing runtime, lock, Vault, Newsletter, state, retirement, and authenticated Admin regressions in disposable fixtures.
 - New synthetic Playwright layout test for dashboard desktop/tablet/mobile, API & Cache nav relocation, right-side action layout, and Configurazioni sticky toolbar.
-- Full public sitemap HTTP comparison (749 routes) and desktop/mobile DOM/visual parity (18 pages).
+- Full public sitemap HTTP comparison (all 758 synthetic sitemap URLs) and desktop/mobile DOM/visual parity (18 pages).
 - Reassembly from the pinned baseline and package hash/ZIP validation.
 
 The exact v3.7.17 baseline digest is `e9f43866dbe692579a1c91c97eeb463f5169e8fc2585d47d0af65798ac88542d`; the v3.7.18 candidate digest is `0d8931760844d6e4c053a19965ee60be38893b4e1d3109a8ca45c5b81220b202`. Candidate inventory: 1,529 files / 522 PHP; 4 replacements + 1 new stylesheet. PHP 8.0 lint passed 522/522.
@@ -67,4 +67,13 @@ Do not install or describe v3.7.18 as production until every required CI gate su
 
 Il report completo della run 49241678178 ha rilevato **758 URL sitemap**, non 749: `http_passed=758`, `http_total=758`, `sitemap_entries=758`, `failed=[]`, `server_errors_absent=true`. Tutti i 758 URL hanno risposto correttamente e il confronto baseline/candidata è risultato identico dopo la normalizzazione di versione.
 
-Il primo job package della stessa run è fallito soltanto perché il confezionatore conteneva un vecchio conteggio fisso di 749; non è un fallimento ROOT o applicativo. Il commit `7b94d3c612b7ed0ac8cc2ccef1e3c47fe7bb587c` ha reso il controllo e il valore del manifesto derivati dal conteggio verificato nel report. È partita la run cumulativa corretta `49247881998`, che riesegue i gate e confezionerà il kit con il conteggio effettivo. Non installare finché il job package di questa run non risulta verde.
+Il primo job package della stessa run è fallito soltanto perché il confezionatore conteneva un vecchio conteggio fisso di 749; non è un fallimento ROOT o applicativo. Il commit `7b94d3c612b7ed0ac8cc2ccef1e3c47fe7bb587c` ha reso il controllo e il valore del manifesto derivati dal conteggio verificato nel report.
+
+La confezione è stata quindi completata con successo dalla workflow `49249926992`, che ha scaricato le prove già superate della run `49241678178`, ricostruito la ROOT candidata byte-identica e generato l'artefatto `DealFinder-v3.7.18-KIT-RILASCIO-REUSED-QA` (artifact ID `16733026576`). La verifica locale del kit ha confermato:
+- Manifesto: baseline v3.7.17, candidato v3.7.18, 4 sostituzioni + 1 nuovo CSS, nessun file rimosso.
+- QA: PHP 8.0 lint 522/522; sitemap 758/758; browser pubblico 18/18; Admin layout 26/26; Admin HTTP/MFA 114; test runtime, Vault, lock, writer barrier, Newsletter, cache, drain e transizioni superati.
+- ZIP patch: 5 file; ZIP rollback: 4 file e rimozione esclusiva del nuovo CSS.
+- CRC ZIP integri e checksum SHA-256 interni/esterni verificati.
+- Nessun DDL, cambio di autorità o intervento in produzione.
+
+Una seconda esecuzione completa `49247881998` sta ripetendo i gate per ulteriore conferma; il kit è già stato prodotto usando la ROOT e le prove complete della run `49241678178`. La release non è ancora installata: produzione resta v3.7.17 finché il proprietario non carica e conferma la patch.
