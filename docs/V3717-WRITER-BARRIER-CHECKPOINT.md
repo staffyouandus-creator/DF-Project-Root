@@ -80,3 +80,36 @@ Il punto 2 (Persistenza MySQL) resta aperto. Il sotto-gate di riconciliazione de
 ## Rettifica collaudo del 13 dicembre 2026 — ultima sessione
 
 Il run 49126512957 ha superato otto contratti ma ha fallito il test HTTP Admin con stato 503 nella vista dei residui legacy. L'analisi dei sorgenti v3.7.16 distribuiti (quattro file confrontati con i rispettivi SHA-256 nel manifest di QA, tutti coincidenti) ha identificato un inserimento del modulo di ripristino nella vista residuale anziché nella sola runtimeMaintenance. Corretto il selettore del corpo del metodo; aggiunto un gate di assemblaggio che richiede uguaglianza byte-per-byte dei quattro metodi Admin adiacenti e un'unica chiamata al modulo di ripristino dentro runtimeMaintenance. Aggiunti test HTTP negativi per CSRF e fase diversa da execute. Rimossa dal packaging la richiesta di un report lint storico non prodotto dal run corrente. Installazione: verificare Search/Compare dopo il rilascio del marker, prima di riattivare writer esterni. Il delta resta quattro file e nessun DDL. Nessun aggiornamento live. La QA corrente è [49141119925](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49141119925), commit `7f9601ca2c4a36bdf69abceb726b38420d723d41`; non certificata al momento di questa annotazione. Non distribuire ZIP di run falliti o superati.
+
+
+## Aggiornamento successivo — QA cumulativa completata
+
+Data verifica: 14 dicembre 2026.  
+Commit di codice sottoposto alla pipeline: `7f9601ca2c4a36bdf69abceb726b38420d723d41`.  
+Workflow: [49141119925](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49141119925).
+
+La pipeline è terminata con successo. Sono verdi i contratti Next.js, i controlli MySQL/Newsletter/Vault/cache/transizioni, il test Admin HTTP cumulativo, la verifica della barriera su filesystem isolato, la ROOT completa, la parità browser e il job di packaging.
+
+Risultati consolidati:
+- ROOT: 1.528 file, 522 sorgenti PHP; lint PHP 8.0 522/522.
+- Sitemap HTTP: 749/749, nessun errore server rilevato nei fixture.
+- Browser DOM/visual desktop e mobile: 18/18.
+- Admin/MFA/rilascio barriera: 114/114.
+- Autorità MySQL: 83/83.
+- Creators Vault: 54/54 cutover sintetico, 11/11 roundtrip cifrato, 8/8 isolamento chiave.
+- Cache 34/34; drain 13/13; transizioni 31/31; Newsletter 19/19.
+- Pulizia controllata 29/29; riconciliazione stati 22/22; pool lock limitato 19/19; barriera writer 21/21.
+
+Artifact kit GitHub: `DealFinder-v3.7.17-KIT-RILASCIO`, ID `16690236548`.  
+SHA-256 dell'archivio scaricato: `af1dc49d392105143873b565f7e0472480363bba4ee6388f6d86e410f9955561`.  
+SHA-256 del kit interno: `dc42c1c05682d1a0e7749e35b0f95c13b34a5efc873fb20fb79fc244044f0693`.  
+SHA-256 patch: `0e9087826a5660cd29e611a9b7b072cd6376c5bb9d9a73b8566436772bacc628`.  
+SHA-256 rollback: `0e74968eb190d2d4001116fd8b3845a24884423e7ba301565143e7746b435c5d`.
+
+Gli archivi sono stati scaricati e controllati: CRC, SHA-256, percorsi interni, compressione DEFLATE DOS compatibile e assenza di ZIP64 sono verificati. La patch contiene esattamente i quattro file previsti; il rollback ripristina gli stessi quattro file della baseline v3.7.16.
+
+**Distinzione obbligatoria:** i test sono stati eseguiti in ambiente isolato con database sintetico. I report HTTP/browser mantengono `release_certified: false` e il manifest dichiara `installation_requires_live_preflight: true`. Il packaging CI è superato, ma non certifica il server AlterVista. La v3.7.17 non è installata e non è stato effettuato alcun deploy, DDL, cambio di autorità o cancellazione live.
+
+Prima dell'installazione occorrono backup aggiornato, sospensione di cron/writer esterni, marker di manutenzione e verifica live che la barriera della v3.7.16 sia drenata. Dopo il caricamento della patch, il nuovo comando Admin può rimuovere esclusivamente il marker regolare, mantenendo intatto il lock stabile. Search/Compare vanno verificati prima di riattivare manualmente i writer esterni.
+
+Il punto 2 della roadmap MySQL resta aperto per le verifiche residue di writer effettivi, CMS/Newsletter, autorità e retention. I punti 3–6 restano successivi in ordine; la replatform Next.js non va anticipata.
