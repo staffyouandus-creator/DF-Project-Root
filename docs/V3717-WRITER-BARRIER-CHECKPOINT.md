@@ -138,3 +138,11 @@ L'utente ha precisato che cron e writer esterni non sono stati sospesi durante l
 Non eseguire una pausa retroattiva, non premere il comando di rilascio quando il marker è assente, non cancellare o sostituire il lock stabile e non modificare endpoint Search/Compare. Non sono richiesti DDL, migrazioni o cambi di autorità. Registrare l'installazione come effettuata e funzionalmente verificata dall'utente, con deviazione procedurale esplicita.
 
 Il punto 2 MySQL rimane aperto: la ROOT triage allegata al kit ha analizzato 402 sorgenti PHP, individuato 84 file con indicatori di scrittura, 18 domini e 14 file con indicatori senza dominio assegnato. Il rapporto dichiara `database_authority_verified=false` e `writer_coverage_verified=false`. Questi risultati sono statici e richiedono revisione contestuale e verifica live read-only; non autorizzano DDL o cancellazioni.
+
+
+## Tentativo di preflight SQL dopo l'installazione — 14 dicembre 2026
+
+L'utente ha riferito di aver selezionato la casella di conferma dei writer esterni sospesi e di aver inserito la password amministrativa prima di premere «Verifica operazione» per «Verifica preparazione SQL». La schermata immediatamente precedente mostrava però la barriera in stato «Operatività aperta» e nessun marker di pausa presente. La casella è un'attestazione dell'operatore, non un comando che sospende cron/writer esterni o crea il marker: le condizioni dichiarate non risultavano dimostrate dalla schermata.
+
+Il risultato mostrato è «Anteprima non disponibile». Nel flusso Admin v3.7.17 l'anteprima e l'esecuzione sono fasi separate; il risultato non costituisce conferma di esecuzione o di transizione dell'autorità. Non ripetere il tentativo, non creare una pausa retroattiva e non eseguire rollback/DDL. Non è stato riferito alcun cambiamento del Vault o dell'autorità MySQL. Mantenere lo stato operativo corrente: barriera aperta, marker assente.
+
