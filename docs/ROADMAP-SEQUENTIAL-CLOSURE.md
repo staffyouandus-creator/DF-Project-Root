@@ -114,6 +114,20 @@ Il rapporto `QA/persistence-inventory.json` è un triage statico della ROOT, non
 
 Questi indicatori non significano che tutti gli 84 file scrivano effettivamente dati live: sono candidati da classificare nel contesto del codice. I 14 file senza dominio non vanno ignorati né migrati automaticamente. Il lavoro deve distinguere reader, writer effettivi, file-cache, lock, repliche, temporanei, bootstrap e persistenze SQL autorevoli.
 
+### Aggiornamento contestuale — candidata v3.7.18, 14 dicembre 2026
+
+Il censimento della ROOT candidata v3.7.18 (1.529 file; 522 PHP totali) ha analizzato 402 sorgenti PHP eleggibili: 84 contengono almeno un indicatore lessicale e 14 erano privi di dominio assegnato. I 14 sono stati riesaminati nel contesto del codice e classificati in `docs/V3718-PERSISTENCE-TRIAGE-CHECKPOINT.md`:
+
+- reader/fallback legacy: AdminBlogDrafts, PortalFileCacheRepository, PortalSnapshotReader;
+- temporanei/sessioni/provisioning: AdminNewsletterSupport, AdminSecurity, AdminSettingsProvision;
+- control plane e coordinamento: PortalAuthorityMode, PortalBusinessLockOwner, PortalMysqlLockProbe;
+- replica di recupero: PortalSqlFileReplica;
+- preflight read-only: PublicPageCacheDrain;
+- adapter SQL di domini già noti: SqlPublicComparator e SqlRequestProtection;
+- adapter opzionale non attivato: SqlPublicPageCache.
+
+La classificazione riduce gli indicatori non contestualizzati da 14 a 0 per questo sottoinsieme; non dimostra copertura completa dei writer né autorità live. Il report continua correttamente a dichiarare `database_authority_verified=false` e `writer_coverage_verified=false`. Nessun dato live, schema, marker, lock, chiave o cache è stato letto o modificato durante questa classificazione. La patch UI v3.7.18 non modifica persistenze e non chiude il punto 2.
+
 ### Sequenza aggiornata
 
 1. Architettura e infrastruttura — chiusa per il perimetro concordato.
