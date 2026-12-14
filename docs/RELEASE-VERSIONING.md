@@ -24,7 +24,7 @@ Non esiste un contatore RC globale da esporre o incrementare. Non si aggiungono 
 
 ## Stato corrente
 
-- Produzione: **v3.7.16**, confermata funzionante.
-- Candidata: **v3.7.17**, workflow cumulativo 49141119925 superato e KIT-RILASCIO generato; non installata.
-- Il manifest richiede un preflight live; i report CI non attestano un deploy o un'autorità runtime live.
-- Le versioni applicative di produzione sono Portal v3.7.16, Blog v3.7.16, Search v4.3.16, Compare v4.3.16 e Hub v9.4.0.
+- Produzione: **v3.7.17**, installata e confermata funzionante dall'utente il 14 dicembre 2026.
+- Nessuna candidata successiva aperta. La v3.7.17 ha superato la QA cumulativa CI, è stata installata e ha superato il collaudo funzionale riferito dall'utente.
+- I report CI restano evidenze di test isolato, non certificazione di concorrenza live. L'installazione è avvenuta senza sospendere cron e writer esterni; questa deviazione è registrata e non va trasformata in una dichiarazione di drenaggio verificato.
+- Le versioni applicative di produzione sono Portal v3.7.17, Blog v3.7.17, Search v4.3.16, Compare v4.3.16 e Hub v9.4.0.
