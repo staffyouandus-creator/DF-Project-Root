@@ -83,7 +83,7 @@ jobs:
         run: python3 engine/release/assemble-v3718-qa.py baseline-input/root "$RUNNER_TEMP/df-v3713-qa"
       - name: Test redacted persistence triage on ZIP and directory fixtures
         run: python3 engine/release/test_root_persistence.py
-      - name: Inventory persistence and writer indicators in exact v3.7.17 candidate
+      - name: Inventory persistence and writer indicators in exact v3.7.18 candidate
         run: python3 engine/release/audit_root_persistence.py "$RUNNER_TEMP/df-v3713-qa/df-runtime-wiring-candidate" --output "$RUNNER_TEMP/df-v3713-qa/persistence-inventory.json"
       - name: Seed disposable existing SQL authorities and snapshots
         run: php engine/release/full-root-seed.php "$RUNNER_TEMP/df-v3713-qa/v3712-baseline"
@@ -607,14 +607,14 @@ jobs:
       - name: Reassemble byte-identical tested ROOT and package allowlisted v3.7.18 delta
         run: |
           python3 engine/release/assemble-v3718-qa.py baseline-input/root "$RUNNER_TEMP/df-v3713-qa"
-          python3 engine/release/package-v3718-release.py "$RUNNER_TEMP/df-v3713-qa" "$RUNNER_TEMP/df-v3716-evidence" "$RUNNER_TEMP/df-v3717-kit"
+          python3 engine/release/package-v3718-release.py "$RUNNER_TEMP/df-v3713-qa" "$RUNNER_TEMP/df-v3716-evidence" "$RUNNER_TEMP/df-v3718-kit"
       - uses: actions/upload-artifact@v4
         with:
           name: DealFinder-v3.7.18-KIT-RILASCIO
           path: |
-            ${{ runner.temp }}/df-v3717-kit/DealFinder-v3.7.18-KIT-RILASCIO.zip
-            ${{ runner.temp }}/df-v3717-kit/PATCH-ROOT-v3.7.17.zip
-            ${{ runner.temp }}/df-v3717-kit/ROLLBACK-ROOT-v3.7.17.zip
-            ${{ runner.temp }}/df-v3717-kit/SHA256SUMS-ARTIFACTS.txt
+            ${{ runner.temp }}/df-v3718-kit/DealFinder-v3.7.18-KIT-RILASCIO.zip
+            ${{ runner.temp }}/df-v3718-kit/PATCH-ROOT-v3.7.18.zip
+            ${{ runner.temp }}/df-v3718-kit/ROLLBACK-ROOT-v3.7.18.zip
+            ${{ runner.temp }}/df-v3718-kit/SHA256SUMS-ARTIFACTS.txt
           if-no-files-found: error
           retention-days: 14
