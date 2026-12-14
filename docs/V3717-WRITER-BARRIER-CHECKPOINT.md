@@ -127,3 +127,14 @@ Il run [49141119834](https://github.com/staffyouandus-creator/dealfinder-next/ac
 - Il riepilogo conferma che non contiene valori segreti.
 
 L'esito chiude il controllo Gitleaks della cronologia raggiungibile al momento della scansione; non certifica file mai versionati, credenziali esterne o valori non riconosciuti dalle regole abilitate. Non è stata eseguita alcuna revoca, rotazione di chiavi o modifica live.
+
+
+## Accettazione live successiva — 14 dicembre 2026
+
+L'utente ha confermato l'installazione della v3.7.17 e il funzionamento corretto di homepage, Blog, Search, Compare e Hub. Lo screenshot Admin mostra versione v3.7.17, MFA verificata, stato «Operativo», barriera «Operatività aperta» e nessun marker di pausa presente.
+
+L'utente ha precisato che cron e writer esterni non sono stati sospesi durante la sostituzione dei quattro file. La sequenza differisce quindi dalla procedura raccomandata nel kit, che richiedeva sospensione dei writer esterni e verifica di drenaggio prima dell'upload. Non è stato segnalato alcun errore o regressione e la barriera ora risulta aperta; tuttavia non si deve dichiarare che i writer fossero drenati durante il caricamento. La QA sintetica 21/21 e la QA ROOT CI non provano retroattivamente tale condizione live.
+
+Non eseguire una pausa retroattiva, non premere il comando di rilascio quando il marker è assente, non cancellare o sostituire il lock stabile e non modificare endpoint Search/Compare. Non sono richiesti DDL, migrazioni o cambi di autorità. Registrare l'installazione come effettuata e funzionalmente verificata dall'utente, con deviazione procedurale esplicita.
+
+Il punto 2 MySQL rimane aperto: la ROOT triage allegata al kit ha analizzato 402 sorgenti PHP, individuato 84 file con indicatori di scrittura, 18 domini e 14 file con indicatori senza dominio assegnato. Il rapporto dichiara `database_authority_verified=false` e `writer_coverage_verified=false`. Questi risultati sono statici e richiedono revisione contestuale e verifica live read-only; non autorizzano DDL o cancellazioni.
