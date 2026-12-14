@@ -54,3 +54,37 @@ Non ripetere il rilascio: v3.7.13 è la baseline operativa. Proseguire con punto
 - GitHub Actions v3.7.17 run 49121313712 è in corso; audit cronologia run 49121313688 superato. La candidata non è installata e non esiste ancora un KIT-RILASCIO v3.7.17 certificato.
 - Punto 2 resta aperto per le restanti verifiche di persistenza, writer effettivi, CMS/Newsletter e autorità live. Non avviare i punti 3–7 finché i primi sei non sono chiusi secondo i criteri di accettazione.
 
+
+
+## Aggiornamento operativo — 14 dicembre 2026 (prevale sugli snapshot storici precedenti)
+
+### Baseline e persistenza
+
+- La v3.7.16 è installata e confermata funzionante dall'utente. Versioni Admin: Portal/Blog v3.7.16, Search/Compare v4.3.16, Hub v9.4.0.
+- Creators Credentials Vault è già attivo in MySQL. La verifica live ha confermato autorità mysql, revisione 1, nove profili, nove revisioni profili, sette profili marketplace, sette revisioni marketplace e 17 registrazioni audit. Non ripetere importazione, cutover o creazione delle sei tabelle.
+- La riconciliazione live read-only v3.7.16 ha classificato sette residui come «Differente, SQL autorevole», revisione 2. Nessuna cancellazione è stata eseguita o autorizzata: tutti e sette i file vanno conservati.
+- L'inventario precedente ha distinto 57 file di cache API scaduti, sei residui di stato runtime e un registry. La classificazione SQL-autorevole dei sette residui runtime/registry non autorizza la loro eliminazione. Non risulta una conferma di cancellazione dei 57 file di cache: non considerarli eliminati.
+- I lock, retry, gate e marker storici restano protetti. La v3.7.16 introduce un pool a numero limitato per specifici lock Creators (1.024 slot catalogo e 64 slot OAuth); non è un limite globale e non autorizza la cancellazione dei vecchi lock.
+- Search e Compare erano in fail-closed perché il marker temporaneo portal-writers.pause non era stato ancora rimosso. L'utente ha rimosso il marker e confermato il ripristino dei due motori: non modificare gli endpoint per correggere quel caso.
+
+### v3.7.17 — barriera writer
+
+- Branch: work/v3.7.17. Baseline produzione: v3.7.16. Candidata non installata.
+- Il run GitHub Actions 49141119925 è terminato con successo su commit di codice 7f9601ca2c4a36bdf69abceb726b38420d723d41. Tutti i job obbligatori, compreso il packaging, sono verdi.
+- QA: PHP 522/522; HTTP sitemap 749/749; browser 18/18; Admin 114/114; autorità MySQL 83/83; Vault 54/54 cutover sintetico e 11/11 roundtrip; barriera writer 21/21.
+- Il KIT-RILASCIO è stato generato e verificato per SHA-256, CRC e formato ZIP DOS/DEFLATE senza ZIP64. Il delta è quattro file sostituiti, zero aggiunti/rimossi, nessun DDL e nessuna modifica ai template pubblici.
+- La funzione consente il rilascio esplicito del solo marker portal-writers.pause, esclusivamente quando la barriera è drenata, con password, MFA, CSRF, conferma e audit SQL. Il lock stabile portal-writer-barrier.lock e il suo inode restano intatti. Cron e writer esterni devono essere riattivati manualmente dopo la verifica di Search/Compare.
+- I report CI sono sintetici e riportano release_certified=false; il manifest richiede il preflight live. Nessun deploy, DDL o cambio di autorità è stato effettuato su AlterVista. Non considerare v3.7.17 installata.
+
+### Roadmap sequenziale aggiornata
+
+1. **Architettura e infrastruttura** — chiusa per il perimetro architetturale concordato.
+2. **Persistenza MySQL** — ancora aperta: completare la copertura dei writer effettivi, i residui CMS/Newsletter, le verifiche di autorità e la retention. Vault e sette residui SQL-autorevoli sono già acquisiti; non ripeterli.
+3. **Sicurezza applicativa** — in attesa.
+4. **Backend e CMS nativo** — in attesa.
+5. **API e servizi applicativi** — in attesa.
+6. **Automazione QA e rilasci** — in attesa della verifica live della prossima patch e della chiusura dei punti precedenti.
+7. **Replatform Next.js** — sospesa fino alla chiusura verificata dei punti 1–6.
+8–10. Evoluzione frontend DealSeek, catalogo commerciale e storico prezzi/coupon — sospesi secondo la sequenza concordata.
+
+Non aprire il punto 7 né anticipare nuove funzionalità commerciali. Il prossimo passaggio operativo è il preflight live e l'eventuale installazione controllata della v3.7.17; successivamente si prosegue con le verifiche residue del punto 2. Nessuna migrazione o cancellazione già conclusa va ripetuta.
