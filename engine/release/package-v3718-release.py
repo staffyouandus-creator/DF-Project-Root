@@ -110,12 +110,3 @@ files['SHA256SUMS.txt']=''.join(sha(b)+'  '+p+'\n' for p,b in sorted(files.items
 kit=zipout('DealFinder-v3.7.18-KIT-RILASCIO.zip',files)
 (out/'SHA256SUMS-ARTIFACTS.txt').write_text(''.join(sha(p.read_bytes())+'  '+p.name+'\n' for p in (kit,patch,rollback)),encoding='utf-8')
 print(json.dumps({'status':'PASS','release':'v3.7.18','patch_files':5,'rollback_files':4,'rollback_delete_files':1,'kit_sha256':sha(kit.read_bytes()),'production_deployed':False,'live_preflight_required':False}))
-
-repo=pathlib.Path(__file__).resolve().parents[2]
-files={patch.name:patch.read_bytes(),rollback.name:rollback.read_bytes(),'MANIFEST-ROOT-v3.7.17.json':(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode(),'README-INSTALLAZIONE.md':install.encode(),'README-ROLLBACK.md':rollback_text.encode(),'CHECK-SCHEMA.sql':(repo/'engine/tools/v3714-persistence-schema-check.sql').read_bytes()}
-for name in ['v3717-assembly.json','v3717-baseline.json','v3717-candidate-root.json','v3717-php80-lint.json','v3717-writer-barrier-report.json','v3716-assembly.json','v3716-baseline.json','v3716-candidate-root.json','cutover-report.json','admin-http-report.json','http-report.json','smoke-http-report.json','browser-report.json','creators-vault-key-isolation.json','persistence-inventory.json','v3716-contracts-report.json','v3716-vault-roundtrip-report.json','v3715-vault-cutover-report.json','v3716-keygen-report.json','v3716-retirement-report.json','v3716-state-report.json','v3716-lock-pool-report.json']:
-    files['QA/'+name]=(ev/name).read_bytes()
-files['SHA256SUMS.txt']=''.join(sha(b)+'  '+p+'\n' for p,b in sorted(files.items())).encode()
-kit=zipout('DealFinder-v3.7.18-KIT-RILASCIO.zip',files)
-(out/'SHA256SUMS-ARTIFACTS.txt').write_text(''.join(sha(p.read_bytes())+'  '+p.name+'\n' for p in (kit,patch,rollback)),encoding='utf-8')
-print(json.dumps({'status':'PASS','release':'v3.7.18','patch_files':5,'rollback_files':4,'rollback_delete_files':1,'kit_sha256':sha(kit.read_bytes()),'production_deployed':False,'live_preflight_required':False}))
