@@ -49,6 +49,8 @@ The following source evidence shows that important runtime state is still file-a
 6. **Public price fallback and external-source backoff.** `PublicPagePriceFallback.php` and `PublicComparatorSources.php` maintain bounded local cache/backoff state. Their runtime selection, TTL and authority must be classified separately from the already-existing commercial SQL snapshot authority.
 7. **Other R16/non-R16 state.** `PortalRuntimeState.php` is a shadow-only repository for non-authoritative legacy state; R16 SQL authority covers only the explicitly enumerated commercial kinds. Preserve file-only coordination/compatibility state until each kind has its own verified cutover contract.
 
+A separate `ApiBudgetSqlCandidate.php` laboratory file exists, but it is explicitly not registered in the public runtime. Its implementation calls `mutateBudget()` while the current `PortalSqlOperationalStateRepository` exposes no such method and marks `budget`/`diagnostics` read-only. It is therefore not deployable as-is and must not be activated by changing only a factory or marker.
+
 The SQL candidates to review as a coordinated set are `SqlApiCache`, `SqlRequestProtection`, and `SqlDiagnosticCounter`, together with the existing operational-state repository and their schema/readiness gates. The public-page SQL cache remains separately feature-gated and must not be enabled as part of this triage.
 
 ## Live evidence and limitations
