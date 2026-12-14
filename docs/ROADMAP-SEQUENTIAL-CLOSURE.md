@@ -88,3 +88,35 @@ Non ripetere il rilascio: v3.7.13 è la baseline operativa. Proseguire con punto
 8–10. Evoluzione frontend DealSeek, catalogo commerciale e storico prezzi/coupon — sospesi secondo la sequenza concordata.
 
 Non aprire il punto 7 né anticipare nuove funzionalità commerciali. Il prossimo passaggio operativo è il preflight live e l'eventuale installazione controllata della v3.7.17; successivamente si prosegue con le verifiche residue del punto 2. Nessuna migrazione o cancellazione già conclusa va ripetuta.
+
+
+## Aggiornamento live successivo — 14 dicembre 2026
+
+### v3.7.17 installata
+
+- L'utente ha installato la v3.7.17 e ha riferito il corretto funzionamento di homepage, Blog, Search, Compare e Hub.
+- Screenshot Admin: footer versione v3.7.17; MFA verificata; stato generale «Operativo»; card barriera writer «Operatività aperta» e testo «nessun marker di pausa presente».
+- L'utente ha precisato che cron e writer esterni non sono stati sospesi durante la sostituzione dei quattro file. Registrare come deviazione dalla procedura di installazione prevista. Non sono stati riferiti errori o regressioni; non è però possibile attestare il drenaggio dei writer durante l'upload.
+- Non creare una pausa retroattiva, non cancellare marker o lock e non eseguire procedure SQL di ripristino. Nessun DDL, cambio di autorità o cancellazione è stato richiesto o eseguito per la v3.7.17.
+- Stato operativo attuale osservato: barriera aperta, marker assente. Il pulsante di rilascio non è necessario e non va usato in questo stato.
+
+### Punto 2 — evidenza statica disponibile nel KIT v3.7.17
+
+Il rapporto `QA/persistence-inventory.json` è un triage statico della ROOT, non una certificazione live. Rileva:
+- ROOT analizzata: 1.528 file.
+- Sorgenti PHP first-party analizzate: 402.
+- Sorgenti con indicatori di scrittura: 84.
+- Domini censiti: 18.
+- File con indicatori di scrittura senza dominio assegnato: 14.
+- Sorgenti mancanti richieste: 0; sorgenti saltate per dimensione: 0; sorgenti non UTF-8: 0.
+- `database_authority_verified=false` e `writer_coverage_verified=false`.
+- Gate residui: esaminare le posizioni sorgente segnalate nel contesto; verificare schema SQL e autorità sul server; testare tutti i writer effettivi sotto admission fence; rivedere chiamate dinamiche e sorgenti escluse; completare QA ROOT.
+
+Questi indicatori non significano che tutti gli 84 file scrivano effettivamente dati live: sono candidati da classificare nel contesto del codice. I 14 file senza dominio non vanno ignorati né migrati automaticamente. Il lavoro deve distinguere reader, writer effettivi, file-cache, lock, repliche, temporanei, bootstrap e persistenze SQL autorevoli.
+
+### Sequenza aggiornata
+
+1. Architettura e infrastruttura — chiusa per il perimetro concordato.
+2. Persistenza MySQL — ancora aperta; proseguire con inventario contestualizzato dei writer e verifica read-only di schema/autorità live. Non ripetere il Vault già attivo né la riconciliazione dei sette residui SQL-autorevoli.
+3–6. Sicurezza, CMS/backend, API e QA/rilasci — da affrontare in sequenza dopo la chiusura del punto precedente.
+7. Replatform Next.js — resta sospesa fino alla chiusura verificata dei punti 1–6.
