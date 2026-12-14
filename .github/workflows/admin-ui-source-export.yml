@@ -27,7 +27,7 @@ jobs:
           path: baseline-input
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.0'
+          php-version: '8.4'
           extensions: pdo_mysql, mbstring, dom, openssl, curl
           coverage: none
       - name: Assemble exact stable v3.7.17 candidate in disposable workspace
