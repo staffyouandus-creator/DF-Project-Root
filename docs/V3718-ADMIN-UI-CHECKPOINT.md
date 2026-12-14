@@ -61,3 +61,10 @@ This UI-only candidate does **not** close roadmap point 2 (MySQL persistence and
 ## Release decision
 
 Do not install or describe v3.7.18 as production until every required CI gate succeeds and the cumulative patch, rollback, manifest, and checksums are generated and validated. Production remains v3.7.17 until the owner installs and confirms the patch.
+
+
+## Correzione del conteggio sitemap e confezionamento — 14 dicembre 2026
+
+Il report completo della run 49241678178 ha rilevato **758 URL sitemap**, non 749: `http_passed=758`, `http_total=758`, `sitemap_entries=758`, `failed=[]`, `server_errors_absent=true`. Tutti i 758 URL hanno risposto correttamente e il confronto baseline/candidata è risultato identico dopo la normalizzazione di versione.
+
+Il primo job package della stessa run è fallito soltanto perché il confezionatore conteneva un vecchio conteggio fisso di 749; non è un fallimento ROOT o applicativo. Il commit `7b94d3c612b7ed0ac8cc2ccef1e3c47fe7bb587c` ha reso il controllo e il valore del manifesto derivati dal conteggio verificato nel report. È partita la run cumulativa corretta `49247881998`, che riesegue i gate e confezionerà il kit con il conteggio effettivo. Non installare finché il job package di questa run non risulta verde.
