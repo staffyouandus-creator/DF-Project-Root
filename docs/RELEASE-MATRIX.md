@@ -1,7 +1,7 @@
 # DealFinder — quadro unico della versione
 
-**Produzione installata:** v3.7.16, confermata funzionante dall'utente.  
-**Candidata corrente:** v3.7.17, QA cumulativa CI superata e KIT-RILASCIO generato; non installata.  
+**Produzione installata:** v3.7.17, installata e verificata dall'utente il 14 dicembre 2026.  
+**Ultima release:** v3.7.17; nessuna candidata successiva aperta.  
 **Branch:** `work/v3.7.17`.  
 **Commit di codice testato:** `7f9601ca2c4a36bdf69abceb726b38420d723d41`.  
 **Workflow cumulativo:** [49141119925](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49141119925), concluso con successo.
@@ -18,17 +18,17 @@ Portale, Search, Compare, Hub, Blog, Administration Center, CMS, API/Cache, News
 
 ## Inventario applicazioni nel cockpit Admin
 
-| Applicazione | Produzione v3.7.16 | Candidata v3.7.17 |
+| Applicazione | Produzione installata |
 |---|---:|---:|
-| Portal | v3.7.16 | v3.7.17 |
-| Blog | v3.7.16 | v3.7.17 |
-| Search | v4.3.16 | v4.3.16 |
-| Compare | v4.3.16 | v4.3.16 |
-| Hub | v9.4.0 | v9.4.0 |
+| Portal | v3.7.17 |
+| Blog | v3.7.17 |
+| Search | v4.3.16 |
+| Compare | v4.3.16 |
+| Hub | v9.4.0 |
 
 La UI Admin legge le fonti effettive del runtime; non duplicare numeri in configurazioni parallele né dedurli dal numero della release DealFinder.
 
-## Candidata v3.7.17 — barriera writer
+## Release v3.7.17 — barriera writer (installata)
 
 - Baseline ricostruita: ROOT v3.7.16 esatta, 1.528 file.
 - ROOT candidata: 1.528 file, 522 sorgenti PHP.
@@ -54,11 +54,11 @@ Il workflow cumulativo 49141119925 ha completato con successo tutti i job obblig
 
 Artifact kit GitHub: ID 16690236548. SHA-256 dell'archivio scaricato: `af1dc49d392105143873b565f7e0472480363bba4ee6388f6d86e410f9955561`. Il kit interno, la patch e il rollback sono verificati con manifest SHA-256 e CRC.
 
-**Stato:** QA CI superata e ZIP generati; preflight live obbligatorio ancora da eseguire. I report HTTP/browser indicano `release_certified: false` perché usano un database sintetico. Nessun deploy su AlterVista. Non considerare la candidata installata o la release live-certificata.
+**Stato:** release installata dall'utente e collaudo funzionale live delle cinque aree principali confermato. La QA CI su database sintetico resta distinta dalla certificazione di concorrenza live. L'utente non ha sospeso cron e writer esterni durante la sostituzione dei quattro file: deviazione procedurale registrata; nessun errore o regressione è stato segnalato. Lo screenshot Admin mostra MFA verificata, stato Operativo, barriera aperta e marker assente. Non è documentato il drenaggio dei writer durante il caricamento; non effettuare una pausa retroattiva.
 
 ## Baseline e persistenze
 
-- v3.7.16 installata e confermata.
+- v3.7.17 installata e confermata dall'utente; v3.7.16 è la baseline precedente.
 - Creators Credentials Vault già attivo in MySQL: non ripetere schema, importazione o cutover.
 - Sette residui riconciliati come «Differente, SQL autorevole»: conservare.
 - La precedente risposta fail-closed di Search/Compare era dovuta al marker di manutenzione ancora presente; l'utente ha confermato il ripristino dopo averlo rimosso.
@@ -72,3 +72,8 @@ Artifact kit GitHub: ID 16690236548. SHA-256 dell'archivio scaricato: `af1dc49d3
 - CMS nativo DealFinder; nessun CMS esterno obbligatorio.
 - Nessun deploy automatico, DDL, cambio di autorità o cancellazione live.
 - Una patch cumulativa per blocco funzionale, con rollback, manifest e ZIP Windows/AlterVista DEFLATE senza ZIP64.
+
+
+## Collaudo live — 14 dicembre 2026
+
+L'utente ha verificato homepage, Blog, Search, Compare e Hub e riferisce funzionamento corretto. Il pannello Admin mostra Portal v3.7.17, MFA verificata, stato Operativo e barriera aperta senza marker. Cron e writer esterni non sono stati sospesi durante l'upload: nessuna anomalia osservata, ma il rilascio non va descritto come deploy con writer drenati. Nessun DDL o cambio di autorità è previsto dalla patch.
