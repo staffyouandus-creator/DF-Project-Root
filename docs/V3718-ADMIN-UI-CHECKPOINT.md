@@ -52,7 +52,7 @@ The exact v3.7.17 baseline digest is `e9f43866dbe692579a1c91c97eeb463f5169e8fc25
 
 The first cumulative CI run (49240284506) passed exact assembly, persistence triage, PHP lint, disposable MySQL runtime/lock checks, read-only preflight, Vault roundtrip, authenticated Admin HTTP/MFA tests, and writer-barrier tests. Its new browser step did not start because the Python Playwright package is not installed in the runner; this was a QA harness dependency issue, not an application test failure. The harness was moved to the pinned Node Playwright package already installed by CI (`test-v3718-admin-layout.mjs`).
 
-Corrected cumulative run 49241678178: exact assembly, persistence triage, PHP 8.0 lint, disposable MySQL contracts, Admin HTTP/MFA, writer barrier, and all 26 Admin layout browser assertions passed. The public desktop/mobile parity smoke also passed 18/18. Full sitemap HTTP comparison (749 routes) and release packaging were still in progress at the time of this update. Do not certify or install v3.7.18 until the full sitemap gate and package/ZIP integrity gates pass.
+Corrected cumulative run 49241678178: exact assembly, persistence triage, PHP 8.0 lint, disposable MySQL contracts, Admin HTTP/MFA, writer barrier, and all 26 Admin layout browser assertions passed. The public desktop/mobile parity smoke also passed 18/18. The subsequent complete sitemap report verified 758/758 URLs; the first package attempt then exposed a stale hardcoded count, corrected in the later packaging commit documented below. Do not certify or install v3.7.18 until the full sitemap gate and package/ZIP integrity gates pass.
 
 ## Roadmap
 
