@@ -59,7 +59,7 @@ jobs:
               assert not (set(data)&set(report))
               report.update(data)
           assert report=={'cache':34,'drain':13,'transition':31,'newsletter':19,'production_changed':False}
-          (p/'v3716-contracts-report.json').write_text(json.dumps(report)+'\\n')
+          (p/'v3716-contracts-report.json').write_text(json.dumps(report)+'\n')
           PY
       - name: Reassemble byte-identical tested ROOT and package allowlisted v3.7.18 delta
         run: |
