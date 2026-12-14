@@ -58,6 +58,8 @@ The supplied 14 December Admin screenshots show:
 - The Configurations page reports MySQL authority for the 34 scalar technical settings and typed Load Balancer.
 - These screenshots do not prove the live selector/schema/consumer path for every other persistence domain, nor do they prove that the candidate API-cache, request-protection or diagnostics adapters are active.
 
+A pure read-only metadata query is prepared at `engine/tools/v3718-runtime-persistence-readonly.sql`. It reads only `INFORMATION_SCHEMA` (server/database identity, expected table presence/engine, columns and indexes); it does not read rows, payloads, secrets, tokens or customer data. It has not been run against production.
+
 No live selector or production schema was queried in this triage. No new DDL or production maintenance action was run.
 
 ## Next gates for roadmap point 2
