@@ -113,3 +113,17 @@ Gli archivi sono stati scaricati e controllati: CRC, SHA-256, percorsi interni, 
 Prima dell'installazione occorrono backup aggiornato, sospensione di cron/writer esterni, marker di manutenzione e verifica live che la barriera della v3.7.16 sia drenata. Dopo il caricamento della patch, il nuovo comando Admin può rimuovere esclusivamente il marker regolare, mantenendo intatto il lock stabile. Search/Compare vanno verificati prima di riattivare manualmente i writer esterni.
 
 Il punto 2 della roadmap MySQL resta aperto per le verifiche residue di writer effettivi, CMS/Newsletter, autorità e retention. I punti 3–6 restano successivi in ordine; la replatform Next.js non va anticipata.
+
+
+## Audit finale della cronologia Git — 14 dicembre 2026
+
+Il run [49141119834](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/49141119834) è stato rieseguito dopo che il primo tentativo era stato cancellato durante l'installazione di Gitleaks. Il job è terminato con successo.
+
+- Gitleaks 8.30.1.
+- Checkout completo di tutti i ref e scansione di tutta la cronologia raggiungibile.
+- Redazione al 100%; report ridotto a soli metadati.
+- **0 finding**.
+- Artifact riepilogo metadata-only: ID `16722551971`, SHA-256 `9c42a2357c0bb71e839a0d9d9292a4cccea468357a8159e4b85207e28699ceae`.
+- Il riepilogo conferma che non contiene valori segreti.
+
+L'esito chiude il controllo Gitleaks della cronologia raggiungibile al momento della scansione; non certifica file mai versionati, credenziali esterne o valori non riconosciuti dalle regole abilitate. Non è stata eseguita alcuna revoca, rotazione di chiavi o modifica live.
