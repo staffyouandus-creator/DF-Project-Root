@@ -1,0 +1,43 @@
+name: DealFinder v3.7.31 - HTTP SQL snapshots
+on:
+  push:
+    branches:
+      - qa/v3.7.31-innodb
+    paths:
+      - 'qa/v3.7.31-http/**'
+      - '.github/workflows/df-v3731-http.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  http:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify source-only fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/dfhttp"
+          base64 --decode qa/v3.7.31-http/fixture.tar.gz.b64 > "$RUNNER_TEMP/http-fixture.tar.gz"
+          echo "cf6649efe2971c449f23a61324e242b382c9030ff3c67839ed2a9bc99cf2ea63  $RUNNER_TEMP/http-fixture.tar.gz" | sha256sum -c -
+          tar --extract --gzip --file "$RUNNER_TEMP/http-fixture.tar.gz" --directory "$RUNNER_TEMP/dfhttp" --no-same-owner
+      - name: Compare original HTTP endpoints using isolated MySQL
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/dfhttp"
+          trap 'docker compose -p df31http down -v --remove-orphans' EXIT
+          docker compose -p df31http up --build --abort-on-container-exit --exit-code-from qa 2>&1 | tee "$RUNNER_TEMP/df31http.log"
+          grep -E '^qa-[0-9]+[[:space:]]*\| TOTAL [0-9]+[[:space:]]*$' "$RUNNER_TEMP/df31http.log"
+      - name: Preserve QA log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: df-v3731-http-log
+          path: ${{ runner.temp }}/df31http.log
+          if-no-files-found: warn
+          retention-days: 7
