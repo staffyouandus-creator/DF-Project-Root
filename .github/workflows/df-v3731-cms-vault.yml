@@ -1,0 +1,45 @@
+name: DealFinder v3.7.31 - CMS Vault SQL reads
+on:
+  push:
+    branches:
+      - qa/v3.7.31-innodb
+    paths:
+      - 'qa/v3.7.31-cms-vault/**'
+      - '.github/workflows/df-v3731-cms-vault.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cms-vault:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify source-only fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/dfcms"
+          base64 --decode qa/v3.7.31-cms-vault/fixture.tar.gz.b64 > "$RUNNER_TEMP/cms-fixture.tar.gz"
+          echo "941fe050dae0d021a97c6e5d139e6f04d117d511deef9b1069aa30393ef1e516  $RUNNER_TEMP/cms-fixture.tar.gz" | sha256sum -c -
+          tar --extract --gzip --file "$RUNNER_TEMP/cms-fixture.tar.gz" --directory "$RUNNER_TEMP/dfcms" --no-same-owner
+          cd "$RUNNER_TEMP/dfcms"
+          sha256sum -c SOURCE-SHA256.txt
+      - name: Run original CMS and Vault read paths on isolated MySQL
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/dfcms"
+          trap 'docker compose -p df31cms down -v --remove-orphans' EXIT
+          docker compose -p df31cms up --build --abort-on-container-exit --exit-code-from qa 2>&1 | tee "$RUNNER_TEMP/df31cms.log"
+          grep -E '^qa-[0-9]+[[:space:]]*\| TOTAL [0-9]+[[:space:]]*$' "$RUNNER_TEMP/df31cms.log"
+      - name: Preserve QA log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: df-v3731-cms-vault-log
+          path: ${{ runner.temp }}/df31cms.log
+          if-no-files-found: warn
+          retention-days: 7
