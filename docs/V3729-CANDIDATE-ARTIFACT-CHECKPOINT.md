@@ -17,7 +17,7 @@ Produzione confermata: v3.7.28. Candidata: v3.7.29, NON ancora approvata per pro
 SHA-256:
 - PATCH ZIP (81.909 byte): `cefc51ee023b22cab87625f876bca86c129204b9c6f18034e26d4f801dae3e3b`.
 - ROLLBACK ZIP (74.332 byte): `6a31249a4dd1a86372e67beb97643fc4420777d217d31058dd5044e147a88825`.
-- KIT CANDIDATO ZIP (165.851 byte): `7ad0b66a62f03ebe65f2e18fe0513a89c7c184745d8a343c01e1ab3d3546c94c`.
+- KIT CANDIDATO ZIP (165.851 byte): `840ccd2e6daaac7b696e25f856234f1edaf10a6e1ee18bb8774a8ef29bca32dc`.
 - Migrazione SQL: `028fe3a1ad9c495aba540b520a02247e3f9cf28c5963f7ba4e696d60272e1e7f`.
 - Postcheck SQL: `ac9448dc9760025ec83d81865c7921c0c859c3ea7b1d0c47f5eefef56f23517c`.
 
