@@ -21,7 +21,7 @@ jobs:
           cd "$RUNNER_TEMP"
           mkdir -p df-e5/models/e5/onnx
           cd df-e5
-          printf '%s\n' '{"private":true,"type":"module","dependencies":{"@huggingface/transformers":"3.8.1"}}' > package.json
+          printf '%s\n' '{"private":true,"type":"module","dependencies":{"@huggingface/transformers":"4.3.2"}}' > package.json
           npm install --package-lock-only --ignore-scripts --no-fund --no-audit
           npm audit --omit=dev --audit-level=high
           npm ci --ignore-scripts --no-fund --no-audit
@@ -38,7 +38,7 @@ jobs:
           import assert from 'node:assert/strict';
           import { env, pipeline } from '@huggingface/transformers';
           import { resolve } from 'node:path';
-          assert.equal(env.version,'3.8.1');
+          assert.equal(env.version,'4.3.2');
           env.allowRemoteModels=false;
           env.allowLocalModels=true;
           env.useFSCache=false;
