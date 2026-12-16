@@ -1,0 +1,233 @@
+name: DealFinder v3.7.36 — private production-source build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/build-v3736.yml'
+      - 'build/v3.7.36/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout private vault
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: json, mbstring
+          coverage: none
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: build/v3.7.36/NEXT/package-lock.json
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Download and verify exact v3.7.35 source snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/df-source" "$RUNNER_TEMP/df-work"
+          gh release download root-v3.7.35-sanitized \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern 'DealFinder-v3.7.35-SOURCE-SNAPSHOT-SANITIZED.zip' \
+            --dir "$RUNNER_TEMP/df-source"
+          cd "$RUNNER_TEMP/df-source"
+          echo 'e250fd549edbbecbc2ceeb4dc51d9a1e770c462c443b1700f88e1a0cd4fded61  DealFinder-v3.7.35-SOURCE-SNAPSHOT-SANITIZED.zip' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/df-root"
+          unzip -q DealFinder-v3.7.35-SOURCE-SNAPSHOT-SANITIZED.zip -d "$RUNNER_TEMP/df-root"
+          test -f "$RUNNER_TEMP/df-root/index.php"
+          test -f "$RUNNER_TEMP/df-root/app/templates/portal-catalog.php"
+          echo "DF_ROOT=$RUNNER_TEMP/df-root" >> "$GITHUB_ENV"
+          echo "DF_WORK=$RUNNER_TEMP/df-work" >> "$GITHUB_ENV"
+          echo "DF_SOURCE_ZIP=$RUNNER_TEMP/df-source/DealFinder-v3.7.35-SOURCE-SNAPSHOT-SANITIZED.zip" >> "$GITHUB_ENV"
+
+      - name: Apply exact v3.7.36 PHP integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          python build/v3.7.36/PHP/apply-v3736-patch.py \
+            "$DF_ROOT" build/v3.7.36/PHP/portal-next-collection-detail.php
+          php -l "$DF_ROOT/app/templates/portal-catalog.php"
+          php -l "$DF_ROOT/app/templates/portal-next-collection-detail.php"
+          php -l "$DF_ROOT/app/config/release-manifest.php"
+          grep -q "'version'=>'3.7.36'" "$DF_ROOT/app/config/release-manifest.php"
+
+      - name: Capture the 196 real PHP reference fragments
+        shell: bash
+        run: |
+          set -euo pipefail
+          for lang in it en de fr es nl pl; do
+            php build/v3.7.36/NEXT/tools/capture-collection-details.php "$DF_ROOT" "$lang" \
+              > "$DF_WORK/models-$lang.json"
+          done
+          python build/v3.7.36/NEXT/tools/capture-to-models.py \
+            "$DF_WORK" "$DF_WORK/models-collection-details.json"
+
+      - name: Prepare isolated Next.js static export
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$DF_WORK/next/app/collezioni/[variant]/[slug]" "$DF_WORK/next/tools"
+          cp build/v3.7.36/NEXT/package.json "$DF_WORK/next/package.json"
+          cp build/v3.7.36/NEXT/package-lock.json "$DF_WORK/next/package-lock.json"
+          cp build/v3.7.36/NEXT/next.config.mjs "$DF_WORK/next/next.config.mjs"
+          cp build/v3.7.36/NEXT/tsconfig.json "$DF_WORK/next/tsconfig.json"
+          cp build/v3.7.36/NEXT/next-env.d.ts "$DF_WORK/next/next-env.d.ts"
+          cp build/v3.7.36/NEXT/app/layout.tsx "$DF_WORK/next/app/layout.tsx"
+          cp build/v3.7.36/NEXT/app/page.tsx "$DF_WORK/next/app/page.tsx"
+          cp 'build/v3.7.36/NEXT/app/collezioni/[variant]/[slug]/page.tsx' \
+            "$DF_WORK/next/app/collezioni/[variant]/[slug]/page.tsx"
+          cp build/v3.7.36/NEXT/tools/compile-collection-details.py "$DF_WORK/next/tools/"
+          cp "$DF_WORK/models-collection-details.json" "$DF_WORK/next/models-collection-details.json"
+          cd "$DF_WORK/next"
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm run build
+
+      - name: Compile only the exact DOM-equivalent static bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          python "$DF_WORK/next/tools/compile-collection-details.py" \
+            "$DF_WORK/next/models-collection-details.json" \
+            "$DF_WORK/next/out" \
+            "$DF_ROOT" \
+            "$DF_ROOT/app/data" | tee "$DF_WORK/compile.log"
+          test "$(find "$DF_WORK/next/out/collezioni" -name index.html | wc -l)" -eq 196
+
+      - name: Verify PHP bridge, integrity and automatic fallback
+        shell: bash
+        run: |
+          set -euo pipefail
+          php build/v3.7.36/QA/verify-bridge.php "$DF_ROOT"
+
+      - name: Lint every PHP source in the reconstructed ROOT
+        shell: bash
+        run: |
+          set -euo pipefail
+          find "$DF_ROOT" -type f -name '*.php' -print0 | xargs -0 -n1 php -l > "$DF_WORK/php-lint.txt"
+          PHP_COUNT=$(grep -c 'No syntax errors detected' "$DF_WORK/php-lint.txt")
+          echo "PHP_LINT_FILES=$PHP_COUNT" | tee "$DF_WORK/php-lint-count.txt"
+          test "$PHP_COUNT" -gt 500
+
+      - name: Package cumulative patch, rollback and report
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$DF_WORK/package/PATCH-ROOT/app/templates" \
+                   "$DF_WORK/package/PATCH-ROOT/app/config" \
+                   "$DF_WORK/package/PATCH-ROOT/app/data" \
+                   "$DF_WORK/package/ROLLBACK-3.7.35/app/templates" \
+                   "$DF_WORK/package/ROLLBACK-3.7.35/app/config"
+          cp "$DF_ROOT/app/templates/portal-catalog.php" "$DF_WORK/package/PATCH-ROOT/app/templates/"
+          cp "$DF_ROOT/app/templates/portal-next-collection-detail.php" "$DF_WORK/package/PATCH-ROOT/app/templates/"
+          cp "$DF_ROOT/app/config/release-manifest.php" "$DF_WORK/package/PATCH-ROOT/app/config/"
+          cp "$DF_ROOT/app/data/next-collection-details-v1.json" "$DF_WORK/package/PATCH-ROOT/app/data/"
+          cp "$DF_ROOT/app/data/next-collection-details-v1.sha256" "$DF_WORK/package/PATCH-ROOT/app/data/"
+          unzip -p "$DF_SOURCE_ZIP" app/templates/portal-catalog.php > "$DF_WORK/package/ROLLBACK-3.7.35/app/templates/portal-catalog.php"
+          unzip -p "$DF_SOURCE_ZIP" app/config/release-manifest.php > "$DF_WORK/package/ROLLBACK-3.7.35/app/config/release-manifest.php"
+          cat > "$DF_WORK/package/ROLLBACK-3.7.35/ROLLBACK-REMOVE.txt" <<'EOF'
+          After restoring the two original PHP files, delete:
+          - app/templates/portal-next-collection-detail.php
+          - app/data/next-collection-details-v1.json
+          - app/data/next-collection-details-v1.sha256
+          No SQL or database rollback is required.
+          EOF
+          cat > "$DF_WORK/package/README-INSTALLAZIONE.md" <<'EOF'
+          # DealFinder v3.7.36 — installazione candidata
+          Baseline obbligatoria: v3.7.35.
+          1. Eseguire backup completo dei file e del database prima di intervenire.
+          2. Caricare il nuovo file app/templates/portal-next-collection-detail.php.
+          3. Caricare app/data/next-collection-details-v1.json e il relativo .sha256.
+          4. Sostituire app/templates/portal-catalog.php.
+          5. Sostituire app/config/release-manifest.php per ultimo.
+          6. Verificare footer v3.7.36, pagine /collezioni/{slug}/ e parametri ui_lang/market.
+          Non eseguire query SQL: la release non contiene modifiche al database.
+          Il fallback PHP è automatico se il bundle non è valido o non corrisponde ai sorgenti.
+          Il rollback è in ROLLBACK-3.7.35.zip.
+          La release è una candidata da installare manualmente; non è stata distribuita sul sito.
+          EOF
+          cp "$DF_WORK/php-lint-count.txt" "$DF_WORK/package/PHP-LINT.txt"
+          {
+            echo "DealFinder v3.7.36 production-source QA"
+            echo "Baseline: v3.7.35 sanitized ROOT"
+            echo "Baseline SHA256: e250fd549edbbecbc2ceeb4dc51d9a1e770c462c443b1700f88e1a0cd4fded61"
+            echo "Source fingerprint and bundle SHA256:"
+            grep -E 'SOURCE_FINGERPRINT=|BUNDLE_SHA256=|BUNDLE_BYTES=' "$DF_WORK/compile.log"
+            echo "PHP bridge: 196/196 real route fragments; slot composition; missing/corrupt bundle fallback PASS"
+            echo "Next.js: typecheck and static export passed"
+            echo "DOM parity: 196/196 real PHP reference fragments matched Next.js output"
+            echo "No SQL, DDL, database, provider refresh, cache cleanup or authority changes"
+            echo "Production deployment: NOT performed"
+          } > "$DF_WORK/package/QA-REPORT.txt"
+          cd "$DF_WORK/package"
+          zip -qr "$DF_WORK/DealFinder-v3.7.36-PATCH-ROOT.zip" PATCH-ROOT
+          zip -qr "$DF_WORK/DealFinder-v3.7.36-ROLLBACK-3.7.35.zip" ROLLBACK-3.7.35
+          mkdir -p KIT
+          cp README-INSTALLAZIONE.md PHP-LINT.txt QA-REPORT.txt KIT/
+          cp "$DF_WORK/DealFinder-v3.7.36-PATCH-ROOT.zip" KIT/
+          cp "$DF_WORK/DealFinder-v3.7.36-ROLLBACK-3.7.35.zip" KIT/
+          cd KIT
+          sha256sum *.zip *.txt > SHA256SUMS.txt
+          cd ..
+          zip -qr "$DF_WORK/DealFinder-v3.7.36-KIT-RILASCIO.zip" KIT
+          cp KIT/SHA256SUMS.txt "$DF_WORK/DealFinder-v3.7.36-SHA256SUMS.txt"
+          cp KIT/QA-REPORT.txt "$DF_WORK/DealFinder-v3.7.36-QA-REPORT.txt"
+
+      - name: Publish private candidate release
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG=root-v3.7.36-candidate
+          cat > "$DF_WORK/release-notes.md" <<'EOF'
+          ## DealFinder v3.7.36 — candidata installabile
+          - Baseline: v3.7.35.
+          - 28 collezioni x 7 mercati/lingue = 196 pagine statiche.
+          - 196/196 confronti DOM tra PHP reale e output Next.js superati.
+          - PHP mantiene offerte, prodotti, prezzi, disponibilità e fallback.
+          - URL, query, SEO, canonical/hreflang, CSS e database invariati.
+          - Nessuna modifica SQL/DDL e nessun deploy automatico.
+          **Questa release è una candidata: installazione manuale richiesta.**
+          EOF
+          gh release create "$TAG" \
+            "$DF_WORK/DealFinder-v3.7.36-KIT-RILASCIO.zip" \
+            "$DF_WORK/DealFinder-v3.7.36-PATCH-ROOT.zip" \
+            "$DF_WORK/DealFinder-v3.7.36-ROLLBACK-3.7.35.zip" \
+            "$DF_WORK/DealFinder-v3.7.36-QA-REPORT.txt" \
+            "$DF_WORK/DealFinder-v3.7.36-SHA256SUMS.txt" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "DealFinder v3.7.36 — CANDIDATA INSTALLABILE" \
+            --notes-file "$DF_WORK/release-notes.md" \
+            --target "$GITHUB_SHA" \
+            --prerelease
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: DealFinder-v3.7.36-private-release-kit
+          path: |
+            ${{ runner.temp }}/df-work/DealFinder-v3.7.36-KIT-RILASCIO.zip
+            ${{ runner.temp }}/df-work/DealFinder-v3.7.36-PATCH-ROOT.zip
+            ${{ runner.temp }}/df-work/DealFinder-v3.7.36-ROLLBACK-3.7.35.zip
+            ${{ runner.temp }}/df-work/DealFinder-v3.7.36-QA-REPORT.txt
+            ${{ runner.temp }}/df-work/DealFinder-v3.7.36-SHA256SUMS.txt
+          retention-days: 30
