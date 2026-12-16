@@ -61,7 +61,7 @@ function df_portal_next_collection_detail_fragment(string $slug,string $market,s
         if(strlen($html)>524288||!hash_equals($entry['sha256'],hash('sha256',$html))||str_contains(strtolower($html),'<script'))return null;
         $related='<template id="df-next-v3736-related"></template>';$bottom='<template id="df-next-v3736-bottom"></template>';
         if(substr_count($html,$related)!==1||substr_count($html,$bottom)!==1)return null;
-        if(!str_starts_with($html,'<section class="df-catalog-hero ')||strpos($html,$related)>strpos($html,$bottom))return null;
+        if(!preg_match('/^<section\b[^>]*\bclass="df-catalog-hero\s[^"<>]*"[^>]*>/D',$html)||strpos($html,$related)>strpos($html,$bottom))return null;
         return $html;
     }catch(Throwable $e){return null;}
 }
