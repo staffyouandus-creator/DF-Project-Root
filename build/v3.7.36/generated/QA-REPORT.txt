@@ -1,0 +1,7 @@
+v3.7.36 real PHP/Next static export QA
+PASS: 196 real PHP/Next DOM-equivalent routes; 28 collection slugs x 7 locale/market variants
+SOURCE_FINGERPRINT=2e8a24bc45e3d9893fa0662e1e3e7bdf2b3cb2ab210bef70570d1817d1d73761
+BUNDLE_SHA256=2a03aeafe498d3da81a10e0199343841569fad8e04fe9b19db1c20a80a070f08
+BUNDLE_BYTES=517472
+Reference provenance: PHP-rendered from sanitized v3.7.35 ROOT after v3.7.36 integration.
+No credentials, PHP source, product offers, prices or database snapshots are present in this public QA branch.
