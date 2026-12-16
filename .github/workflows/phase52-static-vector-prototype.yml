@@ -1,0 +1,113 @@
+name: Phase 5.2 - compact static vector prototype
+on:
+  push:
+    branches: ['work/v3.7.43-ai-pipeline']
+    paths: ['.github/workflows/phase52-static-vector-prototype.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  smoke:
+    if: github.repository == 'staffyouandus-creator/dealfinder-next' && github.ref == 'refs/heads/work/v3.7.43-ai-pipeline'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Pinned official ONNX model, synthetic data only
+        shell: bash
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          DO_NOT_TRACK: '1'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir -p df-e5/models/e5/onnx
+          cd df-e5
+          evidence='https://raw.githubusercontent.com/staffyouandus-creator/dealfinder-next/6e2b6d81e11d0f6ef8834da0b0b3bba390392340/qa/phase52/dependency-evidence'
+          for f in package.json package-lock.json; do
+            curl --fail --silent --show-error --proto '=https' --max-time 40 --output "$f" "$evidence/$f"
+          done
+          printf '%s\n' '86f1dc45ecd38738edce59e65414baca6992d17e90789bd0a46ada44eb774bb3  package.json' '0afdf552b77b52222f2d689eb5f2e9deaea24c850ee5994fb7b5eafbccf4704a  package-lock.json' | sha256sum -c -
+          npm audit --omit=dev --audit-level=high
+          npm ci --ignore-scripts --no-fund --no-audit
+          npm ls --all --omit=dev
+          sha256sum package-lock.json
+          base='https://huggingface.co/intfloat/multilingual-e5-small/resolve/fd1525a9fd15316a2d503bf26ab031a61d056e98'
+          for f in config.json tokenizer.json tokenizer_config.json special_tokens_map.json README.md onnx/model.onnx; do
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 180 --output "models/e5/$f" "$base/$f"
+          done
+          grep -E '^license: mit[[:space:]]*$' models/e5/README.md
+          printf '%s\n' 'ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665  models/e5/onnx/model.onnx' | sha256sum -c -
+          find models/e5 -type f -print0 | sort -z | xargs -0 sha256sum
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { env, pipeline } from '@huggingface/transformers';
+          import { resolve } from 'node:path';
+          import Fuse from 'fuse.js';
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {gzipSync} from 'node:zlib';
+          assert.equal(env.version,'4.3.2');
+          env.allowRemoteModels=false;
+          env.allowLocalModels=true;
+          env.useFSCache=false;
+          env.localModelPath=resolve('models')+'/';
+          const t=performance.now();
+          const extractor=await pipeline('feature-extraction','e5',{local_files_only:true,device:'cpu',dtype:'fp32'});
+          const loadMs=performance.now()-t;
+          // A deliberately limited static-vector approximation. No live model download or product data.
+          const taxonomy=[
+            ['reading','Books, novels, reading and literary fiction','libri lettura romanzo leggere book reading novel buch lesen roman livre lecture libro lectura novela boek lezen książka czytanie powieść narrativa poesia racconti letteratura storia biografia fiction literature poetry literatur gedicht littérature poésie literatura poesía literatuur gedichten literatura poezja'],
+            ['technology','Electronics, computers and digital accessories','tecnologia elettronica computer cuffie technology electronics headphones technik elektronik kopfhörer technologie électronique ordinateur casque tecnología electrónica ordenador auriculares elektronica koptelefoon technologia elektronika komputer słuchawki tastiera mouse keyboard tastatur clavier teclado toetsenbord klawiatura tablet digitale digital'],
+            ['kitchen','Cooking utensils, food preparation and kitchen tools','cucina cucinare pentole ricette kitchen cooking cookware recipe küche kochen töpfe rezept cuisine cuisiner casserole recette cocina cocinar ollas receta keuken koken pannen recept kuchnia gotowanie garnki przepis padella frullatore mixer blender pfanne poêle sartén koekenpan patelnia'],
+            ['fitness','Exercise, running, fitness and sports equipment','sport palestra fitness corsa allenamento gym running training laufen course entraînement deporte gimnasio correr entrenamiento hardlopen siłownia bieganie trening esercizio exercise bewegung exercice ejercicio lichaamsbeweging ćwiczenia yoga jogging manubri dumbbells hanteln haltères pesas gewichten hantle'],
+            ['music','Musical instruments and playing music','musica strumenti chitarra pianoforte music instrument guitar piano musik gitarre klavier musique guitare música instrumento guitarra muziek gitaar muzyka gitara gitarze gitary gitarę pianino pianinie pianina fortepian fortepianie violino violin geige violon violín viool skrzypce batteria drums schlagzeug'],
+            ['garden','Gardening, plants and outdoor cultivation','giardino giardinaggio piante orto garden gardening plants garten gartenarbeit pflanzen jardin jardinage plantes jardín jardinería plantas tuin tuinieren planten ogród ogrodnictwo rośliny fiori flowers blumen fleurs flores bloemen kwiaty semina seeds samen graines semillas zaden nasiona'],
+            ['toys','Toys, puzzles and board games','giochi giocattoli puzzle tavolo toys games boardgame spielzeug spiele brettspiel jouets jeux juguetes juegos rompecabezas speelgoed spellen puzzel zabawki gry bambola doll puppe poupée muñeca pop lalka mattoncini bricks bausteine briques bloques bouwstenen klocki']
+          ];
+          const normalize=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ł/g,'l').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ').trim();
+          const tokens=s=>[...new Set(normalize(s).split(/\s+/).filter(t=>t.length>=3))];
+          const embed=async text=>{const out=Array.from((await extractor(text,{pooling:'mean',normalize:true})).data);assert.equal(out.length,384);assert.ok(out.every(Number.isFinite));return out;};
+          function quantize(v){return Int8Array.from(v,x=>Math.max(-127,Math.min(127,Math.round(x*127))));}
+          function cosine(a,b){let dot=0,aa=0,bb=0;for(let i=0;i<a.length;i++){dot+=a[i]*b[i];aa+=a[i]*a[i];bb+=b[i]*b[i];}return aa&&bb?dot/Math.sqrt(aa*bb):0;}
+          const categories=[];for(const [id,p] of taxonomy)categories.push({id,v:quantize(await embed('passage: '+p))});
+          const lex=new Map();const originals=new Map();for(const [id,,terms] of taxonomy)for(const term of terms.split(/\s+/)){const word=normalize(term);if(!word||word.length<3)continue;const a=lex.get(word)||new Set();a.add(id);lex.set(word,a);if(!originals.has(word))originals.set(word,term);}
+          const words=new Map();
+          for(const [word,original] of originals){
+            const v=quantize(await embed('query: '+original));
+            const scores=categories.map(c=>[c.id,cosine(v,c.v)]).sort((a,b)=>b[1]-a[1]);
+            // Retain informative tokens only; exclude ambiguous shared terms.
+            if(scores[0][1]>=0.80&&scores[0][1]-scores[1][1]>=0.025&&lex.get(word).has(scores[0][0])&&lex.get(word).size===1)words.set(word,v);
+          }
+          function decide(q){
+            const ts=tokens(q),known=ts.filter(t=>words.has(t));
+            if(!known.length)return null;
+            const per=known.map(t=>{const v=words.get(t);return categories.map(c=>[c.id,cosine(v,c.v)]).sort((a,b)=>b[1]-a[1]);});
+            // Two strong but different token intents: leave choice to user.
+            if(new Set(per.map(r=>r[0][0])).size!==1)return null;
+            const sum=new Float64Array(384);for(const t of known){const v=words.get(t);for(let i=0;i<v.length;i++)sum[i]+=v[i];}
+            const r=categories.map(c=>[c.id,cosine(sum,c.v)]).sort((a,b)=>b[1]-a[1]);
+            return r[0][1]>=0.80&&r[0][1]-r[1][1]>=0.025?r[0][0]:null;
+          }
+          function exact(q){
+            const s=new Map();for(const t of tokens(q)){const ids=lex.get(t);if(ids?.size===1){const id=[...ids][0];s.set(id,(s.get(id)||0)+1);}}
+            const r=[...s].sort((a,b)=>b[1]-a[1]);return r.length&&(!r[1]||r[0][1]>r[1][1])?r[0][0]:null;
+          }
+          const cases=[
+            ['racconti da portare in vacanza','reading'],['poetry for a quiet evening','reading'],['gedicht für einen ruhigen abend','reading'],['poésie pour une soirée','reading'],['poesía para leer en casa','reading'],['gedichten voor de avond','reading'],['poezja na wieczór','reading'],
+            ['una tastiera comoda','technology'],['a keyboard for work','technology'],['tastatur fürs büro','technology'],['clavier pour le bureau','technology'],['teclado para trabajar','technology'],['toetsenbord voor het werk','technology'],['klawiatura do pracy','technology'],
+            ['una padella per preparare la cena','kitchen'],['blender for breakfast','kitchen'],['pfanne für das abendessen','kitchen'],['poêle pour le dîner','kitchen'],['sartén para la cena','kitchen'],['koekenpan voor het eten','kitchen'],['patelnia na obiad','kitchen'],
+            ['manubri per allenarsi a casa','fitness'],['dumbbells for home workouts','fitness'],['hanteln für zuhause','fitness'],['haltères pour la maison','fitness'],['pesas para entrenar','fitness'],['gewichten voor thuis','fitness'],['hantle do domu','fitness'],
+            ['imparare il violino','music'],['violin for a beginner','music'],['geige für anfänger','music'],['violon pour débutants','music'],['violín para principiantes','music'],['viool voor beginners','music'],['skrzypce dla początkujących','music'],
+            ['fiori da coltivare in vaso','garden'],['flowers for a small balcony','garden'],['blumen auf dem balkon','garden'],['fleurs pour le balcon','garden'],['flores para el balcón','garden'],['bloemen op het balkon','garden'],['kwiaty na balkon','garden'],
+            ['mattoncini per costruire','toys'],['bricks for creative play','toys'],['bausteine für kinder','toys'],['briques pour enfants','toys'],['bloques para niños','toys'],['bouwstenen voor kinderen','toys'],['klocki dla dzieci','toys'],
+            ['passare il tempo con una storia inventata','reading'],['listen privately on a journey','technology'],['make meals from scratch','kitchen'],['get stronger at home','fitness'],['learn to play a melody','music'],['grow something on a balcony','garden'],['an activity for family night','toys']
+          ];
+          const outside=['orari dei treni','weather tomorrow','calcolare le tasse','prévisions météo','pogoda jutro','zzzzzzzzzzz','cambio valuta','stazione di servizio','hotel near the airport'];
+          const ambiguous=['computer chitarra','book games','cucina sport','guitare jardin','libro juegos','boek pannen','gry gitara'];
+          function evaluate(fn){let correct=0,wrong=0,abstain=0;for(const [q,id] of cases){const r=fn(q);if(r===id)correct++;else if(!r)abstain++;else wrong++;}return {correct,wrong,abstain,unknownRejected:outside.filter(q=>!fn(q)).length,ambiguousRejected:ambiguous.filter(q=>!fn(q)).length};}
+          const pack={schema:1,status:'prototype-not-published',dims:384,revision:'fd1525a9fd15316a2d503bf26ab031a61d056e98',categories:categories.map(c=>({id:c.id,v:Buffer.from(c.v.buffer).toString('base64')})),words:[...words].map(([t,v])=>({t,v:Buffer.from(v.buffer).toString('base64')}))};
+          const payload=JSON.stringify(pack);const baseline=evaluate(exact),student=evaluate(decide);
+          console.log('DF_STATIC_VECTOR_RESULT '+JSON.stringify({fixtureOnly:true,model:'E5-derived static query token approximation',total:cases.length,unknownTotal:outside.length,ambiguousTotal:ambiguous.length,dictionaryCandidates:lex.size,retained:words.size,baseline,student,bytes:Buffer.byteLength(payload),gzipBytes:gzipSync(payload).length,sha256:createHash('sha256').update(payload).digest('hex'),loadMs,rssBytes:process.memoryUsage().rss}));
+          // A non-beneficial prototype remains a valid experiment, not an adoption.
+          assert.equal(student.correct+student.wrong+student.abstain,cases.length);
+          await extractor.dispose?.();
+          JS
