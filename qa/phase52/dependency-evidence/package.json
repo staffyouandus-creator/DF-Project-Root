@@ -1,0 +1,1 @@
+{"name":"df-phase52-qualification","version":"1.0.0","private":true,"type":"module","dependencies":{"@huggingface/transformers":"4.3.2","fuse.js":"7.1.0"}}
