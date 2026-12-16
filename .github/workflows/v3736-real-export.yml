@@ -1,0 +1,111 @@
+name: v3.7.36 real-source static export and release gate
+on:
+  push:
+    branches: ['qa/v3.7.36-real-export']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: staffyouandus-creator/dealfinder-next
+          ref: 90600b8e7e8d5fa31c6d18a30a31ff730cedccba
+          path: development
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Fetch verified private snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir baseline candidate captures release
+          gh release download root-v3.7.35-sanitized --repo "$GITHUB_REPOSITORY" --pattern 'DealFinder-v3.7.35-SOURCE-SNAPSHOT-SANITIZED.zip'
+          echo 'e250fd549edbbecbc2ceeb4dc51d9a1e770c462c443b1700f88e1a0cd4fded61  DealFinder-v3.7.35-SOURCE-SNAPSHOT-SANITIZED.zip' | sha256sum -c
+          unzip -q DealFinder-v3.7.35-SOURCE-SNAPSHOT-SANITIZED.zip -d baseline
+          cp -a baseline/. candidate/
+      - name: Apply exact patch and capture real static models
+        run: |
+          set -euo pipefail
+          p="$PWD/development/replatform/v3.7.36"
+          python "$p/PHP/apply-v3736-patch.py" "$PWD/candidate" "$p/PHP/portal-next-collection-detail.php"
+          for lang in it en de fr es nl pl; do
+            php "$p/NEXT/tools/capture-collection-details.php" "$PWD/candidate" "$lang" > "captures/models-$lang.json"
+          done
+          cp -a "$p/NEXT" next-build
+          python next-build/tools/capture-to-models.py captures next-build/models-collection-details.json
+          echo 'a96cdbcdeec17dfadc9bdf997f46a2bfdbe786734c0442d3c1846c4173395f64  next-build/models-collection-details.json' | sha256sum -c
+      - name: Pinned Next build
+        run: |
+          set -euo pipefail
+          cp development/ci/next-package.json next-build/package.json
+          cp development/ci/next-package-lock.json next-build/package-lock.json
+          cd next-build
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm run build
+      - name: Real static export parity and bridge fallback
+        run: |
+          set -euo pipefail
+          python next-build/tools/compile-collection-details.py next-build/models-collection-details.json next-build/out --root "$PWD/candidate" --dest candidate/app/data
+          php next-build/tools/verify-bridge-local.php "$PWD/candidate"
+          find candidate -type f -name '*.php' -print0 | xargs -0 -n1 php -l > release/PHP-LINT.txt
+          python - <<'PY'
+          import json, pathlib
+          p=pathlib.Path('candidate/app/data/next-collection-details-v1.json')
+          d=json.loads(p.read_bytes())
+          assert len(d['routes'])==196
+          assert len(list(pathlib.Path('next-build/out/collezioni').glob('*/*/index.html')))==196
+          print('PASS: 196 real PHP-derived route exports')
+          PY
+      - name: Assemble differential patch and rollback
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import pathlib,hashlib,zipfile,json
+          b=pathlib.Path('baseline');c=pathlib.Path('candidate');r=pathlib.Path('release')
+          h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          allowed={'app/templates/portal-catalog.php','app/templates/portal-next-collection-detail.php','app/config/release-manifest.php','assets/css/portal-hero-compact.css','app/config/css-assets.php','app/data/next-collection-details-v1.json','app/data/next-collection-details-v1.sha256'}
+          changed={p.as_posix() for p in map(lambda x:x.relative_to(c),c.rglob('*')) if (c/p).is_file() and (not (b/p).is_file() or h(b/p)!=h(c/p))}
+          assert allowed<=changed, sorted(allowed-changed)
+          assert not any((not (c/p.relative_to(b)).is_file()) for p in b.rglob('*') if p.is_file()), 'unexpected deletion'
+          manifest=[]
+          with zipfile.ZipFile(r/'DealFinder-v3.7.36-PATCH-ROOT.zip','w',zipfile.ZIP_DEFLATED) as patch, zipfile.ZipFile(r/'DealFinder-v3.7.36-ROLLBACK-3.7.35.zip','w',zipfile.ZIP_DEFLATED) as rollback:
+           for rel in sorted(allowed):
+            old=h(b/rel) if (b/rel).is_file() else None
+            manifest.append({'path':rel,'before_sha256':old,'after_sha256':h(c/rel)})
+            patch.write(c/rel,rel)
+            if old: rollback.write(b/rel,rel)
+          (r/'MANIFEST.json').write_text(json.dumps({'baseline':'3.7.35','candidate':'3.7.36','files':manifest},indent=2))
+          (r/'README-INSTALLAZIONE.md').write_text('''# DealFinder v3.7.36 — patch incrementale
+          
+          Applicare esclusivamente alla v3.7.35. Effettuare backup ROOT. Nessuna SQL.
+          Verificare i checksum delle preimmagini nel MANIFEST.json.
+          Caricare prima i 3 nuovi file (bridge, bundle JSON e SHA-256);
+          sostituire poi il template e i due file CSS/manifest asset.
+          Sostituire app/config/release-manifest.php per ultimo.
+          
+          Rollback: ripristinare i file dello ZIP ROLLBACK; rimuovere soltanto le tre aggiunte
+          indicate dal manifest (before_sha256 null). Non toccare configurazioni locali.
+          
+          QA: build Next.js e parità DOM dei 196 frammenti reali, test bridge e fallback,
+          lint PHP. I dati commerciali restano PHP; il DB live non è stato usato.
+          Prima dell'accettazione finale verificare in produzione pagine collezioni,
+          categorie, home, SEO e offerte. Nessun deploy automatico.
+          ''')
+          for p in r.glob('*.zip'):
+           with zipfile.ZipFile(p) as z: assert z.testzip() is None
+          (r/'SHA256SUMS.txt').write_text(''.join(f'{h(p)}  {p.name}\n' for p in sorted(r.glob('*.zip'))))
+          print('PASS: 7 patch files, rollback and hashes assembled')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DealFinder-v3.7.36-KIT-RILASCIO
+          path: release/
+          retention-days: 30
