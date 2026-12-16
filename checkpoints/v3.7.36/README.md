@@ -31,3 +31,6 @@ Date: 16 December 2026.
 
 ## Next action
 User installs only PATCH-ROOT over v3.7.35, new files first, manifest last; inspect footer, collection index and detail pages, categories, homepage, another market, Search/Compare. Production acceptance pending. After acceptance, continue phase 4 remaining public routes, no premature DealSeek redesign. Rebuild collection detail bundle/fingerprint when any fingerprint input changes, otherwise PHP fallback activates. Keep exact patch/rollback/checksums and baseline snapshot in continuity kit. Do not request baseline again if recoverable.
+
+## Production confirmation — 16 Dec 2026
+User confirmed the v3.7.36 frontend and Admin work correctly after the AdminSystem.php hotfix. Root cause: fixed exact component-count validator rejected the expanded release manifest. Preserve the corrected validator, authentication, MFA and CSRF. Temporary diagnostic restoration is recommended if still present; not independently confirmed. v3.7.36 + Admin hotfix is the accepted production baseline. Do not roll back the Admin hotfix.
