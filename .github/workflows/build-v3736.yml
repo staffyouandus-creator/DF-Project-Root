@@ -1,11 +1,6 @@
 name: DealFinder v3.7.36 — private production-source build
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/build-v3736.yml'
-      - 'build/v3.7.36/**'
   workflow_dispatch:
 
 permissions:
