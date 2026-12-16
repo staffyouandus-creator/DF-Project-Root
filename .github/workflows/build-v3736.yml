@@ -110,8 +110,8 @@ jobs:
           python "$DF_WORK/next/tools/compile-collection-details.py" \
             "$DF_WORK/next/models-collection-details.json" \
             "$DF_WORK/next/out" \
-            "$DF_ROOT" \
-            "$DF_ROOT/app/data" | tee "$DF_WORK/compile.log"
+            --root "$DF_ROOT" \
+            --dest "$DF_ROOT/app/data" | tee "$DF_WORK/compile.log"
           test "$(find "$DF_WORK/next/out/collezioni" -name index.html | wc -l)" -eq 196
 
       - name: Verify PHP bridge, integrity and automatic fallback
