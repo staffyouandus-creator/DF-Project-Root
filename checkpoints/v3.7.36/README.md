@@ -6,44 +6,53 @@ Date: 16 December 2026.
 - v3.7.35 is installed and accepted by the user.
 - User-provided PDFs confirm the visible footer version on /categorie/ (3 pages) and /collezioni/ (5 pages).
 - Read-only live checks confirm homepage and /collezioni/coupon/ return v3.7.35.
-- No production writes, database changes, provider refreshes or cache operations were performed.
+- The sanitized v3.7.35 source archive is stored and SHA-256 verified as a release asset in the private repository \`staffyouandus-creator/dealfinder-production-root-vault\`.
+- The original unredacted ROOT is not committed; credentials, keys, local runtime state and cache remain excluded.
 - The accessibility skip link .df-skip-main must be retained.
 
 ## Completed v3.7.35 production QA
-- /categorie/: visual/content PDF reviewed.
-- /collezioni/: visual/content PDF reviewed; four groups and 28 links.
+- /categorie/: user PDF reviewed.
+- /collezioni/: user PDF reviewed; four groups and 28 links.
 - /collezioni/coupon/: live page checked; primary selection currently empty for IT coupon, alternatives separately labelled and live; 11 alternatives at capture time.
 - Homepage: live page sections and offer cards present.
 - Footer version v3.7.35 confirmed.
 
-## v3.7.36 development
+## v3.7.36 scope
 - Branch: work/v3.7.36-collection-details in staffyouandus-creator/dealfinder-next.
-- Scope: migrate existing /collezioni/{slug}/ detail routes as 196 static variants (28 slugs x 7 market/language variants).
-- Preserve public URL, ui_lang/market query params, SEO/canonical/hreflang, shared PHP chrome and current CSS.
-- Next.js owns static hero/breadcrumb/editorial/bottom-link shell.
+- 28 collection slugs x 7 locale/market pairs = 196 static export variants.
+- Preserve public URL, ui_lang/market query params, canonical/hreflang, shared PHP chrome and current CSS geometry.
+- Next.js owns static hero/breadcrumb, section wrapper/filter note, localized editorial guidance and fixed bottom-link structure.
 - PHP remains authoritative for primary selection, empty state, Amazon CTA, alternative offers, product cards, prices, seller, availability and observed timestamps.
-- One PHP-owned dynamic section marker is injected into the Next static fragment.
-- PHP renderer remains automatic fallback for missing/corrupt/mismatched fragment.
-- DOM inspection of /collezioni/coupon/ saved in replatform/v3.7.36/QA/DOM-MAP-COUPON.md. Italian and German pages differ in editorial layout; model must be per market/language and slug.
+- PHP fallback is automatic if bundle missing, corrupt, stale or fingerprint-mismatched.
+- Dynamic slots are captured once and reused on composition failure.
+- /collezioni/natale/ 301 redirect remains untouched.
 - No SQL/DDL/database/cache/provider/authority changes.
 
-## QA
-- Public synthetic QA branch: qa/v3.7.36-collection-details in staffyouandus-creator/dealfinder-qa.
-- GitHub Actions run SUCCESS: https://github.com/staffyouandus-creator/dealfinder-qa/actions/runs/49771714391
-- TypeScript check and Next.js static export succeeded.
-- Compiler passed 196 synthetic Next/PHP DOM-token comparisons (28 slugs x 7 variants).
-- Artifact v3736-synthetic-collection-details; synthetic only, not production data.
-- This is not yet production parity and not an installable patch.
+## Requested typography refinement
+- Catalog hero titles: font-weight 600 -> 500.
+- Header and footer DealFinder wordmark: 700 -> 600.
+- Only font-weight values change; no dimensions, spacing, sizes, line-height or layout changes.
+- Asset revision and source fingerprint are recalculated.
 
-## Critical missing input
-The exact installed v3.7.35 ROOT/PHP source archive is not available in the current conversation or personal Library. The current visible uploads are the category and collection PDFs plus checksum text; those do not contain PHP source.
-Do not use the older R13/R14 fixture archive or guess template paths/function names.
-Required next input: the exact current v3.7.35 ROOT archive (or a sanitized source archive with all current PHP files).
+## Actual PHP model capture already completed locally
+- 7 independent locale captures, 28 routes each.
+- Combined models: 196.
+- Recapture comparison: byte-identical to the existing 196 model set.
+- PHP lint: 533 files passed.
+- PHP bridge test: 196 route lookups, slot composition, corrupted-bundle fallback and missing-bundle fallback passed.
+- Bundle/source fingerprint and SHA-256 match.
+- Tokenized DOM comparison between all 196 bundle fragments and PHP reference fragments: 196/196 exact.
+- These local checks are not a substitute for the final pinned Next.js CI export; that remains a release gate.
 
-## Next action
-Once the exact v3.7.35 ROOT is attached:
-1. capture the real 196 route models and PHP reference fragments with provider refresh disabled;
-2. wire portal-next-collection-detail.php into the actual PHP route;
-3. run exact DOM parity, PHP lint, SEO/URL preservation, integrity, full ROOT inventory and rollback tests;
-4. produce one cumulative installable v3.7.36 PATCH-ROOT and matching rollback.
-Do not install or deploy until the user receives the complete kit and confirms installation.
+## QA history
+- Public synthetic QA branch: qa/v3.7.36-collection-details.
+- Synthetic GitHub Actions run SUCCESS: https://github.com/staffyouandus-creator/dealfinder-qa/actions/runs/49771714391.
+- This synthetic run is pipeline QA only, not evidence of production PHP/Next parity.
+
+## Next steps
+1. Run the private GitHub Actions build against the verified sanitized v3.7.35 asset.
+2. Capture all 196 production-derived static shell models in observation-only mode.
+3. Run pinned Next.js typecheck/export and exact DOM parity.
+4. Run full PHP lint, 196 route bridge tests, missing/corrupt fallback tests and asset revision checks.
+5. Generate one cumulative v3.7.36 PATCH-ROOT and matching rollback.
+6. Deliver the kit for user installation; no production deployment before explicit confirmation.
