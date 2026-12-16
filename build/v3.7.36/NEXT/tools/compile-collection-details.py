@@ -62,7 +62,7 @@ def walk(n):
  yield n
  for c in n['children']:
   if isinstance(c,dict):yield from walk(c)
-def compile_bundle(models,out,root,dest):
+def compile_bundle(models,out,dest,root=None,provided_fingerprint=None):
  rows=json.loads(models.read_text(encoding='utf-8'))
  if not isinstance(rows,list) or len(rows)!=196:raise ValueError('expected 196 PHP-derived routes')
  variants={'it-it','en-gb','de-de','fr-fr','es-es','nl-nl','pl-pl'};seen=set();slugs={v:set() for v in variants};routes={}
@@ -87,11 +87,15 @@ def compile_bundle(models,out,root,dest):
   if len(fragment.encode())>524288:raise ValueError('fragment too large')
   routes[route]={'html':fragment,'sha256':H(fragment.encode()),'model_key':key}
  if any(len(v)!=28 for v in slugs.values()) or any(v!=slugs['it-it'] for v in slugs.values()):raise ValueError('route matrix incomplete')
- fingerprint=source_fingerprint(root)
+ if provided_fingerprint is not None:
+  if not re.fullmatch(r'[a-f0-9]{64}',provided_fingerprint):raise ValueError('invalid supplied source fingerprint')
+  fingerprint=provided_fingerprint
+ elif root is not None:fingerprint=source_fingerprint(root)
+ else:raise ValueError('supply --root or --source-fingerprint')
  raw=canonical({'schema':1,'renderer':'next-static-collection-detail-v3736','source_fingerprint':fingerprint,'routes':routes})
  if len(raw)>16777216:raise ValueError('bundle too large')
  dest.mkdir(parents=True,exist_ok=True);(dest/'next-collection-details-v1.json').write_bytes(raw);(dest/'next-collection-details-v1.sha256').write_text(H(raw)+'\\n',encoding='ascii')
  print(f'PASS: {len(routes)} real PHP/Next DOM-equivalent routes; 28 collection slugs x 7 locale/market variants')
  print('SOURCE_FINGERPRINT='+fingerprint);print('BUNDLE_SHA256='+H(raw));print('BUNDLE_BYTES='+str(len(raw)))
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('models',type=pathlib.Path);p.add_argument('out',type=pathlib.Path);p.add_argument('root',type=pathlib.Path);p.add_argument('dest',type=pathlib.Path);a=p.parse_args();compile_bundle(a.models,a.out,a.root,a.dest)
+ p=argparse.ArgumentParser();p.add_argument('models',type=pathlib.Path);p.add_argument('out',type=pathlib.Path);p.add_argument('--root',type=pathlib.Path);p.add_argument('--dest',type=pathlib.Path,required=True);p.add_argument('--source-fingerprint');a=p.parse_args();compile_bundle(a.models,a.out,a.dest,a.root,a.source_fingerprint)
