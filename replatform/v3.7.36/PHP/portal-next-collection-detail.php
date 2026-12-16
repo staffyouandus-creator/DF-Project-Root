@@ -28,11 +28,7 @@ function df_portal_next_collection_detail_source_fingerprint(string $root): ?str
         'app/i18n/portal-editorial.php','app/i18n/portal.php','app/config/hero-assets.php',
         'app/config/hero-responsive.php','app/config/media-assets.php','app/config/release-manifest.php',
     ];
-    $assets=[];
-    foreach(['assets/img/portal/hero-art/collection-*.webp','assets/img/portal/hero-responsive/collection-*.webp'] as $pattern){
-        foreach((glob($root.'/'.$pattern)?:[]) as $path)if(is_file($path))$assets[]=substr($path,strlen(rtrim($root,'/'))+1);
-    }
-    $files=array_values(array_unique(array_merge($files,$assets)));sort($files,SORT_STRING);$fingerprints=[];
+    $files=array_values(array_unique($files));sort($files,SORT_STRING);$fingerprints=[];
     foreach($files as $relative){
         $path=$root.'/'.$relative;if(!is_file($path))return null;
         $digest=@hash_file('sha256',$path);
