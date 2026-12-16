@@ -95,9 +95,10 @@ new_branch="""    } elseif ($view === 'collezioni') {
             $bottomHtml=df_portal_next_collection_detail_capture($bottomRender);
             $composed=df_portal_next_collection_detail_compose($next,$relatedHtml,$bottomHtml);
             if($composed!==null){echo $composed;}else{
+                // Reuse captured dynamic slots; never repeat commercial reads.
                 $heroRender();
                 echo '<section class="df-collection-related" aria-labelledby="df-collection-related-title"><h2 id="df-collection-related-title" class="df-visually-hidden">Prodotti della selezione DealFinder</h2><p class="df-collection-related-note">' . df_portal_h($filterDescription) . '</p>';
-                $relatedRender();$adviceRender();echo '</section>';$bottomRender();
+                echo $relatedHtml;$adviceRender();echo '</section>';echo $bottomHtml;
             }
         }else{
             // Original PHP rendering remains the automatic fallback.
