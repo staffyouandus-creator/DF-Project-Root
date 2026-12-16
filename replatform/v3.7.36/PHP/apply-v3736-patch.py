@@ -125,9 +125,9 @@ css=root/'assets/css/portal-hero-compact.css'
 css_text=css.read_text()
 marker='/* v3.7.36 — requested lighter catalog title and DealFinder wordmark weights; no geometry changes. */'
 if marker in css_text:raise SystemExit('v3.7.36 typography patch already applied')
-css_text += '\\n\\n'+marker+'\\n'
-css_text += 'body.df-portal .df-catalog-hero.df-catalog-hero--art h1{font-weight:500}\\n'
-css_text += 'body.df-portal .df-header .df-brand>span,body.df-portal .df-footer .df-brand-footer>span{font-weight:600}\\n'
+css_text += '\n\n'+marker+'\n'
+css_text += 'body.df-portal .df-catalog-hero.df-catalog-hero--art h1{font-weight:500}\n'
+css_text += 'body.df-portal .df-header .df-brand>span,body.df-portal .df-footer .df-brand-footer>span{font-weight:600}\n'
 css.write_text(css_text)
 css_assets=root/'app/config/css-assets.php'
 asset_text=css_assets.read_text()
