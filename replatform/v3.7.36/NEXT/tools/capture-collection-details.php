@@ -5,6 +5,7 @@ if($root===''||!in_array($lang,['it','en','de','fr','es','nl','pl'],true)){fwrit
 chdir($root);define('DF_PORTAL_COMMERCIAL',true);define('DF_PORTAL_OBSERVATION_ONLY',true);
 $_GET=['ui_lang'=>$lang];$_SERVER['REQUEST_METHOD']='GET';$_SERVER['REQUEST_URI']='/collezioni/';
 require $root.'/app/templates/portal-home.php';
+require_once $root.'/app/templates/portal-next-collection-detail.php';
 $market=df_portal_market_for_lang($lang);$variant=df_portal_next_collection_detail_variant($market,$lang);
 if($variant===null){fwrite(STDERR,"Unsupported locale/market pair\n");exit(3);}
 $rows=[];
