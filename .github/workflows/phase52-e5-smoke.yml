@@ -1,0 +1,66 @@
+name: Phase 5.2 - official E5 CPU smoke
+on:
+  push:
+    branches: ['work/v3.7.43-ai-pipeline']
+    paths: ['.github/workflows/phase52-e5-smoke.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  smoke:
+    if: github.repository == 'staffyouandus-creator/dealfinder-next' && github.ref == 'refs/heads/work/v3.7.43-ai-pipeline'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Pinned official ONNX model, synthetic data only
+        shell: bash
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          DO_NOT_TRACK: '1'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir -p df-e5/models/e5/onnx
+          cd df-e5
+          printf '%s\n' '{"private":true,"type":"module","dependencies":{"@huggingface/transformers":"3.8.1"}}' > package.json
+          npm install --package-lock-only --ignore-scripts --no-fund --no-audit
+          npm audit --omit=dev --audit-level=high
+          npm ci --ignore-scripts --no-fund --no-audit
+          npm ls --all --omit=dev
+          sha256sum package-lock.json
+          base='https://huggingface.co/intfloat/multilingual-e5-small/resolve/fd1525a9fd15316a2d503bf26ab031a61d056e98'
+          for f in config.json tokenizer.json tokenizer_config.json special_tokens_map.json README.md onnx/model.onnx; do
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 180 --output "models/e5/$f" "$base/$f"
+          done
+          grep -E '^license: mit[[:space:]]*$' models/e5/README.md
+          printf '%s\n' 'ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665  models/e5/onnx/model.onnx' | sha256sum -c -
+          find models/e5 -type f -print0 | sort -z | xargs -0 sha256sum
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { env, pipeline } from '@huggingface/transformers';
+          import { resolve } from 'node:path';
+          assert.equal(env.version,'3.8.1');
+          env.allowRemoteModels=false;
+          env.allowLocalModels=true;
+          env.useFSCache=false;
+          env.localModelPath=resolve('models')+'/';
+          const t=performance.now();
+          const extractor=await pipeline('feature-extraction','e5',{local_files_only:true,device:'cpu',dtype:'fp32'});
+          const loadMs=performance.now()-t;
+          const rows=[
+            ['reading','Books, novels, reading and literary fiction',['un romanzo da leggere','a novel to read','einen Roman lesen','un roman à lire','una novela para leer','een roman lezen','powieść do czytania']],
+            ['technology','Electronics, computers and digital accessories',['accessori per computer','computer accessories','Zubehör für Computer','accessoires informatiques','accesorios de ordenador','computeraccessoires','akcesoria komputerowe']],
+            ['kitchen','Cooking utensils, food preparation and kitchen tools',['utensili per cucinare','tools for preparing meals','Werkzeuge zum Kochen','ustensiles pour cuisiner','utensilios para cocinar','keukengerei voor koken','przybory do gotowania']],
+            ['fitness','Exercise, running, fitness and sports equipment',['allenarsi correndo','equipment for physical exercise','Ausrüstung zum Trainieren','équipement pour faire du sport','equipo para hacer ejercicio','uitrusting voor lichaamsbeweging','sprzęt do ćwiczeń']],
+            ['music','Musical instruments and playing music',['imparare a suonare la chitarra','learn to play guitar','Gitarre spielen lernen','apprendre la guitare','aprender a tocar guitarra','gitaar leren spelen','nauka gry na gitarze']],
+            ['garden','Gardening, plants and outdoor cultivation',['coltivare piante in giardino','grow plants outdoors','Pflanzen im Garten anbauen','cultiver des plantes au jardin','cultivar plantas en el jardín','planten in de tuin kweken','uprawa roślin w ogrodzie']],
+            ['toys','Toys, puzzles and board games',['un gioco da tavolo','a board game','ein Brettspiel','un jeu de société','un juego de mesa','een bordspel','gra planszowa']]
+          ];
+          const embed=async text=>{const out=Array.from((await extractor(text,{pooling:'mean',normalize:true})).data);assert.equal(out.length,384);assert.ok(out.every(Number.isFinite));return out;};
+          const passages=[];for(const [id,p] of rows)passages.push([id,await embed('passage: '+p)]);
+          const start=performance.now();let counts=Array(7).fill(0);
+          for(const [id,,qs] of rows)for(let l=0;l<qs.length;l++){let q=await embed('query: '+qs[l]);let rank=passages.map(([k,p])=>[k,q.reduce((s,v,i)=>s+v*p[i],0)]).sort((a,b)=>b[1]-a[1]);if(rank[0][0]===id)counts[l]++;}
+          const hits=counts.reduce((s,v)=>s+v,0);
+          console.log(JSON.stringify({fixtureOnly:true,model:'intfloat/multilingual-e5-small',revision:'fd1525a9fd15316a2d503bf26ab031a61d056e98',dtype:'fp32',total:49,hits,perLanguage:counts,loadMs,inferenceMs:performance.now()-start,rssBytes:process.memoryUsage().rss}));
+          await extractor.dispose?.();
+          assert.ok(hits/49>=0.85&&counts.every(n=>n>=5));
+          JS
