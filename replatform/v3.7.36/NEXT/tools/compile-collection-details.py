@@ -7,7 +7,7 @@ SOURCE_FILES=[
 'app/data/portal-taxonomy.php','app/data/portal-shopping-guide.php','app/data/portal-shopping-guide-rich-it.json','app/services/PortalCollections.php',
 'app/services/PortalHeroVisualData.php','app/services/PortalMediaAssets.php','app/i18n/portal-controller.php','app/i18n/portal-catalog-guidance.php',
 'app/i18n/portal-catalog-text.php','app/i18n/portal-catalog-extra.php','app/i18n/portal-editorial.php','app/i18n/portal.php',
-'app/config/hero-assets.php','app/config/hero-responsive.php','app/config/media-assets.php','app/config/release-manifest.php']
+'app/config/hero-assets.php','app/config/hero-responsive.php','app/config/media-assets.php','app/config/css-assets.php','assets/css/portal-hero-compact.css','app/config/release-manifest.php']
 H=lambda b:hashlib.sha256(b).hexdigest()
 def canonical(v):return json.dumps(v,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')
 def source_fingerprint(root):
