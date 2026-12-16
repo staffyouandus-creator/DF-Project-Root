@@ -48,3 +48,33 @@ Private per-route models and generated HTML are build-time artifacts and are not
 
 ## Release gate
 The branch remains development-only until the private production build succeeds and the complete kit is inspected. Do not deploy or install automatically.
+
+
+## Real-source capture checkpoint — 16 Dec 2026
+
+The sanitized v3.7.35 source snapshot is now available in the active runtime at \`/mnt/data/DealFinder-v3.7.35-SOURCE-SNAPSHOT-SANITIZED.zip\` and extracted baseline at \`/mnt/data/df-v3735-baseline\`. The archive SHA-256 matches the private GitHub release asset.
+
+The actual PHP renderer has been inspected:
+- route implementation: \`app/templates/portal-catalog.php\`, collection detail branch;
+- commercial source: \`app/services/PortalCollections.php\`;
+- the primary products, empty state, Amazon CTA, alternatives and legal copy are dynamic and must stay PHP-owned;
+- the HERO, related-section heading/filter note, editorial advice and bottom navigation are static candidate slots.
+
+Real PHP-derived route models have been captured for all 196 routes. Rebuilding the models from the seven locale capture files produces the identical SHA-256:
+\`a96cdbcdeec17dfadc9bdf997f46a2bfdbe786734c0442d3c1846c4173395f64\`.
+Capture converter reports PASS for 28 slugs x 7 locale/market variants.
+
+The v3.7.35 \`portal-catalog.php\` source passes PHP syntax lint. The capture script also passes PHP syntax lint. A prior full PHP lint inventory contains 533 successful syntax checks.
+
+## Important implementation gate
+
+The route bridge and Next.js renderer exist on this development branch, but the live PHP route has not yet been wired to the bridge, and the final static export/compiler parity pass has not yet been executed. Do not treat the release as complete or installable.
+
+A local \`npm ci\` attempt was stopped because no lockfile was present; \`npm install\` did not complete within the available execution window. Add a deterministic lockfile/build step in CI before declaring Next.js build successful.
+
+Next tasks:
+1. add the bridge helper to the exact v3.7.35 source baseline and integrate it into the collection-detail branch of \`portal-catalog.php\`, retaining original PHP fallback and avoiding duplicate calls to commercial selection;
+2. verify source fingerprint inputs and static bundle integrity;
+3. run Next static export for all 196 captured models and the compiler's exact DOM-token parity checks;
+4. run PHP lint, route/SEO/query preservation, corrupt/missing bundle fallback, and source-fingerprint mismatch tests;
+5. prepare one cumulative PATCH-ROOT and rollback only after all gates pass.
