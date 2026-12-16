@@ -119,4 +119,20 @@ component="'Next.js Static Export — Indice Categorie e Collezioni',"
 if m.count(component)!=1:raise SystemExit('manifest component anchor mismatch')
 m=m.replace(component,component+"\n        'Next.js Static Export — Dettaglio Collezioni',",1)
 manifest.write_text(m)
-print('PASS: exact v3.7.35 baseline patched to v3.7.36; no SQL or routing files changed')
+
+# Requested typography refinement only: lower title/brand font weights, no geometry changes.
+css=root/'assets/css/portal-hero-compact.css'
+css_text=css.read_text()
+marker='/* v3.7.36 — requested lighter catalog title and DealFinder wordmark weights; no geometry changes. */'
+if marker in css_text:raise SystemExit('v3.7.36 typography patch already applied')
+css_text += '\\n\\n'+marker+'\\n'
+css_text += 'body.df-portal .df-catalog-hero.df-catalog-hero--art h1{font-weight:500}\\n'
+css_text += 'body.df-portal .df-header .df-brand>span,body.df-portal .df-footer .df-brand-footer>span{font-weight:600}\\n'
+css.write_text(css_text)
+css_assets=root/'app/config/css-assets.php'
+asset_text=css_assets.read_text()
+old_revision="'portal-hero-compact' => ['path' => '/assets/css/portal-hero-compact.css', 'revision' => 'd71a3a8597c2'],"
+new_revision="'portal-hero-compact' => ['path' => '/assets/css/portal-hero-compact.css', 'revision' => '"+hashlib.sha256(css.read_bytes()).hexdigest()[:12]+"'],"
+if asset_text.count(old_revision)!=1:raise SystemExit('CSS asset revision anchor mismatch')
+css_assets.write_text(asset_text.replace(old_revision,new_revision,1))
+print('PASS: exact v3.7.35 baseline patched to v3.7.36; CSS changes are font-weight only; no SQL or routing files changed')
