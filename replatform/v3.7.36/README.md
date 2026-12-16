@@ -78,3 +78,13 @@ Next tasks:
 3. run Next static export for all 196 captured models and the compiler's exact DOM-token parity checks;
 4. run PHP lint, route/SEO/query preservation, corrupt/missing bundle fallback, and source-fingerprint mismatch tests;
 5. prepare one cumulative PATCH-ROOT and rollback only after all gates pass.
+
+
+## Verification update — 16 Dec 2026 (continuation)
+
+- Rebuilt the 196-model set from the seven retained PHP capture JSON files using the committed converter. Result: PASS, byte-identical to models-collection-details.json; SHA-256 a96cdbcdeec17dfadc9bdf997f46a2bfdbe786734c0442d3c1846c4173395f64.
+- Independently linted the exact sanitized v3.7.35 baseline: 532 PHP files passed php -l.
+- Verified exact source fingerprints required by the patch applier: portal-catalog.php 127c2acfd0b94ab3c641d59847e54e0b5b0a30b67d6929df123dce1a7c4cddc4; release-manifest.php 9de0d9a812d3f1fa1fa20428050178f7a99d5612ac205ed8c3f00d91f2a1e562.
+- Fixed the PHP capture bootstrap to load the v3.7.36 bridge before resolving the market/language variant helper, making capture reproducible after applying the integration patch.
+- Attempted local npm dependency installation twice (120s and 300s); both timed out before dependencies were installed. No node_modules or lockfile was produced. Static Next build, TypeScript check, compiler parity and final package remain OPEN. Synthetic QA success is not a substitute.
+- No production files were changed and no release package has been generated.
