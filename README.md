@@ -1,3 +1,16 @@
+# DealFinder Next — sviluppo applicativo
+
+**Stato corrente (16 dicembre 2026): v3.7.33 in produzione, confermata funzionante dall'utente.** Backend PHP/MySQL consolidato; replatform Next.js a parità grafica in corso. Repository pubblico: solo sorgenti autorizzati/sanificati, fixture sintetiche e backup cifrati; nessuna ROOT privata o chiave.
+
+- [Checkpoint operativo v3.7.33, hash, release e roadmap](https://github.com/staffyouandus-creator/dealfinder-next/blob/work/v3.7.33-next/checkpoints/v3.7.33/README.md)
+- [Ramo di sviluppo corrente](https://github.com/staffyouandus-creator/dealfinder-next/tree/work/v3.7.33-next)
+- [Repository QA](https://github.com/staffyouandus-creator/dealfinder-qa)
+- Prossimo obiettivo: v3.7.34, percorso Next.js effettivo con grafica, SEO e URL invariati, senza riaprire il backend.
+
+Il prototipo R14 non è installato. Le note originali qui sotto sono **storiche** (8 dicembre 2026), non descrivono più lo stato operativo né l'autorità MySQL corrente. Nessun deploy automatico.
+
+---
+
 # DealFinder Next — laboratorio R14
 
 Repository privato per la nuova architettura DealFinder. La baseline PHP installata su AlterVista resta separata e invariata.
