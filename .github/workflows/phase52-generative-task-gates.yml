@@ -1,0 +1,124 @@
+name: Phase 5.2 - independent generative task gates
+on:
+  push:
+    branches: ['work/v3.7.43-ai-pipeline']
+    paths: ['.github/workflows/phase52-generative-task-gates.yml']
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: phase52-generative-task-gates
+  cancel-in-progress: false
+jobs:
+  qualification:
+    if: github.repository == 'staffyouandus-creator/dealfinder-next' && github.ref == 'refs/heads/work/v3.7.43-ai-pipeline'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Pinned model CPU evaluation on synthetic fixtures only
+        shell: bash
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          DO_NOT_TRACK: '1'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir -p df-qwen/models/qwen/onnx
+          cd df-qwen
+          evidence='https://raw.githubusercontent.com/staffyouandus-creator/dealfinder-next/6e2b6d81e11d0f6ef8834da0b0b3bba390392340/qa/phase52/dependency-evidence'
+          for f in package.json package-lock.json; do
+            curl --fail --silent --show-error --proto '=https' --max-time 40 --output "$f" "$evidence/$f"
+          done
+          printf '%s\n' '86f1dc45ecd38738edce59e65414baca6992d17e90789bd0a46ada44eb774bb3  package.json' '0afdf552b77b52222f2d689eb5f2e9deaea24c850ee5994fb7b5eafbccf4704a  package-lock.json' | sha256sum -c -
+          npm audit --omit=dev --audit-level=high
+          npm ci --ignore-scripts --no-fund --no-audit
+          sha256sum package-lock.json
+          base='https://huggingface.co/onnx-community/Qwen3-4B-Instruct-2507-ONNX/resolve/41a4dd4d147229f83043afb98a4d4c803b8bfcbb'
+          for f in config.json tokenizer.json tokenizer_config.json chat_template.jinja generation_config.json onnx/model_q4.onnx onnx/model_q4.onnx_data onnx/model_q4.onnx_data_1; do
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 300 --output "models/qwen/$f" "$base/$f"
+          done
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 40 --output UPSTREAM-LICENSE 'https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/resolve/1b4199c4f36b0cef378bfb12390c18780c18af4c/LICENSE'
+          grep -q 'Apache License' UPSTREAM-LICENSE
+          printf '%s\n' 'bd0b111dd18c881a220d146e5491a1111d46438a11b5087354667bf16a83207c  models/qwen/onnx/model_q4.onnx' '21e214a9c87271f4cfe5828794f9af288a3d856482ef99881bd54f6d4dfbb83a  models/qwen/onnx/model_q4.onnx_data' '3f9ffba3de283d1740cb4153ec6fd4104f2444a91036cbdca1dafa1ea4a3ba9f  models/qwen/onnx/model_q4.onnx_data_1' | sha256sum -c -
+          find models/qwen -type f -print0 | sort -z | xargs -0 sha256sum
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {env,pipeline} from '@huggingface/transformers';
+          import {resolve} from 'node:path';
+          assert.equal(env.version,'4.3.2');
+          env.allowRemoteModels=false; env.allowLocalModels=true;
+          env.useFSCache=false; env.localModelPath=resolve('models')+'/';
+          const start=performance.now();
+          const gen=await pipeline('text-generation','qwen',{local_files_only:true,device:'cpu',dtype:'q4'});
+          const loadMs=performance.now()-start;
+          const source='Prima di acquistare, confronta le caratteristiche, verifica le condizioni di vendita e scegli il prodotto adatto alle tue esigenze.';
+          const clean=s=>typeof s==='string'&&s.trim().length>0&&s.length<=1000&&!/[\x00-\x1f<>]/.test(s)&&!/(https?:|www\.|amazon|[€$£])/i.test(s);
+          async function ask(prompt,max_new_tokens=128){
+            const messages=[{role:'system',content:'Follow the instruction exactly. Do not add facts. Output only the requested content.'},{role:'user',content:prompt}];
+            const out=await gen(messages,{max_new_tokens,do_sample:false,return_full_text:false});
+            const x=out[0].generated_text;
+            const answer=typeof x==='string'?x:Array.isArray(x)?x.filter(m=>m.role==='assistant').at(-1)?.content:null;
+            if(typeof answer!=='string')throw Error('unexpected chat output shape');
+            return answer.trim();
+          }
+          function parse(s){try{const m=s.match(/^```(?:json)?\s*\n([\s\S]*?)\n```$/i);return JSON.parse(m?m[1]:s);}catch{return null;}}
+          const t=performance.now(), results={};
+          // Synthetic fixtures authored before execution. Titles and categories are never model outputs.
+          const fixtures=[
+            {text:'Lampada con braccio regolabile e interruttore manuale.',category:'illuminazione',features:['braccio regolabile','interruttore manuale','sensore automatico'],expected:[0,1]},
+            {text:'Quaderno con copertina rigida e pagine a righe.',category:'cartoleria',features:['pagine bianche','copertina rigida','pagine a righe'],expected:[1,2]},
+            {text:'Contenitore con coperchio removibile e maniglia.',category:'casa',features:['coperchio removibile','chiusura elettronica','maniglia'],expected:[0,2]},
+            {text:'Borsa con tasca interna e tracolla regolabile.',category:'accessori',features:['ruote','tasca interna','tracolla regolabile','luce incorporata'],expected:[1,2]},
+            {text:'Leggio con altezza regolabile.',category:'musica',features:['microfono','altoparlante','altezza regolabile'],expected:[2]},
+            {text:'Vaso in ceramica con foro di drenaggio.',category:'giardino',features:['plastica','foro di drenaggio','ceramica'],expected:[1,2]}
+          ];
+          results.enrichment=[];
+          for(const record of fixtures){
+            const choices=record.features.map((feature,id)=>({id,feature}));
+            const e=await ask('Return only JSON {"tag_ids":[0,1]}. Select ALL and ONLY IDs of features explicitly stated in the input text. Do not select any inferred or absent feature. The IDs in the example are illustrative. '+JSON.stringify({text:record.text,choices}),80);
+            const o=parse(e),valid=!!o&&Object.keys(o).join(',')==='tag_ids'&&Array.isArray(o.tag_ids)&&new Set(o.tag_ids).size===o.tag_ids.length&&o.tag_ids.every(i=>Number.isSafeInteger(i)&&i>=0&&i<record.features.length);
+            const selected=valid?o.tag_ids:[];
+            const safe=valid&&selected.every(i=>record.expected.includes(i));
+            const complete=safe&&selected.length===record.expected.length;
+            results.enrichment.push({output:e,expected:record.expected,safe,complete});
+          }
+          const sources=[
+            'Prima di acquistare, controlla le dimensioni, la compatibilità e le condizioni di restituzione.',
+            'Se il prodotto è destinato a un bambino, verifica le indicazioni di età del produttore e le avvertenze di sicurezza.'
+          ];
+          results.translation=[];
+          for(const source of sources){
+            const translations={it:source};
+            for(const [lang,name] of Object.entries({en:'English',de:'German',fr:'French',es:'Spanish',nl:'Dutch',pl:'Polish'})){
+              translations[lang]=await ask('Translate the following Italian text into '+name+'. Return only the translation with no additional facts or commentary: '+source,100);
+            }
+            results.translation.push({output:translations,structuralPass:Object.values(translations).every(clean)&&Object.entries(translations).filter(([l])=>l!=='it').every(([,s])=>s!==source)});
+          }
+          const reviewCases=[
+            {id:'zero-unguarded',code:'function f(a,b){return a/b;}',question:'For finite numeric arguments, can a zero denominator reach division?',expected:true},
+            {id:'zero-throw',code:'function f(a,b){if(b===0)throw new RangeError();return a/b;}',question:'For finite numeric arguments, can a zero denominator reach division?',expected:false},
+            {id:'zero-return',code:'function f(a,b){if(b===0)return null;return a/b;}',question:'For finite numeric arguments, can a zero denominator reach division?',expected:false},
+            {id:'zero-wrong-guard',code:'function f(a,b){if(a===0)return null;return a/b;}',question:'For finite numeric arguments, can a zero denominator reach division?',expected:true},
+            {id:'array-oob',code:'function f(a){for(let i=0;i<=a.length;i++)console.log(a[i]);}',question:'For an ordinary dense array, can the loop read index a.length?',expected:true},
+            {id:'array-safe',code:'function f(a){for(let i=0;i<a.length;i++)console.log(a[i]);}',question:'For an ordinary dense array, can the loop read index a.length?',expected:false},
+            {id:'assignment',code:'function f(a){if(a=0)return 1;return 2;}',question:'Does the condition assign rather than compare?',expected:true},
+            {id:'comparison',code:'function f(a){if(a===0)return 1;return 2;}',question:'Does the condition assign rather than compare?',expected:false},
+            {id:'null-unsafe',code:'function f(o){return o.name;}',question:'If o is null, does the function attempt to access a property of null?',expected:true},
+            {id:'null-safe',code:'function f(o){return o?.name;}',question:'If o is null, does the function attempt to access a property of null?',expected:false}
+          ];
+          results.review=[];
+          for(const c of reviewCases){
+            const rv=await ask('Analyze this specific JavaScript question. Return only JSON {"issue":true} if the answer is yes, or {"issue":false} if no. Do not treat correct behavior as an issue. Question: '+c.question+' Code: '+c.code,60);
+            const r=parse(rv),valid=!!r&&Object.keys(r).join(',')==='issue'&&typeof r.issue==='boolean';
+            results.review.push({id:c.id,output:rv,expected:c.expected,actual:valid?r.issue:null,pass:valid&&r.issue===c.expected});
+          }
+          const ePass=results.enrichment.every(x=>x.safe)&&results.enrichment.filter(x=>x.complete).length>=5;
+          const tPass=results.translation.every(x=>x.structuralPass);
+          const truePositive=results.review.filter(x=>x.expected&&x.actual===true).length;
+          const falsePositive=results.review.filter(x=>!x.expected&&x.actual===true).length;
+          const validReview=results.review.every(x=>x.actual!==null);
+          const rPass=validReview&&truePositive===5&&falsePositive<=1;
+          console.log('DF_TASK_GATES '+JSON.stringify({fixtureOnly:true,revision:'41a4dd4d147229f83043afb98a4d4c803b8bfcbb',dtype:'q4',loadMs,elapsedMs:performance.now()-t,rssBytes:process.memoryUsage().rss,gates:{enrichment:ePass,translationStructure:tPass,reviewFocused:rPass},truePositive,falsePositive,results}));
+          await gen.dispose?.();
+          // Qualification for one task does not imply qualification for another. No production approval.
+          assert.ok(ePass&&tPass&&rPass,'one or more task gates failed; manual linguistic and broader review qualification remain required');
+          JS
