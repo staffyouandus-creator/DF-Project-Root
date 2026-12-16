@@ -26,7 +26,7 @@ function df_portal_next_collection_detail_source_fingerprint(string $root): ?str
         'app/i18n/portal-controller.php','app/i18n/portal-catalog-guidance.php',
         'app/i18n/portal-catalog-text.php','app/i18n/portal-catalog-extra.php',
         'app/i18n/portal-editorial.php','app/i18n/portal.php','app/config/hero-assets.php',
-        'app/config/hero-responsive.php','app/config/media-assets.php','app/config/release-manifest.php',
+        'app/config/hero-responsive.php','app/config/media-assets.php','app/config/css-assets.php','assets/css/portal-hero-compact.css','app/config/release-manifest.php',
     ];
     $files=array_values(array_unique($files));sort($files,SORT_STRING);$fingerprints=[];
     foreach($files as $relative){
