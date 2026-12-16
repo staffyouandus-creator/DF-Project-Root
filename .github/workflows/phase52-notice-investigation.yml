@@ -1,0 +1,54 @@
+name: Phase 5.2 - missing notice investigation
+on:
+  push:
+    branches: ['work/v3.7.43-ai-pipeline']
+    paths: ['.github/workflows/phase52-notice-investigation.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  notices:
+    if: github.repository == 'staffyouandus-creator/dealfinder-next' && github.ref == 'refs/heads/work/v3.7.43-ai-pipeline'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inspect exact package inventory and nested license documents
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir df-notices
+          cd df-notices
+          base='https://raw.githubusercontent.com/staffyouandus-creator/dealfinder-next/6e2b6d81e11d0f6ef8834da0b0b3bba390392340/qa/phase52/dependency-evidence'
+          for f in package.json package-lock.json license-inventory.json; do
+            curl --fail --silent --show-error --proto '=https' --max-time 40 --output "$f" "$base/$f"
+          done
+          printf '%s\n' '86f1dc45ecd38738edce59e65414baca6992d17e90789bd0a46ada44eb774bb3  package.json' '0afdf552b77b52222f2d689eb5f2e9deaea24c850ee5994fb7b5eafbccf4704a  package-lock.json' '187a4a568da6d2cd2e63fe3da4725d3560690fba8dc9f5c588d7e8cafb4bee74  license-inventory.json' | sha256sum -c -
+          npm audit --omit=dev --audit-level=high
+          npm ci --ignore-scripts --no-fund --no-audit
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import crypto from 'node:crypto';
+          import assert from 'node:assert/strict';
+          const old=JSON.parse(fs.readFileSync('license-inventory.json','utf8')),lock=JSON.parse(fs.readFileSync('package-lock.json','utf8'));
+          const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+          const missing=old.installed.filter(x=>!x.files.length);
+          assert.equal(missing.length,6);
+          function walk(root,dir=root,depth=0){
+            if(depth>10)return [];
+            return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>{
+              const p=path.join(dir,e.name);if(e.isSymbolicLink()||e.name==='node_modules')return [];
+              if(e.isDirectory())return walk(root,p,depth+1);
+              if(!e.isFile()||!/(?:licen[cs]e|copying|notice|copyright|third.party)/i.test(e.name))return [];
+              const stat=fs.statSync(p);if(stat.size>2*1024*1024)return [];
+              const bytes=fs.readFileSync(p);
+              return [{file:path.relative(root,p),bytes:bytes.length,sha256:sha(bytes),preview:bytes.toString('utf8',0,Math.min(160,bytes.length)).replace(/[\x00-\x1f]/g,' ')}];
+            });
+          }
+          const results=missing.map(row=>{
+            const p=JSON.parse(fs.readFileSync(path.join(row.path,'package.json'),'utf8'));
+            assert.equal(p.version,row.version);assert.equal(p.name,row.name);
+            return {name:p.name,version:p.version,path:row.path,license:p.license??null,repository:p.repository??null,gitHead:p.gitHead??null,integrity:lock.packages[row.path]?.integrity??null,documents:walk(row.path)};
+          });
+          console.log('DF_NOTICE_RESULT '+JSON.stringify({results,withNestedDocuments:results.filter(x=>x.documents.length>0).length,missing:results.filter(x=>!x.documents.length).map(x=>x.path)}));
+          JS
