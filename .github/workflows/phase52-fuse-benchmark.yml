@@ -1,0 +1,54 @@
+name: Phase 5.2 - Fuse synthetic benchmark
+on:
+  push:
+    branches: ['work/v3.7.43-ai-pipeline']
+    paths: ['.github/workflows/phase52-fuse-benchmark.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  benchmark:
+    if: github.repository == 'staffyouandus-creator/dealfinder-next' && github.ref == 'refs/heads/work/v3.7.43-ai-pipeline'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify pinned tarball and run synthetic benchmark
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --proto '=https' --max-time 40 --output fuse.tgz 'https://registry.npmjs.org/fuse.js/-/fuse.js-7.1.0.tgz'
+          actual=$(openssl dgst -sha512 -binary fuse.tgz | openssl base64 -A)
+          test "$actual" = 'trLf4SzuuUxfusZADLINj+dE8clK1frKdmqiJNb1Es75fmI5oY6X2mxLVUciLLjxqw/xr72Dhy+lER6dGd02FQ=='
+          mkdir fuse-bench
+          tar -xzf fuse.tgz -C fuse-bench --no-same-owner --no-same-permissions
+          cd fuse-bench
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import Fuse from './package/dist/fuse.mjs';
+          const p=JSON.parse(fs.readFileSync('./package/package.json','utf8'));
+          assert.equal(p.version,'7.1.0');
+          assert.equal(p.license,'Apache-2.0');
+          assert.equal(Object.keys(p.dependencies??{}).length,0);
+          assert.ok(fs.existsSync('./package/LICENSE'));
+          const rows=[
+            ['reading',['libri','books','bücher','livres','libros','boeken','książki']],
+            ['kitchen',['cucina','cooking','küche','cuisine','cocina','keuken','kuchnia']],
+            ['fitness',['palestra','running','laufen','entraînement','gimnasio','hardlopen','bieganie']],
+            ['garden',['giardino','gardening','gartenarbeit','jardinage','jardinería','tuinieren','ogrodnictwo']],
+            ['music',['chitarra','guitar','gitarre','guitare','guitarra','gitaar','gitara']],
+            ['toys',['giocattoli','toys','spielzeug','jouets','juguetes','speelgoed','zabawki']],
+            ['technology',['elettronica','headphones','kopfhörer','ordinateur','auriculares','koptelefoon','słuchawki']]
+          ];
+          const normalize=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ł/g,'l');
+          const records=rows.flatMap(([id,words])=>words.map(word=>({id,word:normalize(word)})));
+          const engine=new Fuse(records,{keys:['word'],includeScore:true,threshold:0.3,ignoreLocation:true});
+          const cases=rows.flatMap(([id,words])=>words.map(q=>[q,id])).concat([['cucinna','kitchen'],['headphons','technology'],['giardnio','garden']]);
+          const start=performance.now();
+          let hits=0;
+          for(const [q,id] of cases) if(engine.search(normalize(q),{limit:1})[0]?.item.id===id)hits++;
+          const elapsed=performance.now()-start;
+          const empty=engine.search('zzzzzzzzzzz',{limit:1}).length===0;
+          console.log(JSON.stringify({version:p.version,license:p.license,fixtureOnly:true,total:cases.length,hits,top1:hits/cases.length,unknownRejected:empty,elapsedMs:elapsed,rssBytes:process.memoryUsage().rss}));
+          assert.ok(hits/cases.length>=0.94 && empty,'benchmark gate failed');
+          JS
