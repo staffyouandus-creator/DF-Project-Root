@@ -25,3 +25,6 @@ Date: 16 December 2026.
 - Exact package, source, tests and hashes delivered in conversation, not uploaded as a GitHub binary asset. This branch is a checkpoint, not an independently complete distribution.
 - Preserve frozen six-macrophase roadmap. Phase 4 still in progress. Do not start redesign.
 - Next: user installs patch on v3.7.36 + hotfix, new files first, manifest last; confirm Admin login/dashboard, category and collection indices/details, home, Search/Compare and second market. Then assess remaining public routes and close replatform. No repeated backend cutovers.
+
+## Production confirmation
+User confirmed v3.7.37 installed and all functionality working. Accepted baseline is v3.7.37 including preserved AdminSystem.php hotfix. Next v3.7.38 scope: offers and seasonal Natale static shell, maintain current routing and commercial selection; regenerate shared detail fingerprints. No new roadmap phases.
