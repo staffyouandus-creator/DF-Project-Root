@@ -1,0 +1,79 @@
+name: Phase 5.2 - tokenized Fuse evaluation
+on:
+  push:
+    branches: ['work/v3.7.43-ai-pipeline']
+    paths: ['.github/workflows/phase52-fuse-tokenized.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  benchmark:
+    if: github.repository == 'staffyouandus-creator/dealfinder-next' && github.ref == 'refs/heads/work/v3.7.43-ai-pipeline'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Evaluate synthetic editorial terms using the pinned tarball
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --proto '=https' --max-time 40 --output fuse.tgz 'https://registry.npmjs.org/fuse.js/-/fuse.js-7.1.0.tgz'
+          actual=$(openssl dgst -sha512 -binary fuse.tgz | openssl base64 -A)
+          test "$actual" = 'trLf4SzuuUxfusZADLINj+dE8clK1frKdmqiJNb1Es75fmI5oY6X2mxLVUciLLjxqw/xr72Dhy+lER6dGd02FQ=='
+          mkdir df-fuse-token
+          tar -xzf fuse.tgz -C df-fuse-token --no-same-owner --no-same-permissions
+          cd df-fuse-token
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import Fuse from './package/dist/fuse.mjs';
+          import fs from 'node:fs';
+          import {gzipSync} from 'node:zlib';
+          const rows=[
+            ['reading','libri lettura romanzo leggere book reading novel buch lesen roman livre lecture libro lectura novela boek lezen książka czytanie powieść'],
+            ['technology','tecnologia elettronica computer cuffie technology electronics headphones technik elektronik kopfhörer technologie électronique ordinateur casque tecnología electrónica ordenador auriculares elektronica koptelefoon technologia elektronika komputer słuchawki'],
+            ['kitchen','cucina cucinare pentole ricette kitchen cooking cookware recipe küche kochen töpfe rezept cuisine cuisiner casserole recette cocina cocinar ollas receta keuken koken pannen recept kuchnia gotowanie garnki przepis'],
+            ['fitness','sport palestra fitness corsa allenamento gym running training laufen course entraînement deporte gimnasio correr entrenamiento hardlopen siłownia bieganie trening'],
+            ['music','musica strumenti chitarra pianoforte music instrument guitar piano musik gitarre klavier musique guitare música instrumento guitarra muziek gitaar muzyka gitara gitarze gitary gitarę pianino pianinie pianina fortepian fortepianie'],
+            ['garden','giardino giardinaggio piante orto garden gardening plants garten gartenarbeit pflanzen jardin jardinage plantes jardín jardinería plantas tuin tuinieren planten ogród ogrodnictwo rośliny'],
+            ['toys','giochi giocattoli puzzle tavolo toys games boardgame spielzeug spiele brettspiel jouets jeux juguetes juegos rompecabezas speelgoed spellen puzzel zabawki gry']
+          ];
+          const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ł/g,'l').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ').trim();
+          const tokens=s=>[...new Set(norm(s).split(/\s+/).filter(t=>t.length>=3))];
+          const terms=rows.flatMap(([id,words])=>tokens(words).map(word=>({id,word})));
+          const exact=new Map();for(const t of terms){const ids=exact.get(t.word)||new Set();ids.add(t.id);exact.set(t.word,ids);}
+          const fuse=new Fuse(terms,{keys:['word'],includeScore:true,threshold:0.22,ignoreLocation:false});
+          function classify(q,fuzzy){
+            const scores=new Map();
+            for(const word of tokens(q)){
+              const hits=exact.get(word);
+              if(hits){for(const id of hits)scores.set(id,(scores.get(id)||0)+3/hits.size);continue;}
+              if(!fuzzy||word.length<5)continue;
+              const r=fuse.search(word,{limit:8}).filter(x=>x.score<=0.20&&Math.abs(x.item.word.length-word.length)<=1);
+              if(!r.length)continue;
+              const best=r[0].score,ids=new Set(r.filter(x=>x.score-best<0.03).map(x=>x.item.id));
+              if(ids.size===1){const id=[...ids][0];scores.set(id,(scores.get(id)||0)+1);}
+            }
+            const sorted=[...scores].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+            if(!sorted.length||sorted[0][1]<1||(sorted[1]&&sorted[0][1]-sorted[1][1]<1))return null;
+            return sorted[0][0];
+          }
+          // Independent phrases authored before execution; no tuning after the result.
+          const cases=[
+            ['cerco un romanzo per le vacanze','reading'],['a novel for a long journey','reading'],['ein buch für den urlaub','reading'],['un livre pour les vacances','reading'],['un libro para el verano','reading'],['een boek voor vakantie','reading'],['powieść na wakacje','reading'],
+            ['cuffie per il viaggio','technology'],['new headphones for travel','technology'],['kopfhörer für die reise','technology'],['casque pour le train','technology'],['auriculares para viajar','technology'],['koptelefoon voor reizen','technology'],['słuchawki do podróży','technology'],
+            ['pentole per casa nuova','kitchen'],['cookware for a new home','kitchen'],['töpfe für den haushalt','kitchen'],['casserole pour la maison','kitchen'],['ollas para casa','kitchen'],['pannen voor thuis','kitchen'],['garnki do domu','kitchen'],
+            ['attrezzi per la palestra','fitness'],['running for beginners','fitness'],['training für anfänger','fitness'],['entraînement pour débutants','fitness'],['gimnasio para principiantes','fitness'],['hardlopen voor beginners','fitness'],['bieganie dla początkujących','fitness'],
+            ['imparare la chitarra','music'],['a guitar for beginners','music'],['gitarre für anfänger','music'],['une guitare pour débutants','music'],['guitarra para principiantes','music'],['gitaar voor beginners','music'],['gitara dla początkujących','music'],
+            ['piante per il balcone','garden'],['plants for a balcony','garden'],['pflanzen für den balkon','garden'],['plantes pour le balcon','garden'],['plantas para el balcón','garden'],['planten voor het balkon','garden'],['rośliny na balkon','garden'],
+            ['giocattoli per famiglia','toys'],['games for family night','toys'],['spiele für die familie','toys'],['jeux pour la famille','toys'],['juegos para la familia','toys'],['spellen voor het gezin','toys'],['zabawki dla rodziny','toys'],
+            ['headphons','technology'],['chitara','music'],['giardnio','garden'],['gimnasoi','fitness'],['cucinare con pentlole','kitchen'],['romnzo','reading'],['giocatoli','toys']
+          ];
+          const outside=['orari dei treni','weather tomorrow','calcolare le tasse','prévisions météo','pogoda jutro','zzzzzzzzzzz','public transport tickets','cambio valuta'];
+          const ambiguous=['computer chitarra','book games','cucina sport','guitare jardin','libro juegos','boek pannen','gry gitara'];
+          function evaluate(fuzzy){let correct=0,wrong=0,abstain=0,errors=[];const start=performance.now();for(const [q,id] of cases){const r=classify(q,fuzzy);if(r===id)correct++;else if(!r)abstain++;else{wrong++;errors.push({q,expected:id,actual:r});}}return {correct,wrong,abstain,unknownRejected:outside.filter(q=>!classify(q,fuzzy)).length,ambiguousRejected:ambiguous.filter(q=>!classify(q,fuzzy)).length,elapsedMs:performance.now()-start,errors};}
+          const exactResult=evaluate(false),fuseResult=evaluate(true);
+          const min=fs.readFileSync('./package/dist/fuse.min.js');
+          const benefit=fuseResult.correct-exactResult.correct;
+          const safe=fuseResult.wrong<=exactResult.wrong&&fuseResult.unknownRejected===outside.length&&fuseResult.ambiguousRejected===ambiguous.length;
+          console.log('DF_TOKEN_RESULT '+JSON.stringify({fixtureOnly:true,total:cases.length,unknownTotal:outside.length,ambiguousTotal:ambiguous.length,exact:exactResult,fuse:fuseResult,benefit,safe,adoptionGate:safe&&benefit>=3,minBytes:min.length,gzipBytes:gzipSync(min).length}));
+          assert.equal(fuseResult.correct+fuseResult.wrong+fuseResult.abstain,cases.length);
+          JS
