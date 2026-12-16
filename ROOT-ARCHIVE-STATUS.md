@@ -14,4 +14,4 @@ The release \`root-v3.7.35-sanitized\` has been created. The binary ZIP asset is
 
 The sanitized ZIP excludes private/local credentials, the Admin password file, local DB/provider/affiliate configuration, vault key, service-account JSON, runtime sessions, caches, locks, diagnostics and authority state. It is a source reference only, not a deployable ROOT or restorable backup.
 
-Once the release asset is attached, verify its exact byte size and SHA-256 before marking the archive fully stored.
+Archive status: SANITIZED SOURCE SNAPSHOT ATTACHED AND CHECKSUM VERIFIED (16 Dec 2026).
