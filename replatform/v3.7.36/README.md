@@ -47,3 +47,19 @@ The compiler requires exactly 196 routes, 28 slugs x 7 variants, and exact parse
 - Existing PHP rendering is the automatic fallback.
 - This branch is development-only. It is NOT an installable PATCH-ROOT until the exact v3.7.35 ROOT is available, the actual PHP route is wired to the bridge, the real 196-model capture is generated, and full ROOT/rollback checks pass.
 - Do not install or deploy this branch.
+
+
+## Synthetic QA status (16 Dec 2026)
+- Public QA branch: staffyouandus-creator/dealfinder-qa, qa/v3.7.36-collection-details.
+- GitHub Actions run: https://github.com/staffyouandus-creator/dealfinder-qa/actions/runs/49771714391
+- Result: SUCCESS. TypeScript check, Next.js static export, 196 route output count and DOM-token comparison all passed.
+- Artifact: v3736-synthetic-collection-details (synthetic only).
+- This proves the generic route/compiler pipeline against synthetic references only. It does not prove production parity or PHP integration.
+
+## Remaining production gate
+The exact installed v3.7.35 ROOT/PHP source is required to:
+1. capture all 196 real static models and independent PHP reference fragments;
+2. wire the helper into the actual /collezioni/{slug}/ renderer without guessing template paths or function names;
+3. run full source inventory, PHP lint, route/SEO/DOM parity and rollback checks.
+
+No production patch has been assembled or deployed. Do not install this branch.
