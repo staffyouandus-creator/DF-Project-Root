@@ -1,0 +1,136 @@
+name: Phase 5.2 - locked editorial intent pack
+on:
+  push:
+    branches: ['work/v3.7.43-ai-pipeline']
+    paths: ['.github/workflows/phase52-editorial-intent-pack.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  smoke:
+    if: github.repository == 'staffyouandus-creator/dealfinder-next' && github.ref == 'refs/heads/work/v3.7.43-ai-pipeline'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Pinned official ONNX model, synthetic data only
+        shell: bash
+        env:
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          DO_NOT_TRACK: '1'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir -p df-e5/models/e5/onnx
+          cd df-e5
+          evidence='https://raw.githubusercontent.com/staffyouandus-creator/dealfinder-next/6e2b6d81e11d0f6ef8834da0b0b3bba390392340/qa/phase52/dependency-evidence'
+          for f in package.json package-lock.json; do
+            curl --fail --silent --show-error --proto '=https' --max-time 40 --output "$f" "$evidence/$f"
+          done
+          printf '%s\n' '86f1dc45ecd38738edce59e65414baca6992d17e90789bd0a46ada44eb774bb3  package.json' '0afdf552b77b52222f2d689eb5f2e9deaea24c850ee5994fb7b5eafbccf4704a  package-lock.json' | sha256sum -c -
+          npm audit --omit=dev --audit-level=high
+          npm ci --ignore-scripts --no-fund --no-audit
+          npm ls --all --omit=dev
+          sha256sum package-lock.json
+          base='https://huggingface.co/intfloat/multilingual-e5-small/resolve/fd1525a9fd15316a2d503bf26ab031a61d056e98'
+          for f in config.json tokenizer.json tokenizer_config.json special_tokens_map.json README.md onnx/model.onnx; do
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 180 --output "models/e5/$f" "$base/$f"
+          done
+          grep -E '^license: mit[[:space:]]*$' models/e5/README.md
+          printf '%s\n' 'ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665  models/e5/onnx/model.onnx' | sha256sum -c -
+          find models/e5 -type f -print0 | sort -z | xargs -0 sha256sum
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { env, pipeline } from '@huggingface/transformers';
+          import { resolve } from 'node:path';
+          import Fuse from 'fuse.js';
+          import fs from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {gzipSync} from 'node:zlib';
+          assert.equal(env.version,'4.3.2');
+          env.allowRemoteModels=false;
+          env.allowLocalModels=true;
+          env.useFSCache=false;
+          env.localModelPath=resolve('models')+'/';
+          const t=performance.now();
+          const extractor=await pipeline('feature-extraction','e5',{local_files_only:true,device:'cpu',dtype:'fp32'});
+          const loadMs=performance.now()-t;
+          const rows=[
+            ['reading','Books, novels, reading and literary fiction',['un romanzo da leggere','a novel to read','einen Roman lesen','un roman à lire','una novela para leer','een roman lezen','powieść do czytania']],
+            ['technology','Electronics, computers and digital accessories',['accessori per computer','computer accessories','Zubehör für Computer','accessoires informatiques','accesorios de ordenador','computeraccessoires','akcesoria komputerowe']],
+            ['kitchen','Cooking utensils, food preparation and kitchen tools',['utensili per cucinare','tools for preparing meals','Werkzeuge zum Kochen','ustensiles pour cuisiner','utensilios para cocinar','keukengerei voor koken','przybory do gotowania']],
+            ['fitness','Exercise, running, fitness and sports equipment',['allenarsi correndo','equipment for physical exercise','Ausrüstung zum Trainieren','équipement pour faire du sport','equipo para hacer ejercicio','uitrusting voor lichaamsbeweging','sprzęt do ćwiczeń']],
+            ['music','Musical instruments and playing music',['imparare a suonare la chitarra','learn to play guitar','Gitarre spielen lernen','apprendre la guitare','aprender a tocar guitarra','gitaar leren spelen','nauka gry na gitarze']],
+            ['garden','Gardening, plants and outdoor cultivation',['coltivare piante in giardino','grow plants outdoors','Pflanzen im Garten anbauen','cultiver des plantes au jardin','cultivar plantas en el jardín','planten in de tuin kweken','uprawa roślin w ogrodzie']],
+            ['toys','Toys, puzzles and board games',['un gioco da tavolo','a board game','ein Brettspiel','un jeu de société','un juego de mesa','een bordspel','gra planszowa']]
+          ];
+          const embed=async text=>{const out=Array.from((await extractor(text,{pooling:'mean',normalize:true})).data);assert.equal(out.length,384);assert.ok(out.every(Number.isFinite));return out;};
+          const passages=[];for(const [id,p] of rows)passages.push([id,await embed('passage: '+p)]);
+          const start=performance.now();let counts=Array(7).fill(0);
+          for(const [id,,qs] of rows)for(let l=0;l<qs.length;l++){let q=await embed('query: '+qs[l]);let rank=passages.map(([k,p])=>[k,q.reduce((s,v,i)=>s+v*p[i],0)]).sort((a,b)=>b[1]-a[1]);if(rank[0][0]===id)counts[l]++;}
+          const hits=counts.reduce((s,v)=>s+v,0);
+          console.log(JSON.stringify({fixtureOnly:true,model:'intfloat/multilingual-e5-small',revision:'fd1525a9fd15316a2d503bf26ab031a61d056e98',dtype:'fp32',total:49,hits,perLanguage:counts,loadMs,inferenceMs:performance.now()-start,rssBytes:process.memoryUsage().rss}));
+          // Independently authored labels, not the held-out query phrases.
+          const names=[
+            ['reading','libri','books','bücher','livres','libros','boeken','książki'],
+            ['technology','elettronica','electronics','elektronik','électronique','electrónica','elektronica','elektronika'],
+            ['kitchen','cucina','kitchen','küche','cuisine','cocina','keuken','kuchnia'],
+            ['fitness','palestra','fitness','sport','sport','deporte','sport','sport'],
+            ['music','musica','music','musik','musique','música','muziek','muzyka'],
+            ['garden','giardino','garden','garten','jardin','jardín','tuin','ogród'],
+            ['toys','giochi','toys','spielzeug','jouets','juguetes','speelgoed','zabawki']
+          ];
+          const normalize=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/ł/g,'l').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/gu,' ').trim();
+          const f=new Fuse(names.flatMap(([id,...terms])=>terms.map(term=>({id,word:normalize(term)}))),{keys:['word'],includeScore:true,threshold:0.3,ignoreLocation:true});
+          async function hybrid(text){
+            const l=f.search(normalize(text),{limit:5})[0];
+            const q=await embed('query: '+text);
+            const ranked=passages.map(([id,p])=>({id,score:q.reduce((sum,v,i)=>sum+v*p[i],0)})).sort((a,b)=>b.score-a.score);
+            const [s,next]=ranked;
+            const strongL=l&&l.score<=0.18,strongS=s.score>=0.80&&s.score-next.score>=0.03;
+            if(strongL&&strongS&&l.item.id!==s.id)return {mode:'abstain',id:null};
+            if(strongL)return {mode:strongS?'hybrid':'lexical',id:l.item.id};
+            if(strongS)return {mode:'semantic',id:s.id};
+            return {mode:'abstain',id:null};
+          }
+          let correct=0,wrong=0,abstain=0;const modes={};
+          for(const [id,,qs] of rows)for(const text of qs){const result=await hybrid(text);modes[result.mode]=(modes[result.mode]||0)+1;if(result.id===id)correct++;else if(result.id===null)abstain++;else wrong++;}
+          const outside=['zzzzzzzzzzz','weather forecast tomorrow','orari dei treni','calcolare le tasse','prévisions météo','pogoda jutro'];
+          const rejected=[];for(const q of outside){const result=await hybrid(q);if(result.id===null)rejected.push(q);}
+          console.log('DF_HYBRID_RESULT '+JSON.stringify({fixtureOnly:true,correct,wrong,abstain,modes,unknownRejected:rejected.length,unknownTotal:outside.length}));
+          // Build-time AI validates independently authored, public editorial alias candidates.
+          // No live user queries, no product data, no publishing. Model remains on runner.
+          const proposed=[
+            ['reading',['libri da leggere','reading novels','Bücher zum Lesen','lecture de romans','lectura de novelas','romans lezen','czytanie książek']],
+            ['technology',['accessori digitali','digital devices','digitale Geräte','appareils numériques','dispositivos digitales','digitale apparaten','urządzenia cyfrowe']],
+            ['kitchen',['attrezzi da cucina','kitchen utensils','Küchenutensilien','ustensiles de cuisine','utensilios de cocina','keukengerei','przybory kuchenne']],
+            ['fitness',['attrezzatura sportiva','sports equipment','Sportausrüstung','matériel de sport','material deportivo','sportuitrusting','sprzęt sportowy']],
+            ['music',['strumenti musicali','musical instruments','Musikinstrumente','instruments de musique','instrumentos musicales','muziekinstrumenten','instrumenty muzyczne']],
+            ['garden',['cura delle piante','plant care','Pflanzenpflege','entretien des plantes','cuidado de plantas','planten verzorgen','pielęgnacja roślin']],
+            ['toys',['giochi e puzzle','toys and puzzles','Spielzeug und Puzzles','jouets et puzzles','juguetes y puzles','speelgoed en puzzels','zabawki i puzzle']]
+          ];
+          const approved=[], rejectedAliases=[];
+          for(const [id,words] of proposed)for(let l=0;l<words.length;l++){
+            const term=words[l],v=await embed('query: '+term);
+            const rank=passages.map(([k,p])=>[k,v.reduce((sum,x,i)=>sum+x*p[i],0)]).sort((a,b)=>b[1]-a[1]);
+            if(rank[0][0]===id&&rank[0][1]>=0.80&&rank[0][1]-rank[1][1]>=0.03)approved.push({id,lang:['it','en','de','fr','es','nl','pl'][l],term});
+            else rejectedAliases.push({id,lang:['it','en','de','fr','es','nl','pl'][l],term});
+          }
+          const pack={schema:1,status:'candidate-editorial-only-not-published',model:'intfloat/multilingual-e5-small@fd1525a9fd15316a2d503bf26ab031a61d056e98',aliases:approved};
+          const payload=JSON.stringify(pack);
+          const baseTerms=names.flatMap(([id,...terms])=>terms.map(term=>({id,word:normalize(term)})));
+          const expanded=new Fuse(baseTerms.concat(approved.map(a=>({id:a.id,word:normalize(a.term)}))),{keys:['word'],includeScore:true,threshold:0.3,ignoreLocation:true});
+          function lexical(engine,query){
+            const r=engine.search(normalize(query),{limit:5});const top=r[0];if(!top||top.score>0.18)return null;
+            const other=r.find(x=>x.item.id!==top.item.id);
+            return other&&other.score-top.score<0.03?null:top.item.id;
+          }
+          const held=rows.flatMap(([id,,qs])=>qs.map(q=>[q,id]));
+          // Exact aliases cannot also be held-out evaluation queries.
+          assert.ok(!held.some(([q])=>proposed.some(([,terms])=>terms.some(t=>normalize(t)===normalize(q)))));
+          function score(engine){let good=0,bad=0,skip=0;for(const [q,id] of held){const r=lexical(engine,q);if(r===id)good++;else if(r===null)skip++;else bad++}return {correct:good,wrong:bad,abstain:skip,unknownRejected:outside.filter(q=>lexical(engine,q)===null).length};}
+          const fuseFile=fs.readFileSync('node_modules/fuse.js/dist/fuse.min.js');
+          console.log('DF_PACK_RESULT '+JSON.stringify({approved:approved.length,rejected:rejectedAliases.length,before:score(f),after:score(expanded),packBytes:Buffer.byteLength(payload),packGzipBytes:gzipSync(payload).length,fuseMinBytes:fuseFile.length,fuseMinGzipBytes:gzipSync(fuseFile).length,packSha256:createHash('sha256').update(payload).digest('hex')}));
+          console.log('DF_PACK_JSON '+payload);
+          await extractor.dispose?.();
+          assert.ok(wrong===0&&correct>=35&&rejected.length===outside.length,'hybrid conservative gate failed');
+          assert.ok(hits/49>=0.85&&counts.every(n=>n>=5));
+          JS
