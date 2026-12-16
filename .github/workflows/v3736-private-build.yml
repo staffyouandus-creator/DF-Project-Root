@@ -1,0 +1,130 @@
+name: DealFinder v3.7.36 — real PHP to Next.js production build
+
+on:
+  push:
+    branches: ['build/v3.7.36-private-production']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout private build instructions
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and verify exact v3.7.35 source baseline
+        env:
+          GH_TOKEN: \${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .ci/input ROOT
+          gh release download root-v3.7.35-sanitized --repo "$GITHUB_REPOSITORY" --pattern 'DealFinder-v3.7.35-SOURCE-SNAPSHOT-SANITIZED.zip' --dir .ci/input
+          echo 'e250fd549edbbecbc2ceeb4dc51d9a1e770c462c443b1700f88e1a0cd4fded61  .ci/input/DealFinder-v3.7.35-SOURCE-SNAPSHOT-SANITIZED.zip' | sha256sum --check -
+          unzip -q .ci/input/DealFinder-v3.7.35-SOURCE-SNAPSHOT-SANITIZED.zip -d ROOT
+          test -f ROOT/index.php
+          test -f ROOT/app/templates/portal-catalog.php
+          php -v | head -n 1
+          node --version
+          python --version
+      - name: Apply exact v3.7.36 source patch
+        run: python replatform/v3.7.36/PHP/apply-v3736-patch.py "$GITHUB_WORKSPACE/ROOT"
+      - name: Capture actual PHP static route fragments (observation only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .ci/captures
+          for lang in it en de fr es nl pl; do
+            php replatform/v3.7.36/NEXT/tools/capture-collection-details.php "$GITHUB_WORKSPACE/ROOT" "$lang" > ".ci/captures/models-$lang.json"
+          done
+          python replatform/v3.7.36/NEXT/tools/capture-to-models.py .ci/captures replatform/v3.7.36/NEXT/models-collection-details.json
+          test "$(python -c "import json;print(len(json.load(open('replatform/v3.7.36/NEXT/models-collection-details.json'))))")" = 196
+      - name: Install pinned Next.js dependencies
+        working-directory: replatform/v3.7.36/NEXT
+        run: npm ci
+      - name: Strict TypeScript check
+        working-directory: replatform/v3.7.36/NEXT
+        run: npm run typecheck
+      - name: Build all 196 Next.js static detail routes
+        working-directory: replatform/v3.7.36/NEXT
+        run: npm run build
+      - name: Compile static bundle only after exact PHP/Next DOM parity
+        run: |
+          set -euo pipefail
+          python replatform/v3.7.36/NEXT/tools/compile-collection-details.py replatform/v3.7.36/NEXT/models-collection-details.json replatform/v3.7.36/NEXT/out --root "$GITHUB_WORKSPACE/ROOT" --dest "$GITHUB_WORKSPACE/ROOT/app/data"
+      - name: PHP syntax inventory and bridge fallback tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          find ROOT -type f -name '*.php' -print0 | xargs -0 -n1 php -l > .ci/php-lint.txt
+          echo "PHP_LINT_COUNT=$(wc -l < .ci/php-lint.txt)" | tee .ci/php-lint-count.txt
+          php replatform/v3.7.36/NEXT/verify-bridge-local.php "$GITHUB_WORKSPACE/ROOT"
+          python - <<'PY'
+          import hashlib,json,pathlib
+          root=pathlib.Path('ROOT')
+          bundle=(root/'app/data/next-collection-details-v1.json').read_bytes()
+          side=(root/'app/data/next-collection-details-v1.sha256').read_text().strip()
+          assert hashlib.sha256(bundle).hexdigest()==side
+          data=json.loads(bundle)
+          assert data['renderer']=='next-static-collection-detail-v3736'
+          assert len(data['routes'])==196
+          print('PASS: bundle checksum and 196 routes')
+          PY
+      - name: Reconstruct baseline and package cumulative patch and exact rollback
+        run: |
+          set -euo pipefail
+          mkdir -p BASELINE
+          unzip -q .ci/input/DealFinder-v3.7.35-SOURCE-SNAPSHOT-SANITIZED.zip -d BASELINE
+          python replatform/v3.7.36/PHP/package-release.py --baseline BASELINE --root ROOT --out RELEASE
+      - name: Write build evidence
+        run: |
+          set -euo pipefail
+          {
+            echo '# DealFinder v3.7.36 build report'
+            echo
+            echo '- Baseline: v3.7.35 sanitized source release asset'
+            echo '- Baseline SHA-256: e250fd549edbbecbc2ceeb4dc51d9a1e770c462c443b1700f88e1a0cd4fded61'
+            echo '- PHP capture matrix: 196 real PHP-rendered fragments, 28 slugs x 7 locale/market pairs'
+            echo '- Next.js: strict typecheck and static export'
+            echo '- Compiler: exact PHP/Next parsed DOM-token parity required for all 196 routes'
+            echo '- PHP: complete syntax inventory and bridge tests'
+            echo '- Database/DDL/provider/cache/authority operations: none'
+            echo '- Deployment: none'
+            echo
+            sha256sum RELEASE/DealFinder-v3.7.36-PATCH-ROOT.zip RELEASE/DealFinder-v3.7.36-ROLLBACK-3.7.35.zip RELEASE/DealFinder-v3.7.36-KIT-RILASCIO.zip
+            echo
+            cat .ci/php-lint-count.txt
+          } > RELEASE/BUILD-REPORT.md
+      - name: Upload verified release kit and build evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: DealFinder-v3.7.36-verified-release-kit
+          path: |
+            RELEASE/DealFinder-v3.7.36-PATCH-ROOT.zip
+            RELEASE/DealFinder-v3.7.36-ROLLBACK-3.7.35.zip
+            RELEASE/DealFinder-v3.7.36-KIT-RILASCIO.zip
+            RELEASE/README-INSTALLAZIONE.md
+            RELEASE/SHA256SUMS-CONTENTS.txt
+            RELEASE/BUILD-REPORT.md
+            ROOT/app/data/next-collection-details-v1.json
+            ROOT/app/data/next-collection-details-v1.sha256
+            .ci/php-lint.txt
+            replatform/v3.7.36/NEXT/models-collection-details.json
+          if-no-files-found: error
+          retention-days: 30
