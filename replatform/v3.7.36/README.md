@@ -1,65 +1,38 @@
-# DealFinder v3.7.36 — collection detail replatform
+# DealFinder v3.7.36 — Next.js collection detail replatform
 
-## Scope
-Migrate the 28 existing public collection detail routes across the seven supported market/language variants (196 static Next.js variants), preserving the current public URLs and query parameters.
+## Baseline and scope
+- Exact source baseline: private release \`root-v3.7.35-sanitized\`.
+- SHA-256: \`e250fd549edbbecbc2ceeb4dc51d9a1e770c462c443b1700f88e1a0cd4fded61\`.
+- The build uses the 28 collection slugs sourced directly from \`app/data/portal-taxonomy.php\`, across 7 paired locale/market variants (196 routes).
+- \`/collezioni/natale/\` remains the existing 301 redirect and is not changed.
 
-The Next.js fragment owns only the static page shell:
-- existing hero and breadcrumb;
-- editorial guide and topic blocks;
-- final navigation links.
+## Rendering ownership
+Next.js static fragment:
+- current PHP-rendered HERO and breadcrumb;
+- collection section wrapper, hidden heading and filter note;
+- existing editorial advice;
+- fixed static structure and slot markers.
 
-The PHP runtime continues to own and render, at request time:
-- the complete primary selection section, including honest empty state and Amazon CTA;
-- alternative-offer section and product cards;
-- price, discount, seller, availability and observed timestamps;
-- document head, canonical/hreflang, shared header/footer and SEO;
-- fallback rendering if a static fragment is missing or fails integrity/model validation.
+PHP runtime remains authoritative:
+- primary products and honest empty state;
+- affiliate collection link and CTA;
+- live alternatives, product cards, price, seller and availability;
+- legal disclosure and conditional bottom CTA;
+- full document, URL, canonical/hreflang, shared header/footer and SEO.
 
-This keeps live commercial data out of static builds and prevents stale product cards.
+If the static bundle is missing, corrupt, stale or source-fingerprint mismatched, the existing PHP renderer is used automatically. No SQL, DDL, database, provider, cache or authority changes.
 
-## DOM reference
-See QA/DOM-MAP-COUPON.md for the live production DOM inspection of /collezioni/coupon/ on 16 Dec 2026. Preserve the existing classes, order, ARIA and CSS. Do not remove the accessibility skip link.
+## Build from exact private baseline
+1. Download and verify the sanitized v3.7.35 source release asset.
+2. Apply \`PHP/apply-v3736-patch.py\` and add the PHP bridge.
+3. Run \`capture-collection-details.php\` separately for it/en/de/fr/es/nl/pl.
+4. Convert the 196 real PHP reference fragments to an allowlisted React AST.
+5. Run pinned Next.js typecheck and static export.
+6. Compile the bundle only if every exported route matches its PHP reference DOM tokens exactly.
+7. Run PHP lint and the PHP bridge integrity/fallback tests.
+8. Package one cumulative PATCH-ROOT and a matching rollback.
 
-## Static route
-The internal Next route is /collezioni/[variant]/[slug]/. It is an export-only path; PHP keeps the public /collezioni/{slug}/ URL and ui_lang/market query parameters. The private model input contains 196 entries and is not committed.
+Private per-route models and generated HTML are build-time artifacts and are not committed. The static bundle contains only the existing page shell and no product/offers/prices.
 
-Each model entry includes:
-- variant and slug;
-- a sanitized, allowlisted React AST for the static PHP reference fragment;
-- a PHP reference HTML fragment with exactly one dynamic related-section marker;
-- SHA-256 identity for the AST.
-
-The compiler compares the actual Next static export with the PHP reference DOM tokens before producing the bundle.
-
-## Build inputs and command
-Private ROOT must be the exact installed v3.7.35 baseline, not a stale R13/R14 archive. Generate models-collection-details.json from the current PHP renderer with provider refresh disabled and no DB writes. Then:
-
-npm ci
-npm run typecheck
-npm run build
-python tools/compile-collection-details.py models-collection-details.json out PRIVATE_ROOT/app/data
-
-The compiler requires exactly 196 routes, 28 slugs x 7 variants, and exact parsed DOM parity.
-
-## Safety and release gate
-- No SQL, DDL, database migration, cache deletion, provider refresh, or authority change.
-- No synthetic product, coupon, history or price data in the production bundle.
-- Existing PHP rendering is the automatic fallback.
-- This branch is development-only. It is NOT an installable PATCH-ROOT until the exact v3.7.35 ROOT is available, the actual PHP route is wired to the bridge, the real 196-model capture is generated, and full ROOT/rollback checks pass.
-- Do not install or deploy this branch.
-
-
-## Synthetic QA status (16 Dec 2026)
-- Public QA branch: staffyouandus-creator/dealfinder-qa, qa/v3.7.36-collection-details.
-- GitHub Actions run: https://github.com/staffyouandus-creator/dealfinder-qa/actions/runs/49771714391
-- Result: SUCCESS. TypeScript check, Next.js static export, 196 route output count and DOM-token comparison all passed.
-- Artifact: v3736-synthetic-collection-details (synthetic only).
-- This proves the generic route/compiler pipeline against synthetic references only. It does not prove production parity or PHP integration.
-
-## Remaining production gate
-The exact installed v3.7.35 ROOT/PHP source is required to:
-1. capture all 196 real static models and independent PHP reference fragments;
-2. wire the helper into the actual /collezioni/{slug}/ renderer without guessing template paths or function names;
-3. run full source inventory, PHP lint, route/SEO/DOM parity and rollback checks.
-
-No production patch has been assembled or deployed. Do not install this branch.
+## Release gate
+This branch is development-only until the private build completes and a candidate release asset is created. Do not deploy or install automatically.
