@@ -1,0 +1,25 @@
+name: DealFinder authorized editorial job
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */4 * * *'
+permissions: {}
+concurrency:
+  group: dealfinder-authorized-editorial-job
+  cancel-in-progress: false
+jobs:
+  trigger:
+    if: github.repository == 'staffyouandus-creator/dealfinder-next' && github.ref == 'refs/heads/main' && vars.DF_EDITORIAL_JOB_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Trigger bounded editorial integrity job
+        shell: bash
+        env:
+          DF_JOB_TOKEN: ${{ secrets.DF_EDITORIAL_JOB_TOKEN }}
+        run: |
+          set -euo pipefail
+          [[ "$DF_JOB_TOKEN" =~ ^[a-f0-9]{64}$ ]] || { echo "Missing or invalid job credential"; exit 1; }
+          payload=$(python3 -c 'import json,secrets,time; print(json.dumps({"timestamp":int(time.time()),"id":secrets.token_hex(16)}))')
+          code=$(printf 'header = "Authorization: Bearer %s"\n' "$DF_JOB_TOKEN" | curl --config - --silent --show-error --proto '=https' --connect-timeout 8 --max-time 25 --request POST --header 'Content-Type: application/json' --data-binary "$payload" --output /dev/null --write-out '%{http_code}' 'https://dealfinder.altervista.org/api/v1/ai/job.php')
+          case "$code" in 200) echo "Editorial integrity job accepted";; 429) echo "Already within rate window";; *) echo "Editorial job failed: HTTP $code"; exit 1;; esac
