@@ -1,0 +1,49 @@
+name: Phase 5.2 - dependency reproducibility
+on:
+  push:
+    branches: ['work/v3.7.43-ai-pipeline']
+    paths: ['.github/workflows/phase52-dependency-reproducibility.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  dependency-evidence:
+    if: github.repository == 'staffyouandus-creator/dealfinder-next' && github.ref == 'refs/heads/work/v3.7.43-ai-pipeline'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Lock and inventory public packages only
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir df-locked
+          cd df-locked
+          printf '%s\n' '{"name":"df-phase52-qualification","version":"1.0.0","private":true,"type":"module","dependencies":{"@huggingface/transformers":"4.3.2","fuse.js":"7.1.0"}}' > package.json
+          npm install --package-lock-only --ignore-scripts --no-fund --no-audit
+          npm audit --omit=dev --audit-level=high
+          npm ci --ignore-scripts --no-fund --no-audit
+          npm sbom --omit=dev --sbom-format=cyclonedx > sbom.cdx.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import crypto from 'node:crypto';
+          import assert from 'node:assert/strict';
+          const lock=JSON.parse(fs.readFileSync('package-lock.json','utf8'));
+          assert.equal(lock.packages['node_modules/fuse.js'].integrity,'sha512-trLf4SzuuUxfusZADLINj+dE8clK1frKdmqiJNb1Es75fmI5oY6X2mxLVUciLLjxqw/xr72Dhy+lER6dGd02FQ==');
+          const rows=[];
+          for(const [rel,entry] of Object.entries(lock.packages)){
+            if(!rel||!fs.existsSync(path.join(rel,'package.json')))continue;
+            const p=JSON.parse(fs.readFileSync(path.join(rel,'package.json'),'utf8'));
+            const licenses=fs.readdirSync(rel).filter(n=>/^(licen[cs]e|copying|notice)(\.|$)/i.test(n)&&fs.statSync(path.join(rel,n)).isFile()).map(n=>({file:n,sha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(rel,n))).digest('hex')}));
+            rows.push({path:rel,name:p.name,version:p.version,license:p.license??null,files:licenses});
+          }
+          fs.writeFileSync('license-inventory.json',JSON.stringify({platform:process.platform,arch:process.arch,installed:rows},null,2)+'\n');
+          for(const file of ['package.json','package-lock.json','sbom.cdx.json','license-inventory.json']){
+            const b=fs.readFileSync(file);
+            const hash=crypto.createHash('sha256').update(b).digest('hex');
+            console.log('DF_EVIDENCE_HEADER '+JSON.stringify({file,bytes:b.length,sha256:hash}));
+            const s=b.toString('base64');
+            for(let i=0;i<s.length;i+=1000)console.log('DF_EVIDENCE_PART '+JSON.stringify({file,part:i/1000,b64:s.slice(i,i+1000)}));
+          }
+          console.log('DF_DEPENDENCIES '+JSON.stringify({installed:rows.length,missingLicense:rows.filter(r=>!r.license).map(r=>r.name),withoutLicenseFile:rows.filter(r=>!r.files.length).map(r=>r.name)}));
+          JS
