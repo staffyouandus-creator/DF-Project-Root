@@ -66,6 +66,16 @@ Release obiettivo: 3.7.42–3.7.49 (3.7.49 QA finale). Raggruppare ulteriormente
 - Collaudi con fixture e dati consentiti, benchmark ricerca e browser, security/privacy gates; stato reale distinto da approvazione. Un requisito condizionato non si dichiara completato se non soddisfatto nel perimetro autorizzato. Chiusura fase 5 dopo tutte le integrazioni e relative prove o decisione esplicita dell'utente sui blocchi.
 - Preavviso prudenziale all'80% e kit vicino all'85% stimato, non kit a ogni release; saturazione esatta non disponibile.
 
+## Addendum operativo a budget zero — 16 dicembre 2026
+Il secondo audit allegato (PDF 1920, pp. 9–16) è una proposta tecnica, non una prova di fattibilità o autorizzazione contrattuale. Nessun nuovo requisito rispetto ai 34 approvati.
+- Niente cron AlterVista a pagamento. Valutare GitHub Actions schedule su runner standard pubblici come trigger HTTP remoto per attività ammesse, non come hosting permanente; verificare condizioni GitHub, ritardi, disattivazione per inattività e limiti hosting. Eventuale cron-job.org solo dopo verifica condizioni/quote e senza attivazione automatica. Preferire riuso scheduler/writer esistenti, idempotenza, lock, micro-lotti, timeout e quote. Nessun token in URL; HTTPS POST, Authorization, scope minimo, protezione replay, segreti protetti, log redatti. Non affidare la scadenza dati esclusivamente al cron.
+- AI offline: candidati multilingual-e5-small e Qwen2.5-1.5B quantizzato, Transformers.js/ONNX; licenza dei pesi, prestazioni CPU, qualità multilingue e condizioni runner da verificare. Nessuna promessa di gratuità illimitata o compatibilità automatica. Nessun nuovo provider cloud necessario.
+- Public runner/remote payload non autorizza il trasferimento di dati riservati o Amazon. Per ora solo contenuti propri pubblicabili e fixture, niente payload commerciale non autorizzato anche se cifrato, temporaneo o elaborato in RAM. Segreti GitHub non sostituiscono controllo di accesso, pinning azioni e restrizioni trigger.
+- Non presumere che titoli riscritti, tag o embeddings derivati da Amazon siano metadati proprietari liberamente conservabili. Gate licenza invariato. TTL verificato in lettura, cache, API e indici; mantenere policy esistenti e non alterare quote.
+- Ricerca: indice compresso/segmentato Orama o Fuse, query e indice compatibili; per ricerca vettoriale servono embedding query coerenti, benchmark e fallback. MCP HTTP in PHP deve implementare protocollo/trasporto e sicurezza, non solo JSON-RPC POST.
+- Nessun deploy FTP automatico. Ingest eventuale soltanto per contenuti autorizzati, validazione schema, idempotenza, staging logico e pubblicazione controllata. Nessun nuovo servizio attivato. AI Control Center resta controllo operativo, non requisito aggiuntivo.
+- Release 3.7.43 include valutazione/implementazione del cron remoto come dipendenza della pipeline e 3.7.46 riusa il meccanismo per alert. Tutte le altre release e i 34 requisiti restano invariati.
+
 ## Next action
 v3.7.42: audit contratti API senza riscrivere endpoint; OpenAPI 3.1, llms.txt, docs con esempi sintetici, gateway e MCP limitato a risorse proprie. Prove schema, scope/revoca/rate-limit, sicurezza Admin, bridge e regressioni. Nessuna implementazione iniziata in questo commit.
 
