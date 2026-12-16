@@ -1,0 +1,276 @@
+name: DealFinder v3.7.36 private production build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/v3.7.36-production.yml"
+      - "ci/v3.7.36/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-release-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout private vault
+        uses: actions/checkout@v4
+
+      - name: Checkout public development branch
+        uses: actions/checkout@v4
+        with:
+          repository: staffyouandus-creator/dealfinder-next
+          ref: work/v3.7.36-collection-details
+          path: work
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring
+          coverage: none
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download and verify private v3.7.35 baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/baseline build/patched build/captures dist
+          curl -fsSL \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/octet-stream" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/assets/889969134" \
+            -o build/v3.7.35-sanitized.zip
+          echo "e250fd549edbbecbc2ceeb4dc51d9a1e770c462c443b1700f88e1a0cd4fded61  build/v3.7.35-sanitized.zip" | sha256sum -c -
+          unzip -q build/v3.7.35-sanitized.zip -d build/baseline
+          cp -a build/baseline/. build/patched/
+          grep -q "'version'=>'3.7.35'" build/baseline/app/config/release-manifest.php
+          echo "PASS: verified sanitized source baseline"
+
+      - name: Apply exact v3.7.36 PHP and typography patch
+        run: |
+          set -euo pipefail
+          python work/replatform/v3.7.36/PHP/apply-v3736-patch.py \
+            build/patched \
+            work/replatform/v3.7.36/PHP/portal-next-collection-detail.php
+          php -l build/patched/app/templates/portal-catalog.php
+          php -l build/patched/app/templates/portal-next-collection-detail.php
+          php -l build/patched/app/config/release-manifest.php
+          php -l build/patched/app/config/css-assets.php
+          grep -q "'version'=>'3.7.36'" build/patched/app/config/release-manifest.php
+
+      - name: Capture 196 real PHP static-shell models in observation-only mode
+        shell: bash
+        run: |
+          set -euo pipefail
+          for lang in it en de fr es nl pl; do
+            php work/replatform/v3.7.36/NEXT/tools/capture-collection-details.php build/patched "$lang" > "build/captures/models-$lang.json"
+          done
+          python work/replatform/v3.7.36/NEXT/tools/capture-to-models.py \
+            build/captures build/models-collection-details.json
+          python - <<'PY'
+          import json,collections
+          rows=json.load(open('build/models-collection-details.json',encoding='utf-8'))
+          variants=collections.Counter(r['variant'] for r in rows)
+          assert len(rows)==196 and set(variants.values())=={28} and len(variants)==7
+          print('PASS: 196 real PHP-derived models:',dict(variants))
+          PY
+
+      - name: Prepare isolated Next.js static export
+        shell: bash
+        run: |
+          set -euo pipefail
+          NEXT="$PWD/build/next"
+          mkdir -p "$NEXT/app/collezioni/[variant]/[slug]"
+          cp work/replatform/v3.7.36/NEXT/app/collezioni/'[variant]'/'[slug]'/page.tsx "$NEXT/app/collezioni/[variant]/[slug]/page.tsx"
+          cp work/replatform/v3.7.36/NEXT/app/layout.tsx "$NEXT/app/layout.tsx"
+          cp work/replatform/v3.7.36/NEXT/app/page.tsx "$NEXT/app/page.tsx"
+          cp work/replatform/v3.7.36/NEXT/package.json "$NEXT/package.json"
+          cp work/replatform/v3.7.36/NEXT/next.config.mjs "$NEXT/next.config.mjs"
+          cp work/replatform/v3.7.36/NEXT/tsconfig.json "$NEXT/tsconfig.json"
+          cp build/models-collection-details.json "$NEXT/models-collection-details.json"
+          cd "$NEXT"
+          npm install --no-audit --no-fund --no-progress
+          npm run typecheck
+          npm run build
+          test "$(find out/collezioni -type f -name index.html | wc -l)" -eq 196
+
+      - name: Compile bundle only after exact PHP and Next DOM parity
+        run: |
+          set -euo pipefail
+          python work/replatform/v3.7.36/NEXT/tools/compile-collection-details.py \
+            build/models-collection-details.json \
+            build/next/out \
+            --root build/patched \
+            --dest build/patched/app/data
+          php work/replatform/v3.7.36/NEXT/tools/verify-bridge-local.php build/patched
+
+      - name: Full PHP lint and source-scope audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          count=0
+          while IFS= read -r -d '' file; do php -l "$file" >/dev/null; count=$((count+1)); done < <(find build/patched -type f -name '*.php' -print0)
+          echo "PHP_LINT_COUNT=$count"
+          echo "$count" > build/php-lint-count.txt
+          python - <<'PY'
+          import hashlib,pathlib,re,json
+          base=pathlib.Path('build/baseline'); patched=pathlib.Path('build/patched')
+          allowed_modified={
+            'app/config/release-manifest.php',
+            'app/config/css-assets.php',
+            'app/templates/portal-catalog.php',
+            'assets/css/portal-hero-compact.css',
+          }
+          allowed_new={
+            'app/templates/portal-next-collection-detail.php',
+            'app/data/next-collection-details-v1.json',
+            'app/data/next-collection-details-v1.sha256',
+          }
+          changed=set(); added=set()
+          for p in base.rglob('*'):
+            if p.is_file():
+              rel=p.relative_to(base).as_posix()
+              q=patched/rel
+              if not q.is_file() or p.read_bytes()!=q.read_bytes(): changed.add(rel)
+          for p in patched.rglob('*'):
+            if p.is_file():
+              rel=p.relative_to(patched).as_posix()
+              if not (base/rel).exists(): added.add(rel)
+          assert changed==allowed_modified, (changed,allowed_modified)
+          assert added==allowed_new, (added,allowed_new)
+          css=(patched/'assets/css/portal-hero-compact.css').read_text()
+          assert 'df-catalog-hero.df-catalog-hero--art h1{font-weight:500}' in css
+          assert 'df-header .df-brand>span,body.df-portal .df-footer .df-brand-footer>span{font-weight:600}' in css
+          assert 'font-size:' not in css[css.index('/* v3.7.36'):], 'typography patch must not alter geometry'
+          cfg=(patched/'app/config/css-assets.php').read_text()
+          revision=re.search(r"'portal-hero-compact'.*?'revision' => '([a-f0-9]{12})'",cfg).group(1)
+          assert revision==hashlib.sha256((patched/'assets/css/portal-hero-compact.css').read_bytes()).hexdigest()[:12]
+          bundle=json.loads((patched/'app/data/next-collection-details-v1.json').read_text())
+          assert len(bundle['routes'])==196
+          assert all('df-catalog-products' not in x['html'] and 'df-product-card' not in x['html'] for x in bundle['routes'].values())
+          print('PASS: only 4 existing files changed, exactly 3 new files; CSS geometry untouched; bundle contains static shell only')
+          PY
+
+      - name: Package cumulative patch and exact rollback
+        shell: bash
+        run: |
+          set -euo pipefail
+          PATCHED=build/patched
+          BASE=build/baseline
+          mkdir -p dist/PATCH-ROOT dist/ROLLBACK
+          for f in \
+            app/templates/portal-next-collection-detail.php \
+            app/data/next-collection-details-v1.json \
+            app/data/next-collection-details-v1.sha256 \
+            assets/css/portal-hero-compact.css \
+            app/config/css-assets.php \
+            app/templates/portal-catalog.php \
+            app/config/release-manifest.php; do
+            mkdir -p "dist/PATCH-ROOT/$(dirname "$f")"
+            cp "$PATCHED/$f" "dist/PATCH-ROOT/$f"
+          done
+          for f in \
+            assets/css/portal-hero-compact.css \
+            app/config/css-assets.php \
+            app/templates/portal-catalog.php \
+            app/config/release-manifest.php; do
+            mkdir -p "dist/ROLLBACK/$(dirname "$f")"
+            cp "$BASE/$f" "dist/ROLLBACK/$f"
+          done
+          cat > dist/ROLLBACK/DELETE-FILES.txt <<'EOF'
+          app/templates/portal-next-collection-detail.php
+          app/data/next-collection-details-v1.json
+          app/data/next-collection-details-v1.sha256
+          EOF
+          cat > dist/PATCH-ROOT/INSTALL-ORDER.txt <<'EOF'
+          1. app/templates/portal-next-collection-detail.php
+          2. app/data/next-collection-details-v1.json
+          3. app/data/next-collection-details-v1.sha256
+          4. assets/css/portal-hero-compact.css
+          5. app/config/css-assets.php
+          6. app/templates/portal-catalog.php
+          7. app/config/release-manifest.php (LAST)
+          EOF
+          cat > dist/README-INSTALLAZIONE.md <<'EOF'
+          # DealFinder v3.7.36 — installazione
+          Baseline richiesta: v3.7.35. Eseguire prima un backup completo dei file e del database, senza eseguire query SQL.
+          Caricare i 7 file del PATCH-ROOT rispettando INSTALL-ORDER.txt; il manifest di versione va caricato per ultimo.
+          La patch non contiene SQL/DDL e non modifica URL, query parameters, SEO, provider, cache o autorità.
+          Il PHP resta fallback automatico se il bundle manca o non supera checksum/source fingerprint.
+          Dopo l'installazione verificare footer v3.7.36, /collezioni/coupon/, almeno una collezione con offerte, una con stato vuoto e una lingua diversa dall'italiano.
+          La release non va installata su una baseline diversa da v3.7.35.
+          EOF
+          cat > dist/README-ROLLBACK.md <<'EOF'
+          # DealFinder v3.7.36 — rollback a v3.7.35
+          Ripristinare i 4 file presenti in ROLLBACK mantenendo i percorsi.
+          Eliminare esclusivamente i 3 percorsi elencati in DELETE-FILES.txt.
+          Non cancellare cache, lock, marker, runtime, credenziali o altri file.
+          Non eseguire SQL: la patch non modifica il database.
+          Verificare che il footer torni a v3.7.35 e che /collezioni/ e le pagine di dettaglio siano raggiungibili.
+          EOF
+          PHP_LINT_COUNT="$(cat build/php-lint-count.txt)"
+          export PHP_LINT_COUNT
+          python - <<'PY'
+          import json,hashlib,pathlib,os
+          p=pathlib.Path('build/patched')
+          b=json.loads((p/'app/data/next-collection-details-v1.json').read_text())
+          report={
+            'version':'3.7.36','baseline':'3.7.35','routes':len(b['routes']),
+            'variants':sorted({x.split('/')[0] for x in b['routes']}),
+            'source_fingerprint':b['source_fingerprint'],
+            'bundle_sha256':hashlib.sha256((p/'app/data/next-collection-details-v1.json').read_bytes()).hexdigest(),
+            'css_sha256':hashlib.sha256((p/'assets/css/portal-hero-compact.css').read_bytes()).hexdigest(),
+            'php_lint_count':int(os.environ['PHP_LINT_COUNT']),
+            'changed_existing_files':4,'new_files':3,'sql_changes':0
+          }
+          pathlib.Path('dist/QA-REPORT.json').write_text(json.dumps(report,indent=2)+'\n')
+          pathlib.Path('dist/QA-REPORT.md').write_text(
+            '# v3.7.36 private QA report\n\n'
+            f"- PHP-derived/Next-exported routes: {report['routes']} / 196\n"
+            f"- Locale/market variants: {', '.join(report['variants'])}\n"
+            f"- Source fingerprint: {report['source_fingerprint']}\n"
+            f"- Static bundle SHA-256: {report['bundle_sha256']}\n"
+            f"- PHP lint files: {report['php_lint_count']} (all passed)\n"
+            f"- PHP bridge: 196 routes, composition and corrupt/missing fallback passed\n"
+            f"- DOM parity: 196/196 exact\n"
+            f"- Existing files replaced: 4; new files: 3; SQL/DDL: 0\n"
+            f"- Typography: hero 500; header/footer brand 600; no geometry changes\n"
+          )
+          PY
+          (cd dist && zip -qr DealFinder-v3.7.36-PATCH-ROOT.zip PATCH-ROOT)
+          (cd dist && zip -qr DealFinder-v3.7.36-ROLLBACK-3.7.35.zip ROLLBACK README-ROLLBACK.md)
+          (cd dist && sha256sum DealFinder-v3.7.36-PATCH-ROOT.zip DealFinder-v3.7.36-ROLLBACK-3.7.35.zip > SHA256SUMS-PATCH-ROLLBACK.txt)
+          mkdir -p dist/KIT-CONTENTS
+          cp dist/DealFinder-v3.7.36-PATCH-ROOT.zip dist/KIT-CONTENTS/
+          cp dist/DealFinder-v3.7.36-ROLLBACK-3.7.35.zip dist/KIT-CONTENTS/
+          cp dist/README-INSTALLAZIONE.md dist/README-ROLLBACK.md dist/QA-REPORT.md dist/QA-REPORT.json dist/SHA256SUMS-PATCH-ROLLBACK.txt dist/KIT-CONTENTS/
+          (cd dist/KIT-CONTENTS && zip -qr ../DealFinder-v3.7.36-KIT-RILASCIO.zip .)
+          (cd dist && sha256sum DealFinder-v3.7.36-PATCH-ROOT.zip DealFinder-v3.7.36-ROLLBACK-3.7.35.zip DealFinder-v3.7.36-KIT-RILASCIO.zip > SHA256SUMS.txt)
+
+      - name: Upload private release candidate artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: DealFinder-v3.7.36-RELEASE-CANDIDATE
+          path: |
+            dist/DealFinder-v3.7.36-PATCH-ROOT.zip
+            dist/DealFinder-v3.7.36-ROLLBACK-3.7.35.zip
+            dist/DealFinder-v3.7.36-KIT-RILASCIO.zip
+            dist/SHA256SUMS.txt
+            dist/QA-REPORT.md
+            build/next/package-lock.json
+          retention-days: 30
