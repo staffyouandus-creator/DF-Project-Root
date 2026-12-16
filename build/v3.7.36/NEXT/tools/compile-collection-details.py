@@ -11,15 +11,13 @@ SOURCE_FILES=[
 H=lambda b:hashlib.sha256(b).hexdigest()
 def canonical(v):return json.dumps(v,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8')
 def source_fingerprint(root):
- files=list(SOURCE_FILES)
- for pattern in ['assets/img/portal/hero-art/collection-*.webp','assets/img/portal/hero-responsive/collection-*.webp']:
-  files.extend(str(p.relative_to(root)).replace('\\\\','/') for p in root.glob(pattern) if p.is_file())
- files=sorted(set(files));digests={}
+ files=sorted(set(SOURCE_FILES));digests={}
  for rel in files:
   path=root/rel
   if not path.is_file():raise ValueError('missing source fingerprint input: '+rel)
   digests[rel]=H(path.read_bytes())
  return H(json.dumps(digests,ensure_ascii=False,separators=(',',':')).encode('utf-8'))
+
 class Tokens(HTMLParser):
  def __init__(self,s):
   super().__init__(convert_charrefs=True);self.tokens=[];self.stack=[];self.feed(s);self.close()
