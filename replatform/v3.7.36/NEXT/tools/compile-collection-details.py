@@ -94,7 +94,7 @@ def compile_bundle(models,out,dest,root=None,provided_fingerprint=None):
  else:raise ValueError('supply --root or --source-fingerprint')
  raw=canonical({'schema':1,'renderer':'next-static-collection-detail-v3736','source_fingerprint':fingerprint,'routes':routes})
  if len(raw)>16777216:raise ValueError('bundle too large')
- dest.mkdir(parents=True,exist_ok=True);(dest/'next-collection-details-v1.json').write_bytes(raw);(dest/'next-collection-details-v1.sha256').write_text(H(raw)+'\\n',encoding='ascii')
+ dest.mkdir(parents=True,exist_ok=True);(dest/'next-collection-details-v1.json').write_bytes(raw);(dest/'next-collection-details-v1.sha256').write_text(H(raw)+'\n',encoding='ascii')
  print(f'PASS: {len(routes)} real PHP/Next DOM-equivalent routes; 28 collection slugs x 7 locale/market variants')
  print('SOURCE_FINGERPRINT='+fingerprint);print('BUNDLE_SHA256='+H(raw));print('BUNDLE_BYTES='+str(len(raw)))
 if __name__=='__main__':
