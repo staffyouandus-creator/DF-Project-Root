@@ -1,0 +1,5 @@
+# DealFinder v3.7.43.6 — original sidebar
+
+2026-12-17. Owner withdrew the mockup preference before deploying .43.6. Production remains accepted .43.5 per owner. The prior FINAL-QA record and mockup distribution are superseded; use only the private SIDEBAR-ORIGINALE distribution after backup precheck. Conservative audit runtime candidate is byte-identical to the original audit inventory; no new UI grouping. 11 replacements, 20 enumerated removals, 0 additions, net -40,128 bytes. No SQL, writer, API or public frontend changes.
+
+Fresh local QA: 541 PHP lint, 632 Next guard checks, 16 synthetic comparative HTML scenarios (forms, links, alerts, aside and nav equal except release label), 14 offline Chromium comparisons at 1440/390 px, full source inventory apply/rollback/reapply, backup precheck 31/31. Live AlterVista/HTTP, PDO MySQL, real authentication/MFA and Windows precheck remain unverified. No deployment. Private archive SHA-256: `2155e47402960633545c9ffa30db4f6e18d0da54c5d113a0cba4c456db4b33b7`. No private sources or commercial data published. Phase 5.3 remains frozen until acceptance; Smart Product Titles first thereafter.
