@@ -1,0 +1,7 @@
+# Smart Product Titles — laboratory 01
+
+2026-12-17. Accepted v3.7.43.6 SIDEBAR ORIGINALE baseline remains unchanged; 1,545/1,545 inventory digests verified. Phase 5.3 priority is Smart Product Titles; commercial checkpoint 5.3-02 preserved, not rebased. Owner approved the first experimental regex direction, not a production UI change.
+
+Private offline PHP prototype (5,363 bytes): exact terminal promotional suffix candidates, context-gated experimental brand and condition deduplication, narrowly scoped duplicate segment experiment; original production display always retained. No SQL, API, external AI, dependency or deployed runtime changes. Amazon policy 6(a) permits non-misleading truncation; advanced deletions remain unapproved. No compliance certification. Visibility and freshness matter; localized condition matching must be exact and title locale trustworthy.
+
+QA: 532/532 synthetic PHP cases (25 scenarios x 3 variants x 7 languages plus 7 edge cases); 56/56 actual portal presentation-model checks in demo mode with synthetic inputs and simulated client visibility; 28/28 offline Chromium preview combinations (2 widths x 7 languages x 2 thresholds). PHP 8.4.24; live PHP 8.0, MySQL, HTTP, React/Search/Compare integration and actual catalog not tested. No deployment. Private archive SHA-256 `b398835c1ff9a85d2bfef1d84bfa8cb21ca5ad4f905ebe790b756eeef4b1ef56`. No private sources, credentials or commercial payloads published. Next: review results, confirm allowed transformations, approve actual card mockup before integration.
