@@ -1,0 +1,9 @@
+# v3.7.44.2 — private commercial checkpoint
+
+Owner explicitly accepted v3.7.44.1 as installed, tested and functional. The v3.7.43 family, extraordinary maintenance and Smart Product Titles Advanced are closed. v3.7.44.2 remains in development, not deployable. Target v3.7.48, zero additional budget.
+
+Private checkpoint rebased on accepted sanitized snapshot: 1546/1546 original hashes unchanged, 4 added private PHP files, 18985 bytes, no replacements/deletions; exact offline apply/rollback verified. Restored CommercialRead, Coupons and OfferReports; removed the PHP 8.1-only list helper from Coupons. Added bounded deterministic search of existing MySQL primary snapshots by keyword, brand and ASIN with relevance/price ordering, exact market isolation, expiry validation and deduplication. No public routes, no migrations, no new API calls, no changes to frontend, writer or release manifest. Reads use existing strict parameterized SQL observation; ranking runs in PHP, not FULLTEXT. Scope is homepage + 36 primary categories, not the entire Amazon catalog.
+
+QA: 545 PHP syntax checks, 632 Next guards, 38 commercial-read, 47 coupon/report, 55 search/compatibility, 13 scripted PDO repository checks, 2 read gates, 88 Advanced engine, 42 offline Chromium scenarios = 1462 passed. Real MySQL driver/server, production endpoint, PHP 8.0 and production QA not available in this session. Next gates: disposable MySQL integration, query cost and memory, endpoint admission, Search integration and user acceptance. No private code, commercial data, secrets or SQL dumps in this commit.
+
+Roadmap: 1–4, 5.1 and 5.2 closed at 100%; 5.3 approximately 60% technical estimate (Smart Titles 100, search 70, brands 55, ASIN pages 50, similar products 45, coupons 50, reports 45); 5.4 40%, 5.5 35%, 6 5%, 7 0% historical estimates. No scope expansion. Preserve checkpoint 5.4/5.5 and current UI. These are engineering estimates, not production acceptance percentages.
