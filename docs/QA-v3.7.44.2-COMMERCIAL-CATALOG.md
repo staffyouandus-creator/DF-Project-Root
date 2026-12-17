@@ -1,0 +1,9 @@
+# v3.7.44.2 — commercial catalog checkpoint (2026-12-17)
+
+Accepted baseline .44.1 remains deployed; .43, extraordinary maintenance and Smart Product Titles closed. Owner authorized bypass of private PDO MySQL test to continue development. Status NOT EXECUTED / WAIVER AUTHORIZED, never PASS. Original blocked evidence retained. 84 independent synthetic SQL CI checks remain historical, not rerun or private integration certification.
+
+Private checkpoint extends bounded authoritative SQL snapshot reader with three fixed operations: brand directory (deduplicated ASINs, latest eligible observation, ASCII case grouping, 50/page), brand products (20/page), exact ASIN detail and up to 3 related products with shared category and lexical overlap, brand and price tiebreakers. No equivalence/compatibility promise. No public routes, new calls, SQL migrations, CSS or Compare/Admin changes; Search fallback flag disabled. Mockup separately prepared using existing PHP card renderer and synthetic fixtures, pending approval.
+
+Local QA rerun: 547 PHP syntax, 632 Next guards, 38 commercial read, 47 coupon/report, 60 search, 13 scripted PDO, 3 read gates, 69 fallback policy, 7 admitted guard, 56 Search mock browser, 88 Advanced engine, 42 offline Chromium, 1 JS, 40 commercial catalog, 4 new read gates, 2 offline mockup scenarios = 1649 passes. File:// navigation blocked; HTML rendered via set_content. No real private PDO, HTTP production, app PHP 8.0 or Amazon tests. 1552 sanitized files, cumulative six additions/four replacements/zero deletions, exact offline apply/rollback/reapply. No private source, logs, commercial data or secrets published.
+
+Roadmap estimates: 5.3 about 70% (100/80/75/70/70/50/45); other phases unchanged. Next: approve mockup, wire routes and renderer, complete coupons/reports, safe cumulative candidate and acceptance. No scope expansion. Budget zero.
