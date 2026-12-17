@@ -1,0 +1,7 @@
+# v3.7.44.2 commercial release candidate
+
+Accepted baseline: v3.7.44.1. Candidate not installed or accepted. Approved commercial mockup implemented: brand directory, brand listing, ASIN detail, related products; coupon UI and protected offer-report handler. Search fallback enabled for eligible transient failures; Compare, existing CSS and Admin sidebar preserved. Footer brand link; new pages noindex pending SEO phase. No extra Amazon calls or automatic migrations.
+
+Private QA: 1805 local checks/scenarios passed (PHP lint 549, JS 2, Next guards 632, other previous suites and new commercial browser/request/transaction checks). 84 historical independent MySQL CI checks not rerun. Actual private PDO MySQL/Apache production and PHP 8.0 application execution remain untested; read-test waiver authorized, not a PASS. Report schema, privacy/retention, authorized configuration and real write test required before enabling; coupons require authorized current codes. No production changes. Offline patch/rollback/reapply inventory verified: 10 additions, 14 replacements, 0 deletions. PowerShell precheck provided but not executed on Windows. Candidate archive SHA-256 ca96b63a95d24a21eef04cc2564c912919b161daad577d3b656073ca49dc70f6.
+
+Technical estimates: 5.3 88% (100/90/90/90/90/80/75); 1–4, 5.1 and 5.2 closed; 5.4 40%, 5.5 35%, 6 5%, 7 0%. Next: precheck, controlled FTP deployment, live acceptance, optional authorized coupon/report activation. No private source, real data, credentials or dumps published.
