@@ -1,0 +1,7 @@
+# DealFinder — Smart Product Titles proposal 01
+
+2026-12-17. Owner explicitly accepted v3.7.43.6 SIDEBAR ORIGINALE in production. Maintenance closed; phase 5.3 resumed, Smart Product Titles first. Accepted archive SHA-256 2155e47402960633545c9ffa30db4f6e18d0da54c5d113a0cba4c456db4b33b7; 69/69 internal digests verified; commercial checkpoint 5.3-02 preserved, 16/16 digests verified, not yet rebased.
+
+Official EU Associates policy permits only non-misleading text truncation, not rewriting; see https://programma-affiliazione.amazon.it/help/operating/policies and https://affiliate-program.amazon.co.uk/help/operating/policies section 6(a). Proposal retains original title and link, adds separate keyboard-accessible expansion when overflow exists and compact mode is eligible; full title if uncertain. No ML, new persistence, API calls or runtime change. CSS clamp alone is not semantic compliance. No contractual certification or account-specific agreement verified.
+
+Standalone synthetic prototype: 54 Chromium cases across 9 fixtures in 7 languages, two widths, two clamp sizes, and JS-disabled fallback. Critical title designated full manually in demo, not an implemented classifier. No actual portal HTTP, React integration, MySQL or live tests in this step. Layout approval required before runtime integration. Private proposal archive SHA-256 d0f8f3c035b917c9974b2d666675ec457f28a3cc0cbeedb14986c8e287230ebc. No private code or data published. Budget zero.
