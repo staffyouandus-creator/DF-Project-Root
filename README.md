@@ -1,16 +1,15 @@
 # DealFinder Next — Tesi di Laurea DF
 
-**Baseline produzione: v3.7.41, confermata dall'utente il 16 dicembre 2026.**
+**Baseline di produzione accettata: v3.7.44.2 + hotfix routing/footer e bootstrap commerciale**, collaudo owner 9/9. **Candidata privata FTP: v3.7.44.3, non deployata né accettata** (18 dicembre 2026).
 
-Repository pubblico di sviluppo e checkpoint; non è una ROOT installabile né contiene tutti i sorgenti operativi. AlterVista ospita PHP/MySQL e asset statici; Next.js/React/TypeScript sono compilati offline. MySQL resta autorevole. Nessun deploy automatico.
+Repository pubblico di sviluppo e checkpoint documentali; non è una ROOT installabile e non contiene tutti i sorgenti operativi. AlterVista gratuito ospita PHP/MySQL e asset statici; Next.js/React/TypeScript compilati offline. MySQL resta autorevole. Nessun deploy automatico.
 
 ## Stato corrente
-- Macrofasi 1–4 concluse nell'architettura ibrida concordata.
+- Macrofasi 1–4, 5.1 e 5.2 concluse nel perimetro approvato. Famiglia v3.7.43 e manutenzione straordinaria chiuse; Smart Product Titles Advanced accettato.
 - 632 modelli Next.js (170 superfici pubbliche + 462 catalogo).
-- [Checkpoint v3.7.41](checkpoints/v3.7.41/README.md): QA, limiti, checksum e rollback.
-- Nuova roadmap approvata: 34 integrazioni, macrofase 5 evoluzione tecnologica e AI-Native da avviare. Restyling DealSeek nella macrofase 6.
+- [Checkpoint e QA v3.7.44.3](checkpoints/v3.7.44.3/README.md): risultati effettivi, limiti, checksum e rollback; la produzione non è ancora aggiornata.
 - [Repository QA](https://github.com/staffyouandus-creator/dealfinder-qa): collaudi e toolchain offline.
-- Sorgenti operativi, modelli reali e patch integrali: archivi di rilascio/continuità dell'utente, non pubblicati qui.
+- Sorgenti operativi, modelli reali e patch integrali conservati negli archivi privati dell'owner, non pubblicati qui.
 
 ## Organizzazione
 - `app/replatform/`: renderer generico.
@@ -19,17 +18,19 @@ Repository pubblico di sviluppo e checkpoint; non è una ROOT installabile né c
 - `source/`, `ci/`, `docs/`: laboratorio storico R12–R14; non rappresentano la produzione attuale.
 
 ## Invarianti
-Preservare URL, SEO, API, MySQL, Admin/MFA/CSRF, quote e rollback. Nessuna ROOT privata, credenziale o dato reale nel repository pubblico. Nessuna modifica alla produzione da CI. Natale è una collezione in In evidenza, non una macroarea autonoma.
+Preservare URL, SEO, API, MySQL, Admin/MFA/CSRF, quote e rollback. Nessuna ROOT privata, credenziale o dato reale nel repository pubblico. Nessuna modifica alla produzione da CI. Natale è una collezione in In evidenza, non una macroarea autonoma. Gift Finder rimosso; niente riapertura di manutenzione.
 
-## Roadmap
-1. Sviluppo v3.7.31 — concluso.
-2. Collaudo e installazione — concluso.
-3. Consolidamento backend — concluso.
-4. Replatform Next.js — concluso; limite browser locale documentato nel checkpoint.
-5. Evoluzione tecnologica e AI-Native — approvata, da avviare dalla v3.7.42.
-6. Frontend definitivo ispirato a DealSeek — programmato.
-7. Collaudo finale e conclusione del progetto.
+## Roadmap consolidata
+| Fase | Stato |
+|---|---:|
+| 1–4 Infrastruttura e consolidamento | 100% |
+| 5.1 Interoperabilità | 100% |
+| 5.2 AI-Native, perimetro ridotto | 100% |
+| 5.3 Evoluzione commerciale (v3.7.44.3) | 97% |
+| 5.4 PWA/fidelizzazione (v3.7.45) | 40% |
+| 5.5 Performance/qualità (v3.7.46) | 35% |
+| 6 Frontend definitivo (v3.7.47) | 5% |
+| 7 Collaudo/conclusione (v3.7.48) | 0% |
 
-[Roadmap ufficiale congelata, requisiti, costi e gate di licenza](docs/ROADMAP-APPROVATA-2026-12-16.md).
-
-La storia Git conserva i README precedenti. Non usare il laboratorio R14 come release corrente.
+Le percentuali sono stime tecniche, non accettazione. Gate 5.3: installazione e accettazione della candidata, fonte coupon reale autorizzata, configurazione e verifica retention/segnalazioni su AlterVista. Budget €0.
+[Roadmap storica approvata](docs/ROADMAP-APPROVATA-2026-12-16.md). La storia Git conserva i README precedenti; non usare il laboratorio R14 come release corrente.
