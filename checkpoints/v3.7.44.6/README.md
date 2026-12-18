@@ -1,0 +1,7 @@
+# DealFinder v3.7.44.6 — FTP candidate (18 December 2026)
+
+Scope: product detail layout, accessible lightbox, title/subtitle separation preserving canonical Amazon title, price/discount alignment, category ancestry and ASIN family selectors sourced from Creators API. Optional, bounded family enrichment uses existing authorized refresh, credentials, pacing, quota and cache; no provider call on the public detail route. No new SQL migrations or redirects. Next static fragment fingerprints refreshed without modifying rendered HTML.
+
+Offline QA: 551 PHP lint (existing vendor PHP 8.4 deprecation messages), 632 Next guards, 320 existing PHP contracts + 13 focused variant contracts, 9 front controller CLI, 5 local HTTP, 84 + 126 overlapping commercial browser scenarios, 14 detail browser scenarios, 88 Advanced title scenarios, 42 React/Search/Compare scenarios. Three PDO suites blocked (PDOStatement absent). No live Amazon, private MySQL, hosting Apache or cron/coupon/report operational verification; no installation or acceptance asserted. The optional variation feature respects existing private operator configuration. 
+
+Status: delivery candidate against v3.7.44.5; acceptance and operational gates pending. 5.3 remains estimated 98%; then .45 (PWA/loyalty), .46 (performance/quality), .47 (frontend consolidation), .48 (final acceptance). Zero paid services. No private source, credentials, production data or dumps published here.
