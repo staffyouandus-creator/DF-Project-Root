@@ -1,0 +1,6 @@
+# DealFinder v3.7.44.9 — candidate
+2026-12-18. Incremental FTP from .44.8 (public footer confirmed). 12 replacements, no additions/deletions, no CSS, SQL, API resource changes. Presentation-only correction: structural separator classification shared across PHP and JS, preserve original data, conservative ambiguous fallback, source metadata for repeat rendering, updated cache-busting, re-fingerprinted 3 static shells (HTML unchanged). No private data/source published. ZIP SHA256 3e548c6de26525dfa3b47f2dfa972443d704a06d2e9335485d4c1fbff5f455ec.
+
+Offline QA: 552 PHP lint, 632 Next guards, 343 PHP assertions (including 13 variant and 10 spec/title), 35 split parity cases, 88 Advanced, 42 React/Search/Compare, 56 product detail cases, 224 Brand/shared PHP+React/Search/Compare cases, 84 overlapping commercial browser scenarios, 9 front controller, 5 local HTTP. 3 PDO-dependent suites blocked (PDOStatement missing), private Creators/MySQL/cron/real coupon/report and FTP acceptance NOT EXECUTED. Public observation baseline only. Existing bounded title input (Compare 240 bytes, snapshot 500 chars) not altered; no reconstruction of missing data.
+
+Roadmap unchanged: 5.3 98%, 5.4 40%, 5.5 35%, 6 5%, 7 0%; gate .44.9 acceptance and outstanding operational checks or explicit waiver, then .45. Budget zero. No source dumps or credentials.
