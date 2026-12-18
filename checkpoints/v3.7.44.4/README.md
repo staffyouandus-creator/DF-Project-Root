@@ -1,0 +1,2 @@
+# v3.7.44.4 candidate
+Baseline v3.7.44.3 accepted functionally. Brand UX and ASIN gallery; 21 replacements, no SQL or deletions. Next guard regression corrected: 632/632; Chromium offline 84/84; catalog 40/40; gates 4/4. Manifest and rollback hashes verified. Search resources include images.variants.large and itemInfo.features; live API and production not tested. No private sources published. Archive SHA256 4c69444dddc9518cc1824c06e991bdc9d922066a31f9d69ea7bae54831c13699. Candidate not deployed.
