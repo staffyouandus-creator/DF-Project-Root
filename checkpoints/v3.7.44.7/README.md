@@ -1,0 +1,7 @@
+# DealFinder v3.7.44.7 — FTP candidate (18 December 2026)
+
+Corrective product-detail release against v3.7.44.6, installed publicly but not accepted. Scoped layout: price-discount overlay inside main gallery with existing card color, separate modest deal badge, centered 56 px CTAs, accessible lightbox with thumbnail selection and supplied SVG controls. Product title/subtitle split now server-rendered with conservative fallback, unchanged original title in metadata and share. Optional documented product information obtained during existing authorized refresh, validated and exposed only to detail projection. No new API operation or SQL migrations, no scraping.
+
+Public baseline inspection: v3.7.44.6 confirmed; one requested product displayed the reported long title. Two requested ASINs were absent from current snapshots. No authenticated API call, private DB, hosting cron or deployment performed.
+
+QA offline: 551 PHP lint, 632 Next static guard checks, 320 existing PHP contracts +13 variant contracts +10 specification/title contracts, 9 front controller CLI, 5 local HTTP, 84+126 overlapping commercial browser scenarios, 14 detail browser scenarios, 42 full pipeline browser scenarios on three ASIN-based fixtures across 7 languages/2 widths, 88 Advanced and 42 React/Search/Compare. Three PDO suites blocked (PDOStatement absent). No source files, credentials, actual commercial data, or dumps published here. Estimated 5.3 at 98%, pending acceptance and coupon/report operational gates. Roadmap to .48 unchanged. Budget zero.
