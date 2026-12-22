@@ -14,7 +14,7 @@
 ## Repository e continuità
 
 - Questo repository è l'unico punto di riferimento corrente per **stato, roadmap e indice delle release**.
-- [dealfinder-production-root-vault](https://github.com/staffyouandus-creator/dealfinder-production-root-vault) è l'archivio storico separato. Lo storico originale resta intatto; i materiali storici non sono duplicati qui. Vedi [indice di provenienza](docs/INDICE-STORICO.md).
+- [dealfinder-production-root-vault](https://github.com/staffyouandus-creator/dealfinder-production-root-vault) è il repository storico di origine: l’intera sua genealogia Git è ora raggiungibile da questo repository canonico, senza importare i vecchi file e workflow nella struttura attiva. Le branch originali rimangono riferimenti storici; non usarle come base di deploy. Vedi [indice di provenienza](docs/INDICE-STORICO.md).
 - [dealfinder-qa](https://github.com/staffyouandus-creator/dealfinder-qa) rimane separato per i collaudi sintetici e la CI pubblica gratuita.
 - Le ROOT operative, i backup, le patch complete, i dati reali, i segreti e il kit di continuità completo rimangono in custodia privata dell'owner. Non caricarli su GitHub.
 
