@@ -1,6 +1,4 @@
-# DealFinder — archivio privato ROOT di produzione
-
-Questo repository è **PRIVATE**. Non modificarne la visibilità.
+# DealFinder — archivio ROOT di produzione
 
 ## Baseline ricevuta
 
