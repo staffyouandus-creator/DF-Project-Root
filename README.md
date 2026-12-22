@@ -2,6 +2,10 @@
 
 **Rilascio stabile di riferimento: v3.7.46 (22 dicembre 2026).** Accettato dall'owner come nuova base di sviluppo. Questo è il repository pubblico di documentazione, checkpoint e materiali pubblicabili; non è una ROOT installabile e non contiene il rilascio operativo integrale.
 
+## Dossier di progetto
+
+**[Documentazione completa sanificata e roadmap](docs/project/README.md)**: storia dello sviluppo, architettura corrente, requisiti, ADR, UI/UX, QA, operatività e [piano verso la conclusione](docs/project/ROADMAP.md). Il dossier integra le conoscenze recuperate dal progetto senza pubblicare conversazioni integrali o materiale operativo riservato. La roadmap congelata rimane invariata.
+
 ## Stato corrente
 
 - Macrofasi 1–4 e 5.1 concluse; 5.2 chiusa nel perimetro ridotto approvato (Smart Product Titles Advanced, niente Gift Finder).

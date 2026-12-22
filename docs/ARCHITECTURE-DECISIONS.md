@@ -1,5 +1,7 @@
 # DealFinder Next — decisioni architetturali vincolanti
 
+> **Documento storico (baseline v3.7.10.5, 8 dicembre 2026).** Le affermazioni su filesystem autorevole, mirror SQL e POC descrivono quella fase e non lo stato v3.7.46. Consultare l'[architettura attuale](project/ARCHITETTURA.md) e il [dossier](project/README.md) per le decisioni successive.
+
 ## 1. Baseline, staging e perimetro
 
 - Baseline operativa dichiarata installata su AlterVista: **v3.7.10.5**.

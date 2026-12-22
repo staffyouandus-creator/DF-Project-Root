@@ -3,6 +3,8 @@
 **Research date:** 8 December 2026  
 **Scope:** public pages and public job descriptions. This is a product/architecture benchmark, not access to DealSeek source code or a complete technical audit.
 
+> **Historical benchmark.** The product and technology discussion reflects the research date; it is not the current DealFinder scope. In particular, permanent price history and a replacement backend are not approved. See the [current architecture](project/ARCHITETTURA.md), [design principles](project/UI-UX.md) and [roadmap](project/ROADMAP.md).
+
 ## 1. Public product experience
 
 The Italian homepage is organized around:

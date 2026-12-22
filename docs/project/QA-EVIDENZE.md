@@ -1,0 +1,56 @@
+# QA, evidenze e criteri di accettazione
+
+## Metodo
+
+Il progetto separa collaudo statico, test di contratti/componenti, test integrati con fixture, parità delle superfici renderizzate, collaudo di infrastruttura e verifica operativa esplicitamente autorizzata. Un test sintetico verde dimostra il comportamento del caso testato, non l'equivalenza con marketplace, rete, account, database o notifiche in produzione. Le prove storiche possono riferirsi a versioni diverse: non sommare conteggi sovrapposti o parzialmente ripetuti.
+
+## Checkpoint v3.7.46
+
+Riferimento: [checkpoint stabile 22 dicembre](../../checkpoints/v3.7.46/README.md).
+
+| Suite riportata e verificata per il rilascio | Risultato |
+|---|---:|
+| UI Account su browser, API sintetiche, 7 lingue, desktop/mobile | 1.454/1.454 |
+| Ripetizione italiana su pacchetto combinato | 188/188 |
+| Build Next delle superfici coinvolte (462 contenuto + 3 tecniche) | 465/465 |
+| Parità DOM/record e attivazione PHP delle varianti coinvolte | 462/462 |
+| Rifiuto fingerprint obsoleto / bundle non valido | 462/462 ciascuno |
+| Controlli delle superfici Next non interessate | 170/170 |
+| Source pin invariati | 64/64 |
+| Lint PHP sull'inventario privato consolidato ricostruito | 633/633 |
+
+La ricostruzione privata ha verificato l'inventario di 1.660 file e la catena delle operazioni di manifest. Questa è una prova di integrità della ricostruzione, non una nuova copia FTP né un installatore. Il rilascio stabile è accettato come baseline di sviluppo. Le verifiche effettuate con fixture non sostituiscono il collaudo del sito in produzione.
+
+### LKI
+
+Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata riscontrata, senza perdita degli alert persistenti nel controllo effettuato. La scadenza fisica delle identità su un intero intervallo, la consegna end-to-end delle notifiche e il comportamento cross-device non sono certificati da quella singola verifica. Il limite configurato per aggiornamenti manuali è una decisione accettata; non si deduce dal solo rendering la sua effettiva applicazione live.
+
+## QA pubblica a budget zero
+
+| Perimetro | Evidenza |
+|---|---|
+| 128 originali autorizzati | [CI 51157622544](https://github.com/staffyouandus-creator/dealfinder-qa/actions/runs/51157622544) — percorso, integrità, formati, sintassi e fixture |
+| 138 candidati adattati | 80 file autonomi di laboratorio + README e manifest, 138/138 mappature private; [CI 51160075333](https://github.com/staffyouandus-creator/dealfinder-qa/actions/runs/51160075333) |
+| Adattamenti PHP | 10 file lint complessivi, 42 test dimostrativi |
+| Adattamenti JavaScript | 9 file sintassi, 21 prove di componenti/DOM sintetico |
+| Adattamenti visuali | 42 SVG in inventario, 40 nuovi SVG del gruppo visuale verificati e renderizzati localmente |
+| Infrastruttura sintetica | OpenAPI/contratti e 3 test di comportamento del worker locale |
+
+La QA degli adattamenti non esegue il motore reale. Composer generato e browser reale per quel laboratorio non sono stati eseguiti; PHP 8.0 è l'obiettivo di compatibilità, non una runtime suite eseguita esattamente su 8.0 nell'ultimo laboratorio. La CI pubblica usa commit e manifest verificati, fixture e isolamento di rete per l'esecuzione.
+
+## Matrice dei gate residui
+
+| Ambito | Test/criterio di chiusura |
+|---|---|
+| Ricerca intelligente MySQL | Tracciare percorso effettivamente attivo, parità delle ricerche, ranking e fallback con input sintetici/ammessi; non attivare nuovi provider |
+| Coupon | Verificare diritto d'uso e percorso esistente; integrazione automatica sospesa, nessuna attivazione implicita |
+| Segnalazioni offerte | Funzione pubblica ritirata per decisione utente; non riaprirla per ottenere un test verde |
+| Web Push | Consenso, revoca, esito di consegna su casi compatibili, stato a pagina chiusa e scadenza; nessuna notifica reale di prova non autorizzata |
+| Preferiti e soglie | Prova di sincronizzazione autorizzata su dispositivi/sessioni; persistenza dell'intento, scadenze e casi mancanti |
+| Performance | Misurare prima e dopo sui percorsi principali; distinzione sintetico/lab e campo, attenzione a LCP/INP/CLS |
+| SEO | HTTP/canonical/hreflang, metadata e structured data coerenti, sitemap e redirect; nessun claim di ranking |
+| Sicurezza e privacy | Accessi separati, validazione, log redatti, retention, regressioni dei controlli, consenso |
+| Accessibilità | Tastiera/focus, semantica, contrasto, testo, comportamento mobile, scorrimento |
+| Rilascio | Precheck, diff e manifest, rollback, patch installata e conferma della versione e del collaudo |
+
+Il collaudo finale deve raccogliere prove con versione, contesto, esiti e casi non eseguiti. Le percentuali di avanzamento storiche non costituiscono rilevazioni correnti. 

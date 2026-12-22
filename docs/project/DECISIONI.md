@@ -1,0 +1,30 @@
+# Registro sintetico delle decisioni (ADR)
+
+Gli identificativi di seguito organizzano le decisioni del dossier. Non riassegnano gli ID dei requisiti né riscrivono i documenti storici. Ogni decisione è limitata al perimetro accettato, salvo diversa indicazione.
+
+| ADR | Decisione | Motivo / implicazione | Stato |
+|---|---|---|---|
+| ADR-01 | Conservare l'hosting PHP/MySQL e budget incrementale €0 | Nessuna migrazione di servizio o runtime a pagamento implicita | Vincolante |
+| ADR-02 | Frontend ibrido: Next.js/React statico con backend PHP | Modernizzare le superfici preservando funzionamento e URL; il POC non equivaleva al go-live | Consolidata nelle macrofasi 1–4 |
+| ADR-03 | Separare verifica mirror, autorità e cutover dei dati | La parità non dimostra l'avvenuta migrazione; gate per scrittori, transazioni e rollback prima di promozione | Storica, seguita dalla consolidazione MySQL |
+| ADR-04 | Monolite modulare C invece di nuova frammentazione/microservizi | Responsabilità, deployment unico e transazioni; riduzione del rischio su hosting esistente | Scelta accettata; .24–.27 consegnate |
+| ADR-05 | Conservare compatibilità URL e interfaccia approvata | Routing pubblico distinto dalla struttura fisica; niente restyling generale anticipato | Vincolante |
+| ADR-06 | Limitazione delle risorse interoperabili e accesso controllato | Non esporre risorse non autorizzate, Admin o dati personali tramite contratti pubblici | Fase 5.1 chiusa nel perimetro approvato |
+| ADR-07 | AI mirata, conservativa, verificabile e senza nuovo servizio a pagamento | Smart Product Titles Advanced e autocomplete adottati; modelli, embedding e altri candidati sono ipotesi distinte | Fase 5.2 chiusa nel perimetro ridotto |
+| ADR-08 | Rimuovere Gift Finder | Evitare complessità e regressioni; non reinserirlo implicitamente | Escluso |
+| ADR-09 | Separare intenti Account dalle informazioni commerciali temporanee | Il preferito/alert non deve sparire perché non esiste uno snapshot fresco | LKI consolidata |
+| ADR-10 | Informazioni LKI condivise e aggiornate su richiesta | Evitare duplicazione, rispettare quota e scadenza; limite di tentativi configurabile entro perimetro approvato | Decisione accettata; live del singolo limite non attestato qui |
+| ADR-11 | Scheduler esterno entro budget e vincoli applicabili | Evitare cron aggiuntivi a pagamento; nessun pubblico runner come archivio di dati commerciali o log privati | Manutenzione LKI riscontrata, senza promessa di SLA |
+| ADR-12 | Una repository canonica e QA pubblica separata | Storia Git conservata, laboratorio distinto, implementazioni strategiche non pubblicate | Merge e pipeline verificati |
+| ADR-13 | Pubblicazione selettiva: 128 originali autorizzati e adattamenti sintetici | Non ripubblicare sorgenti riservati o asset di diritti ignoti; adattamenti non sono copie del motore | Entrambi i subset pubblicati e collaudati |
+| ADR-14 | Rilasci incrementali manuali, manifest e rollback | Precheck, niente deploy automatico, niente installazione del kit | Vincolante |
+| ADR-15 | Frontend definitivo dopo mockup approvato | Benchmark come ispirazione, non copia di codice, contenuti o asset | Macrofase 6 aperta |
+| ADR-16 | Dati e fonti commerciali: uso solo autorizzato | Scadenze, provenienza, minimizzazione, no storico permanente, no trasferimento a elaboratori non autorizzati | Vincolante |
+| ADR-17 | Roadmap originaria congelata con stato aggiornato | Conservare identificativi, esclusioni, evidenze, decisioni ridotte e gate residui | Vincolante |
+| ADR-18 | Continuità tramite kit privato e documentazione centrale | Non dipendere dalla lunghezza delle conversazioni; non divulgare link privati o file operativi | Consolidata |
+
+## Alternative non selezionate / non attivate
+
+Microservizi distribuiti e nuovi database o infrastrutture non sono necessari per l'obiettivo attuale. Ricerche semantiche avanzate, librerie alternative, modelli AI, cron/service provider e design system di terze parti sono valutazioni storiche o future subordinate ai gate, non dipendenze obbligatorie già introdotte. Deal Score e storico prezzi permanente sono esplicitamente fuori perimetro. Il mantenimento della storia Git non autorizza l'esposizione di nuovi materiali strategici né la cancellazione del repository storico.
+
+Documentazione di riferimento: [roadmap approvata](../ROADMAP-APPROVATA-2026-12-16.md), [stato consolidato](../ROADMAP-STATO-2026-12-22.md), [checkpoint](../../checkpoints/v3.7.46/README.md).

@@ -2,6 +2,8 @@
 
 **Baseline di sviluppo: v3.7.46 stabile, consegnata e accettata dall'owner.** Questo aggiornamento documentale non riscrive il perimetro originariamente approvato: conserva tutti i 34 identificativi della [roadmap congelata del 16 dicembre](ROADMAP-APPROVATA-2026-12-16.md), inclusi i requisiti condizionati o esclusi per decisione successiva. Le versioni obiettivo storiche sono indicative. Nessun nuovo requisito è implicito.
 
+**Precisazione documentale:** la revisione delle decisioni storiche ha confermato il ritiro esplicito della funzione pubblica Segnalazioni offerte e il rinvio del flusso coupon automatico nella famiglia v3.7.45. Il requisito originario resta nella matrice; la correzione non introduce una nuova implementazione. Vedi la [roadmap completa del dossier](project/ROADMAP.md).
+
 ## Quadro delle macrofasi
 
 | Fase | Stato al checkpoint | Prossimo gate |
@@ -37,8 +39,8 @@ Legenda: **C** concluso nel perimetro verificato; **P** parziale o implementazio
 | 5.3.1 | Ricerca intelligente MySQL | P — recupero commerciale documentato; verificare percorso effettivamente attivo e ranking se ancora richiesto |
 | 5.3.2 | Directory dei brand | C — collaudata nella famiglia .44 |
 | 5.3.3 | Schede prodotto dedicate ASIN | C — collaudate nella famiglia .44 |
-| 5.3.4 | Coupon evoluti | P — validazione locale documentata; fonte reale autorizzata e gate live da riscontrare |
-| 5.3.5 | Segnalazione delle offerte | P — moderazione documentata; prova live e retention specifica delle segnalazioni da riscontrare |
+| 5.3.4 | Coupon evoluti | P — validazione locale documentata; flusso automatico sospeso per decisione utente, fonte e gate ammessi da riscontrare senza riattivazione implicita |
+| 5.3.5 | Segnalazione delle offerte | E — funzione pubblica ritirata per decisione utente e intervento confermato; moderazione storica documentata, nessuna riapertura implicita |
 | 5.3.6 | Prodotti simili | C — collaudati nella famiglia .44 |
 | 5.4.1 | Service Worker | C/P — cache limitata a risorse proprie autorizzate; mantenere regressioni/compatibilità |
 | 5.4.2 | Web Push e VAPID | P — controllo opt-in e gestione subscription; non attestare consegna end-to-end su tutti i client |
