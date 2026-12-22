@@ -1,0 +1,92 @@
+/* V2.9.21 — Common Portal chrome, loaded LAST on Home/Search/Compare/Blog.
+   Isolate legacy Bootstrap/site/guides styles from the shared header and footer.
+   These values come from portal-home-v2.css, which is the visual authority. */
+body.df-portal .df-announcement,
+body.df-portal .df-announcement-inner,
+body.df-portal .df-header,
+body.df-portal .df-footer{font-family:var(--df-ui-font-body,Roboto,Arial,Helvetica,sans-serif); font-style:normal}
+body.df-portal .df-announcement{font-size:12px;line-height:1.35;font-weight:400}
+body.df-portal .df-announcement .df-announcement-inner{font-size:inherit;line-height:inherit;font-weight:400;text-align:center}
+html.df-announcement-dismissed body.df-portal .df-announcement{display:none!important}
+body.df-portal .df-header .df-brand>span{font-family:var(--df-ui-font-body,Roboto,Arial,Helvetica,sans-serif);font-size:27px;line-height:1;font-weight:700;letter-spacing:-1.15px}
+body.df-portal .df-header .df-header-shortcuts a,
+body.df-portal .df-header .df-nav a{font-family:var(--df-ui-font-body,Roboto,Arial,Helvetica,sans-serif);font-size:13px;line-height:1.35;font-weight:550}
+body.df-portal .df-header .df-search-form input{font-family:var(--df-ui-font-body,Roboto,Arial,Helvetica,sans-serif);font-size:12px;font-weight:400}
+body.df-portal .df-header .df-account-button{font-family:var(--df-ui-font-body,Roboto,Arial,Helvetica,sans-serif);font-size:12px;font-weight:800}
+body.df-portal .df-header .df-portal-language-trigger{font-family:var(--df-ui-font-body,Roboto,Arial,Helvetica,sans-serif);font-size:12px;font-weight:600}
+body.df-portal .df-footer,body.df-portal .df-footer .df-shell,
+body.df-portal .df-footer .df-footer-main,body.df-portal .df-footer .df-footer-main>*,
+body.df-portal .df-footer .df-footer-bottom{text-align:left}
+body.df-portal .df-footer .df-brand-footer>span{font-family:var(--df-ui-font-body,Roboto,Arial,Helvetica,sans-serif);font-weight:700;letter-spacing:-.6px}
+body.df-portal .df-footer .df-footer-column h2,
+body.df-portal .df-footer .df-footer-newsletter h2{font-family:var(--df-ui-font-body,Roboto,Arial,Helvetica,sans-serif);font-size:13px;line-height:1.25;font-weight:700;text-align:left}
+body.df-portal .df-footer .df-footer-column a{font-family:var(--df-ui-font-body,Roboto,Arial,Helvetica,sans-serif);font-size:12px;line-height:1.5;font-weight:400;text-align:left}
+body.df-portal .df-footer .df-footer-brand p,
+body.df-portal .df-footer .df-footer-newsletter p{font-family:var(--df-ui-font-body,Roboto,Arial,Helvetica,sans-serif);font-size:12px;line-height:1.55;font-weight:400;text-align:left}
+body.df-portal .df-footer .df-footer-newsletter input,
+body.df-portal .df-footer .df-footer-newsletter form button{font-family:var(--df-ui-font-body,Roboto,Arial,Helvetica,sans-serif);font-size:12px}
+body.df-portal .df-footer .df-footer-newsletter form button{font-weight:600}
+body.df-portal .df-footer .df-footer-bottom small{font-family:var(--df-ui-font-body,Roboto,Arial,Helvetica,sans-serif);font-size:11px;font-weight:400}
+/* Same header/footer responsive typography everywhere. */
+@media(min-width:1300px){body.df-portal .df-header .df-brand>span{font-size:32px}}
+@media(max-width:760px){body.df-portal .df-header .df-brand>span{font-size:25px}body.df-portal .df-announcement .df-announcement-inner{text-align:left}}
+@media(max-width:380px){body.df-portal .df-announcement{font-size:9px}body.df-portal .df-footer .df-footer-column h2,body.df-portal .df-footer .df-footer-newsletter h2{font-size:11px}body.df-portal .df-footer .df-footer-column a{font-size:10px}}
+
+/* ROOT RC5 — one shared section transition.  The space before Contatti
+   belongs to the preceding content block, not to the contact module itself.
+   No margin can be added by the legacy standalone Search styles. */
+body.df-portal .df-hub-contact.legacy-contact-section{margin:0!important;}
+body.df-portal .df-hub-contact .legacy-contact-box{margin-bottom:34px!important;}
+@media(max-width:760px){
+  body.df-portal .df-hub-contact.legacy-contact-section{margin:0!important;}
+  body.df-portal .df-hub-contact .legacy-contact-box{margin-bottom:28px!important;}
+}
+
+/* ROOT RC6 — contact boundary belongs to the shared portal chrome.
+   One visible divider + 20px of INSIDE spacing; no additive external margin.
+   The extension Hub uses a distinct body and is deliberately not affected. */
+body.df-portal .df-hub-contact.legacy-contact-section {
+  margin-block-start: 0 !important;
+  border-top: 1px solid #dce3ec !important;
+  padding-top: 20px !important;
+}
+@media (max-width: 760px) {
+  body.df-portal .df-hub-contact.legacy-contact-section { padding-top: 20px !important; }
+}
+
+/* Shared primary tool links: desktop 15px, compact 14px on small screens. */
+body.df-portal .df-header .df-tool-shortcuts a.df-tool-shortcut{font-size:15px;font-weight:550!important}
+@media(max-width:760px){body.df-portal .df-header .df-tool-shortcuts a.df-tool-shortcut{font-size:14px}}
+
+/* HF4 — unified focus treatment, following Search marketPicker. */
+@media(forced-colors:none){
+  body.df-portal :is(.form-select,.form-control,select,.market-picker,.df-compare-market-picker,.language-picker,.df-portal-language-trigger,[role="combobox"]):not(:disabled):not([aria-invalid="true"]):focus,
+  body.df-portal :is(.market-picker,.df-compare-market-picker,.language-picker,.df-portal-language-trigger,[role="combobox"])[aria-expanded="true"],
+  body.df-portal :is(.df-search-form,.df-footer-newsletter form):focus-within{
+    border-color:#f17800!important;box-shadow:0 0 0 .2rem rgba(241,120,0,.18)!important;
+    outline:2px solid transparent!important;
+  }
+  body.df-portal .df-search-form input:focus,body.df-portal .df-footer-newsletter form input:focus{outline:none!important;box-shadow:none!important;}
+  body.df-portal .df-keyword-shell input:focus:not([aria-invalid="true"]){border-color:#f17800!important;box-shadow:0 0 0 .2rem rgba(241,120,0,.18)!important;}
+}
+/* Keep Iubenda's own appearance; remove only the decorative hover ring, not keyboard focus. */
+body.df-portal .df-footer a.iubenda-embed:hover:not(:focus-visible){border-color:transparent!important;box-shadow:none!important;outline:none!important;text-decoration:none!important;}
+
+/* HF4 — context-specific empty state; art is decorative, never an Amazon product. */
+body.df-portal .df-catalog-empty--illustrated{display:flex;align-items:center;justify-content:flex-start;gap:clamp(16px,3vw,34px);padding:clamp(16px,2.3vw,28px);}
+body.df-portal .df-catalog-empty--illustrated .df-catalog-empty-art{display:block;flex:0 0 auto;width:clamp(120px,22%,240px);height:auto;max-height:190px;object-fit:contain;}
+body.df-portal .df-catalog-empty-copy{min-width:0;flex:1;}
+body.df-portal .df-catalog-empty-copy p{margin:0 0 12px;}
+body.df-portal .df-catalog-empty-copy .df-collection-amazon-cta{max-width:100%;width:auto;}
+html[data-theme="dark"] body.df-portal .df-catalog-empty--illustrated{background:#202733;border-color:#475466;color:#e0e6ee;}
+@media(max-width:600px){body.df-portal .df-catalog-empty--illustrated{flex-direction:column;align-items:center;text-align:center;gap:12px;}body.df-portal .df-catalog-empty--illustrated .df-catalog-empty-art{width:min(60%,180px);max-height:150px;}body.df-portal .df-catalog-empty-copy .df-collection-amazon-cta{width:auto;}}
+
+@media(forced-colors:none){
+ body.df-search-portal #keywordInput:focus:not([aria-invalid="true"]),
+ html[data-theme="dark"] body.df-search-portal #keywordInput:focus:not([aria-invalid="true"]){border-color:#f17800!important;box-shadow:0 0 0 .2rem rgba(241,120,0,.18)!important;outline:2px solid transparent!important;outline-offset:0;}
+}
+/* v3.7.35 — softer title and DealFinder brand weights, without geometry changes. */
+html body.df-portal .df-catalog-hero.df-catalog-hero--art h1{font-weight:500}
+html body.df-portal .df-catalog-hero:not(.df-catalog-hero--art) h1{font-weight:700}
+body.df-portal .df-category-label{font-weight:700}
+body.df-portal .df-collection-index-links a.df-collection-photo-card .df-collection-photo-copy strong{font-weight:700}

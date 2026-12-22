@@ -1,0 +1,114 @@
+/* DealFinder v3.2.3 RC1 — implementation of the approved high-fidelity hero designs.
+ * Visual art: real WebP mockups, not color-shifted SVG primitives.
+ * Accessible, indexable text/breadcrumb remains in HTML. One canonical styling layer. */
+body.df-portal{--df-hero-outside:#fff}
+body.df-blog-portal{--df-hero-outside:#f4f6fa}
+body.df-portal .df-catalog-hero.df-catalog-hero--art{
+  --df-hero-ink:#fff;
+  --df-hero-ink-muted:rgba(255,255,255,.92);
+  box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1.04fr) minmax(340px,.96fr);
+  align-items:center;gap:22px;
+  width:100vw;max-width:none;
+  min-height:clamp(270px,24vw,340px);height:auto;
+  margin:0 0 30px calc(50% - 50vw);
+  padding:48px max(28px,calc((100vw - 1180px)/2)) 60px;
+  border:0;border-radius:0;box-shadow:none;
+  background:linear-gradient(111deg,#113a60 0%,#3970a9 58%,#79a6dc 100%);
+  color:var(--df-hero-ink);text-align:left;
+}
+body.df-portal .df-catalog-hero.df-catalog-hero--art::before,
+body.df-portal .df-catalog-hero.df-catalog-hero--art::after{content:none!important;display:none!important}
+body.df-portal .df-catalog-hero.df-hero-theme--mint{
+  --df-hero-ink:#09584f;--df-hero-ink-muted:#1a665d;
+  background:radial-gradient(ellipse at 49% 70%,rgba(255,236,175,.68),transparent 46%),linear-gradient(110deg,#bdf5d9 0%,#75dec7 52%,#f9c38b 100%)
+}
+body.df-portal .df-catalog-hero.df-hero-theme--citrus{
+  background:radial-gradient(ellipse at 78% 64%,rgba(255,222,141,.54),transparent 42%),linear-gradient(110deg,#ff5c22 0%,#ff754b 50%,#ffc06e 100%);
+}
+body.df-portal .df-catalog-hero.df-hero-theme--midnight{
+  background:radial-gradient(ellipse at 72% 44%,rgba(17,165,236,.28),transparent 38%),linear-gradient(110deg,#051d40 0%,#06477a 60%,#137da8 100%);
+}
+body.df-portal .df-catalog-hero.df-hero-theme--ocean{
+  background:radial-gradient(ellipse at 78% 42%,rgba(221,242,255,.32),transparent 40%),linear-gradient(110deg,#24588e 0%,#508cbd 62%,#a0c6e3 100%);
+}
+body.df-portal .df-catalog-hero.df-hero-theme--peach{
+  --df-hero-ink:#7c361e;--df-hero-ink-muted:#854629;
+  background:radial-gradient(ellipse at 60% 62%,rgba(255,239,203,.64),transparent 54%),linear-gradient(110deg,#ffecda 0%,#ffd1ad 58%,#fac496 100%);
+}
+body.df-portal .df-catalog-hero.df-hero-theme--editorial{
+  background:radial-gradient(ellipse at 78% 58%,rgba(158,187,229,.28),transparent 46%),linear-gradient(110deg,#193351 0%,#355e92 61%,#9bb4df 100%);
+}
+body.df-portal .df-catalog-hero.df-catalog-hero--art>*{position:relative;z-index:1}
+body.df-portal .df-catalog-hero.df-catalog-hero--art .df-catalog-hero-copy{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;
+  max-width:720px;min-width:0;margin:0;padding:0;
+}
+body.df-portal .df-catalog-hero.df-catalog-hero--art .df-catalog-hero-breadcrumb{
+  width:100%;color:var(--df-hero-ink-muted);margin-bottom:9px;font-size:13px;font-weight:600;
+}
+body.df-portal .df-catalog-hero .df-catalog-hero-breadcrumb nav{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:0;padding:0;line-height:1.4}
+body.df-portal .df-catalog-hero .df-catalog-hero-breadcrumb a,
+body.df-portal .df-catalog-hero .df-catalog-hero-breadcrumb span{color:inherit;text-decoration:none;opacity:1}
+body.df-portal .df-catalog-hero .df-catalog-hero-breadcrumb a:hover{text-decoration:underline}
+body.df-portal .df-catalog-hero .df-catalog-hero-breadcrumb [aria-current="page"]{font-weight:800;color:var(--df-hero-ink)}
+body.df-portal .df-catalog-hero.df-catalog-hero--art .df-catalog-hero-kicker{
+  display:block;color:var(--df-hero-ink-muted);font-size:11px;letter-spacing:.09em;font-weight:800;text-transform:uppercase;
+}
+body.df-portal .df-catalog-hero.df-catalog-hero--art h1{
+  margin:0;max-width:18ch;color:var(--df-hero-ink);font-family:Roboto,Arial,sans-serif;
+  font-size:clamp(37px,3.9vw,60px);font-weight:900;line-height:1.025;letter-spacing:-.054em;
+  text-shadow:none;text-align:left;
+}
+body.df-portal .df-catalog-hero.df-catalog-hero--art .df-catalog-hero-description{
+  margin:0;max-width:54ch;color:var(--df-hero-ink-muted);font-size:clamp(14px,1.21vw,18px);
+  font-weight:500;line-height:1.43;text-align:left;
+}
+body.df-portal .df-catalog-hero.df-catalog-hero--art .df-catalog-hero-visual{
+  position:relative;z-index:1;display:flex;align-items:center;justify-content:flex-end;
+  align-self:stretch;min-width:0;width:100%;height:auto;margin:0;pointer-events:none;
+}
+body.df-portal .df-catalog-hero.df-catalog-hero--art .df-catalog-hero-visual img{
+  display:block;width:100%;height:auto;max-width:650px;max-height:350px;
+  object-fit:contain;object-position:center right;filter:none;opacity:1;
+}
+body.df-portal .df-catalog-hero .df-hero-wave{position:absolute;left:-1px;right:-1px;display:block;width:calc(100% + 2px);pointer-events:none;color:var(--df-hero-outside);z-index:4}
+body.df-portal .df-catalog-hero .df-hero-wave--top{top:-1px;height:16px}
+body.df-portal .df-catalog-hero .df-hero-wave--bottom{bottom:-1px;height:48px}
+/* Old breadcrumb strips are no longer shown outside the hero. */
+body.df-portal .df-catalog-breadcrumb:not(.df-catalog-hero-breadcrumb .df-catalog-breadcrumb){display:none}
+body.df-portal .df-catalog-hero .df-catalog-breadcrumb,
+body.df-portal .df-catalog-hero .dfg-breadcrumb{display:flex!important;gap:10px;align-items:center;flex-wrap:wrap;
+  width:auto;max-width:100%;font-size:13px;min-height:auto;margin:0;padding:0;
+  background:transparent;border:0;color:var(--df-hero-ink-muted)}
+body.df-blog-portal .df-catalog-hero .dfg-breadcrumb{color:var(--df-hero-ink-muted)}
+body.df-blog-portal .df-catalog-hero .dfg-breadcrumb a{color:inherit}
+/* No duplicate heading within an article; metadata remains under the hero. */
+body.df-blog-portal .dfg-article-head--meta{padding:9px 0 16px}
+body.df-blog-portal .dfg-article-head--meta .dfg-byline{margin-top:0}
+body.df-blog-portal .dfg-hero-meta{margin-top:-4px}
+@media(max-width:980px){
+ body.df-portal .df-catalog-hero.df-catalog-hero--art{grid-template-columns:minmax(0,1fr) minmax(240px,.85fr);gap:8px;min-height:265px;padding:38px max(23px,calc((100vw - 1000px)/2)) 54px}
+ body.df-portal .df-catalog-hero.df-catalog-hero--art h1{font-size:clamp(32px,4.8vw,49px)}
+ body.df-portal .df-catalog-hero.df-catalog-hero--art .df-catalog-hero-visual img{max-height:280px}
+}
+@media(max-width:680px){
+ body.df-portal .df-catalog-hero.df-catalog-hero--art{display:flex;min-height:245px;gap:4px;padding:32px 19px 45px;align-items:stretch}
+ body.df-portal .df-catalog-hero.df-catalog-hero--art .df-catalog-hero-copy{z-index:2;width:80%;justify-content:center;gap:9px}
+ body.df-portal .df-catalog-hero.df-catalog-hero--art h1{font-size:clamp(26px,7.2vw,38px);max-width:15ch}
+ body.df-portal .df-catalog-hero.df-catalog-hero--art .df-catalog-hero-description{font-size:12px;max-width:38ch}
+ body.df-portal .df-catalog-hero.df-catalog-hero--art .df-catalog-hero-visual{position:absolute;right:-58px;bottom:8px;width:68%;height:100%;z-index:1;opacity:.58;align-items:flex-end}
+ body.df-portal .df-catalog-hero.df-catalog-hero--art .df-catalog-hero-visual img{width:100%;height:auto;max-height:240px;object-position:bottom right}
+ body.df-portal .df-catalog-hero.df-catalog-hero--art .df-catalog-hero-breadcrumb{margin-bottom:4px;font-size:11px}
+ body.df-portal .df-catalog-hero .df-hero-wave--top{height:12px}
+ body.df-portal .df-catalog-hero .df-hero-wave--bottom{height:34px}
+}
+
+/* Final contrast and small-screen refinements from Chromium computed renders. */
+body.df-blog-portal .df-catalog-hero .dfg-breadcrumb a{color:inherit!important;text-decoration:none!important}
+body.df-portal .df-catalog-hero .df-catalog-hero-breadcrumb a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:2px}
+@media(max-width:680px){
+ body.df-portal .df-catalog-hero.df-catalog-hero--art .df-catalog-hero-visual{right:-74px;width:65%;opacity:.44}
+ body.df-portal .df-catalog-hero.df-catalog-hero--art .df-catalog-hero-copy{width:84%}
+ body.df-portal .df-catalog-hero.df-catalog-hero--art h1{font-size:clamp(25px,6.75vw,36px)}
+}

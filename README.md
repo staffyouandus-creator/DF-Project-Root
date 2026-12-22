@@ -20,6 +20,7 @@
 
 ## Organizzazione
 
+- [`public-source/v3.7.46/`](public-source/v3.7.46/README.md): 128 file source-only approvati dall’owner, con inventario SHA-256 e attribuzioni. **Non è una ROOT installabile**; le implementazioni strategiche non sono incluse.
 - `checkpoints/`: cronologia delle release e integrità documentale.
 - `docs/`: roadmap, stato corrente e provenienza.
 - `app/replatform/`, `replatform/`, `source/`, `ci/`: materiali/laboratori storici; non sono la ROOT corrente e non vanno installati al posto del rilascio.

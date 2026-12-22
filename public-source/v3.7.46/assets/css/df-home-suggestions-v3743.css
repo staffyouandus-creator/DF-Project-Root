@@ -1,0 +1,13 @@
+/* Shared global search only; legacy body alignment must not leak into options. */
+#df-global-search-form{position:relative}
+#df-global-search-form .df-home-suggestions[hidden]{display:none!important}
+#df-global-search-form .df-home-suggestions{position:absolute;z-index:40;inset-inline:0;top:calc(100% + 6px);max-height:min(320px,45vh);overflow:auto;background:var(--df-ui-white,#fff);color:var(--df-ui-ink,#111d32);border:1px solid var(--df-ui-line,#e6e9ee);border-radius:var(--df-ui-radius-md,12px);box-shadow:0 6px 24px rgba(18,31,49,.15);padding:4px;overscroll-behavior:contain}
+#df-global-search-form .df-home-suggestion{padding:10px 12px;border-radius:8px;line-height:1.35;font-size:14px;cursor:pointer;overflow-wrap:anywhere;min-height:40px}
+#df-global-search-form .df-home-suggestion:hover,#df-global-search-form .df-home-suggestion[aria-selected="true"]{background:#fff1e9;color:#803200}
+@media(forced-colors:active){#df-global-search-form .df-home-suggestion[aria-selected="true"]{background:Highlight;color:HighlightText}}
+
+#df-global-search-form .df-home-suggestions,#df-global-search-form .df-home-suggestion{text-align:left}
+#df-global-search-form button.df-search-symbol{border:0;background:transparent;padding:0;flex:0 0 auto;cursor:pointer;line-height:1}
+#df-global-search-form button.df-search-symbol:focus-visible{outline:2px solid #e66c00;outline-offset:3px;border-radius:4px}
+/* Legacy tool body alignment must not leak into the common mega menu. */
+.df-portal .df-mega-panel,.df-portal .df-mega-toolbar>div,.df-portal .df-mega-pane,.df-portal .df-mega-collection-copy,.df-portal .df-mega-category{text-align:left}

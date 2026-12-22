@@ -1,0 +1,15 @@
+# DealFinder
+
+> Portale di orientamento agli acquisti, ricerca e comparazione. DealFinder non è il venditore. Prezzi e disponibilità possono variare.
+
+## Documentazione
+- [Documentazione API](https://dealfinder.altervista.org/developers/): contratti e limiti di accesso.
+- [OpenAPI 3.1](https://dealfinder.altervista.org/developers/openapi.json): specifica delle API, non autorizzazione alla redistribuzione.
+- [Portale](https://dealfinder.altervista.org/): consultazione umana delle offerte.
+- [Blog](https://dealfinder.altervista.org/blog/): guide editoriali.
+
+## Accesso controllato
+- [Risorse autorizzate](https://dealfinder.altervista.org/api/v1/interop/resources.php): sola lettura, credenziali dedicate.
+- [MCP Streamable HTTP](https://dealfinder.altervista.org/api/v1/interop/mcp.php): accesso alle sole risorse editoriali autorizzate.
+
+Nessun diritto di addestramento, estrazione o redistribuzione dei contenuti commerciali di terzi è concesso da questo file. Non interrogare API interne, Admin o feed commerciali per conto di assistenti AI.
