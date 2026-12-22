@@ -1,0 +1,72 @@
+{
+  "en": {
+    "demo": "Example workspace",
+    "listing": "Sample collection",
+    "comparison": "Side-by-side view",
+    "empty": "Nothing matches this sample.",
+    "missing": "Page not found",
+    "missing_hint": "Choose a different example.",
+    "category": "Group",
+    "guide": "Reading notes"
+  },
+  "it": {
+    "demo": "Spazio di esempio",
+    "listing": "Raccolta dimostrativa",
+    "comparison": "Vista affiancata",
+    "empty": "Nessun elemento in questo esempio.",
+    "missing": "Pagina non trovata",
+    "missing_hint": "Scegli un altro esempio.",
+    "category": "Gruppo",
+    "guide": "Note di lettura"
+  },
+  "de": {
+    "demo": "Beispielbereich",
+    "listing": "Beispielsammlung",
+    "comparison": "Ansicht nebeneinander",
+    "empty": "Kein passender Eintrag.",
+    "missing": "Seite nicht gefunden",
+    "missing_hint": "Wähle ein anderes Beispiel.",
+    "category": "Gruppe",
+    "guide": "Lesenotizen"
+  },
+  "fr": {
+    "demo": "Espace de démonstration",
+    "listing": "Collection fictive",
+    "comparison": "Vue côte à côte",
+    "empty": "Aucun élément correspondant.",
+    "missing": "Page introuvable",
+    "missing_hint": "Choisissez un autre exemple.",
+    "category": "Groupe",
+    "guide": "Notes de lecture"
+  },
+  "es": {
+    "demo": "Espacio de ejemplo",
+    "listing": "Colección ficticia",
+    "comparison": "Vista en paralelo",
+    "empty": "No hay elementos coincidentes.",
+    "missing": "Página no encontrada",
+    "missing_hint": "Elige otro ejemplo.",
+    "category": "Grupo",
+    "guide": "Notas de lectura"
+  },
+  "nl": {
+    "demo": "Voorbeeldruimte",
+    "listing": "Voorbeeldcollectie",
+    "comparison": "Naast elkaar",
+    "empty": "Geen passend voorbeeld.",
+    "missing": "Pagina niet gevonden",
+    "missing_hint": "Kies een ander voorbeeld.",
+    "category": "Groep",
+    "guide": "Leesnotities"
+  },
+  "pl": {
+    "demo": "Przestrzeń przykładowa",
+    "listing": "Przykładowa kolekcja",
+    "comparison": "Widok obok siebie",
+    "empty": "Brak pasujących przykładów.",
+    "missing": "Nie znaleziono strony",
+    "missing_hint": "Wybierz inny przykład.",
+    "category": "Grupa",
+    "guide": "Notatki do lektury"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "pages": {
+    "home": {
+      "en": {
+        "title": "A tiny collection",
+        "summary": "Explore a few invented records.",
+        "sections": [
+          "These names describe fictional objects."
+        ]
+      },
+      "de": {
+        "title": "Eine kleine Sammlung",
+        "summary": "Entdecke einige erfundene Einträge.",
+        "sections": [
+          "Die Namen stehen für fiktive Gegenstände."
+        ]
+      },
+      "fr": {
+        "title": "Une petite collection",
+        "summary": "Découvrez quelques fiches inventées.",
+        "sections": [
+          "Les noms désignent des objets fictifs."
+        ]
+      },
+      "es": {
+        "title": "Una colección pequeña",
+        "summary": "Explora unas fichas inventadas.",
+        "sections": [
+          "Los nombres representan objetos ficticios."
+        ]
+      },
+      "it": {
+        "title": "Una piccola raccolta",
+        "summary": "Esplora alcune schede inventate.",
+        "sections": [
+          "I nomi indicano oggetti immaginari."
+        ]
+      },
+      "nl": {
+        "title": "Een kleine verzameling",
+        "summary": "Ontdek enkele verzonnen records.",
+        "sections": [
+          "De namen horen bij fictieve voorwerpen."
+        ]
+      },
+      "pl": {
+        "title": "Mały zbiór",
+        "summary": "Poznaj kilka wymyślonych wpisów.",
+        "sections": [
+          "Nazwy opisują fikcyjne przedmioty."
+        ]
+      }
+    },
+    "guide": {
+      "en": {
+        "title": "Practice reading a card",
+        "summary": "A short guide for the sample layout.",
+        "sections": [
+          "Start with the item name.",
+          "Then read the group label."
+        ]
+      },
+      "nl": {
+        "title": "Oefen met een kaart",
+        "summary": "Een korte uitleg van de voorbeeldweergave.",
+        "sections": [
+          "Lees eerst de naam.",
+          "Bekijk daarna het groepslabel."
+        ]
+      },
+      "pl": {
+        "title": "Przećwicz czytanie karty",
+        "summary": "Krótka instrukcja przykładowego widoku.",
+        "sections": [
+          "Najpierw przeczytaj nazwę.",
+          "Potem sprawdź etykietę grupy."
+        ]
+      },
+      "it": {
+        "title": "Leggi una scheda di prova",
+        "summary": "Breve guida alla disposizione dimostrativa.",
+        "sections": [
+          "Inizia dal nome.",
+          "Poi leggi il gruppo."
+        ]
+      }
+    }
+  },
+  "articles": {
+    "first-note": {
+      "date": "2024-01-03",
+      "translations": {
+        "en": {
+          "title": "A first reading note",
+          "summary": "A fictional article about grouping.",
+          "sections": [
+            "Group related sample records together."
+          ]
+        },
+        "it": {
+          "title": "Una prima nota",
+          "summary": "Un articolo immaginario sui gruppi.",
+          "sections": [
+            "Riunisci gli esempi simili."
+          ]
+        }
+      },
+      "related": [
+        "second-note"
+      ]
+    },
+    "second-note": {
+      "date": "2024-01-08",
+      "translations": {
+        "en": {
+          "title": "A second reading note",
+          "summary": "A fictional article about labels.",
+          "sections": [
+            "Make labels short and clear."
+          ]
+        },
+        "it": {
+          "title": "Una seconda nota",
+          "summary": "Un articolo immaginario sulle etichette.",
+          "sections": [
+            "Usa etichette brevi e chiare."
+          ]
+        }
+      },
+      "related": [
+        "first-note"
+      ]
+    }
+  }
+}

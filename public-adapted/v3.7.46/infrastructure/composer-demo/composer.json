@@ -1,0 +1,22 @@
+{
+  "name": "example/portable-autoload-demo",
+  "description": "Standalone dependency-free autoload example",
+  "type": "project",
+  "require": {
+    "php": "^8.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Example\\Offline\\": "src/"
+    }
+  },
+  "config": {
+    "allow-plugins": false,
+    "sort-packages": true
+  },
+  "repositories": [
+    {
+      "packagist.org": false
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Standalone UI patterns — synthetic demonstration</title>
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="components.js"></script><script defer src="demo.js"></script>
+</head>
+<body>
+  <header><h1>Standalone UI patterns</h1><p>Fabricated content, interactive locally. No accounts, commercial data, or connected services.</p></header>
+  <main>
+    <section id="consent"><h2>Consent interface</h2><button data-accept>Allow demo</button><button data-decline>Decline</button><p role="status"></p></section>
+    <section id="suggestions"><h2>Keyboard suggestions</h2><label for="suggestion-input">Search fabricated labels</label>
+      <input id="suggestion-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestion-list" autocomplete="off">
+      <ul id="suggestion-list" role="listbox" aria-label="Synthetic suggestions" hidden></ul><p role="status"></p></section>
+    <section id="gallery"><h2>Accessible gallery</h2><p>Select a shape to open the gallery.</p>
+      <button data-caption="Example circle" data-symbol="●">Circle</button><button data-caption="Example square" data-symbol="■">Square</button><button data-caption="Example triangle" data-symbol="▲">Triangle</button>
+    </section>
+    <dialog aria-labelledby="gallery-caption"><button data-close>Close</button><p id="gallery-caption" data-caption-text></p>
+      <div data-frame role="img"></div><button data-prev>Previous shape</button><button data-next>Next shape</button><p role="status"></p></dialog>
+    <section id="directory"><h2>Example directory</h2><label for="directory-input">Filter imaginary labels</label><input id="directory-input" type="search" autocomplete="off"><ul></ul><p role="status"></p></section>
+    <section id="carousel"><h2>Carousel</h2><p data-slide></p><button data-prev>Previous</button><button data-next>Next</button><p role="status"></p></section>
+    <section><h2>Product, discovery and article cards</h2><nav id="card-nav" aria-label="Example card categories"><button data-kind="" aria-pressed="true">All cards</button><button data-kind="Product" aria-pressed="false">Products</button><button data-kind="Discovery" aria-pressed="false">Discovery</button><button data-kind="Article" aria-pressed="false">Articles</button><button data-kind="Result" aria-pressed="false">Results</button></nav><div id="cards" class="cards"></div></section>
+    <section id="contact"><h2>Local validation sandbox</h2><label for="feedback-input">Fabricated example only (no personal information)</label><textarea id="feedback-input" maxlength="160" autocomplete="off"></textarea><button type="button">Validate locally</button><p role="status"></p></section>
+    <section id="worker"><h2>Offline feature placeholder</h2><button>Simulate optional registration</button><p role="status">No worker registered.</p></section>
+  </main>
+</body></html>

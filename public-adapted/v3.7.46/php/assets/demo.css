@@ -1,0 +1,6 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #233346; background: #f5f7fb; }
+main { max-width: 42rem; margin: 2rem auto; padding: 1.5rem; border-radius: 1rem; background: white; }
+img { max-width: 100%; height: auto; }
+.badge { color: #495c75; font-weight: 600; }
+li { padding: .5rem 0; }
+small { color: #526170; }

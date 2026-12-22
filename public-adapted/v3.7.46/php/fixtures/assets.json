@@ -1,0 +1,31 @@
+{
+  "entries": {
+    "demo-style": {
+      "path": "assets/demo.css",
+      "kind": "style",
+      "sha256": "b93b7ec1722fd21d3cb83e86f7e11b329f1bb8ec683ccbc5077999178d7d2f0b"
+    },
+    "demo-script": {
+      "path": "assets/demo.js",
+      "kind": "script",
+      "sha256": "8290370cf310fab020b37add868bf34e9ed59000264bd5ade8fba5eefe64ef1d"
+    },
+    "card-small": {
+      "path": "assets/card-small.svg",
+      "kind": "image",
+      "sha256": "1a3ce31d67bf7d1064a201a874bc67906dbc3728b51f769772e5d04152407a84",
+      "width": 240,
+      "height": 120
+    },
+    "card-large": {
+      "path": "assets/card-large.svg",
+      "kind": "image",
+      "sha256": "95fe263fb1ccd705ff8c9bcd50fc3d6bac2a2a25ecd4e8c392040dab7f0cc580",
+      "width": 480,
+      "height": 240
+    }
+  },
+  "aliases": {
+    "sample-image": "card-small"
+  }
+}

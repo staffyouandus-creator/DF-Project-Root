@@ -1,0 +1,21 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #23313c; background: #f4f6f7; }
+body { margin: 0; padding: 1rem; }
+header, main { max-width: 62rem; margin: auto; }
+main { display: grid; gap: 1rem; }
+section, article, dialog { background: white; border: 1px solid #b5c3c9; border-radius: .6rem; padding: 1rem; }
+h1, h2, h3 { line-height: 1.2; margin-top: 0; }
+button, input, textarea { font: inherit; margin: .2rem; padding: .6rem; border: 1px solid #667783; border-radius: .35rem; background: white; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #185e8a; outline-offset: 3px; }
+label { display: block; margin-bottom: .3rem; }
+textarea { display: block; max-width: 95%; min-height: 4rem; }
+[role=listbox] { list-style: none; padding: 0; margin: 0; max-width: 24rem; }
+[role=option] { padding: .5rem; border: 1px solid #c3ced4; cursor: pointer; }
+[aria-selected=true] { background: #d3eaf7; }
+[aria-invalid=true] { border-color: #9c2525; }
+[role=status] { min-height: 1.3em; font-size: .9rem; }
+dialog { width: min(80vw, 26rem); }
+dialog::backdrop { background: rgb(0 0 0 / .55); }
+[data-frame] { display: grid; place-items: center; min-height: 8rem; font-size: 4rem; background: #eef4f7; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(13rem,100%),1fr)); gap: .75rem; }
+.badge { display: inline-block; font-size: .85rem; padding: .15rem .5rem; border: 1px solid #b5c3c9; border-radius: 1rem; }

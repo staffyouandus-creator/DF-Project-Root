@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="visual-title visual-description">
+<title id="visual-title">Generic directory illustration</title>
+<desc id="visual-description">Original illustrative layout without public brand marks or live commercial data.</desc>
+<rect width="1200" height="630" rx="30" fill="#eaf3f7"/>
+<rect x="50" y="54" width="1100" height="522" rx="28" fill="#ffffff" stroke="#bfd3de" stroke-width="3"/>
+<text x="92" y="135" font-family="system-ui, sans-serif" font-size="38" font-weight="700" fill="#17283c">Directory demo</text>
+<text x="92" y="180" font-family="system-ui, sans-serif" font-size="24" fill="#425d6e">Neutral interface illustration</text>
+<g fill="#eaf3f7" stroke="#bfd3de" stroke-width="2">
+<rect x="92" y="230" width="304" height="250" rx="18"/><rect x="448" y="230" width="304" height="250" rx="18"/><rect x="804" y="230" width="304" height="250" rx="18"/>
+</g>
+<rect x="172" y="273" width="144" height="100" rx="24" fill="#c6dce7"/>
+<circle cx="600" cy="323" r="53" fill="#f3c890"/><path d="M570 326l20 20 40-48" stroke="#263e53" stroke-width="9" stroke-linecap="round" fill="none"/>
+<g fill="#9dbbc9"><rect x="874" y="278" width="164" height="24" rx="12"/><rect x="874" y="314" width="126" height="24" rx="12"/><rect x="874" y="350" width="149" height="24" rx="12"/></g>
+<g font-family="system-ui, sans-serif" text-anchor="middle" font-size="24" font-weight="600" fill="#263e53"><text x="244" y="434">Example A</text><text x="600" y="434">Example B</text><text x="956" y="434">Example C</text></g>
+<text x="92" y="535" font-family="system-ui, sans-serif" font-size="20" fill="#425d6e">Illustrative cards only · no external logos or live listings</text>
+</svg>

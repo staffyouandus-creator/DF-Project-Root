@@ -1,0 +1,67 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Illustrative sample record",
+    "version": "1.0.0",
+    "description": "Fictional documentation only. No running service."
+  },
+  "paths": {
+    "/sample/{id}": {
+      "get": {
+        "operationId": "readSample",
+        "summary": "Describe one fictional record",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^sample-[0-9]+$"
+            },
+            "example": "sample-1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Illustrative response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sample"
+                },
+                "example": {
+                  "id": "sample-1",
+                  "label": "Example record"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Illustrative missing record"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Sample": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
