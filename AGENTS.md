@@ -4,7 +4,7 @@ Il portale è DealFinder; questo repository (staffyouandus-creator/DF-Project-Ro
 
 **Priorità del prossimo ciclo:** 5.3.1 — ricerca intelligente MySQL, quindi 5.4 residue. [6.2 — Lucide Icons](docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md) concluso, 4/4 gate, accettazione owner 23 dicembre. Conservare preflight, fixture e consenso esplicito per prove reali; non anticipare il restyling complessivo.
 
-Prima di riprendere 5.3.1, concludere il collaudo e l’accettazione della sesta correzione candidata (card Dashboard e ripristino permessi LKI), incrementale sulla quinta patch, e la procedura straordinaria approvata di riarmo del solo incidente prezzi LKI con candidata compatibilità hosting approvata; attendere il cron firmato e l’accettazione, non promuovere o deployare automaticamente. Vedi CHANGELOG e QA.
+Prima di riprendere 5.3.1, concludere il collaudo e l’accettazione delle rifiniture Account Center. L’owner ha confermato il ripristino del cron LKI alle 13:14 del 23 dicembre; il candidato successivo ritira i controlli straordinari Admin mantenendo guardie e compatibilità hosting. Non ripetere il riarmo né promuovere o deployare automaticamente. Vedi CHANGELOG e QA.
 
 ## Obbligo di tracciabilità
 

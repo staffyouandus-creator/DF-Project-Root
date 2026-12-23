@@ -2,6 +2,13 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Ripristino operativo LKI e ritiro dei controlli straordinari (candidato)
+
+- L’owner conferma esito positivo; evidenza Cloudflare fornita: ciclo delle 13:14:32 CET con messaggio di successo dopo il precedente 503 delle 13:12. Si tratta di riscontro dell’owner, non di probe indipendente né di collaudo dell’intera catena Account Center.
+- A richiesta dell’owner, rimossi card permessi e pannello diagnostico straordinario, ripristino permessi e riarmo una tantum, incluse le relative capacità temporanee. Eventuali vecchi POST sono respinti come funzione ritirata. Rimangono audit storico protetto, compatibilità hosting approvata, autenticità e validità retention e cron firmati. Nessun altro intervento operativo, modifica schema, quote, dati o gate. [QA](docs/project/QA-EVIDENZE.md).
+- Notifiche: stato delle registrazioni non scadute letto da MySQL per account anche senza endpoint locale; stato connessione browser distinto, riconnessione esplicita, sette lingue. Non è introdotta una preferenza autonoma oltre la vita delle registrazioni: richiede un cambio di schema approvato. Nessuna modifica delle revoche, scadenze o quote.
+- Dodici sostituzioni incrementali sopra la compatibilità hosting, accettazione complessiva ancora pendente; riferimento Draft accettato invariato.
+
 ## 23 dicembre 2026 — Compatibilità hosting LKI approvata (candidato separato)
 
 - Dopo due riscontri di variazione dei permessi osservati dall’owner, quest’ultimo ha autorizzato esplicitamente la compatibilità della sola configurazione LKI con il modo standard dell’hosting. Confrontato il cron Account esistente: lettura canonica e verifica file/metadati con POST firmato HMAC e timestamp; LKI mantiene dominio di firma, segreti distinti, endpoint, frequenza e tutte le altre guardie. Nessun aggiornamento dei Worker o riuso di chiavi.

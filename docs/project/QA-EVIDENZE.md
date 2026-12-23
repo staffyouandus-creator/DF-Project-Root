@@ -86,6 +86,12 @@ Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata 
 - PHP WASM 8.0.30/8.4.28: 198/198 casi validatore/config e HMAC dei due cron Account immutati; 89/89 casi scheduler/riarmo/Bridge con il nuovo modo esplicito, 205/205 casi Dashboard e ripristino e 55/55 dispatcher/renderer e audit per ciascun runtime. Fixture PDO sintetiche, nessun MySQL live. Preservati i rifiuti di modi non autorizzati, confine assente/ampio, path non canonico, link, chiavi/schema errati, firma invalida, e blocco indipendente hard retention.
 - Eccezione accettata esplicitamente dall’owner, senza prova indipendente di isolamento OS. Non affermare equivalenza di sicurezza o ripristino lato hosting; verificare precheck, diagnostica e cron firmato. Nessun nuovo gate né release.
 
+## LKI — ripristino riferito e ritiro delle capacità straordinarie
+
+- Owner: screenshot Cloudflare delle 13:14:32 CET con esito positivo del ciclo ordinario; nessuna interrogazione indipendente del server. Non equivale ad accettazione di tutte le correzioni Account.
+- PHP WASM 8.0.30/8.4.28: 181/181 validatore e HMAC, 37/37 scheduler con PDO sintetico, 28/28 dispatcher e protezione degli audit per ciascun runtime; 492 esecuzioni. Successo firmato 204 sintetico, rifiuto 404/429/503 nelle condizioni corrispondenti, conservazione delle violazioni storiche, rifiuto dei due POST ritirati e assenza delle capacità straordinarie. Nessun MySQL/Amazon live. Audit del riarmo già avvenuto conservato; policy hosting e tempi invariati. Accettazione del nuovo candidato pendente.
+- Notifiche: 24/24 casi Store/Runtime per ciascun runtime; 23/23 asserzioni stato browser simulato (sette lingue), sintassi JavaScript verificata. Lint 633/633 PHP per runtime. Patch e rollback riprodotti 1.661/1.661; 27/27 precheck, checksum e ZIP verificati. Non costituisce prova di invio Push reale o persistenza di preferenza oltre la vita delle iscrizioni.
+
 ## QA pubblica a budget zero
 
 | Perimetro | Evidenza |
