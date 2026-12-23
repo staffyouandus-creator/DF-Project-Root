@@ -9,11 +9,13 @@
 | ✅ **Architettura, backend e replatform (1–4)** | Monolite modulare C consolidato, PHP/MySQL e Next.js ibrido | Preservare confini, contratti pubblici, dati e parcheggio delle idee non adottate |
 | ✅ **Interoperabilità (5.1)** | Risorse pubblicabili e contratti nel perimetro accettato | Manutenzione e regressioni |
 | ✅ **AI-Native (5.2, perimetro ridotto)** | Smart Product Titles Advanced e autocomplete; Gift Finder ritirato | Non riaprire automaticamente semantic search, AI pipeline o altre sperimentazioni |
-| Evoluzione commerciale (5.3) | Brand, ASIN e simili collaudati; ricerca MySQL da attestare sul percorso effettivamente attivo; coupon automatici sospesi, report ritirati | Solo verifiche residue e decisioni esplicite ove necessarie |
-| PWA, Account e Alert (5.4) | Intenti e LKI consolidate, aggiornamento su richiesta | Verificare quota, ciclo notifica, revoca e sincronizzazione |
-| Performance e qualità (5.5) | Fondazioni e suite già presenti; fase non conclusa | Baseline misurata, sicurezza, SEO, errori, accessibilità, analytics e asset propri |
-| *Frontend definitivo (6)* | Rifiniture precedenti non equivalgono a restyling globale | Mockup approvato, design system, parità funzionale |
-| *Collaudo finale (7)* | Da svolgere | Accettazione globale, evidenze, dossier e kit finale |
+| 🚧 Evoluzione commerciale (5.3) | Work in progress... — Brand, ASIN e simili collaudati; ricerca MySQL da attestare sul percorso effettivamente attivo; coupon automatici sospesi, report ritirati | Solo verifiche residue e decisioni esplicite ove necessarie |
+| 🚧 PWA, Account e Alert (5.4) | Work in progress... — Intenti e LKI consolidate, aggiornamento su richiesta | Verificare quota, ciclo notifica, revoca e sincronizzazione |
+| 🚧 Performance e qualità (5.5) | Work in progress... — Fondazioni e suite già presenti; fase non conclusa | Baseline misurata, sicurezza, SEO, errori, accessibilità, analytics e asset propri |
+| ○ *Frontend definitivo (6)* | Rifiniture precedenti non equivalgono a restyling globale | Mockup approvato, design system, parità funzionale |
+| ○ *Collaudo finale (7)* | Da svolgere | Accettazione globale, evidenze, dossier e kit finale |
+
+La simbologia è la stessa della roadmap: ✅ concluso, 🚧 Work in progress..., ❌ escluso, ⏸️ sospeso, ○ da avviare, ↪ ridimensionato.
 
 I 34 requisiti sono classificati nella [matrice](ROADMAP.md): **8 C**, **1 C/R** (concluso nel perimetro ridotto), 3 C/P, 8 P, 6 R, 6 A, 2 E. Le nove spunte comprendono una chiusura ridotta; non sono nove realizzazioni integrali. I 6 R non equivalgono a nuovi lavori già autorizzati. Non esiste una percentuale verificata delle ore di sviluppo residue.
 

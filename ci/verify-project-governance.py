@@ -31,17 +31,24 @@ for matrix in (current, snapshot):
 for matrix, historical in ((current,False),(snapshot,True)):
     for row in matrix:
         ident, title = row[:2]
-        status = row[2].split(" — ",1)[0] if historical else row[3]
+        status_cell = row[2] if historical else row[3]
+        status = status_cell.split(" — ",1)[0]
         assert status in STATUSES, (ident,status)
         done = status in {"C","C/R"}
         assert title.startswith("✅ **") == done, (ident,"checkmark/weight")
         assert title.endswith("**") == done, (ident,"bold")
-        if status in {"A","E"}: assert title.startswith("*") and title.endswith("*"), ident
+        if status=="E": assert title.startswith("❌ *") and title.endswith("*"), ident
+        if status=="A": assert title.startswith("○ *") and title.endswith("*"), ident
+        if status=="R": assert title.startswith("↪ "), ident
+        if status in {"P","C/P"}:
+            suspended=" — Sospeso" in status_cell
+            if suspended: assert title.startswith("⏸️ *") and title.endswith("*") and "Work in progress..." not in status_cell, ident
+            else: assert title.startswith("🚧 ") and " — Work in progress..." in status_cell, ident
         if not historical:
             release = row[2]
             if done: assert release, (ident,"implemented requirement needs evidence")
             if status in {"R","A","E"}: assert not release, (ident,"unimplemented/reduced/withdrawn must not have release")
-print("PASS 34 IDs frozen/current/snapshot; visual checkmarks match the respective statuses; no speculative release associations")
+print("PASS 34 IDs frozen/current/snapshot; visual symbols, work-in-progress labels and checkmarks match statuses; no speculative release associations")
 
 required = ["RIPARTENZA-SENZA-CHAT.md","ROADMAP.md","QUADRO-AVANZAMENTO.md","REGISTRO-FUNZIONALITA.md","AUDIT-COMPLETEZZA-2026-12-23.md","QA-EVIDENZE.md","ARCHITETTURA.md","DECISIONI.md","VISIONE-E-REQUISITI.md","UI-UX.md","OPERATIVITA.md","PROTOCOLLO-AGGIORNAMENTI.md"]
 for name in required: assert (PROJECT/name).is_file(), name

@@ -2,6 +2,11 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Legenda visiva permanente della roadmap
+
+- Matrice dei requisiti approvati e roadmap corrente: ✅ e grassetto per C/C/R nel perimetro accettato, 🚧 “Work in progress...” per P/C/P con gate residui, ❌ per E esclusi o ritirati; ⏸️ sospeso, ○ da avviare, ↪ ridimensionato. Le macrofasi e il quadro d'insieme usano la stessa convenzione.
+- Regola vincolante in AGENTS e nel protocollo di aggiornamento, guida di ripartenza e verifica automatica CI. Nessuna modifica alle 34 voci, ai loro stati, alle release associate o al runtime del portale. Baseline v3.7.46 invariata.
+
 ## 23 dicembre 2026 — Sorgente completo nella repository privata Draft
 
 - Draft resa privata dal responsabile e visibilità verificata; Root e QA rimangono pubbliche. GitHub Actions disabilitate in Draft, nessuna build o deploy.
