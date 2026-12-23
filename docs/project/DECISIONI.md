@@ -41,7 +41,7 @@ Gli identificativi di seguito organizzano le decisioni del dossier. Non riassegn
 | ADR-28 | Chiusura del ciclo correttivo Account Center | Consolidare sorgente privato accettato senza nuova release e senza riaprire LKI salvo evidenze; salvaguardare preferenza notifiche, audit, retention e testi consumatore; riprendere 5.3.1 | Accettata 23 dicembre 2026 alle 13:54 CET |
 
 | ADR-29 | Uniformare «Altre occasioni da non perdere» nelle pagine con snapshot, esclusa homepage | Necessità dichiarata dall’owner; offerte Brand effettivamente della marca, conteggio complessivo coerente, nessun duplicato. Applicazione alle selezioni commerciali pubbliche, superfici con intenti diversi da valutare senza modifiche implicite; nessuna nuova quota o rilassamento dei controlli. | Regola registrata il 23 dicembre 2026; audit concluso, ordine deduplicazione → Brand approvato; candidato in attesa di accettazione |
-| ADR-30 | Alimentazione Brand programmata e permanente, separata dalle visite | Rotazione controllata di marchi/market verificati, budget e riserva Search condivisi, scadenze invariate; nessun uso di preferiti privati come analytics, nessuna nuova quota o deploy implicito. | Sviluppo autorizzato dall’owner il 23 dicembre, attivazione e collaudo operativo da approvare |
+| ADR-30 | Alimentazione Brand programmata e permanente, separata dalle visite | Rotazione controllata di marchi/market verificati, budget e riserva Search condivisi, scadenze invariate; nessun uso di preferiti privati come analytics, nessuna nuova quota o deploy implicito. | Sviluppo autorizzato dall’owner il 23 dicembre; candidato disattivato predisposto, attivazione e collaudo operativo da approvare |
 
 ## Alternative non selezionate / non attivate
 

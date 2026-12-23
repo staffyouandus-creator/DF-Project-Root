@@ -108,6 +108,12 @@ Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata 
 - 13:54 CET: owner conferma esito complessivo soddisfacente e chiusura. Precedenti schermate attestano successo cron LKI, postcheck MySQL e connessione browser; distinguere da test end-to-end indipendenti, non eseguiti. Collaudi sintetici dei singoli candidati già riportati, senza sommare suite sovrapposte.
 - Consolidamento: 1.661/1.661 file, 25 modifiche e un nuovo SVG rispetto ai 1.660 file Lucide. Verifiche complete dei blob Git/percorsi/byte sul remoto privato e inventario SHA-256 locale; replay cumulativo e rollback 1.661/1.661 e 1.660/1.660 con rimozione esplicita dell’unico nuovo file. Nessuna pubblicazione codice privato, nessun altro gate o modifica schema.
 
+## Candidato rotazione permanente Brand e conteggi — 23 dicembre 2026
+
+- 274/274 verifiche funzionali (137 per runtime), 10/10 ingressi endpoint simulati (5 per runtime), 1.274/1.274 parser e 14/14 revisioni/fingerprint per PHP WASM 8.0.30 e 8.4.28. 21/21 firma Worker e risposte simulate, senza trasporto effettivo.
+- 2.408/2.408 fixture PHP/Next su conteggio aggregato, 7 lingue, stati vuoti/solo alternative, deduplicazione e un solo percorso di acquisizione; 250/250 regressioni Brand. 462 HTML statici invariati; replay 1.666/1.666, rollback 1.661/1.661; 57/57 precheck. Il rollback richiede rimozione esplicita dei cinque soli nuovi file dopo verifica, non dati/lock/cache/config privata.
+- Verifiche isolate, non prova del MySQL reale, della contesa lock nativa o della cardinalità Amazon. Nuovo scheduler disattivato, configurazione e prima prova reale da autorizzare. Evidenze in Draft privata `16168cc16e321adaf8c7d5787b1a09b13d2bde7e`. Nessuna promozione o chiusura gate.
+
 ## Candidato controlli grafici e strategia Brand — 23 dicembre 2026
 
 - 458/458 controlli Chromium in fixture su portal/Search/Blog, 7 lingue, desktop/mobile/touch, scroll, hover, focus e interazione. 633/633 parser e 14/14 revisioni e fingerprint con PHP WASM 8.0.30 e 8.4.28. 13 sostituzioni, 1.661/1.661 replay/rollback, 42/42 precheck, 462 HTML statici invariati.
