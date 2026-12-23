@@ -2,6 +2,13 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Quarta correzione candidata: Account Center, prezzo di riferimento e LKI
+
+- Evidenza operativa riferita dall’owner: scheduler ogni due minuti con HTTP 503; diagnostica Admin segnala configurazione privata di attivazione LKI non valida o non leggibile. Il lettore precedente è byte-identico alla fondazione già collaudata. Causa di dettaglio ancora da accertare; nessun azzeramento delle ricevute, alterazione di chiavi, permessi, dati o quote.
+- Il contratto di conservazione è invariato: scrittura monotona, nessuna cancellazione dello snapshot ancora valido solo per fallimento di aggiornamento; scadenze e purge obbligatori, preservazione dell’intento utente. Estesa diagnostica Admin esplicita, di sola lettura, a categorie di errore configurazione, orologi e backlog dei registri; nessun aggiramento delle guardie.
+- Riquadro illustrato e peso del testo coerenti nelle tre tab Preferiti; prefisso ASIN alleggerito. Corretto il tipo di riferimento accanto al prezzo sbarrato già ammesso; preservare semantica e personalizzazione, la tipologia non è una nuova quotazione. La normalizzazione Collezioni conserva il tipo esistente; nessun valore di listino inventato.
+- Candidato incrementale, nessuna nuova versione di produzione, deploy, schema, TTL, quota o gate modificato. [QA ed evidenze](docs/project/QA-EVIDENZE.md). Richiesti precheck, collaudo owner e diagnosi LKI di dettaglio prima della ripresa 5.3.1.
+
 ## 23 dicembre 2026 — Account Center: terza correzione candidata e diagnostica LKI
 
 - L’owner preferisce nascondere la funzione LKI quando non consentita. Il limite quotidiano non costituisce da solo attivazione: autorità MySQL, configurazione privata, manutenzione retention con ricevuta fresca (300 s), integrità e ledger devono risultare verificati. Aggiunta diagnostica esplicita, di sola lettura, nella pagina Impostazioni Admin per l’amministratore autorizzato; nessun rinnovo/aggiramento della retention, modifica dei limiti o richiesta provider. Causa live da accertare con il risultato dell’owner.

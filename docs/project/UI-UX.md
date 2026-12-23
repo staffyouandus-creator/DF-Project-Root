@@ -32,6 +32,8 @@ Richiesta dell’owner: titoli browser localizzati per sezione; griglia Preferit
 
 **Terza correzione richiesta dall’owner:** nascondere il refresh LKI quando non autorizzato dal server (non aggirare le guardie); verificare il motivo nell’Admin tramite diagnostica esplicita di sola lettura. Non mostrare diciture di conteggio se non verificabile; conteggi da snapshot compatibili della selezione principale. Rimuovere il testo visivo ridondante del placeholder, conservando alt e scritta interna; CTA Vedi su Amazon anche negli alert configurati. Riquadro di esplorazione illustrato nella toolbar Brand/Collezioni, in luogo della CTA duplicata. Attesa accettazione.
 
+**Quarta correzione richiesta dall’owner:** riquadro di esplorazione illustrato identico per Offerte, Collezioni e Brand, testo normale e prefisso ASIN non in grassetto. Ripristinare la tipologia del prezzo di riferimento già ammesso nelle card PHP/Next: listino solo se identificato come tale, fallback «Prezzo di riferimento» se manca l’informazione, opzione di personalizzazione conservata. Nessuna estensione dei TTL o riattivazione di dati commerciali scaduti. Attesa accettazione.
+
 ## Preservare le scelte accumulate
 
 - Header/nav e footer condivisi, hero e carousel originali con CTA leggibili e controlli manuali; non modificare l'acquisizione commerciale per ottenere un cambiamento grafico.
