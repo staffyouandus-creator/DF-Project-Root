@@ -2,6 +2,12 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Audit preliminare 6.2 Lucide Icons (sola lettura dei sorgenti)
+
+- Verificati i tre riferimenti Git della baseline v3.7.46 e l'archivio inventario: 1.660/1.660 percorsi e byte coincidono; 455 file effettivi ricalcolati SHA-256 senza mismatch, inclusi tutti i 114 SVG. Verifica SHA-256 integrale offline e riscontro della versione installata ancora pendenti; nessuna prova live.
+- Inventario preliminare privato delle superfici PHP/Next, asset, controlli e famiglie iconografiche. Distinte icone Account già approvate, asset di identità/editoriali e dipendenze esistenti. Verificati staticamente 170 frammenti replatform, 6 sidecar e 64 riferimenti sorgente; l'eventuale invalidazione dei fingerprint richiede ricostruzione e prove di attivazione/fallback, non sola uguaglianza visiva.
+- Presentato mockup illustrativo su fixture da approvare; nessun sorgente operativo modificato, nessuna nuova dipendenza, patch, deploy, release, accesso a dati reali o spesa. 6.2 resta **50%** (residuo 50% · 2/4 gate); gate 3 e 4 non chiusi. Roadmap, 34 requisiti e 45 gate invariati. Evidenza tecnica dettagliata conservata esclusivamente nella repository privata.
+
 ## 23 dicembre 2026 — Priorità di ripartenza: 6.2 Lucide Icons
 
 - Responsabile indica il restante 50% di 6.2 come primo requisito del prossimo ciclo; piano [mirato e verificabile](docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md), roadmap, guida, ADR, quadro, QA e UI aggiornati. Preflight obbligatorio e approvazione del mockup prima dell'integrazione; non implica restyling generale.
