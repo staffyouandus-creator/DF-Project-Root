@@ -159,6 +159,11 @@ La QA degli adattamenti non esegue il motore reale. Composer generato e browser 
 
 La CI Root controlla la documentazione corrente, la matrice dei 34 ID, la regola visiva, i collegamenti interni e l'integrità dei due subset. La QA sintetica rimane separata in DF-Project-QA e ancorata a commit immutabili; se cambiano i contenuti da collaudare, aggiornare il pin e attestare la nuova combinazione Root/QA. Le sei suite verdi del riallineamento dei repository sono prove specifiche, non un nuovo collaudo del portale. Le verifiche eccezionali contro il gateway reale sono distinte e manuali con consenso esplicito, non eseguite nel presente audit.
 
+### Brand ibrido, Admin e hero SEO — 23 dicembre 2026 (candidato)
+
+Evidenze private Draft `b3eef8461a4cbafd4c4c11a4e1d2633e7564fb10`: 388/388 verifiche su record completi sintetici (soglie esplicite, senza limite dedicato, oltre 24h, scadenze, deduplicazione, precedenza/equità); 46/46 ingressi schedulati simulati (selezione del marchio visitato senza trasporto); 2.668/2.668 budget; 2.720/2.720 validazione e rendering Admin +90/90 pattern HTML, reset dei soli nuovi override e verifica del precedente validatore; 394/394 Brand/hero, 322/322 scoperta, 274/274 rotazione, 10/10 endpoint isolati, 250/250 regressioni Brand e 2.408/2.408 conteggi; 1.278/1.278 parser +28/28 fingerprint/revisioni. PHP WASM 8.0.30 e 8.4.28, 462 HTML statici invariati. Replay 1.668/1.668, rollback sorgenti 1.667/1.667, precheck 73/73. Nessuna chiamata Amazon, acquisizione di dati reali, prova nativa della contesa, deploy o test MySQL live. Valori oltre 24h autorizzati come configurabilità di test: documentare termini Amazon e non confondere durata con aggiornamento verificato; nessun cambio ai default generali. Prima del rollback ripristinare dal nuovo Admin entrambi gli override dedicati, non rimuovere revisioni di audit. Nessun avanzamento gate attestato.
+
+
 ## Matrice dei gate residui
 
 | Ambito | Test/criterio di chiusura |
