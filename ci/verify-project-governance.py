@@ -56,8 +56,8 @@ print("PASS 34 IDs frozen/current/snapshot; visual symbols, work-in-progress lab
 gate_rows = rows(PROJECT/"AVANZAMENTO-GATE.md")
 gates = defaultdict(dict)
 for gate in gate_rows:
-    ident, number, result, evidence, practical, criterion = gate
-    assert ident in expected and number.isdigit() and int(number)>0 and result in {"✅","○"} and evidence and practical and criterion, (ident,number)
+    ident, number, result, evidence, practical, criterion, summary = gate
+    assert ident in expected and number.isdigit() and int(number)>0 and result in {"✅","○"} and evidence and practical and criterion and summary, (ident,number)
     assert int(number) not in gates[ident], (ident,number,"duplicate gate")
     gates[ident][int(number)] = result
 for ident, entries in gates.items():
@@ -176,7 +176,7 @@ def build_dashboard():
         c = counts[phase]
         lines.append(f"| {phase} — {name} | {label} | {c['done']} | {c['wip']} | {c['open']} | {c['out']} |")
     lines += ["", "### Checklist per fase", "",
-        "Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali, le attività ancora da avviare e le decisioni fuori perimetro. Nei titoli: ✅ **conclusa** (anche in perimetro ridotto), ☑︎ casella con spunta neutra per fase parzialmente completata (sfondo grigio da chiaro a più scuro con l’aumentare della percentuale 🚧, non chiusa), ☐ casella vuota per fase da avviare. Lo stato della fase è distinto da quello dei singoli requisiti. Ogni gate ha due sottopunti esplicativi: cosa significa in pratica e quale prova o risultato è acquisito (con relativo limite) oppure richiesto per chiuderlo. I sottopunti non cambiano la ponderazione del gate. I numeri dei gate rimandano alla [base di calcolo e alle evidenze](AVANZAMENTO-GATE.md).", ""]
+        "Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali, le attività ancora da avviare e le decisioni fuori perimetro. Nei titoli: ✅ **conclusa** (anche in perimetro ridotto), ☑︎ casella con spunta neutra per fase parzialmente completata (sfondo grigio da chiaro a più scuro con l’aumentare della percentuale 🚧, non chiusa), ☐ casella vuota per fase da avviare. Lo stato della fase è distinto da quello dei singoli requisiti. Ogni requisito in corso mostra due liste leggibili: **Già acquisiti:** e **Da completare:**. Una casella corrisponde a un gate; le spiegazioni tecniche, le prove e i criteri dettagliati restano nella [base di calcolo e nelle evidenze](AVANZAMENTO-GATE.md).", ""]
     for phase, name in phases:
         c = counts[phase]
         line = macro_lines[phase]
@@ -211,12 +211,10 @@ def build_dashboard():
                     ok = [row for row in records if row[2]=="✅"]
                     rest = [row for row in records if row[2]=="○"]
                     percent = rounded(Fraction(100*len(ok),len(records)))
-                    lines += [f"{ident} — {title} · {progress_bar(percent)} · {len(ok)}/{len(records)} gate", "", "**Acquisito / verificato**", ""]
-                    for row in ok:
-                        lines += [f"- [x] Gate {row[1]} — {row[3]}", f"  - **In pratica:** {row[4]}", f"  - **Prova / limite:** {row[5]}"]
-                    lines += ["", "**Residuo da completare / verificare**", ""]
-                    for row in rest:
-                        lines += [f"- [ ] Gate {row[1]} — {row[3]}", f"  - **In pratica:** {row[4]}", f"  - **Criterio di chiusura:** {row[5]}"]
+                    lines += [f"{ident} — {title} · {progress_bar(percent)} · {len(ok)}/{len(records)} gate", "", "**Già acquisiti:**", ""]
+                    lines += [f"- [x] {row[6]}" for row in ok]
+                    lines += ["", "**Da completare:**", ""]
+                    lines += [f"- [ ] {row[6]}" for row in rest]
                     lines.append("")
                 elif group == "done":
                     lines.append(f"- {ident} — {title} · {release} ({status})")
