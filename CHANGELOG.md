@@ -2,6 +2,10 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Gerarchia tipografica delle checklist
+
+- Grassetto riservato ai titoli e alle percentuali; residuo e rapporto dei gate raggruppati tra parentesi, voci spuntate e vuote in peso normale. Generazione, regola permanente e controlli aggiornati; stati, percentuali e gate invariati.
+
 ## 23 dicembre 2026 — Titoli e voci delle checklist in grassetto
 
 - Evidenziati titoli e singole voci delle due liste «Già acquisiti:» e «Da completare:» nei 10 requisiti parziali. Caselle e percentuali restano lo stato verificabile; la matrice conserva la sua legenda. Regola e generazione CI aggiornate.
