@@ -98,6 +98,11 @@ Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata 
 - PHP WASM 8.0.30/8.4.28: 51/51 per runtime Store, Runtime, job e migrazione equivalente su PDO/SQLite sintetico; 38/38 JS stato browser simulato (sette lingue), sintassi verificata. 140 verifiche sintetiche, 633/633 parser PHP per runtime. Claim autocommit durabile prima di esperire il send, nuova verifica sotto lock account immediatamente prima del provider; test fallimento commit successivo, revoca, assenza/invalidità schema, rifiuto cross-account, scadenze, backfill idempotente. Il test concorrenza è simulato, non una verifica multi-connessione MySQL.
 - Tentativo MySQL locale 8.0.46 isolato: inizializzazione riuscita, avvio bloccato dall'ambiente sull'apertura del socket; nessun esito MySQL effettivo attribuito. Precheck effettivo struttura/aggregati, backup, barriera drenata, ALTER INSTANT e collaudo owner ancora necessari. Nessun accesso DB reale, deploy o provider; nessun gate chiuso.
 
+## Testi per l’esperienza di acquisto — candidata
+
+- Owner: postcheck MySQL effettivo via screenshot, colonna e backfill coerenti; screenshot Account con preferenza attiva e browser collegato. Non è verifica indipendente o accettazione complessiva.
+- 13 sostituzioni; 1.661/1.661 replay/rollback, 32/32 precheck più manifest e checksum. 633/633 parser PHP, 140/140 controlli delle traduzioni effettive per ciascun runtime PHP WASM 8.0.30/8.4.28; JS 95/95 browser simulato, sette lingue, stati e messaggi (nessuna chiamata provider). 462/462 HTML statici e record invariati, tre fingerprint e sidecar ricalcolati. Nessun nuovo gate né prova live della candidata testi.
+
 ## QA pubblica a budget zero
 
 | Perimetro | Evidenza |

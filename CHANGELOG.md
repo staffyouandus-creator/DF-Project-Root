@@ -2,6 +2,12 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Testi rivolti all’esperienza di acquisto (candidato)
+
+- Owner: esito SQL effettivo confermato da schermate phpMyAdmin, ALTER additiva INSTANT, migrazione e postcheck coerenti, nessuna perdita di iscrizioni nel backfill. Schermata Account successiva mostra preferenza attiva e browser collegato; precedente 409 in presenza del tetto dispositivi. Nessun probe indipendente, accettazione complessiva ancora pendente.
+- Decisione permanente owner: sulle superfici consumatore non esporre nomi di database, protocolli, API, snapshot, componenti interni o codici diagnostici; spiegare conseguenza e azione utile senza eliminare avvisi sulla verifica e validità dei prezzi. Admin e Developer mantengono le informazioni necessarie al loro pubblico.
+- Rifiniti Notifiche, Preferiti/Avvisi, Compare, stato prodotto e raccolta Natale in sette lingue. Conferma aggiornamento conserva numero prodotti e guardie esistenti; messaggio limite dispositivi soltanto con conteggio noto. Nessuna modifica di backend, schema, quote, SEO o comportamento commerciale. Tre fingerprint/sidecar aggiornati: 462 record e HTML statici identici. [QA](docs/project/QA-EVIDENZE.md). Nessun gate o nuova release associati.
+
 ## 23 dicembre 2026 — Preferenza notifiche Account persistente MySQL (migrazione approvata, candidato)
 
 - Approvazione esplicita dell’owner alla preparazione di una migrazione separata per salvare la scelta delle notifiche indipendentemente da cookie, sessione e iscrizioni browser. Campo dedicato nullable, nessuna preferenza inventata: si trasferisce l’opt-in precedente solo dagli endpoint registrati e non scaduti; valori espliciti non sovrascritti.

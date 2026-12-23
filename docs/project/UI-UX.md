@@ -57,3 +57,7 @@ La v3.7.46 stabilizza specifiche superfici e rifiniture Account ma **non** costi
 3. Controlli operabili da tastiera, testo comprensibile, CTA con azioni coerenti e label per sole icone.
 4. Confronto desktop/mobile e, ove applicabile, parità con superfici Next esportate.
 5. Mockup e feed sintetico non fanno promesse su prezzo o disponibilità reali.
+
+## Linguaggio rivolto al consumatore (decisione owner, 23 dicembre 2026)
+
+La persona deve capire il vantaggio, lo stato e l'azione utile: preferire «Dispositivi associati», «Ultimo prezzo rilevato», «Verifica su Amazon» a nomi di database, API, snapshot, codici HTTP o diagnosi di sviluppo. Non eliminare le avvertenze di accuratezza, riconnessione, compatibilità, privacy e conferma delle operazioni. Riservare informazioni tecniche utili a Admin e Developer; non cambiare le guardie per semplificare il testo. Applicare questa regola alle sette lingue e verificarla nelle future iterazioni UX, senza anticipare restyling generale.
