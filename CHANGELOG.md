@@ -2,6 +2,10 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Indicatori nei titoli delle checklist
+
+- Titoli delle sezioni espandibili: ✅ e grassetto per fase conclusa (chiusura ridotta esplicita), ◐ con percentuale 🚧 per fase parziale, ○ per fase da avviare. Generazione e verifica CI dalla matrice corrente; nessun cambiamento a stati, gate, release o sorgenti.
+
 ## 23 dicembre 2026 — Cruscotto visivo e checklist di completamento
 
 - Cruscotto in cima alla [roadmap corrente](docs/project/ROADMAP.md#cruscotto-di-avanzamento): riepilogo dei 34 requisiti, barre a dieci segmenti, percentuali completate e residue, conteggi per fase e sezioni espandibili. Per i dieci punti parziali, checklist distinte sui 45 gate documentati con collegamenti alle evidenze; attività non avviate e decisioni sospese/ridotte/ritirate separate.

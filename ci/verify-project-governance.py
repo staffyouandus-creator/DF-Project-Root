@@ -154,10 +154,19 @@ def build_dashboard():
         c = counts[phase]
         lines.append(f"| {phase} — {name} | {label} | {c['done']} | {c['wip']} | {c['open']} | {c['out']} |")
     lines += ["", "### Checklist per fase", "",
-        "Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali, le attività ancora da avviare e le decisioni fuori perimetro. I numeri dei gate rimandano alla [base di calcolo e alle evidenze](AVANZAMENTO-GATE.md).", ""]
+        "Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali, le attività ancora da avviare e le decisioni fuori perimetro. Nei titoli: ✅ **conclusa** (anche in perimetro ridotto), ◐ parzialmente completata con percentuale 🚧, ○ fase da avviare. Lo stato della fase è distinto da quello dei singoli requisiti. I numeri dei gate rimandano alla [base di calcolo e alle evidenze](AVANZAMENTO-GATE.md).", ""]
     for phase, name in phases:
         c = counts[phase]
-        lines += ["<details>", f"<summary>{phase} — {name} · conclusi: {c['done']} · parziali: {c['wip']} · da avviare: {c['open']} · fuori perimetro: {c['out']}</summary>", ""]
+        line = macro_lines[phase]
+        title = f"{phase} — {name}"
+        if line.startswith("| ✅ "):
+            closure = "Chiusa ridotta" if "Chiusa ridotta" in line else "Conclusa"
+            display_title = f"✅ <strong>{title}</strong> · {closure}"
+        elif line.startswith("| 🚧 "):
+            display_title = f"◐ {title} · 🚧 {macro[phase]}% completato"
+        else:
+            display_title = f"○ {title} · Da avviare"
+        lines += ["<details>", f"<summary>{display_title} · conclusi: {c['done']} · parziali: {c['wip']} · da avviare: {c['open']} · fuori perimetro: {c['out']}</summary>", ""]
         for group, heading in [
             ("done","Conclusi nel perimetro accettato"),
             ("wip","Work in progress... — evidenze e residuo"),
