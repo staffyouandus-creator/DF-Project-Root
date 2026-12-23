@@ -15,7 +15,8 @@ DealFinder è un portale web multilingue orientato alla ricerca, alla comparazio
 | [Visione, requisiti e perimetro](VISIONE-E-REQUISITI.md) | Obiettivo, utenti, moduli, funzionalità ed esclusioni |
 | [Architettura attuale](ARCHITETTURA.md) | Modello C, PHP/MySQL/Next, confini e motivazioni |
 | [Registro delle decisioni](DECISIONI.md) | Decisioni accettate, alternative e conseguenze |
-| [Roadmap completa e gate verso la conclusione](ROADMAP.md) | Tracciabilità dei 34 requisiti originari e attività residue |
+| [Roadmap completa e gate verso la conclusione](ROADMAP.md) | Tracciabilità dei 34 requisiti, scopi, benefici e attività residue |
+| [Avanzamento documentale per gate](AVANZAMENTO-GATE.md) | Passi verificati, evidenze, percentuali e metodo ripetibile |
 | [UI/UX e design system](UI-UX.md) | Vincoli e preferenze di interfaccia |
 | [QA ed evidenze](QA-EVIDENZE.md) | Collaudi documentati, cosa non è dimostrato e gate di accettazione |
 | [Operatività, pubblicazione e continuità](OPERATIVITA.md) | Metodo di rilascio, rollback, gestione del repository pubblico |

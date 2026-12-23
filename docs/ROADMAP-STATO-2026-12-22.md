@@ -4,7 +4,7 @@
 
 **Precisazione documentale:** la revisione delle decisioni storiche ha confermato il ritiro esplicito della funzione pubblica Segnalazioni offerte e il rinvio del flusso coupon automatico nella famiglia v3.7.45. Il requisito originario resta nella matrice; la correzione non introduce una nuova implementazione. Vedi la [roadmap completa del dossier](project/ROADMAP.md).
 
-> **Fotografia storica:** per lo stato operativo corrente, le release effettive e gli aggiornamenti successivi usare la [roadmap canonica](project/ROADMAP.md). La formattazione visiva del 23 dicembre non cambia gli stati storici.
+> **Fotografia storica:** per lo stato operativo corrente, le release effettive e gli aggiornamenti successivi usare la [roadmap canonica](project/ROADMAP.md). La formattazione visiva del 23 dicembre non cambia gli stati storici. Le percentuali e le descrizioni approfondite aggiornate sono nella [matrice corrente](project/ROADMAP.md) e nella [base di calcolo](project/AVANZAMENTO-GATE.md); non attribuire valori retroattivi alla fotografia storica.
 
 ## Quadro delle macrofasi
 

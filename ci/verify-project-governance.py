@@ -3,6 +3,8 @@
 import hashlib
 import json
 import re
+from collections import defaultdict
+from fractions import Fraction
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote
 
@@ -50,7 +52,56 @@ for matrix, historical in ((current,False),(snapshot,True)):
             if status in {"R","A","E"}: assert not release, (ident,"unimplemented/reduced/withdrawn must not have release")
 print("PASS 34 IDs frozen/current/snapshot; visual symbols, work-in-progress labels and checkmarks match statuses; no speculative release associations")
 
-required = ["RIPARTENZA-SENZA-CHAT.md","ROADMAP.md","QUADRO-AVANZAMENTO.md","REGISTRO-FUNZIONALITA.md","AUDIT-COMPLETEZZA-2026-12-23.md","QA-EVIDENZE.md","ARCHITETTURA.md","DECISIONI.md","VISIONE-E-REQUISITI.md","UI-UX.md","OPERATIVITA.md","PROTOCOLLO-AGGIORNAMENTI.md"]
+# The WIP percentages are calculated from documented, equally weighted gates, not estimated hours.
+gate_rows = rows(PROJECT/"AVANZAMENTO-GATE.md")
+gates = defaultdict(dict)
+for gate in gate_rows:
+    ident, number, result, evidence = gate
+    assert ident in expected and number.isdigit() and int(number)>0 and result in {"✅","○"} and evidence, (ident,number)
+    assert int(number) not in gates[ident], (ident,number,"duplicate gate")
+    gates[ident][int(number)] = result
+for ident, entries in gates.items():
+    assert sorted(entries)==list(range(1,len(entries)+1)), (ident,"gate numbers")
+
+def rounded(value):
+    return int(value+Fraction(1,2))
+active_by_phase=defaultdict(list)
+wip_count=0
+for row in current:
+    ident,title,release,status_cell,detail = row
+    status=status_cell.split(" — ",1)[0]
+    assert all(label in detail for label in ("**Scopo originario:**","**Valore aggiunto:**","**Azione / gate:**")), (ident,"missing detail")
+    phase=ident.rsplit(".",1)[0] if ident.startswith("5.") else "6"
+    has_wip="Work in progress..." in status_cell
+    if has_wip:
+        values=list(gates[ident].values())
+        assert values, (ident,"missing gate evidence")
+        percent=Fraction(values.count("✅")*100,len(values))
+        assert percent<100, (ident,"all gates completed: reconcile scope/state")
+        assert f"Work in progress... — {rounded(percent)}%" in status_cell,(ident,"incorrect gate percentage")
+        active_by_phase[phase].append(percent)
+        wip_count+=1
+    elif status in {"C","C/R"}:
+        active_by_phase[phase].append(Fraction(100))
+    elif status=="A":
+        active_by_phase[phase].append(Fraction(0))
+    else:
+        assert not re.search(r"\d+%",status_cell), (ident,"do not assign progress to excluded/suspended/reduced requirement")
+macro = {phase:rounded(sum(values)/len(values)) for phase,values in active_by_phase.items() if values}
+for line in (PROJECT/"ROADMAP.md").read_text(encoding="utf-8").splitlines():
+    match=re.match(r"^\| 🚧 (\d(?:\.\d)?) — ",line)
+    if match:
+        phase=match.group(1)
+        assert f"Work in progress... — {macro[phase]}%" in line,(phase,"incorrect active-requirement mean")
+for line in (PROJECT/"QUADRO-AVANZAMENTO.md").read_text(encoding="utf-8").splitlines():
+    match=re.match(r"^\| 🚧 [^|]+\((\d(?:\.\d)?)\) \|",line)
+    if match:
+        phase=match.group(1)
+        assert f"Work in progress... — {macro[phase]}%" in line,(phase,"incorrect overview mean")
+print(f"PASS 34 detailed requirement descriptions; {wip_count} WIP values calculated from {len(gate_rows)} documented gates; active macro averages consistent")
+
+
+required = ["RIPARTENZA-SENZA-CHAT.md","ROADMAP.md","AVANZAMENTO-GATE.md","QUADRO-AVANZAMENTO.md","REGISTRO-FUNZIONALITA.md","AUDIT-COMPLETEZZA-2026-12-23.md","QA-EVIDENZE.md","ARCHITETTURA.md","DECISIONI.md","VISIONE-E-REQUISITI.md","UI-UX.md","OPERATIVITA.md","PROTOCOLLO-AGGIORNAMENTI.md"]
 for name in required: assert (PROJECT/name).is_file(), name
 assert (ROOT/"AGENTS.md").is_file() and (ROOT/"CHANGELOG.md").is_file()
 m = re.search(r"Rilascio stabile di riferimento:\s*v(\d+\.\d+\.\d+(?:\.\d+)?)", (ROOT/"README.md").read_text(encoding="utf-8"))
