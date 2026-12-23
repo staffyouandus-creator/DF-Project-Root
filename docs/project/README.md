@@ -1,4 +1,4 @@
-# DealFinder — dossier canonico di progetto
+# DF-Project-Root — dossier canonico di DealFinder
 
 **Baseline:** v3.7.46 stabile, accettata come riferimento il 22 dicembre 2026. **Obiettivo di sviluppo:** chiusura del progetto verso v3.7.48, secondo i gate concordati (le numerazioni intermedie sono indicative). **Budget incrementale:** €0.
 
@@ -17,7 +17,7 @@ DealFinder è un portale web multilingue orientato alla ricerca, alla comparazio
 | [Operatività, pubblicazione e continuità](OPERATIVITA.md) | Metodo di rilascio, rollback, gestione del repository pubblico |
 | [Cronologia delle release](CRONOLOGIA.md) | Evoluzione storica e significato dei checkpoint |
 | [Glossario](GLOSSARIO.md) | Terminologia funzionale e tecnica |
-| [Protocollo permanente aggiornamenti](PROTOCOLLO-AGGIORNAMENTI.md) | Regola di registrazione di ogni intervento in dealfinder-next |
+| [Protocollo permanente aggiornamenti](PROTOCOLLO-AGGIORNAMENTI.md) | Regola di registrazione di ogni intervento in DF-Project-Root |
 | [Registro aggiornamenti](../../CHANGELOG.md) | Cronologia delle modifiche documentate |
 
 ## Fonti canoniche e precedenze
@@ -26,7 +26,7 @@ DealFinder è un portale web multilingue orientato alla ricerca, alla comparazio
 2. La [roadmap congelata del 16 dicembre](../ROADMAP-APPROVATA-2026-12-16.md) conserva i **34 requisiti** e le esclusioni originarie; è un documento storico, non una lista di funzionalità già implementate.
 3. Lo [stato consolidato al 22 dicembre](../ROADMAP-STATO-2026-12-22.md) e la [roadmap del dossier](ROADMAP.md) riconciliano gli stati successivi e le evidenze residue. Le decisioni approvate più recenti prevalgono se incompatibili con precedenti proposte.
 4. Le schede storiche sintetizzano i checkpoint e le conversazioni di sviluppo reperite nel progetto indicato. Non sono trascrizioni e non pretendono di certificare ogni file, evento o collaudo originario. "Dichiarato" indica una testimonianza o un report dell'epoca; "accettato" una conferma del responsabile; "verificato" una prova esplicitamente descritta; "proposto" un elemento non necessariamente realizzato.
-5. Il [subset pubblico](../../public-source/v3.7.46/README.md) contiene 128 file autorizzati; il [laboratorio di adattamenti](../../public-adapted/v3.7.46/README.md) contiene esempi autonomi per 138 candidati. Nessuno dei due equivale ai sorgenti operativi completi. I collaudi pubblici separati sono in [dealfinder-qa](https://github.com/staffyouandus-creator/dealfinder-qa).
+5. Il [subset pubblico](../../public-source/v3.7.46/README.md) contiene 128 file autorizzati; il [laboratorio di adattamenti](../../public-adapted/v3.7.46/README.md) contiene esempi autonomi per 138 candidati. Nessuno dei due equivale ai sorgenti operativi completi. I collaudi pubblici separati sono in [DF-Project-QA](https://github.com/staffyouandus-creator/DF-Project-QA).
 
 ## Regola di continuità
 

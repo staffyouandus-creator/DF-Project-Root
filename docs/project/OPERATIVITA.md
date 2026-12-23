@@ -19,9 +19,9 @@ Manutenzione schedulata a costo zero ove consentita, con separazione delle respo
 
 ## Repository canonico e QA
 
-- [dealfinder-next](https://github.com/staffyouandus-creator/dealfinder-next): indice canonico dello stato, release, dossier, roadmap, storia e sottoinsiemi autorizzati.
-- [dealfinder-qa](https://github.com/staffyouandus-creator/dealfinder-qa): ambiente di collaudo pubblico separato, fixture e CI standard gratuita; nessun deploy.
-- Repository storico di origine: genealogia Git preservata nel canonico; mantenere conservato l'originale finché una decisione separata non ne autorizzi l'archiviazione/cancellazione. La presenza storica di un blob non equivale ad autorizzazione di ripubblicazione.
+- [DF-Project-Root](https://github.com/staffyouandus-creator/DF-Project-Root): indice canonico dello stato, release, dossier, roadmap, storia e sottoinsiemi autorizzati.
+- [DF-Project-QA](https://github.com/staffyouandus-creator/DF-Project-QA): ambiente di collaudo pubblico separato, fixture e CI standard gratuita; nessun deploy.
+- [DF-Project-Draft](https://github.com/staffyouandus-creator/DF-Project-Draft), repository storico di origine: genealogia Git preservata nel canonico; mantenere conservato l'originale finché una decisione separata non ne autorizzi l'archiviazione/cancellazione. La presenza storica di un blob non equivale ad autorizzazione di ripubblicazione.
 
 Perimetro pubblico .46: 128 file originali autorizzati, più 80 file autonomi di adattamenti (138 candidati, con varianti consolidate), manifest e documentazione. Non installabili come ROOT. I dettagli del motore, i materiali strategici e tutti i dati privati restano fuori.
 
@@ -31,6 +31,6 @@ Il kit di continuità include in custodia privata baseline ricostruita, manifest
 
 ## Manutenzione della conoscenza
 
-Regola operativa vincolante: ogni aggiornamento, anche correttivo o soltanto documentale, è registrato nel repository canonico **dealfinder-next**. Per procedura, contenuti minimi, condizioni di chiusura e gestione dei blocchi, consultare il [protocollo permanente](PROTOCOLLO-AGGIORNAMENTI.md). Il [registro aggiornamenti](../../CHANGELOG.md) è il punto di ingresso per il lavoro successivo.
+Regola operativa vincolante: ogni aggiornamento, anche correttivo o soltanto documentale, è registrato nel repository canonico **DF-Project-Root**. Per procedura, contenuti minimi, condizioni di chiusura e gestione dei blocchi, consultare il [protocollo permanente](PROTOCOLLO-AGGIORNAMENTI.md). Il [registro aggiornamenti](../../CHANGELOG.md) è il punto di ingresso per il lavoro successivo.
 
 Ad ogni modifica: aggiornare solo le righe requisiti/decisioni interessate, aggiungere l'eventuale nuovo checkpoint, distinguere report e prove effettive, documentare i gate mancanti, non modificare retroattivamente la roadmap congelata. Se la decisione cambia, registrare la nuova decisione e indicare quale precedente viene superata.

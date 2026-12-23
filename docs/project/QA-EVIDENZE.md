@@ -29,8 +29,8 @@ Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata 
 
 | Perimetro | Evidenza |
 |---|---|
-| 128 originali autorizzati | [CI 51157622544](https://github.com/staffyouandus-creator/dealfinder-qa/actions/runs/51157622544) — percorso, integrità, formati, sintassi e fixture |
-| 138 candidati adattati | 80 file autonomi di laboratorio + README e manifest, 138/138 mappature private; [CI 51160075333](https://github.com/staffyouandus-creator/dealfinder-qa/actions/runs/51160075333) |
+| 128 originali autorizzati | [CI 51157622544](https://github.com/staffyouandus-creator/DF-Project-QA/actions/runs/51157622544) — percorso, integrità, formati, sintassi e fixture |
+| 138 candidati adattati | 80 file autonomi di laboratorio + README e manifest, 138/138 mappature private; [CI 51160075333](https://github.com/staffyouandus-creator/DF-Project-QA/actions/runs/51160075333) |
 | Adattamenti PHP | 10 file lint complessivi, 42 test dimostrativi |
 | Adattamenti JavaScript | 9 file sintassi, 21 prove di componenti/DOM sintetico |
 | Adattamenti visuali | 42 SVG in inventario, 40 nuovi SVG del gruppo visuale verificati e renderizzati localmente |

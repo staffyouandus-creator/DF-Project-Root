@@ -4,7 +4,7 @@ Date: 16 December 2026.
 
 ## Production
 - v3.7.35 installed and accepted. v3.7.36 candidate released to user, NOT yet installed.
-- Private verified baseline: staffyouandus-creator/dealfinder-production-root-vault release root-v3.7.35-sanitized.
+- Private verified baseline: staffyouandus-creator/DF-Project-Draft release root-v3.7.35-sanitized.
 - Sanitized source SHA-256 e250fd549edbbecbc2ceeb4dc51d9a1e770c462c443b1700f88e1a0cd4fded61.
 - Do not upload unredacted ROOT or private models to public QA.
 - Preserve frozen roadmap, URL, SEO, data authority, frontend design and existing accessibility.

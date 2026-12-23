@@ -1,6 +1,6 @@
-# Istruzioni operative del progetto dealfinder-next
+# Istruzioni operative del progetto DF-Project-Root
 
-Il portale è DealFinder; questo repository (staffyouandus-creator/dealfinder-next) è il riferimento canonico pubblico del progetto. Leggere prima il dossier, la roadmap corrente, il registro aggiornamenti e il checkpoint dell'ultima baseline accettata.
+Il portale è DealFinder; questo repository (staffyouandus-creator/DF-Project-Root) è il riferimento canonico pubblico del progetto. Leggere prima il dossier, la roadmap corrente, il registro aggiornamenti e il checkpoint dell'ultima baseline accettata.
 
 ## Obbligo di tracciabilità
 

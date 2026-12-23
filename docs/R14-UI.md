@@ -25,14 +25,14 @@ The R12 API remains read-only. No MySQL or marketplace connection has been added
 
 ## Browser QA
 
-GitHub Actions run [#69](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/48050413476):
+GitHub Actions run [#69](https://github.com/staffyouandus-creator/DF-Project-Root/actions/runs/48050413476):
 - Next.js 16.5.1 static export and TypeScript strict check passed.
 - npm audit passed with zero vulnerabilities.
 - PHP syntax and HTTP smoke tests passed.
 - **3 Chromium browser tests passed**: navigation, product detail, catalogue filters/sort/pagination/stale snapshot, collections/categories/brands/coupon routes, responsive breakpoints 375/768/1280, light/dark modes and mobile menu/theme toggle.
 - No horizontal overflow was detected at tested widths.
-- Screenshots and Playwright report: [browser QA artifact](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/48050413476/artifacts/16161744389).
-- Static preview package: [preview artifact](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/48050413476/artifacts/16163132865).
+- Screenshots and Playwright report: [browser QA artifact](https://github.com/staffyouandus-creator/DF-Project-Root/actions/runs/48050413476/artifacts/16161744389).
+- Static preview package: [preview artifact](https://github.com/staffyouandus-creator/DF-Project-Root/actions/runs/48050413476/artifacts/16163132865).
 
 ## Still open
 

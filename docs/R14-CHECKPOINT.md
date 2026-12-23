@@ -6,7 +6,7 @@
 
 ## Verified GitHub Actions run
 
-[Main CI run #79](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/48051658164) completed successfully, including:
+[Main CI run #79](https://github.com/staffyouandus-creator/DF-Project-Root/actions/runs/48051658164) completed successfully, including:
 - R13/R12 source reconstruction and SHA-256 verification;
 - Next.js static export and TypeScript strict check;
 - npm audit;
@@ -18,7 +18,7 @@
 
 ## Complete checkpoint artifact
 
-[Download from GitHub Actions](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/48051658164/artifacts/16163591575)
+[Download from GitHub Actions](https://github.com/staffyouandus-creator/DF-Project-Root/actions/runs/48051658164/artifacts/16163591575)
 
 - Artifact name: `dealfinder-r14-complete-checkpoint`
 - Retention: 90 days (until 8 March 2027)
@@ -43,8 +43,8 @@ The archive contains the source snapshot, R13/R12 archive, R14 overlays, CI work
 
 ## Other artifacts
 
-- [Static preview ZIP](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/48051658164/artifacts/16162688267) — temporary, 7-day retention.
-- [Browser QA evidence and screenshots](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/48051658164/artifacts/16162379633) — temporary, 7-day retention.
+- [Static preview ZIP](https://github.com/staffyouandus-creator/DF-Project-Root/actions/runs/48051658164/artifacts/16162688267) — temporary, 7-day retention.
+- [Browser QA evidence and screenshots](https://github.com/staffyouandus-creator/DF-Project-Root/actions/runs/48051658164/artifacts/16162379633) — temporary, 7-day retention.
 
 ## Important limits
 

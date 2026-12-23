@@ -1,6 +1,6 @@
 # Protocollo permanente — registrazione di tutti gli aggiornamenti
 
-Decisione del responsabile del progetto, 23 dicembre 2026. **dealfinder-next** è la fonte documentale canonica. Il protocollo vale per ogni ciclo di sviluppo, agente, conversazione e release, indipendentemente da rilevanza o dimensione della modifica.
+Decisione del responsabile del progetto, 23 dicembre 2026. **DF-Project-Root** è la fonte documentale canonica. Il protocollo vale per ogni ciclo di sviluppo, agente, conversazione e release, indipendentemente da rilevanza o dimensione della modifica.
 
 ## Prima di chiudere ogni intervento
 

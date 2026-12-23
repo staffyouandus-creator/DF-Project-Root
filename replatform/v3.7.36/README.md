@@ -3,7 +3,7 @@
 ## Baseline
 - Exact private source baseline: release \`root-v3.7.35-sanitized\`.
 - SHA-256: \`e250fd549edbbecbc2ceeb4dc51d9a1e770c462c443b1700f88e1a0cd4fded61\`.
-- The source archive is stored as a verified asset in the private repository \`staffyouandus-creator/dealfinder-production-root-vault\`.
+- The source archive is stored as a verified asset in the private repository \`staffyouandus-creator/DF-Project-Draft\`.
 - The original unredacted ROOT is not committed; local credentials, keys and runtime state remain excluded.
 
 ## Scope

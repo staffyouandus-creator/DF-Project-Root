@@ -6,7 +6,7 @@
 
 - Baseline operativa dichiarata installata su AlterVista: **v3.7.10.5**.
 - **v3.7.10.6 — 6E.5B2B2F** è un checkpoint di sviluppo **solo staging** e non è una release pronta. Non reinstallare la baseline e non caricare il checkpoint su AlterVista.
-- Il repository GitHub `dealfinder-next` e la preview R14 sono un laboratorio separato. Non rappresentano una modifica al sito live.
+- Il repository GitHub oggi denominato `DF-Project-Root` e la preview R14 sono un laboratorio separato. Non rappresentano una modifica al sito live.
 - Nessun deploy, modifica al database live o attivazione di writer è autorizzato implicitamente dalla build CI.
 
 ## 2. Frontend e compatibilità hosting

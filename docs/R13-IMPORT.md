@@ -33,7 +33,7 @@ Il pacchetto sorgente Windows allegato al progetto è stato estratto e verificat
 - Esito del runner: `R12 POC checks completed`.
 
 ### Build cloud autentica
-Esecuzione [GitHub Actions #14](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/48045408970):
+Esecuzione [GitHub Actions #14](https://github.com/staffyouandus-creator/DF-Project-Root/actions/runs/48045408970):
 - ricostruzione archivio e SHA-256: superate;
 - installazione dipendenze e `npm audit`: superati, zero vulnerabilità;
 - Next.js 16.5.1 static export: superato;
@@ -56,7 +56,7 @@ La preview non è una release e non è stata caricata sul sito live.
 
 ## Collaudo browser — 8 dicembre 2026
 
-Esecuzione [GitHub Actions #23](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/48046563821), con Chromium headless e server PHP locale:
+Esecuzione [GitHub Actions #23](https://github.com/staffyouandus-creator/DF-Project-Root/actions/runs/48046563821), con Chromium headless e server PHP locale:
 
 - **2 test browser superati**.
 - Navigazione home → catalogo e verifica del meta robots noindex.
@@ -69,8 +69,8 @@ Esecuzione [GitHub Actions #23](https://github.com/staffyouandus-creator/dealfin
 
 ### Artefatti
 
-- [Report browser, screenshot e tracce Playwright](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/48046563821/artifacts/16159204912)
-- [Preview statica + PHP](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/48046563821/artifacts/16161540826)
+- [Report browser, screenshot e tracce Playwright](https://github.com/staffyouandus-creator/DF-Project-Root/actions/runs/48046563821/artifacts/16159204912)
+- [Preview statica + PHP](https://github.com/staffyouandus-creator/DF-Project-Root/actions/runs/48046563821/artifacts/16161540826)
 
 Gli artefatti sono temporanei (7 giorni). Le schermate mostrano un prototipo tecnico pulito e responsive, non ancora la UI/UX editoriale definitiva da allineare a DealSeek.
 
@@ -86,7 +86,7 @@ Gli artefatti sono temporanei (7 giorni). Le schermate mostrano un prototipo tec
 
 Il prototipo R14 sovrappone un nuovo design system e pagine di discovery al runtime R13, senza alterare l'archivio sorgente immutabile. Il dettaglio di pagine, limiti dei dati, screenshot e prossimi gate è in [docs/R14-UI.md](R14-UI.md).
 
-La build R14 e i 3 test Chromium sono passati nell'esecuzione [GitHub Actions #69](https://github.com/staffyouandus-creator/dealfinder-next/actions/runs/48050413476). La preview resta isolata, noindex e non pubblicata su AlterVista.
+La build R14 e i 3 test Chromium sono passati nell'esecuzione [GitHub Actions #69](https://github.com/staffyouandus-creator/DF-Project-Root/actions/runs/48050413476). La preview resta isolata, noindex e non pubblicata su AlterVista.
 
 ## Stato SQL legacy — controllo 8 dicembre 2026
 

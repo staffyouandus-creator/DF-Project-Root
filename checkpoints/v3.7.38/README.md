@@ -4,7 +4,7 @@ Date: 16 December 2026.
 ## Production
 - User confirmed v3.7.37 installed and all functionality working. v3.7.38 delivered, not yet installed/accepted.
 - AdminSystem.php hotfix from v3.7.36 is mandatory and unchanged. Preserve CSRF, MFA and authentication. Restoration of temporary Admin diagnostic module is not independently confirmed.
-- Verified private baseline source snapshot: staffyouandus-creator/dealfinder-production-root-vault release root-v3.7.35-sanitized (SHA256 e250fd549edbbecbc2ceeb4dc51d9a1e770c462c443b1700f88e1a0cd4fded61). Reconstruct with v3.7.36 patch, Admin hotfix, v3.7.37 patch, then v3.7.38 only as candidate until user confirms.
+- Verified private baseline source snapshot: staffyouandus-creator/DF-Project-Draft release root-v3.7.35-sanitized (SHA256 e250fd549edbbecbc2ceeb4dc51d9a1e770c462c443b1700f88e1a0cd4fded61). Reconstruct with v3.7.36 patch, Admin hotfix, v3.7.37 patch, then v3.7.38 only as candidate until user confirms.
 - Never deploy the sanitized ROOT. No credentials or runtime state to public QA.
 
 ## v3.7.38 scope

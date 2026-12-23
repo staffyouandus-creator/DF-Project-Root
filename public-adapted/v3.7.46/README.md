@@ -16,4 +16,4 @@ Gli esempi sono riscritture autonome per sviluppo e QA: presentazione, localizza
 
 Consultare i README dei sottolaboratori: PHP, JavaScript, visuale e infrastruttura. Le prove sono indipendenti e usano solo dati artificiali. Non installare questo albero nella ROOT operativa.
 
-Gli inventari degli adattamenti e la pipeline in [dealfinder-qa](https://github.com/staffyouandus-creator/dealfinder-qa) descrivono esattamente il perimetro di test, senza rendere pubblici i percorsi o gli hash dei sorgenti riservati.
+Gli inventari degli adattamenti e la pipeline in [DF-Project-QA](https://github.com/staffyouandus-creator/DF-Project-QA) descrivono esattamente il perimetro di test, senza rendere pubblici i percorsi o gli hash dei sorgenti riservati.

@@ -4,7 +4,7 @@ Date: 16 December 2026.
 ## Production
 - v3.7.36 plus AdminSystem.php hotfix confirmed working by user.
 - v3.7.37 candidate built and delivered; NOT yet confirmed installed.
-- v3.7.35 sanitized baseline is the verified private release root-v3.7.35-sanitized in staffyouandus-creator/dealfinder-production-root-vault; reconstruct with exact v3.7.36 patch plus Admin hotfix.
+- v3.7.35 sanitized baseline is the verified private release root-v3.7.35-sanitized in staffyouandus-creator/DF-Project-Draft; reconstruct with exact v3.7.36 patch plus Admin hotfix.
 - Admin manifest validator must allow growth beyond 21 components and reject malformed or duplicate labels. Never restore the defective pre-hotfix file. Keep authentication, MFA and CSRF.
 - Restoration of temporary Admin diagnostics not independently confirmed; restore original diagnostic module if still installed.
 
