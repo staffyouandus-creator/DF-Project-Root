@@ -169,6 +169,10 @@ Evidenze private Draft `b3eef8461a4cbafd4c4c11a4e1d2633e7564fb10`: 388/388 verif
 Evidenze private Draft `b0302ad793926d9a168fcfd4b266f6bc967e1335`: 126/126 nuovi test del percorso realtime (firma circoscritta, input non autorizzato, scadenze, pacing/riserva, percorso di acquisizione effettivo con SQL/lock/trasporto simulati, pubblicazione esatta e dedup), 59/59 browser reale offline (un solo POST, letture limitate su attività concorrente, inserimento nuove card, stato, focus, preferiti anonimi, share e compare); 266/266 hero in 7 lingue, 127/127 sticky su desktop e mobile e navigazione tastiera/anchor; 388/388 regressioni ibrido, 46/46 ingresso cron, 2.668/2.668 budget, 274/274 rotazione, 10/10 endpoint isolati, 322/322 scoperta, 250/250 Brand regressioni, 2.408/2.408 conteggi, 1.284/1.284 parser e 28/28 fingerprint/revisioni. PHP WASM 8.0.30/8.4.28, 462 HTML statici immutati; 81/81 precheck, 1.672/1.672 replay e 1.668/1.668 rollback. Nessuna richiesta Amazon, DB reale/contesa nativa, Account autenticato live o installazione provati. Restano necessari precheck owner e verifica della nuova pubblicazione realmente ottenuta; cifre e quote non simulate come live. Nessun avanzamento gate attestato.
 
 
+### Rifinitura hero Brand e Confronta — 23 dicembre 2026 (candidato)
+
+Owner riferisce «funziona» per il realtime alle 17:52 CET; non costituisce un probe indipendente né una prova numerica del consumo/nuova pubblicazione. Draft privata `4ffc9969d7087de6c241a526ecf0d745a79ed9c4`: 560/560 verifiche hero in sette lingue, escaping e invarianti directory/scheda prodotto; 52/52 browser Chromium offline con card effettive sintetiche su desktop/mobile, hover, focus, touch, moto ridotto e colori forzati. PHP WASM 8.0.30/8.4.28: 1.284/1.284 parser, 28/28 revisioni/fingerprint; 462 HTML statici identici. 10 sostituzioni, precheck 81/81, replay e rollback 1.672/1.672. Nessun nuovo test live o provider; nessun cambiamento a quota, durata, schema, cron o gate. Collaudo grafico owner ancora da ricevere.
+
 ## Matrice dei gate residui
 
 | Ambito | Test/criterio di chiusura |

@@ -2,6 +2,12 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Rifinitura hero Brand e Confronta (candidato)
+
+- Alle 17:52 CET l’owner conferma funzionante il realtime consegnato; chiede il testo «Non perderti le migliori offerte applicate in questo momento al marchio **[nome]**, accuratamente selezionate da DealFinder» e bandiera. Solo il nome del marchio in evidenza, dato dinamico sanificato in sette lingue. Directory e scheda prodotto invariate.
+- Pulsante Confronta: bordo più tenue, hover discreto senza spostare il layout, focus e touch preservati; nessun mutamento di destinazione o azione. 560 verifiche hero, 52 browser desktop/mobile/tastiera/moto ridotto/colori forzati, 1.284 parser + 28 revisioni e fingerprint PHP WASM 8.0.30/8.4.28. 462 HTML statici byte-identici. Precheck 81/81, replay e rollback 1.672/1.672, 10 sostituzioni. Nessuna chiamata Amazon reale, modifica DB, configurazione, quota, Worker o deploy.
+- Patch e prova private in Draft `4ffc9969d7087de6c241a526ecf0d745a79ed9c4`. Riscontro owner sul realtime registrato senza dedurre consumi, nuove offerte effettive o test indipendenti; chiusura complessiva Brand e consolidamento pin dopo ultimo collaudo. Nessun nuovo gate, release o kit.
+
 ## 23 dicembre 2026 — Recupero Brand in tempo reale, hero marchio e indice sticky (candidato)
 
 - Owner mantiene separate durata generale e dedicata. Approva recupero contestuale per non perdere il visitatore, quando mancano occasioni e una nuova ricerca è ammessa, stesso budget condiviso. La navigazione GET resta di osservazione; una richiesta vincolata al marchio effettivamente verificato può avviare un'unica acquisizione da pagina visibile. Nessuna keyword arbitraria, nuovo plafond, DDL, cambio di configurazione o Worker; protezioni e rotazione cron permanente restano. Eventuale richiesta già in corso: solo letture limitate, niente chiamata duplicata; nessun rinnovo fittizio di data. I risultati nuovi confermati compaiono nella stessa pagina con conteggio coerente e azioni mantenute. Non promettere aggiornamento per ogni visita: disponibilità, limiti condivisi, lock e fonti possono impedire l'acquisizione.

@@ -71,3 +71,6 @@ La sezione «Altre occasioni da non perdere» deve essere coerente nelle pagine 
 **Rifinitura richiesta (23 dicembre):** scroll-top 70/35 px desktop e 60/16 px mobile con area sicura; Segui/Non seguire più compatto, arrotondato e hover, focus e touch preservati; bordo Confronta il prezzo più chiaro, testo e interazione invariati. Candidato grafico in attesa di verifica owner.
 
 **Conteggio aggregato richiesto:** sul dettaglio delle pagine commerciali con selezione e occasioni aggiuntive, mostrare il totale degli ASIN distinti effettivamente resi, senza suffisso Amazon; non chiamare offerte i prodotti non necessariamente scontati. Conteggio non disponibile omesso, stato vuoto primario esplicito, homepage senza sezione supplementare.
+
+
+**Rifinitura dopo collaudo realtime owner (17:52):** descrizione singolo marchio «Non perderti le migliori offerte applicate in questo momento al marchio **[nome]**, accuratamente selezionate da DealFinder», bandiera del mercato e solo nome in grassetto nelle sette lingue. Contorno Confronta più chiaro, hover discreto, focus visibile, comportamento touch e moto ridotto, nessun cambio di dimensioni o destinazioni. Candidato mirato, non restyling generale.
