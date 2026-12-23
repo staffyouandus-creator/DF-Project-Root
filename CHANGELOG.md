@@ -2,6 +2,10 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Intensità visiva delle caselle di stato
+
+- Nei titoli delle checklist le caselle quadrate SVG locali mantengono il significato: verde per fase conclusa, grigio graduato in base alla percentuale attiva per fase parziale, contorno vuoto per fase da avviare. Percentuale e testo restano espliciti, indipendentemente dal colore. Le immagini sono generate e controllate dalla stessa verifica documentale; nessuna dipendenza esterna, nessun cambiamento a gate o release.
+
 ## 23 dicembre 2026 — Caselle dei titoli allineate alle checklist
 
 - Nei titoli espandibili si utilizzano caselle quadrate, come nei gate: ✅ concluso, ☑︎ neutra per fase parziale con percentuale 🚧, ☐ vuota per fase non avviata. La spunta neutra non equivale a chiusura; stati e percentuali invariati. Generatore e regola permanente allineati.

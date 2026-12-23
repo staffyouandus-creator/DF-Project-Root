@@ -119,7 +119,29 @@ def progress_bar(percent):
     filled = rounded(Fraction(percent, 10))
     return "🟩" * filled + "⬜" * (10 - filled) + f" **{percent}%** · residuo {100-percent}%"
 
+def phase_checkbox_svg(kind, percent):
+    """Static, self-contained checkbox graphic: no script, external fonts or network dependencies."""
+    if kind == "done":
+        fill = stroke = "#1a7f37"
+        check = "#ffffff"
+    elif kind == "open":
+        fill, stroke, check = "none", "#8c959f", None
+    else:
+        light, dark = (229,231,235), (55,65,81)
+        fill = "#" + "".join(f"{rounded(Fraction(a*(100-percent)+b*percent,100)):02x}" for a,b in zip(light,dark))
+        stroke = fill
+        check = "#ffffff" if percent >= 65 else "#111827"
+    lines = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20">',
+        f'  <rect x="1.5" y="1.5" width="17" height="17" rx="3" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>',
+    ]
+    if check:
+        lines.append(f'  <path d="M5.5 10.1 8.5 13.1 14.5 7.1" fill="none" stroke="{check}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>')
+    lines.append("</svg>")
+    return "\n".join(lines) + "\n"
+
 def build_dashboard():
+    icons = {}
     phases = [
         ("5.1", "Interoperabilità"), ("5.2", "AI-Native"),
         ("5.3", "Evoluzione commerciale"), ("5.4", "PWA e fidelizzazione"),
@@ -154,19 +176,25 @@ def build_dashboard():
         c = counts[phase]
         lines.append(f"| {phase} — {name} | {label} | {c['done']} | {c['wip']} | {c['open']} | {c['out']} |")
     lines += ["", "### Checklist per fase", "",
-        "Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali, le attività ancora da avviare e le decisioni fuori perimetro. Nei titoli: ✅ **conclusa** (anche in perimetro ridotto), ☑︎ casella con spunta neutra per fase parzialmente completata (percentuale 🚧, non chiusa), ☐ casella vuota per fase da avviare. Lo stato della fase è distinto da quello dei singoli requisiti. I numeri dei gate rimandano alla [base di calcolo e alle evidenze](AVANZAMENTO-GATE.md).", ""]
+        "Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali, le attività ancora da avviare e le decisioni fuori perimetro. Nei titoli: ✅ **conclusa** (anche in perimetro ridotto), ☑︎ casella con spunta neutra per fase parzialmente completata (sfondo grigio da chiaro a più scuro con l’aumentare della percentuale 🚧, non chiusa), ☐ casella vuota per fase da avviare. Lo stato della fase è distinto da quello dei singoli requisiti. I numeri dei gate rimandano alla [base di calcolo e alle evidenze](AVANZAMENTO-GATE.md).", ""]
     for phase, name in phases:
         c = counts[phase]
         line = macro_lines[phase]
         title = f"{phase} — {name}"
         if line.startswith("| ✅ "):
             closure = "Chiusa ridotta" if "Chiusa ridotta" in line else "Conclusa"
-            display_title = f"✅ <strong>{title}</strong> · {closure}"
+            kind, percent, fallback = "done", 100, "✅"
+            display_title = f"<strong>{title}</strong> · {closure}"
         elif line.startswith("| 🚧 "):
-            display_title = f"☑︎ {title} · 🚧 {macro[phase]}% completato"
+            kind, percent, fallback = "wip", macro[phase], "☑︎"
+            display_title = f"{title} · 🚧 {percent}% completato"
         else:
-            display_title = f"☐ {title} · Da avviare"
-        lines += ["<details>", f"<summary>{display_title} · conclusi: {c['done']} · parziali: {c['wip']} · da avviare: {c['open']} · fuori perimetro: {c['out']}</summary>", ""]
+            kind, percent, fallback = "open", 0, "☐"
+            display_title = f"{title} · Da avviare"
+        icon_path = f"assets/roadmap-status/phase-{phase.replace('.', '-')}.svg"
+        icons[icon_path] = phase_checkbox_svg(kind, percent)
+        icon = f'<img src="{icon_path}" width="18" height="18" alt="{fallback}">'
+        lines += ["<details>", f"<summary>{icon} {display_title} · conclusi: {c['done']} · parziali: {c['wip']} · da avviare: {c['open']} · fuori perimetro: {c['out']}</summary>", ""]
         for group, heading in [
             ("done","Conclusi nel perimetro accettato"),
             ("wip","Work in progress... — evidenze e residuo"),
@@ -197,16 +225,24 @@ def build_dashboard():
             lines.append("")
         lines += ["</details>", ""]
     lines.append("<!-- dashboard:end -->")
-    return "\n".join(lines)
+    return "\n".join(lines), icons
 
 roadmap_path = PROJECT/"ROADMAP.md"
 roadmap_text = roadmap_path.read_text(encoding="utf-8")
 assert roadmap_text.count("<!-- dashboard:begin -->")==roadmap_text.count("<!-- dashboard:end -->")==1, "dashboard markers"
 pattern = re.compile(r"<!-- dashboard:begin -->.*?<!-- dashboard:end -->", re.S)
-expected_dashboard = build_dashboard()
+expected_dashboard, expected_icons = build_dashboard()
 if "--write-dashboard" in sys.argv:
     roadmap_text = pattern.sub(lambda _:expected_dashboard,roadmap_text)
     roadmap_path.write_text(roadmap_text,encoding="utf-8")
+    for rel, content in expected_icons.items():
+        path = PROJECT/rel
+        path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_text(content,encoding="utf-8")
+for rel, content in expected_icons.items():
+    path = PROJECT/rel
+    assert path.is_file() and not path.is_symlink() and path.read_text(encoding="utf-8")==content, (rel,"checkbox graphic out of sync")
+assert {str(path.relative_to(PROJECT)) for path in (PROJECT/"assets"/"roadmap-status").glob("phase-*.svg")} == set(expected_icons), "unexpected roadmap checkbox asset"
 def nonblank(text):
     return [line.rstrip() for line in text.splitlines() if line.strip()]
 assert nonblank(pattern.search(roadmap_text).group(0)) == nonblank(expected_dashboard), "dashboard out of sync: python3 ci/verify-project-governance.py --write-dashboard"

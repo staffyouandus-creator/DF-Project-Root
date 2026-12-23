@@ -27,11 +27,11 @@ La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti 
 
 ### Checklist per fase
 
-Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali, le attività ancora da avviare e le decisioni fuori perimetro. Nei titoli: ✅ **conclusa** (anche in perimetro ridotto), ☑︎ casella con spunta neutra per fase parzialmente completata (percentuale 🚧, non chiusa), ☐ casella vuota per fase da avviare. Lo stato della fase è distinto da quello dei singoli requisiti. I numeri dei gate rimandano alla [base di calcolo e alle evidenze](AVANZAMENTO-GATE.md).
+Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali, le attività ancora da avviare e le decisioni fuori perimetro. Nei titoli: ✅ **conclusa** (anche in perimetro ridotto), ☑︎ casella con spunta neutra per fase parzialmente completata (sfondo grigio da chiaro a più scuro con l’aumentare della percentuale 🚧, non chiusa), ☐ casella vuota per fase da avviare. Lo stato della fase è distinto da quello dei singoli requisiti. I numeri dei gate rimandano alla [base di calcolo e alle evidenze](AVANZAMENTO-GATE.md).
 
 
 <details>
-<summary>✅ <strong>5.1 — Interoperabilità</strong> · Conclusa · conclusi: 5 · parziali: 0 · da avviare: 0 · fuori perimetro: 0</summary>
+<summary><img src="assets/roadmap-status/phase-5-1.svg" width="18" height="18" alt="✅"> <strong>5.1 — Interoperabilità</strong> · Conclusa · conclusi: 5 · parziali: 0 · da avviare: 0 · fuori perimetro: 0</summary>
 
 #### Conclusi nel perimetro accettato
 
@@ -44,7 +44,7 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 </details>
 
 <details>
-<summary>✅ <strong>5.2 — AI-Native</strong> · Chiusa ridotta · conclusi: 1 · parziali: 0 · da avviare: 0 · fuori perimetro: 7</summary>
+<summary><img src="assets/roadmap-status/phase-5-2.svg" width="18" height="18" alt="✅"> <strong>5.2 — AI-Native</strong> · Chiusa ridotta · conclusi: 1 · parziali: 0 · da avviare: 0 · fuori perimetro: 7</summary>
 
 #### Conclusi nel perimetro accettato
 
@@ -63,7 +63,7 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 </details>
 
 <details>
-<summary>☑︎ 5.3 — Evoluzione commerciale · 🚧 80% completato · conclusi: 3 · parziali: 1 · da avviare: 0 · fuori perimetro: 2</summary>
+<summary><img src="assets/roadmap-status/phase-5-3.svg" width="18" height="18" alt="☑︎"> 5.3 — Evoluzione commerciale · 🚧 80% completato · conclusi: 3 · parziali: 1 · da avviare: 0 · fuori perimetro: 2</summary>
 
 #### Conclusi nel perimetro accettato
 
@@ -95,7 +95,7 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 </details>
 
 <details>
-<summary>☑︎ 5.4 — PWA e fidelizzazione · 🚧 53% completato · conclusi: 0 · parziali: 4 · da avviare: 0 · fuori perimetro: 0</summary>
+<summary><img src="assets/roadmap-status/phase-5-4.svg" width="18" height="18" alt="☑︎"> 5.4 — PWA e fidelizzazione · 🚧 53% completato · conclusi: 0 · parziali: 4 · da avviare: 0 · fuori perimetro: 0</summary>
 
 #### Work in progress... — evidenze e residuo
 
@@ -154,7 +154,7 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 </details>
 
 <details>
-<summary>☑︎ 5.5 — Performance e qualità · 🚧 17% completato · conclusi: 0 · parziali: 3 · da avviare: 3 · fuori perimetro: 0</summary>
+<summary><img src="assets/roadmap-status/phase-5-5.svg" width="18" height="18" alt="☑︎"> 5.5 — Performance e qualità · 🚧 17% completato · conclusi: 0 · parziali: 3 · da avviare: 3 · fuori perimetro: 0</summary>
 
 #### Work in progress... — evidenze e residuo
 
@@ -204,7 +204,7 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 </details>
 
 <details>
-<summary>☐ 6 — Frontend definitivo · Da avviare · conclusi: 0 · parziali: 2 · da avviare: 3 · fuori perimetro: 0</summary>
+<summary><img src="assets/roadmap-status/phase-6.svg" width="18" height="18" alt="☐"> 6 — Frontend definitivo · Da avviare · conclusi: 0 · parziali: 2 · da avviare: 3 · fuori perimetro: 0</summary>
 
 #### Work in progress... — evidenze e residuo
 
