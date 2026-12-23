@@ -2,6 +2,13 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Audit in sola lettura «Altre occasioni da non perdere»
+
+- Owner chiede uniformazione delle pagine con snapshot, homepage esplicitamente esclusa, con aggiunta di offerte dello stesso brand e conteggio coerente nella directory; su richiesta, eseguire prima audit approfondito e non implementare ancora.
+- Riscontro sorgente: Offerte, Categorie e Collezioni (Natale inclusa) hanno una selezione supplementare distinta, con provenienza e criteri contestuali; in flusso ordinario può occupare lo slot commerciale già previsto, non una quota ulteriore. Brand usa un lettore stretto in sola osservazione, quindi non deve richiamare tale aggiornamento. Directory e Preferiti Brand attualmente condividono solo il conteggio primario.
+- Rischio riprodotto sinteticamente: filtro sullo sconto prima della deduplicazione può mantenere una quotazione scontata più vecchia, malgrado una rilevazione valida più recente priva di sconto. Nessuna prova che sia avvenuto sul sito reale. Proposta Brand: lettura dei soli snapshot esistenti, marca esplicita e mercato esatto, prima selezione della rilevazione più recente, esclusione delle sovrapposizioni globali, conteggi e paginazione coerenti. Eventuale modifica trasversale dei filtri da valutare separatamente.
+- [QA](docs/project/QA-EVIDENZE.md). Audit completo e fixture custoditi privatamente. Nessun sorgente modificato, deploy, richiesta provider, nuova release o gate. 5.3.1 resta sospeso su richiesta owner.
+
 ## 23 dicembre 2026 — Chiusura rifiniture Account Center (accettata)
 
 - Alle 13:54 CET l’owner conferma il funzionamento complessivo e chiede espressamente la chiusura dell’argomento. Evidenze operative separate: cron LKI riuscito alle 13:14, migrazione additiva MySQL effettuata e postcheck strutturale positivo, preferenza notifiche attiva e browser collegato. Collaudi sintetici e finali dell’owner distinti; nessun probe autonomo o attestazione di tutti i flussi E2E reali.

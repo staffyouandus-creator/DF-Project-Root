@@ -63,3 +63,7 @@ La v3.7.46 stabilizza specifiche superfici e rifiniture Account ma **non** costi
 ## Linguaggio rivolto al consumatore (decisione owner, 23 dicembre 2026)
 
 La persona deve capire il vantaggio, lo stato e l'azione utile: preferire «Dispositivi associati», «Ultimo prezzo rilevato», «Verifica su Amazon» a nomi di database, API, snapshot, codici HTTP o diagnosi di sviluppo. Non eliminare le avvertenze di accuratezza, riconnessione, compatibilità, privacy e conferma delle operazioni. Riservare informazioni tecniche utili a Admin e Developer; non cambiare le guardie per semplificare il testo. Applicare questa regola alle sette lingue e verificarla nelle future iterazioni UX, senza anticipare restyling generale.
+
+## Occasioni aggiuntive nelle superfici snapshot (decisione owner, 23 dicembre 2026)
+
+La sezione «Altre occasioni da non perdere» deve essere coerente nelle pagine con snapshot, esplicitamente esclusa la homepage. Preservare la distinzione tra selezione primaria e supplementare e la pertinenza: Brand stesso marchio/mercato, deduplica globale, conteggio della directory comprensivo delle alternative effettivamente mostrate. Non aggiungere automaticamente griglie estranee a scheda ASIN, ricerca/comparazione e account, che hanno finalità distinte. Risultati non disponibili non inventati. Audit consegnato, nessuna implementazione anticipata.

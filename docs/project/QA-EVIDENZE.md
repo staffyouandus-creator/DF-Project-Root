@@ -108,6 +108,11 @@ Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata 
 - 13:54 CET: owner conferma esito complessivo soddisfacente e chiusura. Precedenti schermate attestano successo cron LKI, postcheck MySQL e connessione browser; distinguere da test end-to-end indipendenti, non eseguiti. Collaudi sintetici dei singoli candidati già riportati, senza sommare suite sovrapposte.
 - Consolidamento: 1.661/1.661 file, 25 modifiche e un nuovo SVG rispetto ai 1.660 file Lucide. Verifiche complete dei blob Git/percorsi/byte sul remoto privato e inventario SHA-256 locale; replay cumulativo e rollback 1.661/1.661 e 1.660/1.660 con rimozione esplicita dell’unico nuovo file. Nessuna pubblicazione codice privato, nessun altro gate o modifica schema.
 
+## Audit «Altre occasioni da non perdere» — 23 dicembre 2026
+
+- Baseline accettata 1.661/1.661 percorsi e SHA-256 verificati, rimasta immutata. PHP WASM 8.0.30 e 8.4.28: 38/38 casi per runtime su logiche esistenti, sette lingue, Brand corrente, selezioni tematiche e filtri; seconda suite 29/29 per runtime, sovrapposta in parte, verifica il difetto filtro-sconto prima della deduplicazione e i sette mercati. TTL di fixture 4 e 12 ore, non impostazione reale verificata.
+- Evidenza sintetica: un'osservazione scontata precedente può essere mantenuta pur essendovi una più recente non scontata. Non si dichiara regressione live senza prova. Proposta per Brand senza nuovi aggiornamenti commerciali e con conteggio deduplicato, non ancora implementata. Nessun DB reale, provider, deploy o nuovo gate.
+
 ## QA pubblica a budget zero
 
 | Perimetro | Evidenza |

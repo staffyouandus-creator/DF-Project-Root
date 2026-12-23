@@ -40,6 +40,8 @@ Gli identificativi di seguito organizzano le decisioni del dossier. Non riassegn
 
 | ADR-28 | Chiusura del ciclo correttivo Account Center | Consolidare sorgente privato accettato senza nuova release e senza riaprire LKI salvo evidenze; salvaguardare preferenza notifiche, audit, retention e testi consumatore; riprendere 5.3.1 | Accettata 23 dicembre 2026 alle 13:54 CET |
 
+| ADR-29 | Uniformare «Altre occasioni da non perdere» nelle pagine con snapshot, esclusa homepage | Necessità dichiarata dall’owner; offerte Brand effettivamente della marca, conteggio complessivo coerente, nessun duplicato. Applicazione alle selezioni commerciali pubbliche, superfici con intenti diversi da valutare senza modifiche implicite; nessuna nuova quota o rilassamento dei controlli. | Regola registrata il 23 dicembre 2026; audit concluso, implementazione da approvare |
+
 ## Alternative non selezionate / non attivate
 
 Microservizi distribuiti e nuovi database o infrastrutture non sono necessari per l'obiettivo attuale. Ricerche semantiche avanzate, librerie alternative, modelli AI, cron/service provider e design system di terze parti sono valutazioni storiche o future subordinate ai gate, non dipendenze obbligatorie già introdotte. Deal Score e storico prezzi permanente sono esplicitamente fuori perimetro. Il mantenimento della storia Git non autorizza l'esposizione di nuovi materiali strategici né la cancellazione del repository storico.

@@ -11,7 +11,7 @@
 
 **Primo requisito da completare:** 5.3.1 — ricerca intelligente MySQL; successivamente 5.4 residue. [6.2 — Lucide Icons (100%, 4/4 gate)](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) concluso e accettato il 23 dicembre, senza anticipare il restyling generale né nuova numerazione di release.
 
-**Nota operativa:** rifiniture Account Center chiuse e accettate dall’owner alle 13:54 del 23 dicembre. Riprendere 5.3.1 dalla baseline privata accettata, senza riaprire LKI o migrazione notifiche in assenza di regressioni. Nessun cambiamento ai 34 requisiti né ai 45 gate.
+**Nota operativa:** Account Center accettato. Prima di riprendere 5.3.1 l’owner richiede l’audit e la rifinitura Brand «Altre occasioni da non perdere»: audit in sola lettura concluso, intervento da autorizzare. 34 requisiti originari e 45 gate invariati.
 
 <!-- dashboard:begin -->
 ## Cruscotto di avanzamento
