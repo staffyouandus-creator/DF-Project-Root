@@ -2,6 +2,11 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Priorità di ripartenza: 6.2 Lucide Icons
+
+- Responsabile indica il restante 50% di 6.2 come primo requisito del prossimo ciclo; piano [mirato e verificabile](docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md), roadmap, guida, ADR, quadro, QA e UI aggiornati. Preflight obbligatorio e approvazione del mockup prima dell'integrazione; non implica restyling generale.
+- Kit autonomo privato da riallineare al dossier corrente. Nessuna modifica ai 34 ID, ai 45 gate, alle evidenze, alle percentuali o alla baseline v3.7.46; nessuna nuova release assegnata.
+
 ## 23 dicembre 2026 — Gerarchia tipografica delle checklist
 
 - Grassetto riservato ai titoli e alle percentuali; residuo e rapporto dei gate raggruppati tra parentesi, voci spuntate e vuote in peso normale. Generazione, regola permanente e controlli aggiornati; stati, percentuali e gate invariati.

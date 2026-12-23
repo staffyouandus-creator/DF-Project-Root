@@ -23,9 +23,12 @@ I 34 requisiti sono classificati nella [matrice](ROADMAP.md): **8 C**, **1 C/R**
 
 ## 2. Sequenza operativa raccomandata
 
+**Priorità operativa approvata il 23 dicembre:** il primo punto da completare è [6.2 — Lucide Icons](PROSSIMO-INTERVENTO-6.2-LUCIDE.md), attualmente 50% (2/4 gate). Il preflight di salvaguardia precede ogni modifica, ma non autorizza nuovi interventi P0; le verifiche di 5.3/5.4 seguono la chiusura mirata di 6.2.
+
 | Priorità | Lavoro | Gate / risultato verificabile |
 |---|---|---|
 | P0 — Salvaguardia | Identità baseline realmente installata, continuità e protezione degli asset; verifica sicurezza del runtime, legittimità delle fonti e perimetro CI | Prova privata di versione/corrispondenza, nessun accesso non autorizzato; inventario e decisione su rischi infrastrutturali senza deploy |
+| Primo requisito — 6.2 Lucide Icons | Inventario delle icone, uniformazione approvata, integrazione controllata | Gate 3 e 4, mockup, prove UI/accessibilità e non regressione; [piano operativo](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) |
 | P1 — 5.3/5.4 residue | Percorso ricerca MySQL, conservazione/expiry naturale LKI, limite manuale deciso, Web Push e sincronizzazione | [Gate QA](QA-EVIDENZE.md) con evidenze sintetiche/operative separate; niente nuove chiamate provider solo per collaudo grafico. Coupon automatico non riattivato; segnalazioni non riproposte |
 | P2 — 5.5 | Misurare prima di ottimizzare: runtime, query, CWV, SEO, errori, accessibilità, consenso e asset | Misure baseline/dopo su percorsi rappresentativi; obiettivi documentati; regressioni e rollback, nessun dato riservato pubblico |
 | P3 — 6 | Design system e frontend definitivo | Inventario componenti e preferenze già approvate, mockup prima del codice, demo sintetica, implementazione progressiva e 7 lingue |
@@ -61,4 +64,4 @@ Queste sono **proposte di metodo o mitigazioni** collegate alle priorità già a
 
 ## 5. Per la prossima sessione
 
-Prima di qualsiasi nuova release, leggere baseline/checkpoint, roadmap corrente, [verifiche residue](QA-EVIDENZE.md), [rischi](AUDIT-COMPLETEZZA-2026-12-23.md), [protocollo](PROTOCOLLO-AGGIORNAMENTI.md). Iniziare dai gate P0/P1 verificabili senza toccare il sito. Riutilizzare test ed evidenze attendibili; non riaprire C/LKI o replatform solo per cambiare nomi. Ogni gate deve avere esito, limite o decisione esplicita, non una percentuale presunta.
+Prima di qualsiasi nuova release, leggere baseline/checkpoint, roadmap corrente, [verifiche residue](QA-EVIDENZE.md), [rischi](AUDIT-COMPLETEZZA-2026-12-23.md), [protocollo](PROTOCOLLO-AGGIORNAMENTI.md). Prima effettuare il preflight della baseline, poi iniziare il [gate 3 del requisito 6.2](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) in sola lettura. Completare 6.2 secondo il piano approvato e solo successivamente riprendere P1. Non è autorizzata una modifica del runtime o il restyling generale. Riutilizzare test ed evidenze attendibili; non riaprire C/LKI o replatform solo per cambiare nomi. Ogni gate deve avere esito, limite o decisione esplicita, non una percentuale presunta.

@@ -28,6 +28,8 @@ Gli identificativi di seguito organizzano le decisioni del dossier. Non riassegn
 
 | ADR-22 | Draft privata per sorgenti completi | Root e QA pubbliche restano sanificate; fonte di sviluppo privata, kit offline indipendente, storia preservata; nessun costo o CI privata implicita | Approvata il 23 dicembre 2026 |
 
+| ADR-23 | Completare 6.2 Lucide Icons come primo requisito del prossimo ciclo | 50% (2/4 gate); anticipare soltanto l'inventario e l'integrazione approvata delle icone, con test e salvaguardia, prima di 5.3/5.4 | Priorità approvata il 23 dicembre 2026; [piano mirato](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) |
+
 ## Alternative non selezionate / non attivate
 
 Microservizi distribuiti e nuovi database o infrastrutture non sono necessari per l'obiettivo attuale. Ricerche semantiche avanzate, librerie alternative, modelli AI, cron/service provider e design system di terze parti sono valutazioni storiche o future subordinate ai gate, non dipendenze obbligatorie già introdotte. Deal Score e storico prezzi permanente sono esplicitamente fuori perimetro. Il mantenimento della storia Git non autorizza l'esposizione di nuovi materiali strategici né la cancellazione del repository storico.

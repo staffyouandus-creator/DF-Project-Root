@@ -9,6 +9,8 @@
 - [Audit di completezza del 23 dicembre](AUDIT-COMPLETEZZA-2026-12-23.md): evidenze, rischi e interventi documentali.
 - [Registro delle decisioni](DECISIONI.md): scelte vincolanti e motivazioni.
 
+**Primo requisito da completare:** [6.2 — Lucide Icons (50%, 2/4 gate)](PROSSIMO-INTERVENTO-6.2-LUCIDE.md). Priorità approvata il 23 dicembre: audit delle icone, design da approvare, integrazione e collaudo; non implica apertura del restyling generale né nuova release.
+
 <!-- dashboard:begin -->
 ## Cruscotto di avanzamento
 
@@ -316,12 +318,13 @@ Legenda: **C** concluso nel perimetro accettato; **P** documentato o parzialment
 | Tranche di lavoro | Obiettivo | Esito richiesto prima di accorpamento/rilascio |
 |---|---|---|
 | 0 — Baseline | Allineare .46 e distinguere evidenze già acquisite | Inventari e checkpoint, niente riapertura di LKI o C |
-| 1 — Verifiche residue 5.3/5.4 | Recuperare prove su percorso ricerca, coupon già ammessi, Web Push e sincronizzazione | Esiti documentati o deroga esplicita, senza nuove integrazioni |
-| 2 — 5.5 | Audit misurato e ottimizzazioni mirate | Performance, SEO, errori, accessibilità, immagini proprie, analytics minimizzata e collaudi |
-| 3 — 6 | Progettare e realizzare frontend definitivo | Mockup approvato, token, transizione incrementale e parità funzionale |
-| 4 — 7 | Collaudo globale e chiusura | Gate accettati, evidenze, limitazioni, documentazione e kit finale |
+| 1 — 6.2 Lucide Icons | Completare il restante 50% (gate 3 e 4) | [Inventario, approvazione del design, integrazione e collaudo](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) |
+| 2 — Verifiche residue 5.3/5.4 | Recuperare prove su percorso ricerca, coupon già ammessi, Web Push e sincronizzazione | Esiti documentati o deroga esplicita, senza nuove integrazioni |
+| 3 — 5.5 | Audit misurato e ottimizzazioni mirate | Performance, SEO, errori, accessibilità, immagini proprie, analytics minimizzata e collaudi |
+| 4 — Resto della fase 6 | Progettare e realizzare frontend definitivo | Mockup approvato, token, transizione incrementale e parità funzionale |
+| 5 — 7 | Collaudo globale e chiusura | Gate accettati, evidenze, limitazioni, documentazione e kit finale |
 
-Questa sequenza è una proposta operativa, non un elenco di lavori già conclusi; non implica cinque release né scadenze fisse. Accorpare gli interventi compatibili per minimizzare l'impatto sull'utente, ma non comprimere i collaudi. La pulizia DB è una possibile attività separata, non autorizza DDL o cancellazioni. Nessun budget aggiuntivo, nuovo provider o produzione automatica.
+Questa sequenza è una proposta operativa, non un elenco di lavori già conclusi; non implica una release per tranche né scadenze fisse. Accorpare gli interventi compatibili per minimizzare l'impatto sull'utente, ma non comprimere i collaudi. La pulizia DB è una possibile attività separata, non autorizza DDL o cancellazioni. Nessun budget aggiuntivo, nuovo provider o produzione automatica.
 
 ## Come aggiornare
 

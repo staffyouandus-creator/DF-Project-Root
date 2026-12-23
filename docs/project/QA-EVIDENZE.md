@@ -58,6 +58,7 @@ La CI Root controlla la documentazione corrente, la matrice dei 34 ID, la regola
 | Accessibilità | Tastiera/focus, semantica, contrasto, testo, comportamento mobile, scorrimento |
 | Analytics first-party | Verificare consenso prima della raccolta, revoca, minimizzazione, aggregazione, finalità, copertura locale e assenza di dati non autorizzati; integrazione esistente non dimostra lo scopo first-party |
 | Immagini proprie | Diritto/provenienza, resa e dimensioni responsive, confronto byte e LCP/visual; non ripubblicare immagini di terzi non autorizzate |
+| 6.2 Lucide Icons (primo requisito da completare) | Audit/inventario icone e provenienze, mockup approvato, compatibilità, integrazione progressiva, test desktop/mobile di azioni, accessibilità e regressioni; [piano mirato](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) |
 | Fase 6 e design system | Mockup approvato, token/componenti/stati, librerie motivate e licenze, grafici su dati ammessi, verifica sette lingue, tastiera e parità desktop/mobile |
 | Continuità e hosting | Verificare baseline effettiva, versione/estensioni runtime supportato e disponibilità hosting, prova ripristino privata, backup e rollback; nessun cambio non autorizzato |
 | Rilascio | Precheck, diff e manifest, rollback, patch installata e conferma della versione e del collaudo |
