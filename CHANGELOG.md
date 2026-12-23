@@ -2,6 +2,13 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Account Center: correzioni e rifiniture candidate
+
+- Per priorità indicata dall’owner, verifica e correzione prima di riprendere 5.3.1. Titoli scheda sincronizzati con le otto sezioni, testi estesi, CTA preferiti e prefisso ASIN, segnaposto vettoriale localizzato, collezioni/brand su griglia responsiva fino a quattro colonne, conteggi da snapshot disponibili e bandiere rimosse (mercato identificabile).
+- Avvisi: salvataggio soglia vuota conserva l’intento come preferito da configurare, rispettando quota e atomicità, senza memorizzare soglia fittizia. Preset attivi solo con prezzo verificato, altrimenti disabilitati con spiegazione quando non impostato un valore. Gruppi distinti, identità centrata, griglia 4/3/2/1 e controllo prezzo adattivo.
+- Candidato privato 7 sostituzioni + 1 asset; 1.661 file verificati con manifest, precheck e rollback a 1.660 file. **Nessuna nuova versione di produzione**, nessun deploy, schema, runtime, quote o richiesta al provider. L’installato e l’accettazione finale non sono ancora attestati.
+- [QA sintetica](docs/project/QA-EVIDENZE.md): 1.514/1.514 asserzioni browser, 137/137 casi store/payload per ciascuna runtime PHP WASM, 633/633 parser PHP per runtime, fixture isolate di preset, callback e conteggi. Nessun test MySQL live. 5.3.1 resta 20% (1/5 gate); 6.2 resta concluso, nessun altro gate modificato.
+
 ## 23 dicembre 2026 — 5.3.1 ricerca MySQL: audit source-only e fixture
 
 - Ricostruito il percorso Search/Compare: il motore snapshot MySQL è fallback Search condizionato, non motore primario né sostituzione del confronto tra mercati. La cache delle risposte API esatte è distinta.

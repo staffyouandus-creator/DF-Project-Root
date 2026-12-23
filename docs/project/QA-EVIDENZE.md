@@ -39,6 +39,13 @@ Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata 
 - 301/301 casi distinti ciascuno in PHP WASM 8.0.30 e 8.4.28 (602/602 esecuzioni): sette mercati, query localizzate, ASIN, filtri e ranking di proiezione, scadenze, prezzi/valuta invalidi, deduplicazione, selezione o rifiuto del fallback. TTL configurato con fixture; nessuna interrogazione MySQL reale o richiesta provider.
 - I filtri interni non dimostrano copertura pubblica; il fallback attuale è limitato e non sostituisce una risposta riuscita. Gate 2–5 residui: percorso effettivo con autorizzazione, copertura pubblica, integrazione MySQL e quantità richieste, misure e decisione sul perimetro. Resta 1/5, 20%; nessuna modifica applicativa. Report/fixture dettagliati solo in Draft privata.
 
+## Account Center — candidato di rifinitura (23 dicembre 2026)
+
+- 7 sostituzioni e 1 SVG, manifest applicativo v3.7.46 immutato; 1.661/1.661 file replay candidato, 1.660/1.660 rollback, precheck Python con rifiuto dello stato non corrispondente; PowerShell non eseguito nativamente.
+- PHP WASM 8.0.30 e 8.4.28: 633/633 parser per runtime, JS syntax PASS. Store e payload con adattatore PDO sintetico: 137/137 casi per runtime, inclusi soglia vuota, limite, sessione, mismatch della soglia simulato e rollback. Callback 9/9, preset 120/120, conteggi 70/70 fixture.
+- Vista PHP e JS/CSS reali in Chromium con shell semplificata e risposte sintetiche: 1.358/1.358 asserzioni su 42 combinazioni di sette lingue e sei larghezze (320–1600 px); 156/156 aggiuntive, tastiera, filtri, prezzo limite e titolo ospite. Nessun overflow riscontrato nei casi; nessuna richiesta provider ha raggiunto la rete. Non è verifica concorrente MySQL reale o collaudo di produzione.
+- Candidate: titoli, preferiti, conteggi disponibili, placeholder, gruppi e soglia vuota. Nessuna nuova release; attendere precheck e collaudo finale dell’owner. Consultare solo privatamente manifest ed evidenze ripetibili; non riaprire altri gate.
+
 ## QA pubblica a budget zero
 
 | Perimetro | Evidenza |

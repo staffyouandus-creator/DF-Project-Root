@@ -11,6 +11,8 @@
 
 **Primo requisito da completare:** 5.3.1 — ricerca intelligente MySQL; successivamente 5.4 residue. [6.2 — Lucide Icons (100%, 4/4 gate)](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) concluso e accettato il 23 dicembre, senza anticipare il restyling generale né nuova numerazione di release.
 
+**Nota operativa:** prima di riprendere 5.3.1, completare precheck e accettazione delle rifiniture Account Center richieste dall’owner (candidato del 23 dicembre). Nessun cambiamento ai 34 requisiti né ai 45 gate.
+
 <!-- dashboard:begin -->
 ## Cruscotto di avanzamento
 
