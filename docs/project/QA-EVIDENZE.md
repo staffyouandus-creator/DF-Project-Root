@@ -80,6 +80,12 @@ Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata 
 - Cinque sostituzioni, 22 prerequisiti invariati; replay candidato e rollback 1.661/1.661, 27/27 precheck, manifest e archivi. PHP WASM 8.0.30/8.4.28: 88/88 scheduler, riarmo e Bridge effettivi con PDO sintetico, 55/55 dispatcher Admin, renderer e protezione degli audit per runtime (286 esecuzioni). Test positivi e negativi di lock, rollback atomico, autorizzazione, flag storico, scadenze, autenticità e clock; nuovo ciclo firmato necessario, 204 simulato, nessuna cancellazione prodotto o riarmo ripetuto. SHA e script privati, nessuna prova MySQL/provider reale.
 - Non dichiarare ripristino operativo prima di nuovo cron firmato, diagnostica e collaudo owner. Nessuna modifica degli altri gate.
 
+## LKI — compatibilità hosting approvata (23 dicembre 2026)
+
+- Entrambe le basi candidate verificate: 1.661/1.661 file replay e rollback, precheck 27/27 più manifest/archivi, rifiuto stato errato. Quattro sostituzioni dopo il riarmo oppure otto sopra la sesta; stesso candidato finale.
+- PHP WASM 8.0.30/8.4.28: 198/198 casi validatore/config e HMAC dei due cron Account immutati; 89/89 casi scheduler/riarmo/Bridge con il nuovo modo esplicito, 205/205 casi Dashboard e ripristino e 55/55 dispatcher/renderer e audit per ciascun runtime. Fixture PDO sintetiche, nessun MySQL live. Preservati i rifiuti di modi non autorizzati, confine assente/ampio, path non canonico, link, chiavi/schema errati, firma invalida, e blocco indipendente hard retention.
+- Eccezione accettata esplicitamente dall’owner, senza prova indipendente di isolamento OS. Non affermare equivalenza di sicurezza o ripristino lato hosting; verificare precheck, diagnostica e cron firmato. Nessun nuovo gate né release.
+
 ## QA pubblica a budget zero
 
 | Perimetro | Evidenza |

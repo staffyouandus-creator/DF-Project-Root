@@ -2,6 +2,12 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Compatibilità hosting LKI approvata (candidato separato)
+
+- Dopo due riscontri di variazione dei permessi osservati dall’owner, quest’ultimo ha autorizzato esplicitamente la compatibilità della sola configurazione LKI con il modo standard dell’hosting. Confrontato il cron Account esistente: lettura canonica e verifica file/metadati con POST firmato HMAC e timestamp; LKI mantiene dominio di firma, segreti distinti, endpoint, frequenza e tutte le altre guardie. Nessun aggiornamento dei Worker o riuso di chiavi.
+- Eccezione circoscritta al file protetto canonico e al confine PHP esplicito, non attivabile da HTTP/JSON. La modalità preferita resta quella già collaudata; la compatibilità riduce la riservatezza OS, senza affermare isolamento multi-tenant equivalente. Card e diagnostica distinguono compatibilità da conformità preferita, non ripristinano inutilmente il modo accettato.
+- Quattro sostituzioni sopra la candidata riarmo, oppure otto sopra la sesta con rollback dedicato; nessun cambiamento alla retention, quote, schema, runtime, dati o gate. [QA](docs/project/QA-EVIDENZE.md). Non dichiarare ripristino fino al riarmo autorizzato e al successivo cron firmato sano.
+
 ## 23 dicembre 2026 — LKI: persistenza dei permessi hosting da accertare
 
 - Due riscontri owner distinti: configurazione con permesso conforme alle 12:37, nuovamente non conforme alle 12:59. Nessuna evidenza che l’applicazione lo abbia modificato; il meccanismo dell’hosting resta da accertare. Il riarmo autorizzato non deve forzare l’attivazione in assenza dei prerequisiti. Richiesto chiarimento sulla possibilità di mantenere il permesso collaudato o utilizzare un deposito protetto equivalente; nessun allentamento di guardie, modifica chiavi o nuova release.
