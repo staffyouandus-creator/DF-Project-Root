@@ -34,9 +34,11 @@ Gli identificativi di seguito organizzano le decisioni del dossier. Non riassegn
 
 | ADR-25 | Accettazione e chiusura di 6.2 Lucide Icons | Precheck e collaudo finale confermati dal responsabile; 4/4 gate; 49 sostituzioni nella base privata v3.7.46, manifest invariato; riprendere 5.3.1 e 5.4. | Accettata il 23 dicembre 2026, [evidenze](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) |
 
-| ADR-26 | Persistenza MySQL della preferenza notifiche Account distinta dall’iscrizione del dispositivo | Conservare la scelta oltre cookie, logout e scadenza delle iscrizioni; migrazione additiva dedicata esplicitamente autorizzata, opt-in esistente preservato, opt-out globale vincolante. Il consenso browser e i dispositivi restano separati. | Preparazione approvata il 23 dicembre 2026; esecuzione e collaudo operativo pendenti |
+| ADR-26 | Persistenza MySQL della preferenza notifiche Account distinta dall’iscrizione del dispositivo | Conservare la scelta oltre cookie, logout e scadenza delle iscrizioni; migrazione additiva dedicata esplicitamente autorizzata, opt-in esistente preservato, opt-out globale vincolante. Il consenso browser e i dispositivi restano separati. | Approvata e migrata il 23 dicembre 2026, accettazione complessiva owner; non ripetere DDL/backfill |
 
 | ADR-27 | Linguaggio al consumatore senza dettagli tecnici interni | Spiegare azione e conseguenza nell’esperienza di acquisto; preservare avvisi verificabili, riservare diagnostica a Admin e Developer; nessun cambio dei contratti sottostanti. | Vincolante dal 23 dicembre 2026 |
+
+| ADR-28 | Chiusura del ciclo correttivo Account Center | Consolidare sorgente privato accettato senza nuova release e senza riaprire LKI salvo evidenze; salvaguardare preferenza notifiche, audit, retention e testi consumatore; riprendere 5.3.1 | Accettata 23 dicembre 2026 alle 13:54 CET |
 
 ## Alternative non selezionate / non attivate
 

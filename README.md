@@ -16,6 +16,7 @@
 - Transizione C al monolite modulare completata nelle quattro tranche v3.7.45.24–.27. Il portale mantiene PHP/MySQL e le superfici Next.js già consolidate.
 - Problema LKI risolto e collaudato sul sito nella famiglia v3.7.45.28; v3.7.46 consolida l'architettura, la gestione dei preferiti e degli alert e le ultime rifiniture UI. Nessuna verifica continua del prezzo in tempo reale promessa.
 - 632 modelli Next.js (170 superfici pubbliche e 462 catalogo); la promozione .46 ha ricostruito la parte interessata e verificato la parità.
+- Rifiniture Account Center accettate il 23 dicembre, cron LKI ripristinato e migrazione preferenza notifiche verificata secondo evidenze owner; sorgente completo accettato in Draft privata, 1.661 file. Nessuna nuova versione applicativa.
 - [Checkpoint v3.7.46](checkpoints/v3.7.46/README.md) e [roadmap corrente con requisiti e spunte](docs/project/ROADMAP.md).
 - [Roadmap storica approvata, 16 dicembre](docs/ROADMAP-APPROVATA-2026-12-16.md), mantenuta invariata; [checkpoint storico v3.7.41](checkpoints/v3.7.41/README.md).
 

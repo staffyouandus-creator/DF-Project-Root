@@ -103,6 +103,11 @@ Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata 
 - Owner: postcheck MySQL effettivo via screenshot, colonna e backfill coerenti; screenshot Account con preferenza attiva e browser collegato. Non è verifica indipendente o accettazione complessiva.
 - 13 sostituzioni; 1.661/1.661 replay/rollback, 32/32 precheck più manifest e checksum. 633/633 parser PHP, 140/140 controlli delle traduzioni effettive per ciascun runtime PHP WASM 8.0.30/8.4.28; JS 95/95 browser simulato, sette lingue, stati e messaggi (nessuna chiamata provider). 462/462 HTML statici e record invariati, tre fingerprint e sidecar ricalcolati. Nessun nuovo gate né prova live della candidata testi.
 
+## Chiusura Account Center (accettazione owner 23 dicembre 2026)
+
+- 13:54 CET: owner conferma esito complessivo soddisfacente e chiusura. Precedenti schermate attestano successo cron LKI, postcheck MySQL e connessione browser; distinguere da test end-to-end indipendenti, non eseguiti. Collaudi sintetici dei singoli candidati già riportati, senza sommare suite sovrapposte.
+- Consolidamento: 1.661/1.661 file, 25 modifiche e un nuovo SVG rispetto ai 1.660 file Lucide. Verifiche complete dei blob Git/percorsi/byte sul remoto privato e inventario SHA-256 locale; replay cumulativo e rollback 1.661/1.661 e 1.660/1.660 con rimozione esplicita dell’unico nuovo file. Nessuna pubblicazione codice privato, nessun altro gate o modifica schema.
+
 ## QA pubblica a budget zero
 
 | Perimetro | Evidenza |

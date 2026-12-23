@@ -32,3 +32,7 @@ Rilascio incrementale di 11 sostituzioni; rollback e cumulativa separati, istruz
 ## Addendum 23 dicembre — 6.2 Lucide Icons
 
 Intervento mirato accettato dall’owner dopo precheck e collaudo finale. Il manifest di versione applicativa resta v3.7.46; nessun nuovo numero di release. 49 sostituzioni, 1.660 file source-only verificati, 1.611 invariati. Inventario aggiornato custodito in Draft privata; commit di riferimento accettato `69036b589200ff3a4f83e0413c721edbbd006662`, base storica immutata. Nessun deploy automatico o verifica indipendente live. [Evidenze e limiti](../../docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md); prossimo requisito 5.3.1.
+
+## Addendum 23 dicembre — rifiniture Account Center accettate
+
+L’owner ha chiuso con esito positivo il ciclo alle 13:54 CET. Restano invariati versione v3.7.46 e manifest, 34 requisiti originari e 45 gate. Nuovo pin privato accettato `b2a048bc88860d89dd29d08e94b484b897dc75b7` (1.661 file, 25 sostituzioni e un nuovo file rispetto al pin Lucide). Cron e migrazione preferenza notifiche operativi secondo evidenze owner; nessuna ripetizione del riarmo/DDL o prova live autonoma. Inventario e rollback privati e [QA](../../docs/project/QA-EVIDENZE.md). Riprendere 5.3.1.

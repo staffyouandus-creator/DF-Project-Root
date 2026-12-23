@@ -4,7 +4,7 @@ Il portale è DealFinder; questo repository (staffyouandus-creator/DF-Project-Ro
 
 **Priorità del prossimo ciclo:** 5.3.1 — ricerca intelligente MySQL, quindi 5.4 residue. [6.2 — Lucide Icons](docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md) concluso, 4/4 gate, accettazione owner 23 dicembre. Conservare preflight, fixture e consenso esplicito per prove reali; non anticipare il restyling complessivo.
 
-Prima di riprendere 5.3.1, concludere il collaudo e l’accettazione delle rifiniture Account Center. Cron LKI ripristinato secondo owner; migrazione della sola preferenza notifiche eseguita manualmente e postcheck verificato da schermate owner. Candidata testi orientati al consumatore in attesa di accettazione. Riservare sempre dettagli tecnici a Admin/Developer e mantenere le avvertenze per l’acquisto. Nessuna promozione o distribuzione automatica. Vedi CHANGELOG e QA.
+Account Center concluso e accettato dall’owner alle 13:54 del 23 dicembre. Migrazione della sola preferenza notifiche già eseguita e verificata secondo owner; non ripetere DDL/backfill, riarmo o controlli straordinari. Riprendere 5.3.1 con audit e prove consentite; nessun deploy automatico o gate inventato. Riservare dettagli tecnici a Admin/Developer e mantenere le avvertenze per l’acquisto.
 
 ## Obbligo di tracciabilità
 

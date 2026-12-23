@@ -2,6 +2,12 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Chiusura rifiniture Account Center (accettata)
+
+- Alle 13:54 CET l’owner conferma il funzionamento complessivo e chiede espressamente la chiusura dell’argomento. Evidenze operative separate: cron LKI riuscito alle 13:14, migrazione additiva MySQL effettuata e postcheck strutturale positivo, preferenza notifiche attiva e browser collegato. Collaudi sintetici e finali dell’owner distinti; nessun probe autonomo o attestazione di tutti i flussi E2E reali.
+- Consolidamento privato rispetto al pin Lucide: 25 sostituzioni e un nuovo SVG (1.661 file). Verificati 1.660/1.660 blob del riferimento precedente e 1.661/1.661 blob, percorsi e byte del nuovo albero remoto rispetto all'inventario locale verificato. Pin Draft accettato `b2a048bc88860d89dd29d08e94b484b897dc75b7`; albero source `82959e3345ecd6e2fb1ec5cc7f20b34e1dc15d69`. Inventario e rollback cumulativi custoditi privatamente; non installarli sul riferimento corrente. Manifest applicativo sempre v3.7.46.
+- Chiusi gli interventi correttivi Account, LKI e testi pubblici nel perimetro richiesto. Non ripetere riarmo, ALTER o backfill. Conservare guardie, compatibilità hosting approvata, preferenza separata dalle iscrizioni e scelta di linguaggio per il consumatore. Nessun gate/release anticipati; roadmap invariata, prossima verifica 5.3.1 (20%, 1/5 gate) senza probe reale non autorizzato.
+
 ## 23 dicembre 2026 — Testi rivolti all’esperienza di acquisto (candidato)
 
 - Owner: esito SQL effettivo confermato da schermate phpMyAdmin, ALTER additiva INSTANT, migrazione e postcheck coerenti, nessuna perdita di iscrizioni nel backfill. Schermata Account successiva mostra preferenza attiva e browser collegato; precedente 409 in presenza del tetto dispositivi. Nessun probe indipendente, accettazione complessiva ancora pendente.
