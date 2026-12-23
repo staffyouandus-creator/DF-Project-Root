@@ -8,7 +8,7 @@
 
 **[Ripartire senza chat](docs/project/RIPARTENZA-SENZA-CHAT.md)** · **[Quadro d’insieme](docs/project/QUADRO-AVANZAMENTO.md)** · [Audit di completezza](docs/project/AUDIT-COMPLETEZZA-2026-12-23.md) · [Funzionalità da preservare](docs/project/REGISTRO-FUNZIONALITA.md)
 
-**Prossimo requisito da completare (decisione 23 dicembre):** [6.2 — Lucide Icons, 75%, 3/4 gate](docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md). Intervento mirato prima delle verifiche 5.3/5.4, senza anticipare il restyling generale.
+**Prossimo requisito da completare:** 5.3.1 — ricerca intelligente MySQL, poi 5.4 residue. [6.2 — Lucide Icons, 100%, 4/4 gate](docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md) concluso e accettato il 23 dicembre; versione applicativa v3.7.46 invariata. Nessun avvio del restyling generale.
 
 ## Stato corrente
 

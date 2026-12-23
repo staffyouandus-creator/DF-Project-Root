@@ -28,3 +28,7 @@ I test browser sono stati effettuati con API sintetiche e traffico provider bloc
 Rilascio incrementale di 11 sostituzioni; rollback e cumulativa separati, istruzioni verificate e nessuna cancellazione richiesta. Il repository pubblico tiene solo questo resoconto; sorgenti operativi, artefatti, log, configurazioni e dati reali non sono pubblicati qui.
 
 [Riferimento roadmap aggiornato](../../docs/ROADMAP-STATO-2026-12-22.md).
+
+## Addendum 23 dicembre — 6.2 Lucide Icons
+
+Intervento mirato accettato dall’owner dopo precheck e collaudo finale. Il manifest di versione applicativa resta v3.7.46; nessun nuovo numero di release. 49 sostituzioni, 1.660 file source-only verificati, 1.611 invariati. Inventario aggiornato custodito in Draft privata; commit di riferimento accettato `69036b589200ff3a4f83e0413c721edbbd006662`, base storica immutata. Nessun deploy automatico o verifica indipendente live. [Evidenze e limiti](../../docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md); prossimo requisito 5.3.1.

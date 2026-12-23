@@ -2,7 +2,7 @@
 
 Il portale è DealFinder; questo repository (staffyouandus-creator/DF-Project-Root) è il riferimento canonico pubblico del progetto. I sorgenti completi source-only sono conservati in [DF-Project-Draft](https://github.com/staffyouandus-creator/DF-Project-Draft), privata; non copiare il codice riservato in Root o QA. Leggere prima [la guida di ripartenza senza chat](docs/project/RIPARTENZA-SENZA-CHAT.md), il dossier, la roadmap corrente, il registro aggiornamenti e il checkpoint dell'ultima baseline accettata.
 
-**Priorità del prossimo ciclo:** [6.2 — Lucide Icons](docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md), 75% (3/4 gate). Gate 3 acquisito; concludere il gate 4 (mockup approvato e candidato collaudato sinteticamente, precheck byte dell’installato e accettazione finale residui), senza anticipare il restyling complessivo, prima dei successivi requisiti; conservare il preflight e non avviare modifiche estranee.
+**Priorità del prossimo ciclo:** 5.3.1 — ricerca intelligente MySQL, quindi 5.4 residue. [6.2 — Lucide Icons](docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md) concluso, 4/4 gate, accettazione owner 23 dicembre. Conservare preflight, fixture e consenso esplicito per prove reali; non anticipare il restyling complessivo.
 
 ## Obbligo di tracciabilità
 

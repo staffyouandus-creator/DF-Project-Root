@@ -9,12 +9,12 @@
 - [Audit di completezza del 23 dicembre](AUDIT-COMPLETEZZA-2026-12-23.md): evidenze, rischi e interventi documentali.
 - [Registro delle decisioni](DECISIONI.md): scelte vincolanti e motivazioni.
 
-**Primo requisito da completare:** [6.2 — Lucide Icons (75%, 3/4 gate)](PROSSIMO-INTERVENTO-6.2-LUCIDE.md). Priorità approvata il 23 dicembre: inventario verificato, mockup approvato e integrazione candidata; collaudo finale e accettazione residui; non implica apertura del restyling generale né nuova release.
+**Primo requisito da completare:** 5.3.1 — ricerca intelligente MySQL; successivamente 5.4 residue. [6.2 — Lucide Icons (100%, 4/4 gate)](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) concluso e accettato il 23 dicembre, senza anticipare il restyling generale né nuova numerazione di release.
 
 <!-- dashboard:begin -->
 ## Cruscotto di avanzamento
 
-> **34 requisiti originari** · ✅ **9 conclusi** (8 integrali + 1 in perimetro ridotto) · 🚧 10 parziali · ○ 6 da avviare · ⏸️ 1 sospeso · ↪ 6 ridimensionati · ❌ 2 esclusi.
+> **34 requisiti originari** · ✅ **10 conclusi** (9 integrali + 1 in perimetro ridotto) · 🚧 9 parziali · ○ 6 da avviare · ⏸️ 1 sospeso · ↪ 6 ridimensionati · ❌ 2 esclusi.
 
 La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti indicativi) riportano il valore esatto arrotondato e il residuo al 100%; non sono una stima delle ore. Un requisito parziale contribuisce alla percentuale anche se non ha ancora una spunta di chiusura. Il dettaglio espandibile separa le evidenze acquisite dal lavoro residuo. Un gate verificato sul codice o in laboratorio non equivale a una funzionalità collaudata in produzione. Per la fase 6 il restyling globale non è ancora avviato: le percentuali dei singoli interventi non costituiscono un avanzamento globale.
 
@@ -25,7 +25,7 @@ La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti 
 | 5.3 — Evoluzione commerciale | 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ **80%** · residuo 20% | 3 | 1 | 0 | 2 |
 | 5.4 — PWA e fidelizzazione | 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ **53%** · residuo 47% | 0 | 4 | 0 | 0 |
 | 5.5 — Performance e qualità | 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ **17%** · residuo 83% | 0 | 3 | 3 | 0 |
-| 6 — Frontend definitivo | ○ Restyling da avviare | 0 | 2 | 3 | 0 |
+| 6 — Frontend definitivo | ○ Restyling da avviare | 1 | 1 | 3 | 0 |
 
 ### Checklist per fase
 
@@ -205,21 +205,13 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 </details>
 
 <details>
-<summary><img src="assets/roadmap-status/phase-6.svg" width="18" height="18" alt="☐"> 6 — Frontend definitivo · Da avviare · conclusi: 0 · parziali: 2 · da avviare: 3 · fuori perimetro: 0</summary>
+<summary><img src="assets/roadmap-status/phase-6.svg" width="18" height="18" alt="☐"> 6 — Frontend definitivo · Da avviare · conclusi: 1 · parziali: 1 · da avviare: 3 · fuori perimetro: 0</summary>
+
+#### Conclusi nel perimetro accettato
+
+- 6.2 — ✅ **Lucide Icons** · v3.7.46 + intervento Lucide accettato 23 dicembre (manifest invariato) (C)
 
 #### Work in progress... — evidenze e residuo
-
-**6.2 — 🚧 Lucide Icons** · 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ **75%** · (residuo 25% · 3/4 gate)
-
-**Già acquisiti:**
-
-- [x] Icone Lucide già adottate nell’Account Center.
-- [x] Attribuzioni delle icone incluse nel sottoinsieme pubblico approvato.
-- [x] Inventario, provenienza, criteri di uniformazione e compatibilità preventiva verificati.
-
-**Da completare:**
-
-- [ ] Completare precheck dei file installati, collaudo finale UI/accessibilità e accettazione dell’owner del candidato Lucide.
 
 **6.4 — 🚧 Design System** · 🟩🟩🟩🟩⬜⬜⬜⬜⬜⬜ **40%** · (residuo 60% · 2/5 gate)
 
@@ -305,7 +297,7 @@ Legenda: **C** concluso nel perimetro accettato; **P** documentato o parzialment
 | 5.5.5 | ○ *Analytics first-party* |  | A — Da avviare | **Scopo originario:** Analytics first-party con statistiche aggregate, finalità chiare, consenso/revoca e privacy by design. **Valore aggiunto:** Misurare l’uso e la qualità del portale senza raccolta sproporzionata o dipendenza implicita da tracciamento di terzi. **Azione / gate:** L’eventuale tracciamento esistente non prova il requisito first-party. Definire metriche, minimizzazione, consenso e verifica prima di ogni adozione. |
 | 5.5.6 | ○ *Ottimizzazione immagini proprie* |  | A — Da avviare | **Scopo originario:** Ottimizzare solo immagini e asset proprietari/autorizzati con dimensioni e formati come WebP/AVIF quando opportuno. **Valore aggiunto:** Ridurre peso e tempi di caricamento mantenendo qualità visiva e responsive. **Azione / gate:** Inventario provenienza/diritti, misure byte/resa/LCP e confronto prima/dopo; nessuna redistribuzione di asset non autorizzati. |
 | 6.1 | ○ *Radix UI* |  | A — Da avviare | **Scopo originario:** Valutare primitive Radix UI selezionate per elementi accessibili (ad esempio dialoghi, menu, controlli) dove davvero utili. **Valore aggiunto:** Interazioni più consistenti e accessibili, evitando di reinventare comportamenti complessi. **Azione / gate:** Non introdurre automaticamente una nuova libreria: valutare necessità, compatibilità, licenze, peso, mockup e test; fase 6 non avviata globalmente. |
-| 6.2 | 🚧 Lucide Icons | v3.7.46 (adozione iconografia Account; non globale) | P — Work in progress... — 75% | **Scopo originario:** Rendere coerente l’iconografia Lucide nei componenti del portale, con etichette accessibili e gestione attribuzioni. **Valore aggiunto:** Linguaggio visivo riconoscibile e azioni intuitive senza accumulare set eterogenei. **Azione / gate:** Inventario verificato, mockup approvato, candidato integrato con QA sintetica. Precheck sui file installati e accettazione finale ancora residui; nessuna nuova release assegnata. [Gate](AVANZAMENTO-GATE.md). |
+| 6.2 | ✅ **Lucide Icons** | v3.7.46 + intervento Lucide accettato 23 dicembre (manifest invariato) | C | **Scopo originario:** Rendere coerente l’iconografia Lucide nei componenti del portale, con etichette accessibili e gestione attribuzioni. **Valore aggiunto:** Linguaggio visivo riconoscibile e azioni intuitive senza accumulare set eterogenei. **Azione / gate:** Inventario, mockup, integrazione e QA sintetica completati; precheck e collaudo finale confermati dall’owner (4/4). Nessuna verifica indipendente live. [Gate](AVANZAMENTO-GATE.md). |
 | 6.3 | ○ *Grafici SVG / Chart.js* |  | A — Da avviare | **Scopo originario:** Valutare grafici SVG o Chart.js per comparazioni attuali su osservazioni consentite, non uno storico permanente. **Valore aggiunto:** Rendere differenze e dati comparativi leggibili senza inventare serie temporali o nuove persistenze. **Azione / gate:** Definire dati ammissibili, correttezza, accessibilità e possibilità di fallback; niente storico prezzi o nuovi dataset. |
 | 6.4 | 🚧 Design System |  | P — Work in progress... — 40% | **Scopo originario:** Design System unitario: token di colore/spaziatura, tipografia, card, pulsanti, stati, componenti e responsive. **Valore aggiunto:** Coerenza dell’interfaccia, modifiche meno costose e regressioni minori nel tempo. **Azione / gate:** Fondazioni e rifiniture Account presenti; inventario comune, mockup approvato e integrazione progressiva verificata. Non riscrivere il frontend prima dell’approvazione. [Gate](AVANZAMENTO-GATE.md). |
 | 6.5 | ○ *Restyling DealSeek-inspired* |  | A — Da avviare | **Scopo originario:** Restyling definitivo responsive ispirato all’esperienza DealSeek, con una UI originale e senza duplicare asset o codice. **Valore aggiunto:** Portale più moderno e intuitivo, con navigazione e componenti coerenti, preservando il motore DealFinder. **Azione / gate:** Proporre e approvare mockup/design system prima delle modifiche generali; verificare tutte le funzioni esistenti, sette lingue, accessibilità e parità. |
@@ -317,8 +309,8 @@ Legenda: **C** concluso nel perimetro accettato; **P** documentato o parzialment
 | Tranche di lavoro | Obiettivo | Esito richiesto prima di accorpamento/rilascio |
 |---|---|---|
 | 0 — Baseline | Allineare .46 e distinguere evidenze già acquisite | Inventari e checkpoint, niente riapertura di LKI o C |
-| 1 — 6.2 Lucide Icons | Completare il restante 25% (gate 4: precheck, collaudo e accettazione) | [Inventario, approvazione del design, integrazione e collaudo](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) |
-| 2 — Verifiche residue 5.3/5.4 | Recuperare prove su percorso ricerca, coupon già ammessi, Web Push e sincronizzazione | Esiti documentati o deroga esplicita, senza nuove integrazioni |
+| 1 — 6.2 Lucide Icons | ✅ Concluso (4/4 gate, accettazione owner 23 dicembre) | [Evidenze e accettazione](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) |
+| 2 — Verifiche residue 5.3/5.4 | Recuperare prove su percorso ricerca MySQL, Web Push e sincronizzazione; coupon automatici sospesi | Esiti documentati o deroga esplicita, senza nuove integrazioni |
 | 3 — 5.5 | Audit misurato e ottimizzazioni mirate | Performance, SEO, errori, accessibilità, immagini proprie, analytics minimizzata e collaudi |
 | 4 — Resto della fase 6 | Progettare e realizzare frontend definitivo | Mockup approvato, token, transizione incrementale e parità funzionale |
 | 5 — 7 | Collaudo globale e chiusura | Gate accettati, evidenze, limitazioni, documentazione e kit finale |

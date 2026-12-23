@@ -1,6 +1,6 @@
-# Prossimo intervento approvato — 6.2 Lucide Icons
+# Intervento concluso — 6.2 Lucide Icons
 
-**Decisione del responsabile, 23 dicembre 2026:** il primo requisito da completare nella prossima sessione è **6.2 — 🚧 Lucide Icons · 75% (3/4 gate)**. La priorità anticipa questo intervento mirato rispetto alla sequenza 5.3/5.4; non avvia il restyling generale 6, non modifica il target complessivo né assegna una nuova release. La baseline rimane v3.7.46.
+**Decisione e accettazione del responsabile, 23 dicembre 2026:** **6.2 — ✅ Lucide Icons · 100%** (residuo 0% · 4/4 gate). Precheck e collaudo finale confermati dall’owner; nessun nuovo numero di release, manifest v3.7.46 invariato. Il prossimo requisito è 5.3.1, poi 5.4 residue.
 
 ## Stato e risultato atteso
 
@@ -9,19 +9,19 @@
 - [x] Icone Lucide già adottate nell’Account Center.
 - [x] Attribuzioni delle icone incluse nel sottoinsieme pubblico approvato.
 
-**Da completare:**
-
 - [x] Gate 3 — Inventario, provenienza, criteri di uniformazione e compatibilità preventiva verificati.
-- [ ] Gate 4 — Mockup approvato e candidato integrato/collaudato sinteticamente; precheck dei byte installati, collaudo finale e accettazione dell’owner residui.
+- [x] Gate 4 — Mockup approvato, intervento integrato e collaudato sinteticamente; precheck e collaudo finale confermati dall’owner.
 
-La [matrice e la checklist corrente](ROADMAP.md#checklist-per-fase) e [AVANZAMENTO-GATE](AVANZAMENTO-GATE.md) restano la fonte degli stati effettivi. I tre gate acquisiti non equivalgono a una certificazione del sito live né al 75% delle icone sostituite. Non marcarne altri conclusi senza evidenze.
+**Da completare:** nessun gate residuo nel perimetro di 6.2.
+
+La [matrice e la checklist corrente](ROADMAP.md#checklist-per-fase) e [AVANZAMENTO-GATE](AVANZAMENTO-GATE.md) restano la fonte degli stati effettivi. I quattro gate sono acquisiti nel perimetro approvato; non equivalgono a una certificazione globale del sito live.
 
 ## Evidenze del candidato (23 dicembre 2026)
 
 - Baseline source-only verificata integralmente, 1.660/1.660 SHA-256; versione applicativa .46 riscontrata dall’owner. Mockup approvato, iconografia Account e icona In evidenza preservate.
 - Candidato privato di 49 sostituzioni con manifest prima/dopo, precheck e rollback verificati; nessuna nuova release, nessun deploy.
 - Next 16.5.1: 635/635 pagine (632 applicative, 3 tecniche), 616 frammenti byte-identici e 16 modificati solo nei glifi; 462/462 attivazioni effettive PHP e 170/170 entry valide. Prove negative di fingerprint/bundle e suite browser su fixture. Vedi [QA](QA-EVIDENZE.md).
-- Portare a precheck/accettazione questo candidato, senza ripetere l’inventario e senza applicare in produzione automaticamente. L’ultima versione installata è attestata dall’owner; corrispondenza byte dei file installati e collaudo finale distinti.
+- Precheck e collaudo finale confermati dall’owner il 23 dicembre; sorgente privato allineato alle 49 sostituzioni esatte, 1.660 file verificati, manifest invariato. Nessun accesso live indipendente o deploy automatico; conservare rollback e baseline precedente.
 
 ## Percorso operativo (storico e regola da mantenere)
 

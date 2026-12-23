@@ -4,13 +4,13 @@
 
 DealFinder è un portale web multilingue orientato alla ricerca, alla comparazione e alla scoperta di prodotti e offerte, sviluppato nel contesto di un progetto di tesi. Il dossier racconta l'evoluzione, il perimetro funzionale, le decisioni di progettazione, i risultati documentati e gli interventi residui. Non è un pacchetto da installare né una pubblicazione della tesi integrale.
 
-**Prossimo intervento:** [completamento di 6.2 — Lucide Icons (75%, 3/4 gate)](PROSSIMO-INTERVENTO-6.2-LUCIDE.md), priorità approvata il 23 dicembre.
+**Prossimo intervento:** 5.3.1 ricerca MySQL effettiva, poi 5.4 residue. [6.2 — Lucide Icons (100%, 4/4 gate)](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) concluso e accettato il 23 dicembre.
 
 ## Guida alla lettura
 
 | Documento | Utilizzo |
 |---|---|
-| [Prossimo intervento 6.2 — Lucide Icons](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) | Gate residui, audit, mockup, test e accettazione della prossima attività |
+| [Intervento concluso 6.2 — Lucide Icons](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) | Audit, mockup, test e accettazione del requisito concluso |
 | [Ripartire senza chat](RIPARTENZA-SENZA-CHAT.md) | Procedura autonoma, fonti, prompt e checklist di ripresa |
 | [Quadro d’insieme e priorità](QUADRO-AVANZAMENTO.md) | Punto di ingresso per il prossimo ciclo di sviluppo, migliorie e vincoli |
 | [Audit di completezza del 23 dicembre](AUDIT-COMPLETEZZA-2026-12-23.md) | Riscontri, rischi, evidenze mancanti e mitigazioni |

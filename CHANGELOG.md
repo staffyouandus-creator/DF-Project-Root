@@ -2,6 +2,12 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — 6.2 Lucide Icons concluso e accettato
+
+- L’owner ha confermato precheck e collaudo finale il 23 dicembre; gate 4 acquisito. **6.2 — 100%** (residuo 0% · 4/4 gate). Accettazione dichiarata dal responsabile, distinta dal QA sintetico: nessuna verifica indipendente live.
+- Sorgente privato allineato al candidato di 49 sostituzioni; 1.660 file verificati con inventario aggiornato, 1.611 invariati, manifest applicativo v3.7.46 immutato. Rollback e baseline Git precedente conservati. Nessun nuovo deploy da parte dell’agente, nessuna nuova numerazione di release.
+- Root e QA mantengono i subset già autorizzati; nessuna modifica a quote, schema, runtime, dati o backend. Prossimo requisito 5.3.1 — ricerca MySQL effettiva, poi verifiche residue 5.4. Restyling generale non aperto.
+
 ## 23 dicembre 2026 — 6.2 Lucide: candidato, mockup approvato e gate 3 acquisito
 
 - Inventario e provenienza/compatibilità preventiva verificati; gate 3 acquisito. L’owner ha approvato Lucide conservando iconografia Account e asset In evidenza. La candidata patch privata modifica soltanto 49 file di presentazione/artefatti derivati, senza nuova release o deploy.

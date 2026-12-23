@@ -25,13 +25,13 @@ La ricostruzione privata ha verificato l'inventario di 1.660 file e la catena de
 
 Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata riscontrata, senza perdita degli alert persistenti nel controllo effettuato. La scadenza fisica delle identità su un intero intervallo, la consegna end-to-end delle notifiche e il comportamento cross-device non sono certificati da quella singola verifica. Il limite configurato per aggiornamenti manuali è una decisione accettata; non si deduce dal solo rendering la sua effettiva applicazione live.
 
-## Candidato 6.2 Lucide — collaudo offline (non nuova release)
+## 6.2 Lucide — collaudo offline e accettazione (manifest v3.7.46)
 
 - Inventario source-only 1.660/1.660 verificato; Lucide 1.8.0 e licenze esistenti riutilizzate, eccezioni conservate.
 - 633/633 parser PHP per ciascuna runtime di laboratorio 8.0.30 e 8.4.28; 7/7 JS modificati. Versione applicativa installata riscontrata dall’owner, nessun probe reale.
 - Next 16.5.1: 635/635 build, 632 applicative, 616 byte-identiche e 16 con sole differenze di iconografia; 170/170 entry e 462/462 attivazioni catalogo per runtime; 462/462 rifiuti sorgente stale e 462/462 sidecar corrotto in PHP 8.0.30.
 - Fixture Chromium: 84 confronti header, 21 Search con suggerimenti sintetici, 21 card PHP/React (84 handoff), 21 Hub, 60 icone contestuali Promotion Studio, 21 lightbox e 3 carousel. Nessun dato commerciale reale; rete esterna intercettata.
-- Patch/rollback: 49 sostituzioni e zero aggiunte/rimozioni, replay integrale 1.660/1.660 in entrambi gli stati; precheck con rifiuto mismatch. Gate 3 acquisito; gate 4 attende precheck dell’installato, collaudo finale e accettazione. La verifica non certifica MySQL, autenticazione, Web Push o funzionamento live e non modifica quei sottosistemi.
+- Patch/rollback: 49 sostituzioni e zero aggiunte/rimozioni, replay integrale 1.660/1.660 in entrambi gli stati; precheck con rifiuto mismatch. Gate 3 acquisito; gate 4 acquisito dopo conferma dell’owner del precheck e collaudo finale il 23 dicembre. Registrazione distinta da accesso live indipendente, non certifica MySQL, autenticazione, Web Push o funzionamento globale e non modifica quei sottosistemi.
 
 ## QA pubblica a budget zero
 
@@ -66,7 +66,7 @@ La CI Root controlla la documentazione corrente, la matrice dei 34 ID, la regola
 | Accessibilità | Tastiera/focus, semantica, contrasto, testo, comportamento mobile, scorrimento |
 | Analytics first-party | Verificare consenso prima della raccolta, revoca, minimizzazione, aggregazione, finalità, copertura locale e assenza di dati non autorizzati; integrazione esistente non dimostra lo scopo first-party |
 | Immagini proprie | Diritto/provenienza, resa e dimensioni responsive, confronto byte e LCP/visual; non ripubblicare immagini di terzi non autorizzate |
-| 6.2 Lucide Icons (primo requisito da completare) | Audit/inventario icone e provenienze, mockup approvato, compatibilità, integrazione progressiva, test desktop/mobile di azioni, accessibilità e regressioni; [piano mirato](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) |
+| 6.2 Lucide Icons (accettato, 4/4 gate) | Audit/inventario icone e provenienze, mockup approvato, compatibilità, integrazione progressiva, test desktop/mobile di azioni, accessibilità e regressioni; [piano mirato](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) |
 | Fase 6 e design system | Mockup approvato, token/componenti/stati, librerie motivate e licenze, grafici su dati ammessi, verifica sette lingue, tastiera e parità desktop/mobile |
 | Continuità e hosting | Verificare baseline effettiva, versione/estensioni runtime supportato e disponibilità hosting, prova ripristino privata, backup e rollback; nessun cambio non autorizzato |
 | Rilascio | Precheck, diff e manifest, rollback, patch installata e conferma della versione e del collaudo |

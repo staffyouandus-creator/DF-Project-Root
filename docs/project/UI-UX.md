@@ -38,7 +38,7 @@ Riferimento: [registro funzionalità](REGISTRO-FUNZIONALITA.md). Applicare solo 
 
 La v3.7.46 stabilizza specifiche superfici e rifiniture Account ma **non** costituisce il restyling generale del sito. La macrofase 6 deve iniziare con inventario di token (colore, tipografia, spaziatura, componenti, icone, breakpoints), mockup distinto dalle superfici di produzione, approvazione, implementazione progressiva e verifica visiva/responsive/accessibile. Le librerie selezionate vanno motivate, mantenendo stile e compatibilità. Nessun asset di terzi va copiato senza provenienza autorizzata.
 
-**Eccezione di priorità:** è approvato anticipare il solo [6.2 Lucide Icons](PROSSIMO-INTERVENTO-6.2-LUCIDE.md), con inventario, proposta visiva approvata, integrazione progressiva e test. Questo non apre il restyling generale o il design system complessivo.
+**Intervento mirato concluso:** [6.2 Lucide Icons](PROSSIMO-INTERVENTO-6.2-LUCIDE.md), inventario, proposta visiva, integrazione progressiva, QA e accettazione owner (4/4). Preservare icone Account e In evidenza, marchi e deroghe approvate. Questo non apre il restyling generale o il design system complessivo.
 
 ## Criteri di accettazione per modifiche UI
 

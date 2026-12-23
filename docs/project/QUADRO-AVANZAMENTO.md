@@ -19,16 +19,16 @@ Per il dettaglio visivo, aprire il [cruscotto con checklist per fase](ROADMAP.md
 
 La simbologia è la stessa della roadmap: ✅ concluso, 🚧 Work in progress..., ❌ escluso, ⏸️ sospeso, ○ da avviare, ↪ ridimensionato.
 
-I 34 requisiti sono classificati nella [matrice](ROADMAP.md): **8 C**, **1 C/R** (concluso nel perimetro ridotto), 3 C/P, 8 P, 6 R, 6 A, 2 E. Le nove spunte comprendono una chiusura ridotta; non sono nove realizzazioni integrali. I 6 R non equivalgono a nuovi lavori già autorizzati. Non esiste una percentuale verificata delle ore di sviluppo residue. Le percentuali in corso sono la media dei gate documentati per requisiti attivi, secondo [AVANZAMENTO-GATE](AVANZAMENTO-GATE.md), non stime temporali.
+I 34 requisiti sono classificati nella [matrice](ROADMAP.md): **9 C**, **1 C/R** (concluso nel perimetro ridotto), 3 C/P, 7 P, 6 R, 6 A, 2 E. Le dieci spunte comprendono una chiusura ridotta; non sono dieci realizzazioni integrali. I 6 R non equivalgono a nuovi lavori già autorizzati. Non esiste una percentuale verificata delle ore di sviluppo residue. Le percentuali in corso sono la media dei gate documentati per requisiti attivi, secondo [AVANZAMENTO-GATE](AVANZAMENTO-GATE.md), non stime temporali.
 
 ## 2. Sequenza operativa raccomandata
 
-**Priorità operativa approvata il 23 dicembre:** il primo punto da completare è [6.2 — Lucide Icons](PROSSIMO-INTERVENTO-6.2-LUCIDE.md), attualmente 75% (3/4 gate). Il preflight di salvaguardia precede ogni modifica, ma non autorizza nuovi interventi P0; le verifiche di 5.3/5.4 seguono la chiusura mirata di 6.2.
+**Priorità operativa:** 5.3.1 ricerca MySQL effettiva, poi 5.4 residue. [6.2 — Lucide Icons](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) concluso e accettato, 100% (4/4 gate). Il preflight precede ogni modifica e non autorizza nuovi interventi P0.
 
 | Priorità | Lavoro | Gate / risultato verificabile |
 |---|---|---|
 | P0 — Salvaguardia | Identità baseline realmente installata, continuità e protezione degli asset; verifica sicurezza del runtime, legittimità delle fonti e perimetro CI | Prova privata di versione/corrispondenza, nessun accesso non autorizzato; inventario e decisione su rischi infrastrutturali senza deploy |
-| Primo requisito — 6.2 Lucide Icons | Inventario delle icone, uniformazione approvata, integrazione controllata | Gate 4 residuo: precheck byte, collaudo finale e accettazione; mockup e QA sintetica acquisiti; [piano operativo](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) |
+| ✅ 6.2 Lucide Icons | Inventario, uniformazione e integrazione approvata | 4/4 gate; QA sintetica e accettazione finale owner, [evidenze](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) |
 | P1 — 5.3/5.4 residue | Percorso ricerca MySQL, conservazione/expiry naturale LKI, limite manuale deciso, Web Push e sincronizzazione | [Gate QA](QA-EVIDENZE.md) con evidenze sintetiche/operative separate; niente nuove chiamate provider solo per collaudo grafico. Coupon automatico non riattivato; segnalazioni non riproposte |
 | P2 — 5.5 | Misurare prima di ottimizzare: runtime, query, CWV, SEO, errori, accessibilità, consenso e asset | Misure baseline/dopo su percorsi rappresentativi; obiettivi documentati; regressioni e rollback, nessun dato riservato pubblico |
 | P3 — 6 | Design system e frontend definitivo | Inventario componenti e preferenze già approvate, mockup prima del codice, demo sintetica, implementazione progressiva e 7 lingue |
@@ -64,4 +64,4 @@ Queste sono **proposte di metodo o mitigazioni** collegate alle priorità già a
 
 ## 5. Per la prossima sessione
 
-Prima di qualsiasi nuova release, leggere baseline/checkpoint, roadmap corrente, [verifiche residue](QA-EVIDENZE.md), [rischi](AUDIT-COMPLETEZZA-2026-12-23.md), [protocollo](PROTOCOLLO-AGGIORNAMENTI.md). Completare il precheck dei byte installati e l’[accettazione finale del requisito 6.2](PROSSIMO-INTERVENTO-6.2-LUCIDE.md), riutilizzando il candidato privato e le evidenze acquisite. Completare 6.2 secondo il piano approvato e solo successivamente riprendere P1. Non è autorizzata una modifica del runtime o il restyling generale. Riutilizzare test ed evidenze attendibili; non riaprire C/LKI o replatform solo per cambiare nomi. Ogni gate deve avere esito, limite o decisione esplicita, non una percentuale presunta.
+Prima di qualsiasi nuova release, leggere baseline/checkpoint, roadmap corrente, [verifiche residue](QA-EVIDENZE.md), [rischi](AUDIT-COMPLETEZZA-2026-12-23.md), [protocollo](PROTOCOLLO-AGGIORNAMENTI.md). Il requisito [6.2 Lucide](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) è concluso e accettato; riprendere P1 dal percorso MySQL 5.3.1 in sola lettura e con fixture, prima delle prove live autorizzate. Non è autorizzata una modifica del runtime o il restyling generale. Riutilizzare test ed evidenze attendibili; non riaprire C/LKI o replatform solo per cambiare nomi. Ogni gate deve avere esito, limite o decisione esplicita, non una percentuale presunta.
