@@ -2,6 +2,11 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Sottopunti esplicativi dei gate
+
+- Per tutti i 45 gate dei 10 requisiti in corso, due sottopunti: significato pratico dell'intervento e prova/limite dell'evidenza acquisita oppure criterio concreto di chiusura. I 19 gate acquisiti e i 26 residui restano distinti; nessun gate aggiunto o promosso senza prova.
+- Fonte unica in AVANZAMENTO-GATE, checklist espandibile derivata automaticamente, regola permanente e verifica CI aggiornate. Matrice dei 34 requisiti, stati, percentuali e release effettive invariati.
+
 ## 23 dicembre 2026 — Percentuali evidenziate nei titoli
 
 - Percentuali delle checklist in corso in grassetto; generatore e regola permanente allineati. Nessuna modifica agli stati o ai gate.

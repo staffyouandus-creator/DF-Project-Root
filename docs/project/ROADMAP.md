@@ -27,7 +27,7 @@ La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti 
 
 ### Checklist per fase
 
-Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali, le attività ancora da avviare e le decisioni fuori perimetro. Nei titoli: ✅ **conclusa** (anche in perimetro ridotto), ☑︎ casella con spunta neutra per fase parzialmente completata (sfondo grigio da chiaro a più scuro con l’aumentare della percentuale 🚧, non chiusa), ☐ casella vuota per fase da avviare. Lo stato della fase è distinto da quello dei singoli requisiti. I numeri dei gate rimandano alla [base di calcolo e alle evidenze](AVANZAMENTO-GATE.md).
+Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali, le attività ancora da avviare e le decisioni fuori perimetro. Nei titoli: ✅ **conclusa** (anche in perimetro ridotto), ☑︎ casella con spunta neutra per fase parzialmente completata (sfondo grigio da chiaro a più scuro con l’aumentare della percentuale 🚧, non chiusa), ☐ casella vuota per fase da avviare. Lo stato della fase è distinto da quello dei singoli requisiti. Ogni gate ha due sottopunti esplicativi: cosa significa in pratica e quale prova o risultato è acquisito (con relativo limite) oppure richiesto per chiuderlo. I sottopunti non cambiano la ponderazione del gate. I numeri dei gate rimandano alla [base di calcolo e alle evidenze](AVANZAMENTO-GATE.md).
 
 
 <details>
@@ -78,13 +78,23 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 **Acquisito / verificato**
 
 - [x] Gate 1 — Implementazione ricerca su snapshot MySQL riscontrata nel sorgente ricostruito; [audit](AUDIT-COMPLETEZZA-2026-12-23.md)
+  - **In pratica:** Usare gli snapshot MySQL già disponibili per cercare prodotti senza dover interrogare sempre il servizio esterno; sfruttare i dati temporaneamente utilizzabili.
+  - **Prova / limite:** Il percorso di ricerca è stato individuato nel sorgente ricostruito; ciò non dimostra che venga selezionato dal sito in esercizio per tutte le ricerche.
 
 **Residuo da completare / verificare**
 
 - [ ] Gate 2 — Tracciare percorso attivo e condizioni di selezione nel contesto autorizzato; distinzione Search/Compare
+  - **In pratica:** Ricostruire quando una ricerca testuale o per identificatore usa MySQL, quando passa all'altro percorso e come differisce dalla comparazione tra mercati.
+  - **Criterio di chiusura:** Tracciare casi rappresentativi di Search e Compare con dati autorizzati, registrando la scelta effettiva del percorso e le condizioni del fallback.
 - [ ] Gate 3 — Verificare brand, categorie, budget, input identificatore, locale/market e ranking su fixture
+  - **In pratica:** Provare query per marchio, categoria, fascia di prezzo e identificatore; confrontare ricerca in lingue e mercati diversi e ordine dei risultati.
+  - **Criterio di chiusura:** Fixture deterministiche con risultati attesi per ciascun filtro; verificare pertinenza e che prodotto, paese e valuta restino coerenti.
 - [ ] Gate 4 — Verificare risultati vuoti/scaduti, fallback e assenza di incremento delle richieste al provider
+  - **In pratica:** Controllare cosa accade se il catalogo locale non trova corrispondenze o le informazioni sono scadute: messaggio, fallback ed eventuale richiesta esterna.
+  - **Criterio di chiusura:** Testare risultati vuoti/scaduti, nessun prezzo inventato o scaduto presentato come attuale e confronto dei conteggi di richieste senza generare traffico non autorizzato.
 - [ ] Gate 5 — Misurare query e latenza, registrare esito e regressioni; accettazione o decisione esplicita sul perimetro
+  - **In pratica:** Capire se la strada MySQL migliora realmente rapidità e carico, senza peggiorare la qualità della ricerca o le altre funzionalità.
+  - **Criterio di chiusura:** Registrare query e tempi prima/dopo su campioni ripetibili, esiti dei test di regressione e decisione esplicita sul perimetro da mantenere.
 
 
 #### Sospesi, ridimensionati o esclusi
@@ -104,51 +114,89 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 **Acquisito / verificato**
 
 - [x] Gate 1 — Worker implementato e versione documentata; cache limitata a risorse proprie autorizzate; [QA](QA-EVIDENZE.md)
+  - **In pratica:** Il Service Worker è il componente del browser che permette gestione controllata delle risorse statiche e una PWA più resiliente.
+  - **Prova / limite:** Implementazione e versionamento sono documentati; i file memorizzabili sono risorse proprie consentite, non pagine commerciali generiche.
 - [x] Gate 2 — Verifica del sorgente ricostruito: esclusione di navigazione commerciale, risposte personali e risorse non ammesse; non prova di un browser reale
+  - **In pratica:** Evitare che il browser conservi in modo improprio pagine account, risposte personali o dati commerciali non ammessi nella cache offline.
+  - **Prova / limite:** Le esclusioni sono state riscontrate nel sorgente ricostruito. L'evidenza è statica, non una prova dell'effettivo comportamento del browser.
 
 **Residuo da completare / verificare**
 
 - [ ] Gate 3 — Prova browser installazione/aggiornamento, invalidazione cache, comportamento offline limitato e recupero
+  - **In pratica:** Provare primo accesso, aggiornamento a nuova versione, rimozione delle vecchie risorse e uso consentito senza connessione, poi ritorno online.
+  - **Criterio di chiusura:** Collaudo browser con cambio versione e rete disattivata/riattivata; controllare che non restino risorse obsolete né risposte riservate in cache.
 - [ ] Gate 4 — Confermare su client compatibili e baseline effettiva l'attivazione, senza regressioni sulle superfici riservate
+  - **In pratica:** Verificare il comportamento sui client compatibili con il progetto effettivamente installato, comprese le superfici che non devono essere memorizzate.
+  - **Criterio di chiusura:** Confrontare versione attesa ed effettiva, controllare login/Account e percorsi commerciali, registrare esito e limiti dei client testati.
 
 5.4.2 — 🚧 Web Push e VAPID · 🟩🟩🟩🟩⬜⬜⬜⬜⬜⬜ **40%** · residuo 60% · 2/5 gate
 
 **Acquisito / verificato**
 
 - [x] Gate 1 — Componenti Web Push/VAPID documentati nella famiglia .45; [cronologia](history/05-roadmap-macrofase5.md)
+  - **In pratica:** Predisporre la capacità di inviare notifiche push web ad un browser compatibile tramite le componenti Web Push e il meccanismo VAPID.
+  - **Prova / limite:** Componenti della famiglia .45 documentati; la loro presenza non basta a dimostrare consegna sistematica sul dispositivo.
 - [x] Gate 2 — Gestione opt-in, subscription e revoca documentata a livello funzionale; [roadmap e QA](QA-EVIDENZE.md)
+  - **In pratica:** Consentire all'utente di scegliere se attivare le notifiche, mantenere la sottoscrizione e poterla revocare.
+  - **Prova / limite:** Flussi funzionali descritti nelle evidenze della famiglia .45; correttezza delle revoche e dei casi di errore resta da testare end-to-end.
 
 **Residuo da completare / verificare**
 
 - [ ] Gate 3 — Verificare consegna autorizzata anche a pagina chiusa su client compatibile e relativo esito
+  - **In pratica:** Verificare che un utente che ha dato il consenso riceva effettivamente una notifica sul dispositivo anche quando la pagina del portale è chiusa.
+  - **Criterio di chiusura:** Prova autorizzata su browser compatibile; registrare invio, ricezione e comportamento della notifica senza dati personali nelle prove pubbliche.
 - [ ] Gate 4 — Verificare revoca, deduplicazione, scadenze, errore e recupero della sottoscrizione
+  - **In pratica:** Evitare notifiche duplicate, invii a chi ha revocato il consenso e uso di sottoscrizioni scadute o non più valide.
+  - **Criterio di chiusura:** Provare duplicato, revoca, sottoscrizione non valida ed errore di consegna; confermare il recupero consentito e l'assenza di invii indebiti.
 - [ ] Gate 5 — Documentare copertura client/locale/mercato e apertura corretta della destinazione; accettazione
+  - **In pratica:** Accertare che la notifica porti alla destinazione corretta e che lingua, mercato e client supportati siano gestiti coerentemente.
+  - **Criterio di chiusura:** Documentare matrice dei client/casi testati, destinazione aperta, esiti e limitazioni; ottenere accettazione per il perimetro coperto.
 
 5.4.3 — 🚧 Preferiti sincronizzati · 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ **60%** · residuo 40% · 3/5 gate
 
 **Acquisito / verificato**
 
 - [x] Gate 1 — Intenzione di preferito persistente indipendente dalle informazioni commerciali; [checkpoint .46](../../checkpoints/v3.7.46/README.md)
+  - **In pratica:** Conservare il fatto che l'utente ha scelto un prodotto come preferito anche quando titolo, immagine o prezzo disponibili temporaneamente scadono.
+  - **Prova / limite:** La persistenza dell'intento, distinta dai dati commerciali, è documentata nel checkpoint .46; non implica conservazione permanente delle informazioni Amazon.
 - [x] Gate 2 — Superficie Account/Preferiti esistente e UI documentata nella famiglia .45–.46; [QA](QA-EVIDENZE.md)
+  - **In pratica:** Offrire all'utente una sezione Preferiti nell'Account Center in cui vedere e gestire le proprie scelte.
+  - **Prova / limite:** Interfaccia disponibile e documentata nella famiglia .45–.46; questo gate riguarda la superficie Account, non la sincronizzazione fra dispositivi.
 - [x] Gate 3 — Separazione concettuale e implementativa dagli snapshot temporanei, test locali LKI/Account; senza attestazione cross-device live
+  - **In pratica:** Separare i dati duraturi della scelta utente dalle informazioni temporanee sul prodotto, in modo che la scadenza dello snapshot non cancelli il preferito.
+  - **Prova / limite:** Separazione e test locali LKI/Account documentati; non è stata ancora attestata la sincronizzazione end-to-end su dispositivi distinti.
 
 **Residuo da completare / verificare**
 
 - [ ] Gate 4 — Verificare autenticazione e isolamento degli intenti tra account/mercati, in sessioni autorizzate
+  - **In pratica:** Verificare che ogni utente autenticato veda esclusivamente i propri preferiti, rispettando la corretta identità di prodotto e mercato.
+  - **Criterio di chiusura:** Usare account e sessioni di test autorizzati per aggiunta, lettura e rimozione; controllare che non emergano preferiti di altri account o mercati errati.
 - [ ] Gate 5 — Verificare sincronizzazione reale tra dispositivi/sessioni, aggiornamento/rimozione e accettazione
+  - **In pratica:** Verificare che una modifica eseguita da un dispositivo o sessione si rifletta nell'altro dopo il normale aggiornamento consentito.
+  - **Criterio di chiusura:** Prova autorizzata di aggiunta/rimozione e ricarica da due dispositivi o sessioni dello stesso account, registrando convergenza ed eventuali limiti.
 
 5.4.4 — 🚧 Alert personalizzati · 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ **60%** · residuo 40% · 3/5 gate
 
 **Acquisito / verificato**
 
 - [x] Gate 1 — Soglie e intenti persistenti; controlli salva/rimuovi e distinzione alert configurati; [checkpoint](../../checkpoints/v3.7.46/README.md)
+  - **In pratica:** Consentire di configurare un prezzo obiettivo, salvarlo, rimuoverlo e distinguere un alert attivo dai prodotti suggeriti da configurare.
+  - **Prova / limite:** Persistenza delle intenzioni e controlli UI documentati nel checkpoint .46; questo non prova ancora l'intero ciclo di consegna delle notifiche.
 - [x] Gate 2 — UI e casi con informazioni indisponibili/precedenti collaudati con fixture in sette lingue; [QA](QA-EVIDENZE.md)
+  - **In pratica:** Mostrare card e controlli utilizzabili anche quando manca uno snapshot commerciale recente, evitando confusione fra prezzo aggiornato e prezzo non disponibile.
+  - **Prova / limite:** Test sintetici sulle card, stati e sette lingue già documentati; i dati di prova non costituiscono rilevamenti reali di prezzo.
 - [x] Gate 3 — Separazione identità/quotazione e scadenza fisica quote riscontrata nel controllo operativo, intenti intatti nel campione; [audit](AUDIT-COMPLETEZZA-2026-12-23.md)
+  - **In pratica:** Separare le informazioni identificative del prodotto dalle quotazioni temporanee, eliminando le quotazioni scadute senza perdere le soglie impostate.
+  - **Prova / limite:** Nel campione operativo è stata osservata l'eliminazione fisica delle quote e la permanenza degli intenti; la completa scadenza naturale dell'identità resta da attestare.
 
 **Residuo da completare / verificare**
 
 - [ ] Gate 4 — Documentare naturale scadenza identità, limite manuale effettivo, ritardi manutenzione e valutazione soglia solo su prezzo ammissibile
+  - **In pratica:** Verificare che la manutenzione rispetti la scadenza naturale dell'identità e delle quote, il limite effettivo degli aggiornamenti manuali e l'ammissibilità del prezzo.
+  - **Criterio di chiusura:** Registrare prove di scadenza, limite e comportamento in caso di ritardo della manutenzione; nessun confronto della soglia su prezzo non ammissibile o obsoleto.
 - [ ] Gate 5 — Prova autorizzata del ciclo di notifica, deduplicazione e assenza di falsi alert; accettazione
+  - **In pratica:** Provare il passaggio da soglia salvata a soglia raggiunta e notifica, evitando invii duplicati o segnalazioni basate su informazioni non valide.
+  - **Criterio di chiusura:** Test autorizzato con stati sotto/sopra soglia e prezzo mancante/scaduto, verificando esito e deduplicazione; accettazione del comportamento e limiti.
 
 
 </details>
@@ -163,36 +211,60 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 **Acquisito / verificato**
 
 - [x] Gate 1 — Base SEO preesistente e parità delle superfici renderizzate documentate; [replatform](history/04-replatform.md), [QA](QA-EVIDENZE.md)
+  - **In pratica:** Preservare la base che consente ai motori di ricerca di trovare e interpretare le superfici renderizzate del portale.
+  - **Prova / limite:** Replatform e prove di parità documentate; non equivalgono a un audit SEO completo né a garanzie di indicizzazione o posizionamento.
 
 **Residuo da completare / verificare**
 
 - [ ] Gate 2 — Inventario canoniche, hreflang, sitemap, metadata, stato HTTP e redirect per superfici/locali
+  - **In pratica:** Censire per le pagine e lingue previste URL principali, varianti linguistiche, sitemap, titoli/descrizioni, codici di risposta e reindirizzamenti.
+  - **Criterio di chiusura:** Inventario confrontabile con il sito autorizzato; individuare incoerenze, URL non correttamente canonici, redirect inattesi e assenze di metadati.
 - [ ] Gate 3 — Validare dati strutturati coerenti con contenuti realmente visibili e ruolo affiliato
+  - **In pratica:** Controllare che i dati strutturati destinati ai motori descrivano solo le informazioni effettivamente mostrate e rispettino il ruolo di affiliato del portale.
+  - **Criterio di chiusura:** Confrontare markup e contenuto visibile nelle superfici campione; testare la validità senza inventare prezzi, disponibilità o attributi non presenti.
 - [ ] Gate 4 — Documentare confronto e regressioni SEO, eseguire verifiche e accettazione globale
+  - **In pratica:** Verificare che interventi SEO non alterino navigazione, URL pubblici, lingua o visualizzazione delle funzionalità esistenti.
+  - **Criterio di chiusura:** Confronto misurabile prima/dopo sulle superfici rappresentative; registrare errori, esiti, regressioni ed eventuali limitazioni prima dell'accettazione.
 
 5.5.3 — 🚧 Monitoraggio errori · 🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ **25%** · residuo 75% · 1/4 gate
 
 **Acquisito / verificato**
 
 - [x] Gate 1 — Diagnostica applicativa e amministrativa presente, collaudi e interventi di recupero storici documentati; [audit](AUDIT-COMPLETEZZA-2026-12-23.md)
+  - **In pratica:** Rendere riconoscibili malfunzionamenti applicativi con strumenti di diagnostica e controlli amministrativi già utilizzati durante lo sviluppo.
+  - **Prova / limite:** I precedenti interventi e la diagnostica sono documentati; ciò non attesta un monitoraggio globale automatico o continuativo.
 
 **Residuo da completare / verificare**
 
 - [ ] Gate 2 — Censire eventi PHP/JS utili, severità e comportamento in errore senza invadere il perimetro privato
+  - **In pratica:** Definire quali errori lato server PHP e lato browser JavaScript servono per diagnosticare un guasto, distinguendo gravità e comportamento per l'utente.
+  - **Criterio di chiusura:** Elenco degli eventi e delle severità rilevanti e casi di fallback/errori; niente raccolta aggiuntiva di dati personali o payload commerciali.
 - [ ] Gate 3 — Testare redazione, minimizzazione, accesso e conservazione corretta dei log
+  - **In pratica:** Verificare che i log contengano solo informazioni indispensabili, non credenziali o dati non necessari, e che accesso e conservazione siano controllati.
+  - **Criterio di chiusura:** Prove con eventi sintetici: redazione dei campi sensibili, accessibilità solo autorizzata, minimizzazione e comportamento alla scadenza prevista.
 - [ ] Gate 4 — Verificare flusso di rilevazione/sintesi e regressioni sui percorsi rappresentativi; accettazione
+  - **In pratica:** Simulare errori rappresentativi e accertare che siano identificabili e riassunti utilmente senza rompere le altre funzioni.
+  - **Criterio di chiusura:** Test dei flussi di segnalazione/sintesi e recupero; registrare esito, regressioni ed eventuali lacune rimaste, con accettazione.
 
 5.5.4 — 🚧 Browser e accessibilità · 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ **50%** · residuo 50% · 2/4 gate
 
 **Acquisito / verificato**
 
 - [x] Gate 1 — Suite Account browser sintetica 1.454/1.454, sette lingue, desktop/mobile; [QA](QA-EVIDENZE.md)
+  - **In pratica:** Verificare che le funzionalità Account rispondano correttamente su schermi diversi e nelle sette lingue con dati sintetici.
+  - **Prova / limite:** Suite documentata con 1.454/1.454 verifiche superate; il risultato riguarda i casi Account coperti e non ogni pagina o browser esistente.
 - [x] Gate 2 — Build Next, controlli di parità e attivazione 462/462, fallback/regressioni documentati; [checkpoint .46](../../checkpoints/v3.7.46/README.md)
+  - **In pratica:** Controllare che la build Next produca e attivi le pagine previste mantenendo la resa delle superfici già disponibili.
+  - **Prova / limite:** Nel checkpoint .46 sono registrati 462/462 controlli di parità/attivazione; i test di fallback e regressione documentati non sostituiscono la copertura trasversale.
 
 **Residuo da completare / verificare**
 
 - [ ] Gate 3 — Completare suite trasversale sui percorsi del registro, viewport e browser supportati
+  - **In pratica:** Estendere il collaudo alle principali funzioni del registro, usando viewport e browser supportati, incluse navigazione, ricerca, comparazione e accesso Account.
+  - **Criterio di chiusura:** Matrice dei percorsi con risultati attesi/ottenuti, combinazioni effettivamente testate e regressioni risolte o esplicitamente registrate.
 - [ ] Gate 4 — Verifica accessibilità globale: tastiera, focus, contrasto, semantica, screen reader e accettazione
+  - **In pratica:** Valutare se il sito è utilizzabile anche senza mouse, con focus visibile, contrasti adeguati, semantica corretta e tecnologie assistive.
+  - **Criterio di chiusura:** Prove con tastiera, controllo focus/contrasti e lettura assistita dei percorsi rappresentativi; documentare copertura e limiti, ottenere accettazione.
 
 
 #### Da avviare
@@ -213,25 +285,43 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 **Acquisito / verificato**
 
 - [x] Gate 1 — Iconografia Account già adottata, [UI/UX](UI-UX.md) e baseline .46
+  - **In pratica:** Usare un linguaggio coerente di icone riconoscibili per i comandi e le sezioni: le icone Account costituiscono il primo sottoinsieme.
+  - **Prova / limite:** L'adozione nell'Account Center è documentata nella baseline .46; non è stata attestata la sostituzione di tutte le icone del portale.
 - [x] Gate 2 — Attribuzioni delle icone incluse nel sottoinsieme pubblico approvato; [public-source](../../public-source/v3.7.46/README.md)
+  - **In pratica:** Conservare le indicazioni di provenienza e attribuzione necessarie quando si includono le icone nei materiali autorizzati.
+  - **Prova / limite:** Attribuzioni presenti nel sottoinsieme pubblico approvato; non equivale a verifica globale della provenienza di ogni asset del frontend.
 
 **Residuo da completare / verificare**
 
 - [ ] Gate 3 — Inventario e criteri di uso uniforme delle icone, provenienza e compatibilità di tutte le superfici
+  - **In pratica:** Censire le icone di header, navigazione, Search/Compare, schede, Hub, Account, Blog e altre superfici applicabili; stabilire criteri coerenti di stile, dimensioni e significato.
+  - **Criterio di chiusura:** Inventario degli asset e delle provenienze, mappa delle alternative Lucide e dei casi da preservare; controllare compatibilità e accessibilità prima delle sostituzioni.
 - [ ] Gate 4 — Approvazione design, integrazione sistematica e regressioni accessibilità/UI
+  - **In pratica:** Far approvare una proposta visiva uniforme, poi integrare le icone progressivamente preservando azioni, etichette comprensibili e comportamento responsive.
+  - **Criterio di chiusura:** Mockup approvato, verifica delle azioni, resa visiva e focus/etichette nei percorsi interessati, confronto prima/dopo senza regressioni.
 
 6.4 — 🚧 Design System · 🟩🟩🟩🟩⬜⬜⬜⬜⬜⬜ **40%** · residuo 60% · 2/5 gate
 
 **Acquisito / verificato**
 
 - [x] Gate 1 — Fondazioni storiche di token/componenti e razionalizzazione UI documentate; [origini](history/01-origini.md)
+  - **In pratica:** Riutilizzare le basi esistenti di stile e componenti per evitare di riscrivere ogni elemento dell'interfaccia da zero.
+  - **Prova / limite:** Fondazioni storiche documentate; non è ancora presente un inventario globale approvato di tutti i token e componenti.
 - [x] Gate 2 — Rifiniture coerenti del sottoinsieme Account/Alert accettate nella .46; [checkpoint](../../checkpoints/v3.7.46/README.md)
+  - **In pratica:** Prendere come riferimento le rifiniture coerenti di card e controlli Account/Alert accettate nella .46, senza perderne la funzionalità.
+  - **Prova / limite:** Checkpoint documenta gli interventi nel sottoinsieme Account/Alert; non costituisce approvazione del design definitivo dell'intero portale.
 
 **Residuo da completare / verificare**
 
 - [ ] Gate 3 — Inventario globale dei token, componenti, stati, breakpoints e varianti delle sette lingue
+  - **In pratica:** Censire colori, tipografia, spaziature, componenti comuni, stati dei controlli, dimensioni schermo e varianti delle sette lingue.
+  - **Criterio di chiusura:** Mappa delle scelte e dei componenti esistenti, con duplicazioni e incoerenze rilevate; nessun nuovo framework introdotto automaticamente.
 - [ ] Gate 4 — Mockup e design system unitario approvati, prima delle implementazioni generali
+  - **In pratica:** Progettare una proposta unitaria per le superfici del portale, esempi di card, pulsanti e navigazione, verificando l'adattamento responsive.
+  - **Criterio di chiusura:** Presentare mockup e regole del design system al responsabile e ottenere approvazione prima delle modifiche generali.
 - [ ] Gate 5 — Integrazione incrementale e parità funzionale/visuale sulle superfici; accettazione
+  - **In pratica:** Applicare il sistema approvato per gruppi di componenti, preservando comportamento, dati, percorsi e navigazione, comprese le lingue supportate.
+  - **Criterio di chiusura:** Verificare parità funzionale e visiva ad ogni integrazione, con confronto prima/dopo, regressioni e accettazione del perimetro.
 
 
 #### Da avviare
