@@ -33,6 +33,12 @@ Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata 
 - Fixture Chromium: 84 confronti header, 21 Search con suggerimenti sintetici, 21 card PHP/React (84 handoff), 21 Hub, 60 icone contestuali Promotion Studio, 21 lightbox e 3 carousel. Nessun dato commerciale reale; rete esterna intercettata.
 - Patch/rollback: 49 sostituzioni e zero aggiunte/rimozioni, replay integrale 1.660/1.660 in entrambi gli stati; precheck con rifiuto mismatch. Gate 3 acquisito; gate 4 acquisito dopo conferma dell’owner del precheck e collaudo finale il 23 dicembre. Registrazione distinta da accesso live indipendente, non certifica MySQL, autenticazione, Web Push o funzionamento globale e non modifica quei sottosistemi.
 
+## 5.3.1 — Audit della ricerca MySQL e fixture (23 dicembre 2026)
+
+- Nel sorgente accettato è presente un fallback Search su snapshot MySQL per guasti temporanei compatibili, non una ricerca MySQL primaria. Compare è escluso da questo fallback; i meccanismi della cache API non equivalgono alla ricerca sugli snapshot. L’effettiva configurazione/autorità in esercizio non è attestata.
+- 301/301 casi distinti ciascuno in PHP WASM 8.0.30 e 8.4.28 (602/602 esecuzioni): sette mercati, query localizzate, ASIN, filtri e ranking di proiezione, scadenze, prezzi/valuta invalidi, deduplicazione, selezione o rifiuto del fallback. TTL configurato con fixture; nessuna interrogazione MySQL reale o richiesta provider.
+- I filtri interni non dimostrano copertura pubblica; il fallback attuale è limitato e non sostituisce una risposta riuscita. Gate 2–5 residui: percorso effettivo con autorizzazione, copertura pubblica, integrazione MySQL e quantità richieste, misure e decisione sul perimetro. Resta 1/5, 20%; nessuna modifica applicativa. Report/fixture dettagliati solo in Draft privata.
+
 ## QA pubblica a budget zero
 
 | Perimetro | Evidenza |

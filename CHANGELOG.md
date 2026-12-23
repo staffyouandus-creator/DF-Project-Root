@@ -2,6 +2,12 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — 5.3.1 ricerca MySQL: audit source-only e fixture
+
+- Ricostruito il percorso Search/Compare: il motore snapshot MySQL è fallback Search condizionato, non motore primario né sostituzione del confronto tra mercati. La cache delle risposte API esatte è distinta.
+- Fixture di proiezione e ammissibilità fallback su tutti i sette mercati: 301/301 casi distinti su PHP WASM 8.0.30 e 8.4.28 ciascuno, 602/602 esecuzioni. Nessuna prova MySQL live, nuova richiesta provider, modifica codice/schema o release.
+- 5.3.1 resta **20%** (residuo 80% · 1/5 gate): verificare comportamento effettivamente attivo, criteri pubblici, contatori e prestazioni, decidere il perimetro con l’owner. [QA ed evidenze](docs/project/QA-EVIDENZE.md). Dettagli e fixture strategiche custoditi in Draft privata.
+
 ## 23 dicembre 2026 — 6.2 Lucide Icons concluso e accettato
 
 - L’owner ha confermato precheck e collaudo finale il 23 dicembre; gate 4 acquisito. **6.2 — 100%** (residuo 0% · 4/4 gate). Accettazione dichiarata dal responsabile, distinta dal QA sintetico: nessuna verifica indipendente live.
