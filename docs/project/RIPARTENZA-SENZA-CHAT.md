@@ -17,7 +17,7 @@
 
 Conservare il kit privato su un supporto proprio, con il suo checksum e le istruzioni interne. Verificare che gli archivi si aprano, che contengano sorgenti e rollback, e che il manifesto corrisponda ai file. L'eventuale backup della storia Git è separato e non necessario per l'iter normale, visto che la genealogia è già preservata nella repository.
 
-**Candidato in attesa di accettazione:** quinta correzione del 23 dicembre (allarme permessi LKI Admin), incrementale sulla quarta patch; non confondere con il riferimento stabile v3.7.46 + Lucide. Prima di 5.3.1 completare il precheck e collaudo owner e ricollaudare la manutenzione LKI dopo il ripristino dei permessi non conformi rilevati dall’owner; individuare eventuali blocchi residui; manifest, patch e rollback custoditi privatamente. Il kit di continuità resta separato; eventuale consegna su richiesta.
+**Candidato in attesa di accettazione:** sesta correzione del 23 dicembre (card Dashboard e ripristino permessi LKI), incrementale sulla quinta patch; non confondere con il riferimento stabile v3.7.46 + Lucide. Prima di 5.3.1 completare il precheck e collaudo owner e ricollaudare la manutenzione LKI dopo il ripristino dei permessi non conformi rilevati dall’owner; individuare eventuali blocchi residui; manifest, patch e rollback custoditi privatamente. Il kit di continuità resta separato; eventuale consegna su richiesta.
 
 ### Accesso al sorgente completo
 

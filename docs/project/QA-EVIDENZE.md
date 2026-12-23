@@ -69,6 +69,11 @@ Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata 
 - Una sostituzione, 23 prerequisiti invariati; replay candidato e rollback 1.661/1.661, precheck 24/24 più manifest e archivi. PHP WASM: 94/94 asserzioni per runtime 8.0.30 e 8.4.28 con dashboard effettiva e shell comune, file regolare e anomalo, ripristino, ruoli e sessioni simulative. Il runtime 8.0 ha richiesto un polyfill esclusivamente della fixture per una dipendenza AdminSystem preesistente (PHP 8.1); non incluso nella patch. Runtime live riferito PHP 8.4.29.
 - Chromium: 64/64 asserzioni su 8 viewport/tema, visibilità, link, semantics e focus. Nessun accesso al file privato effettivo, nessuna richiesta reale al portale/provider, nessun deploy. Attesa accettazione owner e collaudo operativo del cron. Non aumentare i gate.
 
+## Admin — card Dashboard LKI e ripristino (sesta candidata, 23 dicembre 2026)
+
+- Quattro sostituzioni, 22 prerequisiti invariati; replay candidato e rollback 1.661/1.661 e precheck 26/26, manifest, archivi, rifiuto stato errato, anche da quarta candidata con rollback distinto. 194/194 casi dashboard e metadata/ripristino con filesystem sintetico e 72/72 casi del dispatcher POST reale con auth/PDO sintetici per ciascun runtime PHP WASM 8.0.30/8.4.28. Ripristino riuscito, codice ordinario senza MFA recente, CSRF, revoca, ruoli, file assente, symlink e directory non protette, contenuto invariato e nessuna modifica al file estraneo. PHP 8.0 usa il polyfill di fixture già documentato per la dipendenza AdminSystem.
+- Chromium: 96/96 asserzioni, otto combinazioni viewport e tema, unica card nel cockpit, stato, form e payload esatto, focus e assenza overflow. Risposta di navigazione simulata; il dispatcher verifica il redirect 303 separatamente. Non è verifica PHP/FTP effettivi su AlterVista. Nessuna prova MySQL reale, richiesta Amazon, deploy o nuovo gate.
+
 ## QA pubblica a budget zero
 
 | Perimetro | Evidenza |

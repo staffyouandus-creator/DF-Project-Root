@@ -2,6 +2,12 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Card Dashboard LKI e ripristino permessi (sesta candidata)
+
+- Superata la scelta del banner trasversale. Una singola card nel Dashboard per amministratore autenticato, stato anche quando conforme, ripristino esplicito al valore già collaudato con un pulsante; nessuna password, MFA recente o conferma aggiuntiva. Conservati la sessione ordinaria, l’ammissione writer e CSRF del controller esistente. Nessun comando pubblico.
+- Il POST non accetta un percorso o permesso client; verifica file e directory canonici, rifiuta symlink, hardlink e directory non protette, verifica il medesimo inode e il permesso dopo il tentativo; fallback operativo FTP se il server non consente il ripristino in condizioni sicure. Nessuna lettura o scrittura del contenuto privato, cambiamento di chiavi, schema, retention o quote, né ripristino automatico.
+- Quattro sostituzioni sopra la quinta candidata, oppure applicazione diretta sopra la quarta con rollback dedicato; [QA](docs/project/QA-EVIDENZE.md). Nessuna nuova versione di produzione, deploy, gate o prova live. Il collaudo del cron e l’accettazione dell’owner rimangono distinti.
+
 ## 23 dicembre 2026 — Allarme amministrativo permessi LKI (quinta candidata)
 
 - Su richiesta dell’owner, controllo automatico in sola lettura dei metadati del file di attivazione LKI al caricamento di ogni pagina amministrativa per amministratore con sessione TOTP verificata. Avviso persistente se permessi diversi dalla modalità collaudata o file assente/non verificabile; link alla diagnostica esistente. Nessuna lettura del contenuto privato, modifica di permessi, nuova route, interrogazione periodica o rinnovo della sessione.
