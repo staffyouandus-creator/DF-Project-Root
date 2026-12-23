@@ -92,3 +92,8 @@ Mockup Dashboard/Configurazioni approvati alle 19:54 CET. Alle 19:59 l’owner d
 ## 23 dicembre 2026 — Admin Center: rifinitura globale e cockpit (candidato 02)
 
 Pesi ridotti: titoli principali 600, KPI e titoli secondari 500, corpo/menu normale; anteprime pubbliche mantengono propria tipografia. Sidebar senza sottotitoli, stato MFA nel contesto Sicurezza, tab Configurazioni allineate agli altri workspace per stati, hover e focus. Panoramiche con metrica, ambito e scorciatoie alle schede autorizzate; nuova Panoramica Promozioni e Newsletter. Dashboard aggregata senza card Sicurezza. Scheda Autorità e revisioni per funzioni specialistiche esistenti, preservando ancore e azioni. Stampa grafica A4 orizzontale con tema, card e tabelle, solo dati autorizzati già caricati, non una raccolta di dati server o anteprime. Candidato offline, collaudo owner e conferma ancora necessari.
+
+
+## 23 dicembre 2026 — Admin Center: quattro colonne e help; Preferiti Collezioni (candidato 03)
+
+Cockpit a quattro colonne desktop secondo larghezza effettiva del workspace, due o una quando non c’è spazio; mantenere altezza naturale, focus, stato delle schede, contrasto e stampa. Configurazioni: quattro gruppi pertinenti, tutti i valori e link esistenti conservati. Tooltip operatori con definizione, finalità, esempio del risultato e consiglio in blocchi leggibili, senza duplicazione, segreti o nuove azioni. Preferiti Collezioni: conteggio unico dei prodotti idonei di selezione primaria e supplementare negli snapshot, stesso significato operativo di Brand; valore non determinabile non mostrato. Candidato offline, collaudo owner ancora pendente.

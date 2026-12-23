@@ -66,3 +66,8 @@ L’owner ha approvato Dashboard e Configurazioni, quindi ha richiesto la rimozi
 ## Aggiornamento candidato Admin Center 02 — 23 dicembre 2026
 
 Gli otto punti della rifinitura sono stati implementati e verificati su fixture. Archivio candidato privato in Draft `a643bb1cd1d884c27db843213daa0c2108ca8b5c` (sotto cartella della release Admin Center 02). Conservati pin sorgente accettato v3.7.46 e candidato 01 nella cronologia. Installazione 01 non attestata; archivio 02 fornisce due alternative esclusive (dalla baseline oppure dalla 01), ciascuna con precheck, manifest e rollback. Non trasferire il bundle esterno; solo PATCH-ROOT.zip della cartella il cui precheck passa. Attendere collaudo owner prima di sostituire il pin, non dichiarare l’Admin Center chiuso o 5.3.1 ripresa. Nessun deploy, costo, modifica DB/frontend/quote/cron/guardie.
+
+
+## Candidato Admin Center 03 + correzione Collezioni — 23 dicembre 2026
+
+Tre rifiniture implementate e verificate su fixture; archivio privato in Draft `12dd8a7308a8c84823a10665d764088c02317728`. La 03 sostituisce le precedenti candidate senza cambiare il pin accettato. Installazioni 01 e 02 non attestate: utilizzare una sola cartella alternativa, preferibilmente dalla 02 se il precheck sulla copia reale passa, altrimenti 01 oppure baseline; rollback relativo, mai il bundle esterno sul server. Dopo collaudo owner consolidare, non dedurre lo stato live dai test. Account Center esclusivamente corretto nel conteggio Collezioni (entrambe le selezioni dagli snapshot, deduplicate; Brand resta chiuso). Nessun gate o avanzamento, 5.3.1 sospeso fino a conclusione e accettazione Admin Center.
