@@ -63,7 +63,7 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 </details>
 
 <details>
-<summary><img src="assets/roadmap-status/phase-5-3.svg" width="18" height="18" alt="☑︎"> 5.3 — Evoluzione commerciale · 🚧 80% completato · conclusi: 3 · parziali: 1 · da avviare: 0 · fuori perimetro: 2</summary>
+<summary><img src="assets/roadmap-status/phase-5-3.svg" width="18" height="18" alt="☑︎"> 5.3 — Evoluzione commerciale · 🚧 <strong>80%</strong> completato · conclusi: 3 · parziali: 1 · da avviare: 0 · fuori perimetro: 2</summary>
 
 #### Conclusi nel perimetro accettato
 
@@ -95,7 +95,7 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 </details>
 
 <details>
-<summary><img src="assets/roadmap-status/phase-5-4.svg" width="18" height="18" alt="☑︎"> 5.4 — PWA e fidelizzazione · 🚧 53% completato · conclusi: 0 · parziali: 4 · da avviare: 0 · fuori perimetro: 0</summary>
+<summary><img src="assets/roadmap-status/phase-5-4.svg" width="18" height="18" alt="☑︎"> 5.4 — PWA e fidelizzazione · 🚧 <strong>53%</strong> completato · conclusi: 0 · parziali: 4 · da avviare: 0 · fuori perimetro: 0</summary>
 
 #### Work in progress... — evidenze e residuo
 
@@ -154,7 +154,7 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 </details>
 
 <details>
-<summary><img src="assets/roadmap-status/phase-5-5.svg" width="18" height="18" alt="☑︎"> 5.5 — Performance e qualità · 🚧 17% completato · conclusi: 0 · parziali: 3 · da avviare: 3 · fuori perimetro: 0</summary>
+<summary><img src="assets/roadmap-status/phase-5-5.svg" width="18" height="18" alt="☑︎"> 5.5 — Performance e qualità · 🚧 <strong>17%</strong> completato · conclusi: 0 · parziali: 3 · da avviare: 3 · fuori perimetro: 0</summary>
 
 #### Work in progress... — evidenze e residuo
 

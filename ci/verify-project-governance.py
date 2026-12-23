@@ -187,7 +187,7 @@ def build_dashboard():
             display_title = f"<strong>{title}</strong> · {closure}"
         elif line.startswith("| 🚧 "):
             kind, percent, fallback = "wip", macro[phase], "☑︎"
-            display_title = f"{title} · 🚧 {percent}% completato"
+            display_title = f"{title} · 🚧 <strong>{percent}%</strong> completato"
         else:
             kind, percent, fallback = "open", 0, "☐"
             display_title = f"{title} · Da avviare"
