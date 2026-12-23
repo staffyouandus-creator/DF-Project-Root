@@ -48,6 +48,9 @@ Gli identificativi di seguito organizzano le decisioni del dossier. Non riassegn
 | ADR-33 | Alimentazione Brand ibrida e soglie dedicate configurabili, hero SEO | Integra ADR-30–32: le visite a marchi verificati danno precedenza senza trasporto pubblico, la rotazione equa resta. 24 ore/12 richieste valori consigliati, non massimi tecnici; 0 rimuove il solo limite dedicato per esplicita scelta Admin, non le protezioni generali. Segnalare i termini Amazon, nessun cambio automatico; test oltre 24h senza pubblicazione obsoleta. Dati e configurazioni protetti, nessuna nuova spesa o DDL. | Approvata 23 dicembre 2026; candidato sintetico verificato, collaudo owner pendente |
 
 
+| ADR-34 | Alimentazione contestuale in tempo reale per Brand, con rotazione permanente | Integra ADR-30–33: una pagina verificata può chiedere aggiornamento contestuale con autorizzazione circoscritta; GET e letture di verifica restano senza trasporto, una sola acquisizione potenziale, budget condiviso e guardie esistenti, nessun pubblico input arbitrario. Non duplicare chiamate concorrenti, conservare offerte esistenti e focus, aggiornare solo su nuova evidenza. Durate separate, hero scelto e indice sticky dopo soglia. | Approvata 23 dicembre 2026, candidato sintetico verificato; collaudo operativo owner pendente |
+
+
 ## Alternative non selezionate / non attivate
 
 Microservizi distribuiti e nuovi database o infrastrutture non sono necessari per l'obiettivo attuale. Ricerche semantiche avanzate, librerie alternative, modelli AI, cron/service provider e design system di terze parti sono valutazioni storiche o future subordinate ai gate, non dipendenze obbligatorie già introdotte. Deal Score e storico prezzi permanente sono esplicitamente fuori perimetro. Il mantenimento della storia Git non autorizza l'esposizione di nuovi materiali strategici né la cancellazione del repository storico.
