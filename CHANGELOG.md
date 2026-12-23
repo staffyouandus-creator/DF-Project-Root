@@ -2,6 +2,12 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Preferenza notifiche Account persistente MySQL (migrazione approvata, candidato)
+
+- Approvazione esplicita dell’owner alla preparazione di una migrazione separata per salvare la scelta delle notifiche indipendentemente da cookie, sessione e iscrizioni browser. Campo dedicato nullable, nessuna preferenza inventata: si trasferisce l’opt-in precedente solo dagli endpoint registrati e non scaduti; valori espliciti non sovrascritti.
+- Consenso account e collegamento del dispositivo separati, sette lingue. La preferenza non viene cancellata per scadenza, logout o revoca di sicurezza; il collegamento resta subordinato al consenso browser e non viene ricreato automaticamente. Disattivazione globale revoca le iscrizioni account e impedisce recapito successivo, mantenendo gli intenti degli avvisi prezzo. Nessuna modifica alle quote, ai Worker o ai segreti; compatibilità con schema precedente fino a migrazione.
+- Migrazione additiva separata, non avviata in produzione. Precheck struttura e integrità da verificare prima di DDL, backup privato, pausa writer verificata breve, rollback non distruttivo e conservazione delle scelte effettuate. [QA](docs/project/QA-EVIDENZE.md). Nessun gate chiuso, accettazione complessiva ancora pendente.
+
 ## 23 dicembre 2026 — Ripristino operativo LKI e ritiro dei controlli straordinari (candidato)
 
 - L’owner conferma esito positivo; evidenza Cloudflare fornita: ciclo delle 13:14:32 CET con messaggio di successo dopo il precedente 503 delle 13:12. Si tratta di riscontro dell’owner, non di probe indipendente né di collaudo dell’intera catena Account Center.

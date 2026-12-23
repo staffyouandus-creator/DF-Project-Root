@@ -17,7 +17,7 @@
 
 Conservare il kit privato su un supporto proprio, con il suo checksum e le istruzioni interne. Verificare che gli archivi si aprano, che contengano sorgenti e rollback, e che il manifesto corrisponda ai file. L'eventuale backup della storia Git è separato e non necessario per l'iter normale, visto che la genealogia è già preservata nella repository.
 
-**Candidato in attesa di accettazione:** dopo la compatibilità hosting, riscontro owner positivo del cron LKI alle 13:14 del 23 dicembre. Ritirare i controlli straordinari con la patch successiva, senza ripetere il riarmo o cancellare ricevute e audit; completare precheck e collaudo complessivo Account Center prima di 5.3.1. Riferimento stabile v3.7.46 + Lucide e sorgenti privati invariati fino ad accettazione; manifest, patch e rollback custoditi privatamente. Il kit di continuità si consegna su richiesta.
+**Candidato in attesa di accettazione:** cron LKI ritornato operativo secondo owner il 23 dicembre; successiva patch ritira controlli straordinari senza ripetere il riarmo o cancellare ricevute e audit. L’owner ha autorizzato la preparazione della migrazione additiva per la preferenza notifiche persistente, separata dai dispositivi: precheck dei file e della struttura SQL, backup, pausa verificata e applicazione manuale prima di collaudo complessivo. Riferimento stabile v3.7.46 + Lucide e sorgenti privati invariati fino ad accettazione; manifest, patch e rollback custoditi privatamente. Il kit di continuità si consegna su richiesta.
 
 ### Accesso al sorgente completo
 

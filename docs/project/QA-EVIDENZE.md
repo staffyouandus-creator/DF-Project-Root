@@ -92,6 +92,12 @@ Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata 
 - PHP WASM 8.0.30/8.4.28: 181/181 validatore e HMAC, 37/37 scheduler con PDO sintetico, 28/28 dispatcher e protezione degli audit per ciascun runtime; 492 esecuzioni. Successo firmato 204 sintetico, rifiuto 404/429/503 nelle condizioni corrispondenti, conservazione delle violazioni storiche, rifiuto dei due POST ritirati e assenza delle capacità straordinarie. Nessun MySQL/Amazon live. Audit del riarmo già avvenuto conservato; policy hosting e tempi invariati. Accettazione del nuovo candidato pendente.
 - Notifiche: 24/24 casi Store/Runtime per ciascun runtime; 23/23 asserzioni stato browser simulato (sette lingue), sintassi JavaScript verificata. Lint 633/633 PHP per runtime. Patch e rollback riprodotti 1.661/1.661; 27/27 precheck, checksum e ZIP verificati. Non costituisce prova di invio Push reale o persistenza di preferenza oltre la vita delle iscrizioni.
 
+## Preferenza notifiche Account MySQL — migrazione candidata (23 dicembre 2026)
+
+- 5 sostituzioni sorgente, SQL separati dalla patch. Replay e rollback 1.661/1.661; 28/28 precheck più manifest e hash degli archivi/script. Campo nullable dedicato; backfill conserva esclusivamente il consenso da iscrizioni non scadute e non altera registrazioni/consegne, nessun invio.
+- PHP WASM 8.0.30/8.4.28: 51/51 per runtime Store, Runtime, job e migrazione equivalente su PDO/SQLite sintetico; 38/38 JS stato browser simulato (sette lingue), sintassi verificata. 140 verifiche sintetiche, 633/633 parser PHP per runtime. Claim autocommit durabile prima di esperire il send, nuova verifica sotto lock account immediatamente prima del provider; test fallimento commit successivo, revoca, assenza/invalidità schema, rifiuto cross-account, scadenze, backfill idempotente. Il test concorrenza è simulato, non una verifica multi-connessione MySQL.
+- Tentativo MySQL locale 8.0.46 isolato: inizializzazione riuscita, avvio bloccato dall'ambiente sull'apertura del socket; nessun esito MySQL effettivo attribuito. Precheck effettivo struttura/aggregati, backup, barriera drenata, ALTER INSTANT e collaudo owner ancora necessari. Nessun accesso DB reale, deploy o provider; nessun gate chiuso.
+
 ## QA pubblica a budget zero
 
 | Perimetro | Evidenza |

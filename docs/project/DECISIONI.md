@@ -34,6 +34,8 @@ Gli identificativi di seguito organizzano le decisioni del dossier. Non riassegn
 
 | ADR-25 | Accettazione e chiusura di 6.2 Lucide Icons | Precheck e collaudo finale confermati dal responsabile; 4/4 gate; 49 sostituzioni nella base privata v3.7.46, manifest invariato; riprendere 5.3.1 e 5.4. | Accettata il 23 dicembre 2026, [evidenze](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) |
 
+| ADR-26 | Persistenza MySQL della preferenza notifiche Account distinta dall’iscrizione del dispositivo | Conservare la scelta oltre cookie, logout e scadenza delle iscrizioni; migrazione additiva dedicata esplicitamente autorizzata, opt-in esistente preservato, opt-out globale vincolante. Il consenso browser e i dispositivi restano separati. | Preparazione approvata il 23 dicembre 2026; esecuzione e collaudo operativo pendenti |
+
 ## Alternative non selezionate / non attivate
 
 Microservizi distribuiti e nuovi database o infrastrutture non sono necessari per l'obiettivo attuale. Ricerche semantiche avanzate, librerie alternative, modelli AI, cron/service provider e design system di terze parti sono valutazioni storiche o future subordinate ai gate, non dipendenze obbligatorie già introdotte. Deal Score e storico prezzi permanente sono esplicitamente fuori perimetro. Il mantenimento della storia Git non autorizza l'esposizione di nuovi materiali strategici né la cancellazione del repository storico.

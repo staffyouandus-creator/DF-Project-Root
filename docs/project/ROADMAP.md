@@ -11,7 +11,7 @@
 
 **Primo requisito da completare:** 5.3.1 — ricerca intelligente MySQL; successivamente 5.4 residue. [6.2 — Lucide Icons (100%, 4/4 gate)](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) concluso e accettato il 23 dicembre, senza anticipare il restyling generale né nuova numerazione di release.
 
-**Nota operativa:** prima di riprendere 5.3.1 completare precheck e accettazione delle rifiniture Account Center. Il cron LKI è tornato operativo secondo la conferma owner del 23 dicembre; nuovo candidato ritira i controlli straordinari Admin, non le guardie LKI. Nessun cambiamento ai 34 requisiti né ai 45 gate.
+**Nota operativa:** prima di riprendere 5.3.1 completare precheck e accettazione delle rifiniture Account Center, incluse pulizia dei controlli straordinari LKI (cron ripristinato secondo owner) e preferenza notifiche persistente con migrazione additiva separata autorizzata. Nessun cambiamento ai 34 requisiti né ai 45 gate.
 
 <!-- dashboard:begin -->
 ## Cruscotto di avanzamento
