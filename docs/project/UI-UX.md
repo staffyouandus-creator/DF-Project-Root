@@ -82,3 +82,8 @@ La sezione «Altre occasioni da non perdere» deve essere coerente nelle pagine 
 ## 23 dicembre 2026 — Prima proposta visuale Admin Center (non approvata)
 
 Audit offline del riferimento accettato. Proposta da sottoporre all’owner: sidebar e navigazione esistenti, grammatica visiva coerente con Account Center, card e gerarchia più chiare senza ridurre la densità utile. Dashboard: indicatori operativi raggruppati ma metriche, destinazioni e significato dei dati distinti. Configurazioni: distinguere informazioni salvate e modifica, organizzare controlli quotidiani, avanzati e informazioni di autorità/revisione; preservare funzionalità, contratti, ruoli e conferme. Nessuna modifica alle sezioni pubbliche, nessuna implementazione prima dell’approvazione. La proposta e gli inventari dettagliati rimangono privati, i collaudi runtime sono pendenti.
+
+
+## 23 dicembre 2026 — Approvazione e precisazioni Admin Center
+
+Mockup Dashboard/Configurazioni approvati alle 19:54 CET. Alle 19:59 l’owner decide di rimuovere il riquadro Sicurezza ridondante dal cockpit, mantenere il modulo dedicato e gli indicatori sessione, raggruppare informazioni operative e dare titoli coerenti; richiede una stampa unica delle schede di ogni sezione e una valutazione d’insieme dell’organizzazione. Candidato: cockpit completo per famiglie, panoramica delle Configurazioni leggibile e navigazione coerente; titoli della sezione e stampa dei pannelli autorizzati già caricati, non una raccolta di dati/pagine remote. Nessun ampliamento dei privilegi o delle operazioni; revisione delle tab esistenti senza introdurre nuove route. Le altre superfici mantengono funzionalità ed esperienze già approvate. In attesa precheck e collaudo installazione owner prima di consolidare il candidato.

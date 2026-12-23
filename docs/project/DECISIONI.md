@@ -61,3 +61,6 @@ Microservizi distribuiti e nuovi database o infrastrutture non sono necessari pe
 Le idee, i miglioramenti e le loro condizioni di ammissibilità sono nel [quadro d’insieme](QUADRO-AVANZAMENTO.md). Sono proposte di metodo, non nuove decisioni di implementazione.
 
 Documentazione di riferimento: [roadmap approvata](../ROADMAP-APPROVATA-2026-12-16.md), [stato consolidato](../ROADMAP-STATO-2026-12-22.md), [checkpoint](../../checkpoints/v3.7.46/README.md).
+
+
+**Aggiornamento operativo ADR-35, 23 dicembre 2026 19:54–19:59 CET:** approvata la direzione visuale per i due campioni. Rimuovere la card Sicurezza dal solo cockpit; conservare sessione/MFA e modulo dedicato. Raggruppare le informazioni esistenti secondo pertinenza, rendere coerenti i titoli HTML, stampare in un’unica operazione i pannelli autorizzati già caricati, senza richieste aggiuntive, esposizione di segreti o modifiche ai contratti. Candidato offline verificato; accettazione operativa pendente. Nessun nuovo gate né modifica ai requisiti congelati.

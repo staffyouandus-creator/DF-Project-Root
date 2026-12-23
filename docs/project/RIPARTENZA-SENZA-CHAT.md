@@ -56,3 +56,8 @@ La documentazione è una conoscenza viva: aggiornare questa guida e il kit priva
 ## Stato della priorità Admin Center — 23 dicembre 2026
 
 Verifica integrale offline del kit e inventari ripetuta; audit statico e direzione visuale per Dashboard/Configurazioni predisposti in materiali privati. Attendere decisione dell’owner sui mockup prima di qualunque modifica applicativa, quindi riconciliare il manifest installato e gli hash per il precheck autorizzato. Test browser/PHP/live non eseguiti; nessun nuovo gate né modifica alla baseline v3.7.46. Non riaprire Account/Brand/Lucide in assenza di regressioni. Il precedente pin sorgente e il subset QA restano invariati.
+
+
+## Candidato Admin Center — 23 dicembre 2026, approvazione grafica ricevuta
+
+L’owner ha approvato Dashboard e Configurazioni, quindi ha richiesto la rimozione del riquadro Sicurezza dal cockpit, titoli coerenti e stampa locale unica di tutte le tab autorizzate già caricate. Prima tranche implementata e collaudata su fixture offline, candidato privato con manifest, precheck e rollback in Draft `3c8067a354b3da8cc242bd80ff560afc5edd5cc5` (`private-release/admin-center-2026-12-23`); non sostituisce il pin sorgente accettato. Verificare hash effettivi prima di installare solo PATCH-ROOT.zip; owner collaudo, poi consolidamento e prosecuzione delle restanti superfici Admin. Nessuna modifica a frontend pubblico, DB, cron, quote o autorizzazioni; 5.3.1 e gate immutati. Non installare il kit esterno, non assumere collaudo live dalle fixture.
