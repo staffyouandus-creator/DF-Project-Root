@@ -36,3 +36,7 @@ Intervento mirato accettato dall’owner dopo precheck e collaudo finale. Il man
 ## Addendum 23 dicembre — rifiniture Account Center accettate
 
 L’owner ha chiuso con esito positivo il ciclo alle 13:54 CET. Restano invariati versione v3.7.46 e manifest, 34 requisiti originari e 45 gate. Nuovo pin privato accettato `b2a048bc88860d89dd29d08e94b484b897dc75b7` (1.661 file, 25 sostituzioni e un nuovo file rispetto al pin Lucide). Cron e migrazione preferenza notifiche operativi secondo evidenze owner; nessuna ripetizione del riarmo/DDL o prova live autonoma. Inventario e rollback privati e [QA](../../docs/project/QA-EVIDENZE.md). Riprendere 5.3.1.
+
+## Chiusura 23 dicembre — ciclo Brand e nuova priorità
+
+Owner conferma realtime (17:52 CET) e l'intero ciclo (19:13 CET). Nuovo riferimento Draft privata `562f0140cf3da0d2202281d6a8200d542524e343`, source tree `e61d61b760d632690e30e2d2ecd4f4b845e05de7`, 1.672 file source-only: 53 modificati e 11 nuovi rispetto a 1.661 file Account. Tutti i precheck delle otto patch Brand superati; QA e rollback privati preservati. Nessun deploy, probe e nessuna nuova versione applicativa. Prossimo intervento [restyling Admin Center](../../docs/project/PIANO-PRIMO-INTERVENTO-ADMIN-CENTER.md), 5.3.1 sospeso 1/5. 34 requisiti /45 gate invariati. Rischio durata test Brand >24h separato; non utilizzare contenuti commerciali coperti oltre il massimo della licenza in produzione. Kit completo richiesto dall'owner.

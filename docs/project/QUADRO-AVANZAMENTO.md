@@ -23,12 +23,13 @@ I 34 requisiti sono classificati nella [matrice](ROADMAP.md): **9 C**, **1 C/R**
 
 ## 2. Sequenza operativa raccomandata
 
-**Priorità operativa:** 5.3.1 ricerca MySQL effettiva, poi 5.4 residue. [6.2 — Lucide Icons](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) concluso e accettato, 100% (4/4 gate). Il preflight precede ogni modifica e non autorizza nuovi interventi P0.
+**Priorità operativa owner:** [piano Admin Center](PIANO-PRIMO-INTERVENTO-ADMIN-CENTER.md) con audit e approvazione mockup; poi 5.3.1 ricerca MySQL effettiva e 5.4 residue. [6.2 — Lucide Icons](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) concluso e accettato, 100% (4/4 gate). Il preflight precede ogni modifica e non autorizza nuovi interventi P0.
 
 | Priorità | Lavoro | Gate / risultato verificabile |
 |---|---|---|
 | P0 — Salvaguardia | Identità baseline realmente installata, continuità e protezione degli asset; verifica sicurezza del runtime, legittimità delle fonti e perimetro CI | Prova privata di versione/corrispondenza, nessun accesso non autorizzato; inventario e decisione su rischi infrastrutturali senza deploy |
 | ✅ 6.2 Lucide Icons | Inventario, uniformazione e integrazione approvata | 4/4 gate; QA sintetica e accettazione finale owner, [evidenze](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) |
+| Priorità owner — Admin Center | Audit e mockup mirati prima del codice | [piano Admin Center](PIANO-PRIMO-INTERVENTO-ADMIN-CENTER.md); nessun gate aggiunto o chiuso implicitamente |
 | P1 — 5.3/5.4 residue | Percorso ricerca MySQL, conservazione/expiry naturale LKI, limite manuale deciso, Web Push e sincronizzazione | [Gate QA](QA-EVIDENZE.md) con evidenze sintetiche/operative separate; niente nuove chiamate provider solo per collaudo grafico. Coupon automatico non riattivato; segnalazioni non riproposte |
 | P2 — 5.5 | Misurare prima di ottimizzare: runtime, query, CWV, SEO, errori, accessibilità, consenso e asset | Misure baseline/dopo su percorsi rappresentativi; obiettivi documentati; regressioni e rollback, nessun dato riservato pubblico |
 | P3 — 6 | Design system e frontend definitivo | Inventario componenti e preferenze già approvate, mockup prima del codice, demo sintetica, implementazione progressiva e 7 lingue |

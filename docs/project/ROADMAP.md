@@ -9,9 +9,9 @@
 - [Audit di completezza del 23 dicembre](AUDIT-COMPLETEZZA-2026-12-23.md): evidenze, rischi e interventi documentali.
 - [Registro delle decisioni](DECISIONI.md): scelte vincolanti e motivazioni.
 
-**Primo requisito da completare:** 5.3.1 — ricerca intelligente MySQL; successivamente 5.4 residue. [6.2 — Lucide Icons (100%, 4/4 gate)](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) concluso e accettato il 23 dicembre, senza anticipare il restyling generale né nuova numerazione di release.
+**Prossimo intervento richiesto:** [piano Admin Center](PIANO-PRIMO-INTERVENTO-ADMIN-CENTER.md); 5.3.1 — ricerca intelligente MySQL (20%, 1/5) resta sospeso temporaneamente, successivamente 5.4 residue. [6.2 — Lucide Icons (100%, 4/4 gate)](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) concluso e accettato il 23 dicembre, senza anticipare il restyling generale né nuova numerazione di release.
 
-**Nota operativa:** Account Center accettato. Prima di riprendere 5.3.1 l’owner richiede l’audit e la rifinitura Brand «Altre occasioni da non perdere»: audit concluso; deduplicazione → Brand candidate, owner approva sviluppo della rotazione Brand permanente; candidato disattivato e conteggi complessivi predisposti, collaudo operativo e attivazione separati. 34 requisiti originari e 45 gate invariati.
+**Nota operativa:** Account Center e Brand accettati dall’owner (23 dicembre, 13:54 e 19:13 CET). Sorgente privato consolidato. L’owner dà priorità al restyling mirato Admin Center: audit, mockup, approvazione, applicazione incrementale e QA. 34 requisiti originari e 45 gate invariati; nessuna anticipazione della macrofase frontend generale.
 
 <!-- dashboard:begin -->
 ## Cruscotto di avanzamento

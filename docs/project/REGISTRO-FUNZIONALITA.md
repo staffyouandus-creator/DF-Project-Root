@@ -23,3 +23,8 @@ Inventario funzionale ricostruito dal dossier storico e dalla baseline v3.7.46. 
 Ritiro/sospensione: Gift Finder, Segnalazioni offerte e flusso coupon automatico conservano il loro storico, non sono percorsi da riattivare. Questo inventario non impone un nuovo sito, un nuovo modello AI o nuova tecnologia.
 
 Fonti: [cronologia](CRONOLOGIA.md), [roadmap](ROADMAP.md), [checkpoint](../../checkpoints/v3.7.46/README.md), materiali di riferimento privati sanificati. Le prove storiche non attestano un nuovo collaudo di tutti i percorsi.
+
+
+## Aggiornamento accettato 23 dicembre 2026
+
+Brand: scoperta automatica e rotazione permanente, acquisizione contestuale quando ammessa, alternative esatte e deduplicate, totali verificabili, hero localizzati, indice sticky dopo soglia, badge Segui e confronto rifiniti; owner conferma tutto alle 19:13 CET. Non promettere refresh per ogni visita. Durata Brand separata dalla globale; valore test oltre massimo di cache Amazon non va usato sui contenuti coperti in produzione. Admin Center prossimo intervento secondo [piano Admin Center](PIANO-PRIMO-INTERVENTO-ADMIN-CENTER.md); nessuna funzionalità rimossa o nuova già attribuita.

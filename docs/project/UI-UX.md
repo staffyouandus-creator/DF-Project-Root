@@ -74,3 +74,6 @@ La sezione «Altre occasioni da non perdere» deve essere coerente nelle pagine 
 
 
 **Rifinitura dopo collaudo realtime owner (17:52):** descrizione singolo marchio «Non perderti le migliori offerte applicate in questo momento al marchio **[nome]**, accuratamente selezionate da DealFinder», bandiera del mercato e solo nome in grassetto nelle sette lingue. Contorno Confronta più chiaro, hover discreto, focus visibile, comportamento touch e moto ridotto, nessun cambio di dimensioni o destinazioni. Candidato mirato, non restyling generale.
+
+
+**Chiusura Brand (19:13 CET):** l’owner conferma funzionante la rifinitura finale; il prossimo intervento è il restyling Admin Center. Adottare stessa cura e grammatica Account Center, ma preservare info diagnostiche utili, nav, ruoli e flussi Admin. Prima audit e mockup da approvare secondo [piano Admin Center](PIANO-PRIMO-INTERVENTO-ADMIN-CENTER.md); nessun restyling pubblico generale.
