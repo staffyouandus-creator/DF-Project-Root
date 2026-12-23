@@ -74,6 +74,12 @@ Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata 
 - Quattro sostituzioni, 22 prerequisiti invariati; replay candidato e rollback 1.661/1.661 e precheck 26/26, manifest, archivi, rifiuto stato errato, anche da quarta candidata con rollback distinto. 194/194 casi dashboard e metadata/ripristino con filesystem sintetico e 72/72 casi del dispatcher POST reale con auth/PDO sintetici per ciascun runtime PHP WASM 8.0.30/8.4.28. Ripristino riuscito, codice ordinario senza MFA recente, CSRF, revoca, ruoli, file assente, symlink e directory non protette, contenuto invariato e nessuna modifica al file estraneo. PHP 8.0 usa il polyfill di fixture già documentato per la dipendenza AdminSystem.
 - Chromium: 96/96 asserzioni, otto combinazioni viewport e tema, unica card nel cockpit, stato, form e payload esatto, focus e assenza overflow. Risposta di navigazione simulata; il dispatcher verifica il redirect 303 separatamente. Non è verifica PHP/FTP effettivi su AlterVista. Nessuna prova MySQL reale, richiesta Amazon, deploy o nuovo gate.
 
+## Riarmo straordinario del solo incidente prezzi LKI (23 dicembre 2026)
+
+- Attestazione owner separata: permesso atteso, cron 503, ricevuta fresca; query aggregata conferma flag storico prezzi e assenza di scadenze correnti. Approvazione al riarmo controllato; nessuna prova indipendente in produzione.
+- Cinque sostituzioni, 22 prerequisiti invariati; replay candidato e rollback 1.661/1.661, 27/27 precheck, manifest e archivi. PHP WASM 8.0.30/8.4.28: 88/88 scheduler, riarmo e Bridge effettivi con PDO sintetico, 55/55 dispatcher Admin, renderer e protezione degli audit per runtime (286 esecuzioni). Test positivi e negativi di lock, rollback atomico, autorizzazione, flag storico, scadenze, autenticità e clock; nuovo ciclo firmato necessario, 204 simulato, nessuna cancellazione prodotto o riarmo ripetuto. SHA e script privati, nessuna prova MySQL/provider reale.
+- Non dichiarare ripristino operativo prima di nuovo cron firmato, diagnostica e collaudo owner. Nessuna modifica degli altri gate.
+
 ## QA pubblica a budget zero
 
 | Perimetro | Evidenza |

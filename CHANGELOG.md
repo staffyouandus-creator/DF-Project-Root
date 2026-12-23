@@ -2,6 +2,12 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Riarmo straordinario del solo incidente prezzi LKI (candidato separato approvato)
+
+- Evidenza owner: modalità file prevista osservata, cron ancora 503, diagnostica con ricevuta fresca e registro manutenzione leggibile. Query aggregata: incidente storico sui prezzi, nessun dato attualmente dovuto; origine puntuale del flag non determinata. Owner ha approvato un intervento di revisione circoscritto, non un reset generico.
+- Candidato una tantum: operatore autenticato, conferma esplicita, autorizzazione amministrativa sensibile, lock esistente e transazione InnoDB. Verifica nuovamente ricevuta autentica, scadenze, registro e autorità; conserva audit dell’incidente e firma la sola correzione del flag storico prezzi mantenendo stato non sano e tempi originali. Solo un successivo ciclo firmato riuscito può ripristinare lo stato operativo. Eventi successivi non sono riarmabili con la stessa procedura.
+- Cinque sostituzioni sopra la sesta candidata, 1.661 file. Nessuna nuova tabella, schema, modifica di dati prodotto/intenti, quote, tempo di conservazione o bypass. [QA](docs/project/QA-EVIDENZE.md). Nessuna nuova versione di produzione, deploy o gate; collaudo operativo e accettazione pendenti.
+
 ## 23 dicembre 2026 — LKI: anomalia permessi ricorrente, evidenza operativa owner
 
 - Card Dashboard effettivamente visualizzata dall’owner; manutenzione HTTP 503 persistente e permessi nuovamente non conformi dopo ripristino riferito. Il ripristino PHP è stato rifiutato dal controllo di sicurezza delle directory previsto dalla sesta candidata; nessuna modifica eseguita da quel tentativo.
