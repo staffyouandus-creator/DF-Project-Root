@@ -46,6 +46,12 @@ Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata 
 - Vista PHP e JS/CSS reali in Chromium con shell semplificata e risposte sintetiche: 1.358/1.358 asserzioni su 42 combinazioni di sette lingue e sei larghezze (320–1600 px); 156/156 aggiuntive, tastiera, filtri, prezzo limite e titolo ospite. Nessun overflow riscontrato nei casi; nessuna richiesta provider ha raggiunto la rete. Non è verifica concorrente MySQL reale o collaudo di produzione.
 - Candidate: titoli, preferiti, conteggi disponibili, placeholder, gruppi e soglia vuota. Nessuna nuova release; attendere precheck e collaudo finale dell’owner. Consultare solo privatamente manifest ed evidenze ripetibili; non riaprire altri gate.
 
+## Account Center — seconda correzione candidata (23 dicembre 2026)
+
+- 1.661/1.661 replay candidato e rollback verso il candidato precedente; sette sostituzioni e due prerequisiti invariati, precheck 9/9 più manifest e archivi nei tre stati, rifiuto di base errata. PHP WASM 8.0.30/8.4.28: 633/633 parser e 5/5 casi brand per runtime; 91/91 casi di contratto snapshot collezioni.
+- 1.141/1.141 asserzioni Chromium su 42 combinazioni lingua/larghezza, più 32/32 supplementari: LKI per tutte le superfici pertinenti e mercati anche senza alert, capability falsa disabilitata esplicitamente, annullamento/consenso mock, conservazione draft, soglia vuota, CTA, conteggi e layout. Nessun overflow nelle fixture. Vista effettiva PHP con shell semplificata e risposte sintetiche, nessuna richiesta reale al portale o provider. Nessuna verifica MySQL o live indipendente.
+- Conservare manifest e rapporto privati; owner deve validare precheck/collaudo. Non attribuire a questo intervento una release o un gate nuovo.
+
 ## QA pubblica a budget zero
 
 | Perimetro | Evidenza |

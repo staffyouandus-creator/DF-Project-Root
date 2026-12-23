@@ -2,6 +2,12 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Account Center: seconda correzione candidata
+
+- Regressione segnalata dall’owner sul refresh LKI: corretto il perimetro di visualizzazione per Preferiti, Recenti e Alert (anche da configurare). Se non abilitato dal server, controllo disabilitato e spiegazione visibile. Nessun aggiramento di guardie, quote o consenso.
+- CTA per tab; conteggio Brand dal catalogo autorevole preesistente, Collezioni dallo snapshot primario verificato (dato non disponibile esplicito, non zero inventato). Rimosso badge mercato mantenendo destinazione e accessibilità; placeholder e pesi tipografici affinati, Salva in riga per alert da configurare e CTA Vedi su Amazon.
+- Candidato incrementale sopra il candidato precedente, 7 sostituzioni, 1.661 file; precheck/replay e rollback verificati. 1.173/1.173 asserzioni browser, 91/91 contratto conteggio, 633/633 parser PHP per runtime. Accettazione e causa live non verificate. Nessun deploy o chiamata Amazon reale; nessun gate cambiato. [QA](docs/project/QA-EVIDENZE.md).
+
 ## 23 dicembre 2026 — Account Center: correzioni e rifiniture candidate
 
 - Per priorità indicata dall’owner, verifica e correzione prima di riprendere 5.3.1. Titoli scheda sincronizzati con le otto sezioni, testi estesi, CTA preferiti e prefisso ASIN, segnaposto vettoriale localizzato, collezioni/brand su griglia responsiva fino a quattro colonne, conteggi da snapshot disponibili e bandiere rimosse (mercato identificabile).

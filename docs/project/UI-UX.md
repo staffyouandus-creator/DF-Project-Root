@@ -28,6 +28,8 @@
 
 Richiesta dell’owner: titoli browser localizzati per sezione; griglia Preferiti/collezioni/brand fino a quattro colonne, sigla mercato conservata senza bandiera, conteggio solo da snapshot disponibili, ASIN esplicito, segnaposto immagine vettoriale leggibile e localizzato, testi a piena larghezza utile. Per Avvisi di prezzo, distinguere configurati e da configurare, centrare l’identità senza fotografia, adattare la griglia 4/3/2/1 al contenitore e mantenere azioni accessibili. Svuotare e salvare una soglia mantiene la card tra quelle da configurare sfruttando i preferiti, rispettando i limiti esistenti; non impostare un prezzo fittizio. Preset effettivi soltanto in presenza di prezzo verificato. Il candidato attende accettazione definitiva; non è il restyling generale.
 
+**Seconda correzione richiesta dall’owner:** mantenere il refresh LKI visibile nelle sezioni con prodotti salvati, anche alert da configurare, disabilitato con spiegazione quando non consentito dal server. CTA Preferiti specifica per ciascuna tab, nessuna sigla mercato visibile nelle card Brand/Collezioni (destinazione e nome accessibile preservati). Conteggi solo da snapshot verificabili con disponibilità esplicita, immagine segnaposto con sottoscritta discreta, etichette a peso più leggero, Salva accanto all’input negli alert da configurare e CTA Vedi su Amazon. Candidato, non ancora accettato.
+
 ## Preservare le scelte accumulate
 
 - Header/nav e footer condivisi, hero e carousel originali con CTA leggibili e controlli manuali; non modificare l'acquisizione commerciale per ottenere un cambiamento grafico.
