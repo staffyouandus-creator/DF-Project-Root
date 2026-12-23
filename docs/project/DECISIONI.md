@@ -22,9 +22,14 @@ Gli identificativi di seguito organizzano le decisioni del dossier. Non riassegn
 | ADR-16 | Dati e fonti commerciali: uso solo autorizzato | Scadenze, provenienza, minimizzazione, no storico permanente, no trasferimento a elaboratori non autorizzati | Vincolante |
 | ADR-17 | Roadmap originaria congelata con stato aggiornato | Conservare identificativi, esclusioni, evidenze, decisioni ridotte e gate residui | Vincolante |
 | ADR-18 | Continuità tramite kit privato e documentazione centrale | Non dipendere dalla lunghezza delle conversazioni; non divulgare link privati o file operativi | Consolidata |
+| ADR-19 | Coupon automatici sospesi | Non riattivare senza fonte e diritto verificati, conservare implementazioni parziali documentate | Sospesa per decisione utente |
+| ADR-20 | Segnalazioni offerte ritirate | Richiesta di rimozione e intervento confermato; non riaprirle come requisito residuo | Esclusa |
+| ADR-21 | Registrare ogni aggiornamento nel progetto canonico | Protocollo e CHANGELOG, evidenze, stati e release effettive; repository Root, QA e Draft distinte | Vincolante |
 
 ## Alternative non selezionate / non attivate
 
 Microservizi distribuiti e nuovi database o infrastrutture non sono necessari per l'obiettivo attuale. Ricerche semantiche avanzate, librerie alternative, modelli AI, cron/service provider e design system di terze parti sono valutazioni storiche o future subordinate ai gate, non dipendenze obbligatorie già introdotte. Deal Score e storico prezzi permanente sono esplicitamente fuori perimetro. Il mantenimento della storia Git non autorizza l'esposizione di nuovi materiali strategici né la cancellazione del repository storico.
+
+Le idee, i miglioramenti e le loro condizioni di ammissibilità sono nel [quadro d’insieme](QUADRO-AVANZAMENTO.md). Sono proposte di metodo, non nuove decisioni di implementazione.
 
 Documentazione di riferimento: [roadmap approvata](../ROADMAP-APPROVATA-2026-12-16.md), [stato consolidato](../ROADMAP-STATO-2026-12-22.md), [checkpoint](../../checkpoints/v3.7.46/README.md).

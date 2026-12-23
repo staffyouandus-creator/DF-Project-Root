@@ -34,6 +34,21 @@ Il diagramma rappresenta responsabilità e direzioni logiche, non una topologia 
 | Integrazioni | Fonti commerciali e scheduler separati dal rendering pubblico, con limiti e finalità autorizzate |
 | Trasversali | Sicurezza, localizzazione, SEO, controllo ritardi e scadenze, diagnostica e test |
 
+## Confini di responsabilità da preservare
+
+| Ambito logico | Responsabilità | Regola di dipendenza |
+|---|---|---|
+| Creators / integrazione commerciale | Fonti autorizzate, normalizzazione, quote e scadenze | Presentazione e Account non accedono direttamente al provider; lettura non equivale a nuova acquisizione |
+| Catalogo / ricerca / comparazione | Osservazioni ammesse e discovery per mercato | Condizioni di aggiornamento, fallback e autorità esplicite; non rendere una cache fonte permanente |
+| Account | Identità, preferenze, intenti durevoli e soglie | Distingue intenti e osservazioni; aggiornamento informativo separato e delimitato |
+| Alert | Valutazione delle soglie, stato e notifiche | Solo osservazioni attuali pertinenti; nessun polling commerciale continuo implicito |
+| Editoriale / Hub / Newsletter | Contenuti propri o autorizzati, navigazione e consenso | Non dipende da payload commerciali scaduti; preserva diritti, consensi e localizzazione |
+| Admin / manutenzione | Controlli operativi separati, gestione e diagnosi | Nessuna esposizione a pubblico; niente doppie scritture o bypass per collaudo |
+| Presentazione PHP/Next | View e contratti pubblici, metadata e fallback | Non modifica direttamente dati o quote; artefatti frontend non sono autorità |
+| Runtime | Cache tecnica, scadenze, coordinamento, diagnostica | Distinto da stato utente durevole, log minimizzati, no architettura distribuita implicita |
+
+Sono confini architetturali e invarianti, non prova che ogni dipendenza del codice sia già verificata. L'inventario dettagliato di lettori/scrittori, tabelle, endpoint e configurazioni resta privato; verificare contratti e architettura durante modifiche mirate.
+
 ### Perché C
 
 - Rispetto alla struttura legacy distribuita in cartelle di ingresso e servizi eterogenei, i moduli rendono più chiaro dove collocare logica, interfacce e test.

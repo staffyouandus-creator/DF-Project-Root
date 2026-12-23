@@ -2,6 +2,13 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Audit completezza, roadmap visiva e continuità indipendente dalle chat
+
+- Conformità documentale: 34/34 requisiti e stati preservati; spunta e grassetto per C/C/R nel perimetro accettato, peso normale per parziali/ridotti senza conclusione e corsivo per aperti/ritirati. Nessuna release futura attribuita.
+- [Quadro d'insieme](docs/project/QUADRO-AVANZAMENTO.md), [audit](docs/project/AUDIT-COMPLETEZZA-2026-12-23.md), [registro funzionalità](docs/project/REGISTRO-FUNZIONALITA.md) e [guida ripartenza senza chat](docs/project/RIPARTENZA-SENZA-CHAT.md). Allineati confini logici, vincoli e gate QA; idee/migliorie distinte da nuovi requisiti autorizzati. Preservata la modifica del titolo README effettuata dal responsabile.
+- CI Root estesa a documenti e inventari con verifica automatica; risultati locali: 34 ID, collegamenti interni, manifest 128 originali e 80 adattati superati. Rischi storici corretti sul branch principale: [build Draft inattiva](https://github.com/staffyouandus-creator/DF-Project-Draft/commit/bff2c81bc2cd6994067bdb92c7a851c4141b68cc), [QA live solo manuale esplicitamente autorizzata](https://github.com/staffyouandus-creator/DF-Project-QA/commit/b5ffb5c1fc5e1ed1ebfa6c5a90bd0e71f317fefd). Nessuna esecuzione dei job storici e nessuna chiamata al sito.
+- Nessun deploy, DDL, nuovo servizio, modifica ai 128/80 elementi approvati o aggiornamento runtime. La baseline rimane v3.7.46. Il kit privato resta necessario per lavorare sui sorgenti completi, indipendente dalle chat.
+
 ## 23 dicembre 2026 — Allineamento delle tre repository
 
 - Denominazioni verificate: [DF-Project-Root](https://github.com/staffyouandus-creator/DF-Project-Root) (canonica), [DF-Project-QA](https://github.com/staffyouandus-creator/DF-Project-QA) (collaudi pubblici separati), [DF-Project-Draft](https://github.com/staffyouandus-creator/DF-Project-Draft) (archivio storico). Identità GitHub e genealogia conservate.

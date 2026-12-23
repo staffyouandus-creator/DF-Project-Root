@@ -38,19 +38,30 @@ Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata 
 
 La QA degli adattamenti non esegue il motore reale. Composer generato e browser reale per quel laboratorio non sono stati eseguiti; PHP 8.0 è l'obiettivo di compatibilità, non una runtime suite eseguita esattamente su 8.0 nell'ultimo laboratorio. La CI pubblica usa commit e manifest verificati, fixture e isolamento di rete per l'esecuzione.
 
+## Verifiche documentali e distinzione delle suite
+
+La CI Root controlla la documentazione corrente, la matrice dei 34 ID, la regola visiva, i collegamenti interni e l'integrità dei due subset. La QA sintetica rimane separata in DF-Project-QA e ancorata a commit immutabili; se cambiano i contenuti da collaudare, aggiornare il pin e attestare la nuova combinazione Root/QA. Le sei suite verdi del riallineamento dei repository sono prove specifiche, non un nuovo collaudo del portale. Le verifiche eccezionali contro il gateway reale sono distinte e manuali con consenso esplicito, non eseguite nel presente audit.
+
 ## Matrice dei gate residui
 
 | Ambito | Test/criterio di chiusura |
 |---|---|
 | Ricerca intelligente MySQL | Tracciare percorso effettivamente attivo, parità delle ricerche, ranking e fallback con input sintetici/ammessi; non attivare nuovi provider |
-| Coupon | Verificare diritto d'uso e percorso esistente; integrazione automatica sospesa, nessuna attivazione implicita |
+| Coupon | Verificare solo percorso già autorizzato, diritto e validità oppure registrare rinvio/deroga; integrazione automatica sospesa, nessuna attivazione implicita |
 | Segnalazioni offerte | Funzione pubblica ritirata per decisione utente; non riaprirla per ottenere un test verde |
-| Web Push | Consenso, revoca, esito di consegna su casi compatibili, stato a pagina chiusa e scadenza; nessuna notifica reale di prova non autorizzata |
+| Web Push | Opt-in/revoca, deduplicazione, esito consegna autorizzata su client compatibili, stato a pagina chiusa, ciclo sottoscrizione e click con lingua/market corretti; nessuna notifica reale non autorizzata |
 | Preferiti e soglie | Prova di sincronizzazione autorizzata su dispositivi/sessioni; persistenza dell'intento, scadenze e casi mancanti |
-| Performance | Misurare prima e dopo sui percorsi principali; distinzione sintetico/lab e campo, attenzione a LCP/INP/CLS |
+| LKI e quota | Scadenze naturali identità/quote, intenti intatti, ritardo/manutenzione, limite deciso e contatori distinti da chiamate riuscite; osservazione autorizzata, nessun consumo quota solo per QA |
+| Performance | Misurare prima e dopo sui percorsi principali; distinguere sintetico/lab e campo, attenzione a LCP/INP/CLS, query count/p95, errori e byte; fissare budget dopo baseline |
 | SEO | HTTP/canonical/hreflang, metadata e structured data coerenti, sitemap e redirect; nessun claim di ranking |
 | Sicurezza e privacy | Accessi separati, validazione, log redatti, retention, regressioni dei controlli, consenso |
 | Accessibilità | Tastiera/focus, semantica, contrasto, testo, comportamento mobile, scorrimento |
+| Analytics first-party | Verificare consenso prima della raccolta, revoca, minimizzazione, aggregazione, finalità, copertura locale e assenza di dati non autorizzati; integrazione esistente non dimostra lo scopo first-party |
+| Immagini proprie | Diritto/provenienza, resa e dimensioni responsive, confronto byte e LCP/visual; non ripubblicare immagini di terzi non autorizzate |
+| Fase 6 e design system | Mockup approvato, token/componenti/stati, librerie motivate e licenze, grafici su dati ammessi, verifica sette lingue, tastiera e parità desktop/mobile |
+| Continuità e hosting | Verificare baseline effettiva, versione/estensioni runtime supportato e disponibilità hosting, prova ripristino privata, backup e rollback; nessun cambio non autorizzato |
 | Rilascio | Precheck, diff e manifest, rollback, patch installata e conferma della versione e del collaudo |
+
+**Criterio di chiusura:** per ogni requisito applicabile, documentare casi positivi e negativi, versione, ambiente, risultato, prove residue e accettazione o deroga esplicita. Per un requisito P/C/P la sola presenza del codice o il successo di una fixture non autorizzano lo stato C. Le decisioni di ritiro/riduzione/sospensione non sono gate di riattivazione. I test su tutte le superfici del [registro funzionalità](REGISTRO-FUNZIONALITA.md) devono rispettare privilegi e autorizzazioni.
 
 Il collaudo finale deve raccogliere prove con versione, contesto, esiti e casi non eseguiti. Le percentuali di avanzamento storiche non costituiscono rilevazioni correnti. 

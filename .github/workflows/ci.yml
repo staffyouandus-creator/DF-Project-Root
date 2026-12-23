@@ -2,10 +2,10 @@ name: DealFinder — checkpoint integrity
 on:
   push:
     branches: [main]
-    paths: ['checkpoints/**', 'README.md', '.github/workflows/ci.yml']
+    paths: ['checkpoints/**', 'README.md', 'AGENTS.md', 'CHANGELOG.md', 'docs/**', 'public-source/**', 'public-adapted/**', 'ci/verify-project-governance.py', '.github/workflows/ci.yml']
   pull_request:
     branches: [main]
-    paths: ['checkpoints/**', 'README.md', '.github/workflows/ci.yml']
+    paths: ['checkpoints/**', 'README.md', 'AGENTS.md', 'CHANGELOG.md', 'docs/**', 'public-source/**', 'public-adapted/**', 'ci/verify-project-governance.py', '.github/workflows/ci.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Validate baseline checkpoint and digest format
         run: |
           python3 - <<'PY'
@@ -29,3 +31,5 @@ jobs:
           assert "v3.7.41" in pathlib.Path("README.md").read_text()
           print("Checkpoint metadata validated; actual package bytes and application QA are outside this public repository.")
           PY
+      - name: Validate current roadmap, dossier and public inventories
+        run: python3 ci/verify-project-governance.py

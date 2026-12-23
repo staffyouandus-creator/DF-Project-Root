@@ -24,6 +24,16 @@
 | Alert, prezzo | Data di aggiornamento discreta e non ridondante; CTA di verifica su Amazon quando opportuno, centrata nella card e coerente con altre card |
 | Guida | Chiarire differenza tra aggiornamento informazioni e verifica soglie; evitare richieste inutili al provider |
 
+## Preservare le scelte accumulate
+
+- Header/nav e footer condivisi, hero e carousel originali con CTA leggibili e controlli manuali; non modificare l'acquisizione commerciale per ottenere un cambiamento grafico.
+- Search/Compare con resa coerente, filtri, card e rating solo se verificati; Brand, scheda ASIN e lightbox con miniature, zoom, frecce, chiusura e focus.
+- Blog/guide: immagini editoriali autorizzate, navigazione e paginazione coerenti; verificare copertura lingua/contenuti, non presumere traduzione di ogni articolo.
+- Account: aside e griglia responsive approvate, mercato distinto dalla lingua dell'interfaccia, toast/feedback, profilo, preferiti, cronologia facoltativa, soglie e azioni non ridondanti.
+- Admin: conservare navigazione e sidebar approvate, flussi editoriali e Promotion Studio; anteprima distinta dall'attivazione, nessun accesso riservato da superfici pubbliche.
+
+Riferimento: [registro funzionalità](REGISTRO-FUNZIONALITA.md). Applicare solo scelte ancora attuali; se una preferenza storica è stata superata, prevale la decisione più recente.
+
 ## Cosa resta
 
 La v3.7.46 stabilizza specifiche superfici e rifiniture Account ma **non** costituisce il restyling generale del sito. La macrofase 6 deve iniziare con inventario di token (colore, tipografia, spaziatura, componenti, icone, breakpoints), mockup distinto dalle superfici di produzione, approvazione, implementazione progressiva e verifica visiva/responsive/accessibile. Le librerie selezionate vanno motivate, mantenendo stile e compatibilità. Nessun asset di terzi va copiato senza provenienza autorizzata.

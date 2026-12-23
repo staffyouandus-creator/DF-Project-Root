@@ -27,6 +27,8 @@ Perimetro pubblico .46: 128 file originali autorizzati, più 80 file autonomi di
 
 ## Continuità
 
+La [guida di ripartenza senza chat](RIPARTENZA-SENZA-CHAT.md) consente di avviare un nuovo ciclo con il dossier canonico e il kit privato verificato, senza consultare conversazioni precedenti. Prima di eliminare le chat, conservare privatamente una copia del kit scaricabile e tutti i backup operativi necessari.
+
 Il kit di continuità include in custodia privata baseline ricostruita, manifest, patch e rollback, registro decisioni, prove, roadmap e prompt di ripartenza. L'inventario e lo stato sul GitHub canonico devono restare coerenti con il kit. In caso di conversazione lunga, avviso prudenziale all'80% e kit perentorio a ridosso del 90% stimato, senza attribuire una misurazione esatta quando non disponibile. Ogni nuova conversazione parte dal checkpoint verificato, non da supposizioni o da una release superata.
 
 ## Manutenzione della conoscenza

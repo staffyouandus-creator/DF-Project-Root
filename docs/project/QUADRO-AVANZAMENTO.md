@@ -1,0 +1,60 @@
+# DF-Project — quadro d'insieme e priorità di avanzamento
+
+**Riferimento:** baseline v3.7.46 accettata, 23 dicembre 2026. **Obiettivo:** completare il progetto verso la v3.7.48 senza regressioni, con budget incrementale €0. È il punto di orientamento: la [roadmap canonica](ROADMAP.md) resta l'unica matrice corrente autorevole dei 34 requisiti. Non è un elenco di nuove funzionalità autorizzate.
+
+## 1. Dove siamo
+
+| Ambito | Quadro attuale | Prossimo risultato |
+|---|---|---|
+| ✅ **Architettura, backend e replatform (1–4)** | Monolite modulare C consolidato, PHP/MySQL e Next.js ibrido | Preservare confini, contratti pubblici, dati e parcheggio delle idee non adottate |
+| ✅ **Interoperabilità (5.1)** | Risorse pubblicabili e contratti nel perimetro accettato | Manutenzione e regressioni |
+| ✅ **AI-Native (5.2, perimetro ridotto)** | Smart Product Titles Advanced e autocomplete; Gift Finder ritirato | Non riaprire automaticamente semantic search, AI pipeline o altre sperimentazioni |
+| Evoluzione commerciale (5.3) | Brand, ASIN e simili collaudati; ricerca MySQL da attestare sul percorso effettivamente attivo; coupon automatici sospesi, report ritirati | Solo verifiche residue e decisioni esplicite ove necessarie |
+| PWA, Account e Alert (5.4) | Intenti e LKI consolidate, aggiornamento su richiesta | Verificare quota, ciclo notifica, revoca e sincronizzazione |
+| Performance e qualità (5.5) | Fondazioni e suite già presenti; fase non conclusa | Baseline misurata, sicurezza, SEO, errori, accessibilità, analytics e asset propri |
+| *Frontend definitivo (6)* | Rifiniture precedenti non equivalgono a restyling globale | Mockup approvato, design system, parità funzionale |
+| *Collaudo finale (7)* | Da svolgere | Accettazione globale, evidenze, dossier e kit finale |
+
+I 34 requisiti sono classificati nella [matrice](ROADMAP.md): **8 C**, **1 C/R** (concluso nel perimetro ridotto), 3 C/P, 8 P, 6 R, 6 A, 2 E. Le nove spunte comprendono una chiusura ridotta; non sono nove realizzazioni integrali. I 6 R non equivalgono a nuovi lavori già autorizzati. Non esiste una percentuale verificata delle ore di sviluppo residue.
+
+## 2. Sequenza operativa raccomandata
+
+| Priorità | Lavoro | Gate / risultato verificabile |
+|---|---|---|
+| P0 — Salvaguardia | Identità baseline realmente installata, continuità e protezione degli asset; verifica sicurezza del runtime, legittimità delle fonti e perimetro CI | Prova privata di versione/corrispondenza, nessun accesso non autorizzato; inventario e decisione su rischi infrastrutturali senza deploy |
+| P1 — 5.3/5.4 residue | Percorso ricerca MySQL, conservazione/expiry naturale LKI, limite manuale deciso, Web Push e sincronizzazione | [Gate QA](QA-EVIDENZE.md) con evidenze sintetiche/operative separate; niente nuove chiamate provider solo per collaudo grafico. Coupon automatico non riattivato; segnalazioni non riproposte |
+| P2 — 5.5 | Misurare prima di ottimizzare: runtime, query, CWV, SEO, errori, accessibilità, consenso e asset | Misure baseline/dopo su percorsi rappresentativi; obiettivi documentati; regressioni e rollback, nessun dato riservato pubblico |
+| P3 — 6 | Design system e frontend definitivo | Inventario componenti e preferenze già approvate, mockup prima del codice, demo sintetica, implementazione progressiva e 7 lingue |
+| P4 — 7 | Collaudo complessivo | Tutti i gate applicabili chiusi oppure deroga/ritiro esplicito, integrità patch e rollback, accettazione, documentazione finale |
+
+P0–P4 sono priorità di audit, non release future. Accorpare soltanto dopo misure e gate. La pulizia DB e l'eventuale aggiornamento del runtime PHP sono attività tecniche separate da validare e approvare: non trattarle come presupposto di riscrittura.
+
+## 3. Migliorie proposte, da valutare senza ampliare la roadmap
+
+| Idea | Beneficio | Rischio / condizione |
+|---|---|---|
+| M01 – Inventario logico delle superfici, componenti e autorità dati | Evitare duplicazioni e regressioni durante il restyling | Conservare percorsi/configurazioni operative solo privatamente |
+| M02 – Contratti di modulo e lint delle dipendenze su fixture | Individuare accoppiamento nascosto nel monolite C | Non introdurre servizi separati; test e misura prima di modificare il motore |
+| M03 – Budget di performance per pagina e query | Decisioni basate su LCP/INP/CLS, latenza e dimensioni | Separare lab e campo; usare soltanto metriche aggregate consentite |
+| M04 – Registro editorialità/lingua e diritti asset | Copertura effettiva del Blog, Hub e guide, invece di confondere UI localizzata con contenuto tradotto | Nessuna ripubblicazione di materiale senza provenienza |
+| M05 – Checklist UI e accessibilità unica per superfici | Preservare layout, navigazione, lightbox, locale e controlli Account; ridurre il costo del mockup | Niente restyling generale anticipato |
+| M06 – Verificatore documentale automatico | Preservare i 34 ID, la distinzione tra implementato e non attestato, e i collegamenti interni | Solo repository pubblicabile; non equivale a QA del portale |
+| M07 – Compatibilità runtime supportato e ripristino | Ridurre rischio manutentivo; verificare disponibilità di una versione PHP supportata e prova privata di rollback | Non cambiare impostazioni hosting senza autorizzazione, compatibilità, backup e test; vedi [audit](AUDIT-COMPLETEZZA-2026-12-23.md) |
+| M08 – Inventario dati e pulizia DB in sola lettura | Ridurre residui e duplicazioni, rispettare retention e backup | Nessuna cancellazione automatica; analisi separata con prova di dipendenze e rollback |
+| M09 – Inventario storico Git/asset e policy pubblicazione | Preservare sicurezza pur conservando storia e repository pubbliche | Non ripubblicare archivi o dati non autorizzati; eventuale rimozione/revoca separata, non riscrivere storia implicitamente |
+
+Queste sono **proposte di metodo o mitigazioni** collegate alle priorità già approvate, non nuovi ID né assegnazioni di release. Nessun servizio a pagamento. Idee storiche non adottate o escluse: full semantic/vector search, modelli AI esterni o training su dati commerciali, Deal Score, storico permanente prezzi, app native, nuova architettura distribuita; Gift Finder e Segnalazioni offerte non si riattivano. Le sospensioni e i vincoli sono nel [registro decisioni](DECISIONI.md).
+
+## 4. Invarianti da rispettare
+
+- PHP/MySQL su hosting esistente, Next statico e URL/SEO preservati. La compatibilità PHP della baseline è distinta dalla valutazione di una versione supportata.
+- Budget incrementale €0, limiti/quota e condizioni dei servizi verificati prima di ogni adozione.
+- Nessun polling commerciale continuo, dati inventati, conservazione eccedente i diritti, esposizione di quote/identità non autorizzate, né trasmissione di payload privati a CI/AI.
+- Nessun deploy automatico, modifica schema, cancellazione o cambiamento del design generale impliciti; backup/rollback verificati.
+- Pubblico: documenti sanificati, fixture e sorgenti autorizzati; privato: ROOT completa, credenziali, dump, prove operative, inventari dettagliati, kit e dati reali.
+- Aggiornare sempre [CHANGELOG](../../CHANGELOG.md), roadmap e checkpoint pertinenti; registrare esito e limiti anche se il lavoro è solo documentale.
+- Preservare il [registro delle superfici esistenti](REGISTRO-FUNZIONALITA.md): il prossimo frontend non deve perdere funzioni già implementate.
+
+## 5. Per la prossima sessione
+
+Prima di qualsiasi nuova release, leggere baseline/checkpoint, roadmap corrente, [verifiche residue](QA-EVIDENZE.md), [rischi](AUDIT-COMPLETEZZA-2026-12-23.md), [protocollo](PROTOCOLLO-AGGIORNAMENTI.md). Iniziare dai gate P0/P1 verificabili senza toccare il sito. Riutilizzare test ed evidenze attendibili; non riaprire C/LKI o replatform solo per cambiare nomi. Ogni gate deve avere esito, limite o decisione esplicita, non una percentuale presunta.

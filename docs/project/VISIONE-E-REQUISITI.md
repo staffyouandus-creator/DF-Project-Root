@@ -32,6 +32,10 @@ Il perimetro approvato è quello dei [34 requisiti originari](../ROADMAP-APPROVA
 
 Il portale non promette aggiornamenti in tempo reale, garanzia di prezzo, disponibilità o qualità delle offerte dei marketplace. Dati mancanti, scaduti o non verificati richiedono un'affordance onesta. Le notifiche e la sincronizzazione devono essere qualificate sulla base dei test reali disponibili.
 
+## Percorsi funzionali e preservazione
+
+Le funzionalità già sviluppate sono censite nel [registro di salvaguardia](REGISTRO-FUNZIONALITA.md). I percorsi principali sono discovery/ricerca → confronto → dettaglio → fonte commerciale; editoriale/Hub → navigazione; Account → preferito → eventuale soglia → aggiornamento/verifica → rimozione; Admin → configurazione/editorialità/diagnostica; contatti/Newsletter → consenso e revoca. Non sono nuovi requisiti ma casi di regressione per l'architettura ibrida e il frontend definitivo. La visione comprende anche [priorità, idee e vincoli](QUADRO-AVANZAMENTO.md) senza aggiunte implicite ai 34 ID.
+
 ## Deliverable
 
 Il risultato finale previsto è un portale stabile, documentato e collaudato, insieme al corpus tecnico di progetto, cronologia release, decisioni, criteri di verifica e supporto alla riproducibilità. La documentazione pubblica è sufficiente a comprendere le scelte, non a riprodurre le implementazioni strategiche; il codice operativo e i backup rimangono distinti.

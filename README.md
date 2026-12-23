@@ -6,13 +6,15 @@
 
 **[Documentazione completa sanificata e roadmap](docs/project/README.md)**: storia dello sviluppo, architettura corrente, requisiti, ADR, UI/UX, QA, operatività e [piano verso la conclusione](docs/project/ROADMAP.md). Il dossier integra le conoscenze recuperate dal progetto senza pubblicare conversazioni integrali o materiale operativo riservato. La roadmap congelata rimane invariata.
 
+**[Ripartire senza chat](docs/project/RIPARTENZA-SENZA-CHAT.md)** · **[Quadro d’insieme](docs/project/QUADRO-AVANZAMENTO.md)** · [Audit di completezza](docs/project/AUDIT-COMPLETEZZA-2026-12-23.md) · [Funzionalità da preservare](docs/project/REGISTRO-FUNZIONALITA.md)
+
 ## Stato corrente
 
 - Macrofasi 1–4 e 5.1 concluse; 5.2 chiusa nel perimetro ridotto approvato (Smart Product Titles Advanced, niente Gift Finder).
 - Transizione C al monolite modulare completata nelle quattro tranche v3.7.45.24–.27. Il portale mantiene PHP/MySQL e le superfici Next.js già consolidate.
 - Problema LKI risolto e collaudato sul sito nella famiglia v3.7.45.28; v3.7.46 consolida l'architettura, la gestione dei preferiti e degli alert e le ultime rifiniture UI. Nessuna verifica continua del prezzo in tempo reale promessa.
 - 632 modelli Next.js (170 superfici pubbliche e 462 catalogo); la promozione .46 ha ricostruito la parte interessata e verificato la parità.
-- [Checkpoint v3.7.46](checkpoints/v3.7.46/README.md) e [roadmap aggiornata](docs/ROADMAP-STATO-2026-12-22.md).
+- [Checkpoint v3.7.46](checkpoints/v3.7.46/README.md) e [roadmap corrente con requisiti e spunte](docs/project/ROADMAP.md).
 - [Roadmap storica approvata, 16 dicembre](docs/ROADMAP-APPROVATA-2026-12-16.md), mantenuta invariata; [checkpoint storico v3.7.41](checkpoints/v3.7.41/README.md).
 
 ## Regola permanente di sviluppo e tracciabilità

@@ -8,6 +8,10 @@ DealFinder è un portale web multilingue orientato alla ricerca, alla comparazio
 
 | Documento | Utilizzo |
 |---|---|
+| [Ripartire senza chat](RIPARTENZA-SENZA-CHAT.md) | Procedura autonoma, fonti, prompt e checklist di ripresa |
+| [Quadro d’insieme e priorità](QUADRO-AVANZAMENTO.md) | Punto di ingresso per il prossimo ciclo di sviluppo, migliorie e vincoli |
+| [Audit di completezza del 23 dicembre](AUDIT-COMPLETEZZA-2026-12-23.md) | Riscontri, rischi, evidenze mancanti e mitigazioni |
+| [Registro funzionalità esistenti](REGISTRO-FUNZIONALITA.md) | Salvaguardia antiregressione delle superfici già sviluppate |
 | [Visione, requisiti e perimetro](VISIONE-E-REQUISITI.md) | Obiettivo, utenti, moduli, funzionalità ed esclusioni |
 | [Architettura attuale](ARCHITETTURA.md) | Modello C, PHP/MySQL/Next, confini e motivazioni |
 | [Registro delle decisioni](DECISIONI.md) | Decisioni accettate, alternative e conseguenze |
@@ -24,7 +28,7 @@ DealFinder è un portale web multilingue orientato alla ricerca, alla comparazio
 
 1. Il [checkpoint v3.7.46](../../checkpoints/v3.7.46/README.md) descrive l'ultima baseline accettata e il suo perimetro.
 2. La [roadmap congelata del 16 dicembre](../ROADMAP-APPROVATA-2026-12-16.md) conserva i **34 requisiti** e le esclusioni originarie; è un documento storico, non una lista di funzionalità già implementate.
-3. Lo [stato consolidato al 22 dicembre](../ROADMAP-STATO-2026-12-22.md) e la [roadmap del dossier](ROADMAP.md) riconciliano gli stati successivi e le evidenze residue. Le decisioni approvate più recenti prevalgono se incompatibili con precedenti proposte.
+3. Lo [stato consolidato al 22 dicembre](../ROADMAP-STATO-2026-12-22.md) è una fotografia storica; la [roadmap del dossier](ROADMAP.md) è la sola matrice di stato corrente. Il [quadro d’insieme](QUADRO-AVANZAMENTO.md) ne facilita la lettura e l’avanzamento. Le decisioni approvate più recenti prevalgono se incompatibili con precedenti proposte.
 4. Le schede storiche sintetizzano i checkpoint e le conversazioni di sviluppo reperite nel progetto indicato. Non sono trascrizioni e non pretendono di certificare ogni file, evento o collaudo originario. "Dichiarato" indica una testimonianza o un report dell'epoca; "accettato" una conferma del responsabile; "verificato" una prova esplicitamente descritta; "proposto" un elemento non necessariamente realizzato.
 5. Il [subset pubblico](../../public-source/v3.7.46/README.md) contiene 128 file autorizzati; il [laboratorio di adattamenti](../../public-adapted/v3.7.46/README.md) contiene esempi autonomi per 138 candidati. Nessuno dei due equivale ai sorgenti operativi completi. I collaudi pubblici separati sono in [DF-Project-QA](https://github.com/staffyouandus-creator/DF-Project-QA).
 
