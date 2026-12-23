@@ -2,6 +2,12 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Rifinitura controlli e piano alimentazione permanente Brand (candidato)
+
+- Riscontro PDF owner ore 14:22 CET: Adidas mostra una offerta primaria e nessuna aggiuntiva. Non equivale a verifica indipendente o accettazione complessiva. L’owner richiede alimentazione attiva e permanente e approva lo sviluppo della rotazione firmata, inizialmente disattivata finché non approva configurazione/collaudo. Conservare tetti, riserva Search, TTL, marketplace, limitazioni pubbliche e costo €0; niente inferenze di marca dal titolo, trigger dei visitatori o uso di dati privati per priorità.
+- Soluzione proposta: riutilizzare acquisizione tematica e budget esistenti, con turno programmato indipendente dalle visite, coda persistente e limitata di marchi autorizzati, priorità a carenza/scadenza e rotazione equa, risultati pertinenti come primari, selezione supplementare distinta. Dipende da quota residua e disponibilità effettiva; nessuna promessa di riempimento totale. Sviluppo autorizzato, attivazione e call live non autorizzate.
+- Candidato grafico: torna su a 70px dal basso e 35px da destra (mobile 60/16, safe area), badge Segui più compatto e arrotondato, hover/focus e touch, contorno Confronta il prezzo più leggero con testo/azione invariati. 458/458 verifiche Chromium; 633/633 parser e 14/14 controlli revisione/fingerprint per runtime PHP WASM 8.0.30 e 8.4.28. 13 sostituzioni, 1.661/1.661 replay/rollback, 42/42 precheck in tre stati, 462 HTML statici identici. Evidenze e piano privati Draft `64bfa0154dd8fcbdcff083d2075a171efd0c7b00`. Nessun deploy, DB o chiamata Amazon. Pin accettato, QA pubblico e gate invariati; non riprendere 5.3.1 prima dell’accettazione Brand.
+
 ## 23 dicembre 2026 — Occasioni aggiuntive Brand e deduplicazione (candidato)
 
 - Owner: prima correggere la deduplicazione, poi estendere Brand; posizionare Segui accanto al titolo delle pagine già abilitate, con adattamento mobile.

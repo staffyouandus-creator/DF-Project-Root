@@ -108,6 +108,11 @@ Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata 
 - 13:54 CET: owner conferma esito complessivo soddisfacente e chiusura. Precedenti schermate attestano successo cron LKI, postcheck MySQL e connessione browser; distinguere da test end-to-end indipendenti, non eseguiti. Collaudi sintetici dei singoli candidati già riportati, senza sommare suite sovrapposte.
 - Consolidamento: 1.661/1.661 file, 25 modifiche e un nuovo SVG rispetto ai 1.660 file Lucide. Verifiche complete dei blob Git/percorsi/byte sul remoto privato e inventario SHA-256 locale; replay cumulativo e rollback 1.661/1.661 e 1.660/1.660 con rimozione esplicita dell’unico nuovo file. Nessuna pubblicazione codice privato, nessun altro gate o modifica schema.
 
+## Candidato controlli grafici e strategia Brand — 23 dicembre 2026
+
+- 458/458 controlli Chromium in fixture su portal/Search/Blog, 7 lingue, desktop/mobile/touch, scroll, hover, focus e interazione. 633/633 parser e 14/14 revisioni e fingerprint con PHP WASM 8.0.30 e 8.4.28. 13 sostituzioni, 1.661/1.661 replay/rollback, 42/42 precheck, 462 HTML statici invariati.
+- PDF owner: Adidas ha una sola offerta primaria e zero aggiuntive al momento osservato; dati live non verificati indipendentemente. Piano per alimentazione persistente tramite scheduler firmato, rotazione limitata e budget comune approvato per sviluppo disattivato. Test live/scheduler, configurazione, quote effettive e accettazione restano distinti. Evidenze private Draft `64bfa0154dd8fcbdcff083d2075a171efd0c7b00`.
+
 ## Candidato Brand e deduplicazione — 23 dicembre 2026
 
 - 83/83 casi commerciali e 42/42 controlli sui template renderizzati per PHP WASM 8.0.30 e 8.4.28; 798/798 controlli Chromium sandboxati (7 lingue, Brand/Collezioni, 1440/768/375/320 px, stato, tastiera/focus e logout); 633/633 parser e 140/140 testi per runtime. 17 sostituzioni; 1.661/1.661 file replay e rollback; 37/37 precheck più manifest e archivi. Identici 462 record/HTML statici, fingerprint e sidecar ricalcolati.
