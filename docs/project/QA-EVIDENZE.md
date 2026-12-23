@@ -108,6 +108,12 @@ Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata 
 - 13:54 CET: owner conferma esito complessivo soddisfacente e chiusura. Precedenti schermate attestano successo cron LKI, postcheck MySQL e connessione browser; distinguere da test end-to-end indipendenti, non eseguiti. Collaudi sintetici dei singoli candidati già riportati, senza sommare suite sovrapposte.
 - Consolidamento: 1.661/1.661 file, 25 modifiche e un nuovo SVG rispetto ai 1.660 file Lucide. Verifiche complete dei blob Git/percorsi/byte sul remoto privato e inventario SHA-256 locale; replay cumulativo e rollback 1.661/1.661 e 1.660/1.660 con rimozione esplicita dell’unico nuovo file. Nessuna pubblicazione codice privato, nessun altro gate o modifica schema.
 
+## Candidato scoperta automatica Brand — 23 dicembre 2026
+
+- Owner riferisce creazione/configurazione/attivazione Worker e chiede che i marchi siano scoperti automaticamente. Schermata senza prime esecuzioni visibili; non attestare attività reale o accettazione.
+- 161/161 nuove verifiche per PHP WASM 8.0.30 e 8.4.28 su selezione dei marchi, provenienza e deduplica, SQL in sola lettura tramite PDO sintetico, errori/incompletezza, coda persistente distinta per mercato, turni (60 marchi oltre la finestra limitata) e capacità di pubblicazione. 21/21 per runtime sul percorso di ingresso acquisizione sintetico fermato prima del trasporto. 137/137 verifiche rotazione e 5/5 ingressi endpoint isolati per runtime; 125/125 regressioni Brand per runtime; 1.204/1.204 rendering conteggi per runtime, sette lingue. 638/638 parser e 14/14 revisioni/fingerprint per runtime; 21/21 Worker invariato.
+- 7 sostituzioni, un nuovo file, inventario/rollback 1.667/1.667 e 1.666/1.666, 58/58 precheck inclusi prerequisiti; nessun template/HTML statico modificato. Artefatti e prove private Draft `8cf7be074595dae7df19ec7d65d4216733dc4c1c`; albero source accettato invariato. Nessun provider reale, MySQL live, contesa nativa o deploy verificati. Non attribuire gate aggiuntivi.
+
 ## Candidato rotazione permanente Brand e conteggi — 23 dicembre 2026
 
 - 274/274 verifiche funzionali (137 per runtime), 10/10 ingressi endpoint simulati (5 per runtime), 1.274/1.274 parser e 14/14 revisioni/fingerprint per PHP WASM 8.0.30 e 8.4.28. 21/21 firma Worker e risposte simulate, senza trasporto effettivo.
