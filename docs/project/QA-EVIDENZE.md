@@ -108,6 +108,12 @@ Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata 
 - 13:54 CET: owner conferma esito complessivo soddisfacente e chiusura. Precedenti schermate attestano successo cron LKI, postcheck MySQL e connessione browser; distinguere da test end-to-end indipendenti, non eseguiti. Collaudi sintetici dei singoli candidati già riportati, senza sommare suite sovrapposte.
 - Consolidamento: 1.661/1.661 file, 25 modifiche e un nuovo SVG rispetto ai 1.660 file Lucide. Verifiche complete dei blob Git/percorsi/byte sul remoto privato e inventario SHA-256 locale; replay cumulativo e rollback 1.661/1.661 e 1.660/1.660 con rimozione esplicita dell’unico nuovo file. Nessuna pubblicazione codice privato, nessun altro gate o modifica schema.
 
+## Candidato Brand e deduplicazione — 23 dicembre 2026
+
+- 83/83 casi commerciali e 42/42 controlli sui template renderizzati per PHP WASM 8.0.30 e 8.4.28; 798/798 controlli Chromium sandboxati (7 lingue, Brand/Collezioni, 1440/768/375/320 px, stato, tastiera/focus e logout); 633/633 parser e 140/140 testi per runtime. 17 sostituzioni; 1.661/1.661 file replay e rollback; 37/37 precheck più manifest e archivi. Identici 462 record/HTML statici, fingerprint e sidecar ricalcolati.
+- Prove sintetiche: selezione dopo deduplicazione, conflitti, scadenze, limiti, marca/mercato esatti, coerenza directory/dettaglio/Preferiti, assenza di doppioni fra pagine primarie e supplementi; stato parziale senza falsa precisione. Prove layout via fixture isolate, non sul sito operativo.
+- Rilevazioni filtrate o metadati storici non conservati non sono recuperabili in sola osservazione. Conservare limiti esistenti, nessuna richiesta aggiuntiva al provider. Sorgente accettato e QA pubblico invariati, evidenze private Draft `857b7575c1243e18c7e0e42e1b7c31fbf3090573`. Precheck, prova owner e verifica effettiva dei dati rimangono distinti; gate invariati.
+
 ## Audit «Altre occasioni da non perdere» — 23 dicembre 2026
 
 - Baseline accettata 1.661/1.661 percorsi e SHA-256 verificati, rimasta immutata. PHP WASM 8.0.30 e 8.4.28: 38/38 casi per runtime su logiche esistenti, sette lingue, Brand corrente, selezioni tematiche e filtri; seconda suite 29/29 per runtime, sovrapposta in parte, verifica il difetto filtro-sconto prima della deduplicazione e i sette mercati. TTL di fixture 4 e 12 ore, non impostazione reale verificata.

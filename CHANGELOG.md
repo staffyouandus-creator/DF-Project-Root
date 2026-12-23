@@ -2,6 +2,14 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Occasioni aggiuntive Brand e deduplicazione (candidato)
+
+- Owner: prima correggere la deduplicazione, poi estendere Brand; posizionare Segui accanto al titolo delle pagine già abilitate, con adattamento mobile.
+- Selezionare anzitutto la rilevazione valida più recente per ASIN; escludere quote non più idonee e conflitti, prima dei filtri di sconto. Rispettare provenienza, scadenze, marketplace e criteri contestuali esistenti. Non ricostruire osservazioni non conservate o non verificabili.
+- Nelle offerte Brand, selezione supplementare dello stesso marchio esplicito e mercato, separata dal catalogo primario, nessun duplicato, massimo 11 aggiuntive, prima pagina; conteggio directory e Preferiti Brand coerenti, paginazione solo primaria. Se la verifica supplementare non termina entro i limiti, conservare i prodotti primari disponibili senza dichiarare conteggio completo. Homepage esclusa, ricerca/comparazione e scheda prodotto invariate nel loro intento.
+- Pulsante Segui/Non seguire più nella stessa riga del titolo quando c’è spazio, altrimenti a capo; comportamento e autorizzazioni invariati.
+- 83/83 casi commerciali e 42/42 controlli sui template renderizzati per PHP WASM 8.0.30 e 8.4.28; 798/798 controlli Chromium sandboxati (7 lingue, Brand/Collezioni, 1440/768/375/320 px, stato, tastiera/focus e logout); 633/633 parser e 140/140 testi per runtime. 17 sostituzioni; 1.661/1.661 file replay e rollback; 37/37 precheck più manifest e archivi. Identici 462 record/HTML statici, fingerprint e sidecar ricalcolati. Evidenze sintetiche custodite privatamente (Draft `857b7575c1243e18c7e0e42e1b7c31fbf3090573`). Nessun probe MySQL reale, richiesta Amazon, deploy, mutamento di schema o quota. Nessuna nuova release/promozione del pin accettato, nessun gate. Attendere prova owner prima di riprendere 5.3.1.
+
 ## 23 dicembre 2026 — Audit in sola lettura «Altre occasioni da non perdere»
 
 - Owner chiede uniformazione delle pagine con snapshot, homepage esplicitamente esclusa, con aggiunta di offerte dello stesso brand e conteggio coerente nella directory; su richiesta, eseguire prima audit approfondito e non implementare ancora.
