@@ -52,6 +52,12 @@ Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata 
 - 1.141/1.141 asserzioni Chromium su 42 combinazioni lingua/larghezza, più 32/32 supplementari: LKI per tutte le superfici pertinenti e mercati anche senza alert, capability falsa disabilitata esplicitamente, annullamento/consenso mock, conservazione draft, soglia vuota, CTA, conteggi e layout. Nessun overflow nelle fixture. Vista effettiva PHP con shell semplificata e risposte sintetiche, nessuna richiesta reale al portale o provider. Nessuna verifica MySQL o live indipendente.
 - Conservare manifest e rapporto privati; owner deve validare precheck/collaudo. Non attribuire a questo intervento una release o un gate nuovo.
 
+## Account Center — terza correzione candidata, diagnostica LKI (23 dicembre 2026)
+
+- 10 sostituzioni, 4 prerequisiti invariati; replay candidato e rollback 1.661/1.661, precheck 14/14 più manifest e archivi nei tre stati, rifiuto di stato errato. PHP WASM 8.0.30/8.4.28: 633/633 parser, 14/14 casi selezione conteggi e ammissione, 83/83 diagnosi retention/renderer e 57/57 lettura diagnostica e 9/9 autorizzazione controller per ciascun runtime; fixture con PDO sintetico, non MySQL live.
+- 1.525/1.525 asserzioni Chromium su 42 combinazioni lingua/larghezza, più 43/43 supplementari: refresh autorizzato/nascosto, CTA, riquadro esplora, date/label, conteggi e controlli soglia preservati. Shell semplificata, risposte sintetiche, nessun overflow nelle fixture; nessuna richiesta reale al portale o provider.
+- Diagnostica mostrata solo al responsabile Admin autorizzato su richiesta esplicita, senza modifiche, purge, cambio soglia/quote o richiesta Amazon. Accertamento della causa effettiva e accettazione live ancora pendenti; mantenere sorgente e gate invariati.
+
 ## QA pubblica a budget zero
 
 | Perimetro | Evidenza |

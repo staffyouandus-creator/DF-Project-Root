@@ -4,7 +4,7 @@ Il portale è DealFinder; questo repository (staffyouandus-creator/DF-Project-Ro
 
 **Priorità del prossimo ciclo:** 5.3.1 — ricerca intelligente MySQL, quindi 5.4 residue. [6.2 — Lucide Icons](docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md) concluso, 4/4 gate, accettazione owner 23 dicembre. Conservare preflight, fixture e consenso esplicito per prove reali; non anticipare il restyling complessivo.
 
-Prima di riprendere 5.3.1, concludere il collaudo e l’accettazione della seconda correzione candidata Account Center, incrementale sul primo candidato; non promuovere o deployare automaticamente. Vedi CHANGELOG e QA.
+Prima di riprendere 5.3.1, concludere il collaudo e l’accettazione della terza correzione candidata Account Center, incrementale sulla seconda patch; non promuovere o deployare automaticamente. Vedi CHANGELOG e QA.
 
 ## Obbligo di tracciabilità
 

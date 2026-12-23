@@ -30,6 +30,8 @@ Richiesta dell’owner: titoli browser localizzati per sezione; griglia Preferit
 
 **Seconda correzione richiesta dall’owner:** mantenere il refresh LKI visibile nelle sezioni con prodotti salvati, anche alert da configurare, disabilitato con spiegazione quando non consentito dal server. CTA Preferiti specifica per ciascuna tab, nessuna sigla mercato visibile nelle card Brand/Collezioni (destinazione e nome accessibile preservati). Conteggi solo da snapshot verificabili con disponibilità esplicita, immagine segnaposto con sottoscritta discreta, etichette a peso più leggero, Salva accanto all’input negli alert da configurare e CTA Vedi su Amazon. Candidato, non ancora accettato.
 
+**Terza correzione richiesta dall’owner:** nascondere il refresh LKI quando non autorizzato dal server (non aggirare le guardie); verificare il motivo nell’Admin tramite diagnostica esplicita di sola lettura. Non mostrare diciture di conteggio se non verificabile; conteggi da snapshot compatibili della selezione principale. Rimuovere il testo visivo ridondante del placeholder, conservando alt e scritta interna; CTA Vedi su Amazon anche negli alert configurati. Riquadro di esplorazione illustrato nella toolbar Brand/Collezioni, in luogo della CTA duplicata. Attesa accettazione.
+
 ## Preservare le scelte accumulate
 
 - Header/nav e footer condivisi, hero e carousel originali con CTA leggibili e controlli manuali; non modificare l'acquisizione commerciale per ottenere un cambiamento grafico.

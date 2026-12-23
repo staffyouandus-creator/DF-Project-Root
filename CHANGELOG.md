@@ -2,6 +2,13 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Account Center: terza correzione candidata e diagnostica LKI
+
+- L’owner preferisce nascondere la funzione LKI quando non consentita. Il limite quotidiano non costituisce da solo attivazione: autorità MySQL, configurazione privata, manutenzione retention con ricevuta fresca (300 s), integrità e ledger devono risultare verificati. Aggiunta diagnostica esplicita, di sola lettura, nella pagina Impostazioni Admin per l’amministratore autorizzato; nessun rinnovo/aggiramento della retention, modifica dei limiti o richiesta provider. Causa live da accertare con il risultato dell’owner.
+- Conteggi Brand tramite lettura ammessa della proiezione directory (correzione della riacquisizione del lock). Collezioni: selezione principale dagli snapshot compatibili già verificati, con limiti di lettura, deduplica e nessuna alternativa non pertinente; assenza del dato senza dicitura o zero fittizio. Nessun aggiornamento dal provider.
+- Segnaposto senza ripetizione del testo ma con alt localizzato; CTA Vedi su Amazon uniforme nelle card alert; riquadro di esplorazione illustrato nella toolbar di Collezioni/Brand, senza doppioni.
+- Candidato incrementale sopra la seconda patch; 10 sostituzioni senza modifica del manifest, nessuna nuova versione di produzione, deploy o nuovo gate. [Evidenze QA](docs/project/QA-EVIDENZE.md).
+
 ## 23 dicembre 2026 — Account Center: seconda correzione candidata
 
 - Regressione segnalata dall’owner sul refresh LKI: corretto il perimetro di visualizzazione per Preferiti, Recenti e Alert (anche da configurare). Se non abilitato dal server, controllo disabilitato e spiegazione visibile. Nessun aggiramento di guardie, quote o consenso.
