@@ -61,3 +61,8 @@ Verifica integrale offline del kit e inventari ripetuta; audit statico e direzio
 ## Candidato Admin Center — 23 dicembre 2026, approvazione grafica ricevuta
 
 L’owner ha approvato Dashboard e Configurazioni, quindi ha richiesto la rimozione del riquadro Sicurezza dal cockpit, titoli coerenti e stampa locale unica di tutte le tab autorizzate già caricate. Prima tranche implementata e collaudata su fixture offline, candidato privato con manifest, precheck e rollback in Draft `3c8067a354b3da8cc242bd80ff560afc5edd5cc5` (`private-release/admin-center-2026-12-23`); non sostituisce il pin sorgente accettato. Verificare hash effettivi prima di installare solo PATCH-ROOT.zip; owner collaudo, poi consolidamento e prosecuzione delle restanti superfici Admin. Nessuna modifica a frontend pubblico, DB, cron, quote o autorizzazioni; 5.3.1 e gate immutati. Non installare il kit esterno, non assumere collaudo live dalle fixture.
+
+
+## Aggiornamento candidato Admin Center 02 — 23 dicembre 2026
+
+Gli otto punti della rifinitura sono stati implementati e verificati su fixture. Archivio candidato privato in Draft `a643bb1cd1d884c27db843213daa0c2108ca8b5c` (sotto cartella della release Admin Center 02). Conservati pin sorgente accettato v3.7.46 e candidato 01 nella cronologia. Installazione 01 non attestata; archivio 02 fornisce due alternative esclusive (dalla baseline oppure dalla 01), ciascuna con precheck, manifest e rollback. Non trasferire il bundle esterno; solo PATCH-ROOT.zip della cartella il cui precheck passa. Attendere collaudo owner prima di sostituire il pin, non dichiarare l’Admin Center chiuso o 5.3.1 ripresa. Nessun deploy, costo, modifica DB/frontend/quote/cron/guardie.
