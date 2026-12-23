@@ -2,6 +2,12 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Admin Center: audit offline e proposta visuale (attesa approvazione)
+
+- Riferimento v3.7.46 e kit di continuità verificati offline: inventari 499/499 file del kit, 1.672/1.672 sorgenti, Root 329/329 e QA 49/49; CRC degli archivi storici e governance 34 requisiti/45 gate superati. Riferimenti GitHub iniziali e CI documentale coerenti. La baseline installata è quella accettata dall’owner; non è stata verificata autonomamente sul sito live.
+- Audit statico delle superfici Admin, dei componenti visuali e dei contratti operativi, con inventario privato. Direzione proposta: gerarchia e raggruppamento dei KPI della Dashboard; Configurazioni con separazione leggibile tra informazioni salvate, controlli operativi/avanzati e informazioni di persistenza/revisione; shell e navigazione coerenti con il lavoro Account Center. Mockup indipendenti desktop/mobile con dati sintetici, da approvare; nessun codice operativo o dettaglio riservato pubblicato.
+- Sintassi JavaScript degli asset Admin: 10/10; sorgenti invariati (1.672/1.672 hash). Browser/PHP e applicazione live non collaudati in questa fase. Nessuna modifica applicativa, database, autorizzazioni, quote, cron o frontend pubblico; nessun deploy. Niente nuova release, nuovi gate o avanzamento: 5.3.1 resta sospeso 20% (1/5), 6.2 resta 4/4. Prossimo passo: approvazione della direzione visiva dell’owner e precheck live autorizzato prima della prima patch.
+
 ## 23 dicembre 2026 — Chiusura Brand, baseline consolidata e prossima priorità Admin Center
 
 - Owner conferma realtime alle 17:52 CET e rifinitura finale alle 19:13 CET; accetta l'intero ciclo Brand. L'owner chiede consolidamento e kit completo di continuità; prossimo intervento restyling mirato Admin Center, con qualità UX/UI dell'Account Center e mockup prima dell'applicazione.

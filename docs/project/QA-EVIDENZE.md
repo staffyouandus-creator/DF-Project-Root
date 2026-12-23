@@ -201,3 +201,8 @@ Owner accetta realtime alle 17:52 e rifiniture alle 19:13 CET; source-only priva
 **Criterio di chiusura:** per ogni requisito applicabile, documentare casi positivi e negativi, versione, ambiente, risultato, prove residue e accettazione o deroga esplicita. Per un requisito P/C/P la sola presenza del codice o il successo di una fixture non autorizzano lo stato C. Le decisioni di ritiro/riduzione/sospensione non sono gate di riattivazione. I test su tutte le superfici del [registro funzionalità](REGISTRO-FUNZIONALITA.md) devono rispettare privilegi e autorizzazioni.
 
 Il collaudo finale deve raccogliere prove con versione, contesto, esiti e casi non eseguiti. Le percentuali di avanzamento storiche non costituiscono rilevazioni correnti. 
+
+
+## 23 dicembre 2026 — Prima fase Admin Center, verifica documentale e audit statico
+
+Verifica offline sul kit v3.7.46: integrità del kit 499/499, sorgenti 1.672/1.672, Root 329/329, QA 49/49 e archivi storici 20/20; governance 34/45. Ripetuta sintassi JS su 10 asset Admin senza errori. Confronto delle copie sorgente: nessun percorso aggiunto, rimosso o modificato. Audit visuale e funzionale basato su sorgente; prototipi isolati con dati sintetici, non prove di produzione. Non eseguiti test browser/PHP del pannello, connessioni a database, provider o sito installato. Il riferimento installato rimane dichiarato dall’owner. Dopo approvazione della proposta: prove DOM/contratti, responsive, tastiera, accessibilità, sicurezza e precheck/rollback secondo il [piano mirato](PIANO-PRIMO-INTERVENTO-ADMIN-CENTER.md). Non si aggiungono gate e non si dichiarano nuove funzionalità accettate.

@@ -51,3 +51,8 @@ Verificati 1.672/1.672 blob Git, percorsi e byte dell’albero remoto privato ri
 - [ ] Il prossimo gate è concreto, misurabile e non richiede ricostruire informazioni da una conversazione cancellata.
 
 La documentazione è una conoscenza viva: aggiornare questa guida e il kit privato ad ogni modifica rilevante e registrare il cambiamento nella repository. Nessuna cancellazione di chat o archivi è effettuata attraverso questa guida.
+
+
+## Stato della priorità Admin Center — 23 dicembre 2026
+
+Verifica integrale offline del kit e inventari ripetuta; audit statico e direzione visuale per Dashboard/Configurazioni predisposti in materiali privati. Attendere decisione dell’owner sui mockup prima di qualunque modifica applicativa, quindi riconciliare il manifest installato e gli hash per il precheck autorizzato. Test browser/PHP/live non eseguiti; nessun nuovo gate né modifica alla baseline v3.7.46. Non riaprire Account/Brand/Lucide in assenza di regressioni. Il precedente pin sorgente e il subset QA restano invariati.

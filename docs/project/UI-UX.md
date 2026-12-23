@@ -77,3 +77,8 @@ La sezione «Altre occasioni da non perdere» deve essere coerente nelle pagine 
 
 
 **Chiusura Brand (19:13 CET):** l’owner conferma funzionante la rifinitura finale; il prossimo intervento è il restyling Admin Center. Adottare stessa cura e grammatica Account Center, ma preservare info diagnostiche utili, nav, ruoli e flussi Admin. Prima audit e mockup da approvare secondo [piano Admin Center](PIANO-PRIMO-INTERVENTO-ADMIN-CENTER.md); nessun restyling pubblico generale.
+
+
+## 23 dicembre 2026 — Prima proposta visuale Admin Center (non approvata)
+
+Audit offline del riferimento accettato. Proposta da sottoporre all’owner: sidebar e navigazione esistenti, grammatica visiva coerente con Account Center, card e gerarchia più chiare senza ridurre la densità utile. Dashboard: indicatori operativi raggruppati ma metriche, destinazioni e significato dei dati distinti. Configurazioni: distinguere informazioni salvate e modifica, organizzare controlli quotidiani, avanzati e informazioni di autorità/revisione; preservare funzionalità, contratti, ruoli e conferme. Nessuna modifica alle sezioni pubbliche, nessuna implementazione prima dell’approvazione. La proposta e gli inventari dettagliati rimangono privati, i collaudi runtime sono pendenti.
