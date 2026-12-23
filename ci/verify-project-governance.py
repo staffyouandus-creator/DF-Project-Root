@@ -211,10 +211,10 @@ def build_dashboard():
                     ok = [row for row in records if row[2]=="✅"]
                     rest = [row for row in records if row[2]=="○"]
                     percent = rounded(Fraction(100*len(ok),len(records)))
-                    lines += [f"{ident} — {title} · {progress_bar(percent)} · {len(ok)}/{len(records)} gate", "", "**Già acquisiti:**", ""]
-                    lines += [f"- [x] {row[6]}" for row in ok]
+                    lines += [f"**{ident} — {title}** · {progress_bar(percent)} · {len(ok)}/{len(records)} gate", "", "**Già acquisiti:**", ""]
+                    lines += [f"- [x] **{row[6]}**" for row in ok]
                     lines += ["", "**Da completare:**", ""]
-                    lines += [f"- [ ] {row[6]}" for row in rest]
+                    lines += [f"- [ ] **{row[6]}**" for row in rest]
                     lines.append("")
                 elif group == "done":
                     lines.append(f"- {ident} — {title} · {release} ({status})")

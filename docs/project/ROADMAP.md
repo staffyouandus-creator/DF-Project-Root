@@ -73,18 +73,18 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 
 #### Work in progress... — evidenze e residuo
 
-5.3.1 — 🚧 Ricerca intelligente MySQL · 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ **20%** · residuo 80% · 1/5 gate
+**5.3.1 — 🚧 Ricerca intelligente MySQL** · 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ **20%** · residuo 80% · 1/5 gate
 
 **Già acquisiti:**
 
-- [x] Motore di ricerca sugli snapshot MySQL già individuato nel sorgente, da verificare sul sito effettivamente attivo.
+- [x] **Motore di ricerca sugli snapshot MySQL già individuato nel sorgente, da verificare sul sito effettivamente attivo.**
 
 **Da completare:**
 
-- [ ] Verificare quando Search e Compare utilizzano MySQL o un percorso alternativo.
-- [ ] Collaudare ricerca per marchio, categoria, fascia di prezzo e identificatore, ordine dei risultati, lingue e mercati.
-- [ ] Verificare risultati vuoti e scaduti, fallback e numero di richieste esterne, evitando prezzi non validi.
-- [ ] Misurare query e tempi prima/dopo, verificare regressioni e approvare il perimetro effettivo.
+- [ ] **Verificare quando Search e Compare utilizzano MySQL o un percorso alternativo.**
+- [ ] **Collaudare ricerca per marchio, categoria, fascia di prezzo e identificatore, ordine dei risultati, lingue e mercati.**
+- [ ] **Verificare risultati vuoti e scaduti, fallback e numero di richieste esterne, evitando prezzi non validi.**
+- [ ] **Misurare query e tempi prima/dopo, verificare regressioni e approvare il perimetro effettivo.**
 
 
 #### Sospesi, ridimensionati o esclusi
@@ -99,56 +99,56 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 
 #### Work in progress... — evidenze e residuo
 
-5.4.1 — 🚧 Service Worker · 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ **50%** · residuo 50% · 2/4 gate
+**5.4.1 — 🚧 Service Worker** · 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ **50%** · residuo 50% · 2/4 gate
 
 **Già acquisiti:**
 
-- [x] Service Worker già implementato e versionato; cache limitata alle risorse proprie consentite.
-- [x] Esclusione dalla cache delle pagine commerciali e personalizzate già riscontrata nel sorgente.
+- [x] **Service Worker già implementato e versionato; cache limitata alle risorse proprie consentite.**
+- [x] **Esclusione dalla cache delle pagine commerciali e personalizzate già riscontrata nel sorgente.**
 
 **Da completare:**
 
-- [ ] Collaudare installazione, aggiornamento, invalidazione della cache, uso offline consentito e ritorno online nel browser.
-- [ ] Confermare l'attivazione sulla versione installata e sui client compatibili, senza regressioni sulle sezioni riservate.
+- [ ] **Collaudare installazione, aggiornamento, invalidazione della cache, uso offline consentito e ritorno online nel browser.**
+- [ ] **Confermare l'attivazione sulla versione installata e sui client compatibili, senza regressioni sulle sezioni riservate.**
 
-5.4.2 — 🚧 Web Push e VAPID · 🟩🟩🟩🟩⬜⬜⬜⬜⬜⬜ **40%** · residuo 60% · 2/5 gate
+**5.4.2 — 🚧 Web Push e VAPID** · 🟩🟩🟩🟩⬜⬜⬜⬜⬜⬜ **40%** · residuo 60% · 2/5 gate
 
 **Già acquisiti:**
 
-- [x] Componenti Web Push e VAPID già documentati nella famiglia v3.7.45.
-- [x] Attivazione volontaria, sottoscrizione e revoca delle notifiche già documentate a livello funzionale.
+- [x] **Componenti Web Push e VAPID già documentati nella famiglia v3.7.45.**
+- [x] **Attivazione volontaria, sottoscrizione e revoca delle notifiche già documentate a livello funzionale.**
 
 **Da completare:**
 
-- [ ] Verificare la consegna di una notifica autorizzata anche quando la pagina del sito è chiusa.
-- [ ] Collaudare revoca, deduplicazione, scadenze ed errori delle sottoscrizioni e il relativo recupero.
-- [ ] Verificare apertura della destinazione corretta, compatibilità dei browser, lingue e mercati, quindi approvare gli esiti.
+- [ ] **Verificare la consegna di una notifica autorizzata anche quando la pagina del sito è chiusa.**
+- [ ] **Collaudare revoca, deduplicazione, scadenze ed errori delle sottoscrizioni e il relativo recupero.**
+- [ ] **Verificare apertura della destinazione corretta, compatibilità dei browser, lingue e mercati, quindi approvare gli esiti.**
 
-5.4.3 — 🚧 Preferiti sincronizzati · 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ **60%** · residuo 40% · 3/5 gate
+**5.4.3 — 🚧 Preferiti sincronizzati** · 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ **60%** · residuo 40% · 3/5 gate
 
 **Già acquisiti:**
 
-- [x] Preferiti persistenti anche quando le informazioni temporanee sul prodotto scadono.
-- [x] Sezione Account Center / Preferiti già presente e documentata nella famiglia .45–.46.
-- [x] Separazione fra preferiti e snapshot temporanei collaudata a livello locale, senza prova cross-device reale.
+- [x] **Preferiti persistenti anche quando le informazioni temporanee sul prodotto scadono.**
+- [x] **Sezione Account Center / Preferiti già presente e documentata nella famiglia .45–.46.**
+- [x] **Separazione fra preferiti e snapshot temporanei collaudata a livello locale, senza prova cross-device reale.**
 
 **Da completare:**
 
-- [ ] Verificare autenticazione e isolamento dei preferiti fra account e mercati.
-- [ ] Collaudare aggiunta, aggiornamento e rimozione sincronizzati fra due dispositivi o sessioni dello stesso account.
+- [ ] **Verificare autenticazione e isolamento dei preferiti fra account e mercati.**
+- [ ] **Collaudare aggiunta, aggiornamento e rimozione sincronizzati fra due dispositivi o sessioni dello stesso account.**
 
-5.4.4 — 🚧 Alert personalizzati · 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ **60%** · residuo 40% · 3/5 gate
+**5.4.4 — 🚧 Alert personalizzati** · 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ **60%** · residuo 40% · 3/5 gate
 
 **Già acquisiti:**
 
-- [x] Prezzo obiettivo e intenzione di monitoraggio persistenti, con salvataggio, rimozione e distinzione degli alert configurati.
-- [x] Card e controlli collaudati con dati sintetici, anche quando mancano informazioni aggiornate, in sette lingue.
-- [x] Scadenza fisica delle quotazioni riscontrata nel controllo operativo, con intenzioni e soglie preservate nel campione.
+- [x] **Prezzo obiettivo e intenzione di monitoraggio persistenti, con salvataggio, rimozione e distinzione degli alert configurati.**
+- [x] **Card e controlli collaudati con dati sintetici, anche quando mancano informazioni aggiornate, in sette lingue.**
+- [x] **Scadenza fisica delle quotazioni riscontrata nel controllo operativo, con intenzioni e soglie preservate nel campione.**
 
 **Da completare:**
 
-- [ ] Verificare scadenza naturale dell'identità, limite effettivo degli aggiornamenti manuali, ritardi della manutenzione e ammissibilità del prezzo per la soglia.
-- [ ] Collaudare il ciclo di notifica autorizzato al raggiungimento della soglia, deduplicazione e assenza di falsi alert.
+- [ ] **Verificare scadenza naturale dell'identità, limite effettivo degli aggiornamenti manuali, ritardi della manutenzione e ammissibilità del prezzo per la soglia.**
+- [ ] **Collaudare il ciclo di notifica autorizzato al raggiungimento della soglia, deduplicazione e assenza di falsi alert.**
 
 
 </details>
@@ -158,41 +158,41 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 
 #### Work in progress... — evidenze e residuo
 
-5.5.2 — 🚧 SEO strutturata · 🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ **25%** · residuo 75% · 1/4 gate
+**5.5.2 — 🚧 SEO strutturata** · 🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ **25%** · residuo 75% · 1/4 gate
 
 **Già acquisiti:**
 
-- [x] Base SEO preesistente e parità delle pagine renderizzate documentate dopo il replatform.
+- [x] **Base SEO preesistente e parità delle pagine renderizzate documentate dopo il replatform.**
 
 **Da completare:**
 
-- [ ] Censire URL canonici, varianti linguistiche, sitemap, metadati, codici HTTP e redirect nelle diverse superfici.
-- [ ] Validare i dati strutturati rispetto ai contenuti realmente visibili e al ruolo di affiliato.
-- [ ] Documentare confronto SEO prima/dopo, regressioni ed esiti e approvare il perimetro globale.
+- [ ] **Censire URL canonici, varianti linguistiche, sitemap, metadati, codici HTTP e redirect nelle diverse superfici.**
+- [ ] **Validare i dati strutturati rispetto ai contenuti realmente visibili e al ruolo di affiliato.**
+- [ ] **Documentare confronto SEO prima/dopo, regressioni ed esiti e approvare il perimetro globale.**
 
-5.5.3 — 🚧 Monitoraggio errori · 🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ **25%** · residuo 75% · 1/4 gate
+**5.5.3 — 🚧 Monitoraggio errori** · 🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ **25%** · residuo 75% · 1/4 gate
 
 **Già acquisiti:**
 
-- [x] Diagnostica applicativa e amministrativa già presente, con collaudi e interventi di recupero documentati.
+- [x] **Diagnostica applicativa e amministrativa già presente, con collaudi e interventi di recupero documentati.**
 
 **Da completare:**
 
-- [ ] Censire errori PHP/JavaScript utili, relativa gravità e comportamento in errore senza invadere il perimetro privato.
-- [ ] Testare minimizzazione, redazione, accesso autorizzato e conservazione corretta dei log.
-- [ ] Collaudare rilevazione e sintesi degli errori, recupero e regressioni dei percorsi rappresentativi; approvare gli esiti.
+- [ ] **Censire errori PHP/JavaScript utili, relativa gravità e comportamento in errore senza invadere il perimetro privato.**
+- [ ] **Testare minimizzazione, redazione, accesso autorizzato e conservazione corretta dei log.**
+- [ ] **Collaudare rilevazione e sintesi degli errori, recupero e regressioni dei percorsi rappresentativi; approvare gli esiti.**
 
-5.5.4 — 🚧 Browser e accessibilità · 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ **50%** · residuo 50% · 2/4 gate
+**5.5.4 — 🚧 Browser e accessibilità** · 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ **50%** · residuo 50% · 2/4 gate
 
 **Già acquisiti:**
 
-- [x] Suite Account superata con 1.454/1.454 controlli sintetici, sette lingue, desktop e mobile.
-- [x] Build Next e controlli di parità/attivazione superati (462/462), con fallback e regressioni documentati.
+- [x] **Suite Account superata con 1.454/1.454 controlli sintetici, sette lingue, desktop e mobile.**
+- [x] **Build Next e controlli di parità/attivazione superati (462/462), con fallback e regressioni documentati.**
 
 **Da completare:**
 
-- [ ] Completare i test trasversali delle funzioni del registro, viewport e browser supportati.
-- [ ] Verificare accessibilità globale: tastiera, focus, contrasto, semantica, screen reader e approvazione degli esiti.
+- [ ] **Completare i test trasversali delle funzioni del registro, viewport e browser supportati.**
+- [ ] **Verificare accessibilità globale: tastiera, focus, contrasto, semantica, screen reader e approvazione degli esiti.**
 
 
 #### Da avviare
@@ -208,30 +208,30 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 
 #### Work in progress... — evidenze e residuo
 
-6.2 — 🚧 Lucide Icons · 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ **50%** · residuo 50% · 2/4 gate
+**6.2 — 🚧 Lucide Icons** · 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ **50%** · residuo 50% · 2/4 gate
 
 **Già acquisiti:**
 
-- [x] Icone Lucide già adottate nell’Account Center.
-- [x] Attribuzioni delle icone incluse nel sottoinsieme pubblico approvato.
+- [x] **Icone Lucide già adottate nell’Account Center.**
+- [x] **Attribuzioni delle icone incluse nel sottoinsieme pubblico approvato.**
 
 **Da completare:**
 
-- [ ] Inventario e uniformazione delle icone in tutte le sezioni, con verifica di provenienza e compatibilità.
-- [ ] Approvazione del design, integrazione sistematica e test di accessibilità e regressione grafica.
+- [ ] **Inventario e uniformazione delle icone in tutte le sezioni, con verifica di provenienza e compatibilità.**
+- [ ] **Approvazione del design, integrazione sistematica e test di accessibilità e regressione grafica.**
 
-6.4 — 🚧 Design System · 🟩🟩🟩🟩⬜⬜⬜⬜⬜⬜ **40%** · residuo 60% · 2/5 gate
+**6.4 — 🚧 Design System** · 🟩🟩🟩🟩⬜⬜⬜⬜⬜⬜ **40%** · residuo 60% · 2/5 gate
 
 **Già acquisiti:**
 
-- [x] Fondazioni di stile, token e componenti UI già documentate.
-- [x] Rifiniture coerenti di Account Center e Alert già accettate nella v3.7.46.
+- [x] **Fondazioni di stile, token e componenti UI già documentate.**
+- [x] **Rifiniture coerenti di Account Center e Alert già accettate nella v3.7.46.**
 
 **Da completare:**
 
-- [ ] Censire token, componenti, stati, breakpoint e varianti delle sette lingue nell'intero portale.
-- [ ] Progettare mockup e approvare un design system unitario prima delle modifiche generali.
-- [ ] Integrare progressivamente il sistema, verificando parità funzionale e visiva e approvando gli esiti.
+- [ ] **Censire token, componenti, stati, breakpoint e varianti delle sette lingue nell'intero portale.**
+- [ ] **Progettare mockup e approvare un design system unitario prima delle modifiche generali.**
+- [ ] **Integrare progressivamente il sistema, verificando parità funzionale e visiva e approvando gli esiti.**
 
 
 #### Da avviare
