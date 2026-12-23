@@ -1,6 +1,6 @@
 # Prossimo intervento approvato — 6.2 Lucide Icons
 
-**Decisione del responsabile, 23 dicembre 2026:** il primo requisito da completare nella prossima sessione è **6.2 — 🚧 Lucide Icons · 50% (2/4 gate)**. La priorità anticipa questo intervento mirato rispetto alla sequenza 5.3/5.4; non avvia il restyling generale 6, non modifica il target complessivo né assegna una nuova release. La baseline rimane v3.7.46.
+**Decisione del responsabile, 23 dicembre 2026:** il primo requisito da completare nella prossima sessione è **6.2 — 🚧 Lucide Icons · 75% (3/4 gate)**. La priorità anticipa questo intervento mirato rispetto alla sequenza 5.3/5.4; non avvia il restyling generale 6, non modifica il target complessivo né assegna una nuova release. La baseline rimane v3.7.46.
 
 ## Stato e risultato atteso
 
@@ -11,12 +11,19 @@
 
 **Da completare:**
 
-- [ ] Gate 3 — Inventario e uniformazione delle icone nelle superfici applicabili, con verifica di provenienza e compatibilità.
-- [ ] Gate 4 — Approvazione del design, integrazione sistematica e test di accessibilità e regressione grafica.
+- [x] Gate 3 — Inventario, provenienza, criteri di uniformazione e compatibilità preventiva verificati.
+- [ ] Gate 4 — Mockup approvato e candidato integrato/collaudato sinteticamente; precheck dei byte installati, collaudo finale e accettazione dell’owner residui.
 
-La [matrice e la checklist corrente](ROADMAP.md#checklist-per-fase) e [AVANZAMENTO-GATE](AVANZAMENTO-GATE.md) restano la fonte degli stati effettivi. I due gate acquisiti non equivalgono a metà delle icone già sostituite. Non marcarne altri conclusi senza evidenze.
+La [matrice e la checklist corrente](ROADMAP.md#checklist-per-fase) e [AVANZAMENTO-GATE](AVANZAMENTO-GATE.md) restano la fonte degli stati effettivi. I tre gate acquisiti non equivalgono a una certificazione del sito live né al 75% delle icone sostituite. Non marcarne altri conclusi senza evidenze.
 
-## Percorso operativo
+## Evidenze del candidato (23 dicembre 2026)
+
+- Baseline source-only verificata integralmente, 1.660/1.660 SHA-256; versione applicativa .46 riscontrata dall’owner. Mockup approvato, iconografia Account e icona In evidenza preservate.
+- Candidato privato di 49 sostituzioni con manifest prima/dopo, precheck e rollback verificati; nessuna nuova release, nessun deploy.
+- Next 16.5.1: 635/635 pagine (632 applicative, 3 tecniche), 616 frammenti byte-identici e 16 modificati solo nei glifi; 462/462 attivazioni effettive PHP e 170/170 entry valide. Prove negative di fingerprint/bundle e suite browser su fixture. Vedi [QA](QA-EVIDENZE.md).
+- Portare a precheck/accettazione questo candidato, senza ripetere l’inventario e senza applicare in produzione automaticamente. L’ultima versione installata è attestata dall’owner; corrispondenza byte dei file installati e collaudo finale distinti.
+
+## Percorso operativo (storico e regola da mantenere)
 
 1. **Preflight e verifica della baseline.** Aprire il riferimento source-only completo in Draft privata o kit offline verificato; rispettare [guida di ripartenza](RIPARTENZA-SENZA-CHAT.md), checkpoint e vincoli. Verificare manifest e reale versione installata prima di una patch; non presumere una corrispondenza dal solo GitHub. Separare preflight da altri interventi P0, che non sono automaticamente autorizzati.
 2. **Gate 3 — audit/inventario in sola lettura.** Censire include PHP, template/JS, CSS, componenti Next esportati e asset SVG/immagini. Per ciascun uso: superficie, azione, set/provenienza/diritti, stile/dimensione/stato, label accessibile, duplicazione e possibile equivalente Lucide; indicare eventuali eccezioni (loghi, bandiere, marchi e asset non sostituibili o funzionali). Coprire header, navigazione, Search/Compare, catalogo/brand/ASIN, Hub e Blog, Account e Admin dove pertinenti secondo il [registro funzionalità](REGISTRO-FUNZIONALITA.md). Conservare la mappa dettagliata privatamente, pubblicare soltanto la sintesi autorizzata. Confrontare con UI già approvata; non cancellare asset o dipendenze in questo passaggio.

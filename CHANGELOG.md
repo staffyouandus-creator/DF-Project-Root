@@ -2,6 +2,12 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — 6.2 Lucide: candidato, mockup approvato e gate 3 acquisito
+
+- Inventario e provenienza/compatibilità preventiva verificati; gate 3 acquisito. L’owner ha approvato Lucide conservando iconografia Account e asset In evidenza. La candidata patch privata modifica soltanto 49 file di presentazione/artefatti derivati, senza nuova release o deploy.
+- Build Next 635/635 pagine: 616 frammenti applicativi identici e 16 con differenze di sole icone; 462/462 attivazioni catalogo, 170/170 entry, rifiuto di bundle/fingerprint non validi, QA sintetica di navigazione, card/React, Search, Hub, lightbox, Admin e carousel. Precheck/manifest e replay patch/rollback verificati. Dettagli e limiti in [QA](docs/project/QA-EVIDENZE.md).
+- 6.2 **75%** (residuo 25% · 3/4 gate), design approvato e integrazione candidata; gate 4 resta aperto per precheck dei byte installati, collaudo finale e accettazione. Nessuna modifica runtime, schema, provider, quote o deploy.
+
 ## 23 dicembre 2026 — Audit preliminare 6.2 Lucide Icons (sola lettura dei sorgenti)
 
 - Verificati i tre riferimenti Git della baseline v3.7.46 e l'archivio inventario: 1.660/1.660 percorsi e byte coincidono; verificatore offline PASS 1.660/1.660 SHA-256; ZIP source-only con checksum atteso, byte e blob Git identici al pin privato. Verificato dossier allegato; scanner 913 file testuali, 269 candidati. Riscontro della versione installata ancora pendente; nessuna prova live.
@@ -95,3 +101,4 @@ Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento succe
 - Quattro tranche del monolite modulare e risoluzione LKI; baseline v3.7.46 accettata. [Checkpoint](checkpoints/v3.7.46/README.md).
 - Consolidamento reale della genealogia delle repository, 128 file pubblicati dopo approvazione e 138 candidati adattati in 80 artefatti autonomi; QA sintetica separata.
 - Dossier sanificato di progetto, 34 requisiti originari preservati, stato aggiornato e release associate solo agli interventi documentati come realizzati. [Roadmap](docs/project/ROADMAP.md).
+

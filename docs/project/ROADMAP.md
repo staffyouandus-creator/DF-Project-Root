@@ -9,7 +9,7 @@
 - [Audit di completezza del 23 dicembre](AUDIT-COMPLETEZZA-2026-12-23.md): evidenze, rischi e interventi documentali.
 - [Registro delle decisioni](DECISIONI.md): scelte vincolanti e motivazioni.
 
-**Primo requisito da completare:** [6.2 — Lucide Icons (50%, 2/4 gate)](PROSSIMO-INTERVENTO-6.2-LUCIDE.md). Priorità approvata il 23 dicembre: audit delle icone, design da approvare, integrazione e collaudo; non implica apertura del restyling generale né nuova release.
+**Primo requisito da completare:** [6.2 — Lucide Icons (75%, 3/4 gate)](PROSSIMO-INTERVENTO-6.2-LUCIDE.md). Priorità approvata il 23 dicembre: inventario verificato, mockup approvato e integrazione candidata; collaudo finale e accettazione residui; non implica apertura del restyling generale né nuova release.
 
 <!-- dashboard:begin -->
 ## Cruscotto di avanzamento
@@ -30,7 +30,6 @@ La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti 
 ### Checklist per fase
 
 Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali, le attività ancora da avviare e le decisioni fuori perimetro. Nei titoli: ✅ **conclusa** (anche in perimetro ridotto), ☑︎ casella con spunta neutra per fase parzialmente completata (sfondo grigio da chiaro a più scuro con l’aumentare della percentuale 🚧, non chiusa), ☐ casella vuota per fase da avviare. Lo stato della fase è distinto da quello dei singoli requisiti. Ogni requisito in corso mostra due liste leggibili: **Già acquisiti:** e **Da completare:**. Una casella corrisponde a un gate; le spiegazioni tecniche, le prove e i criteri dettagliati restano nella [base di calcolo e nelle evidenze](AVANZAMENTO-GATE.md).
-
 
 <details>
 <summary><img src="assets/roadmap-status/phase-5-1.svg" width="18" height="18" alt="✅"> <strong>5.1 — Interoperabilità</strong> · Conclusa · conclusi: 5 · parziali: 0 · da avviare: 0 · fuori perimetro: 0</summary>
@@ -210,17 +209,17 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 
 #### Work in progress... — evidenze e residuo
 
-**6.2 — 🚧 Lucide Icons** · 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ **50%** · (residuo 50% · 2/4 gate)
+**6.2 — 🚧 Lucide Icons** · 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ **75%** · (residuo 25% · 3/4 gate)
 
 **Già acquisiti:**
 
 - [x] Icone Lucide già adottate nell’Account Center.
 - [x] Attribuzioni delle icone incluse nel sottoinsieme pubblico approvato.
+- [x] Inventario, provenienza, criteri di uniformazione e compatibilità preventiva verificati.
 
 **Da completare:**
 
-- [ ] Inventario e uniformazione delle icone in tutte le sezioni, con verifica di provenienza e compatibilità.
-- [ ] Approvazione del design, integrazione sistematica e test di accessibilità e regressione grafica.
+- [ ] Completare precheck dei file installati, collaudo finale UI/accessibilità e accettazione dell’owner del candidato Lucide.
 
 **6.4 — 🚧 Design System** · 🟩🟩🟩🟩⬜⬜⬜⬜⬜⬜ **40%** · (residuo 60% · 2/5 gate)
 
@@ -306,7 +305,7 @@ Legenda: **C** concluso nel perimetro accettato; **P** documentato o parzialment
 | 5.5.5 | ○ *Analytics first-party* |  | A — Da avviare | **Scopo originario:** Analytics first-party con statistiche aggregate, finalità chiare, consenso/revoca e privacy by design. **Valore aggiunto:** Misurare l’uso e la qualità del portale senza raccolta sproporzionata o dipendenza implicita da tracciamento di terzi. **Azione / gate:** L’eventuale tracciamento esistente non prova il requisito first-party. Definire metriche, minimizzazione, consenso e verifica prima di ogni adozione. |
 | 5.5.6 | ○ *Ottimizzazione immagini proprie* |  | A — Da avviare | **Scopo originario:** Ottimizzare solo immagini e asset proprietari/autorizzati con dimensioni e formati come WebP/AVIF quando opportuno. **Valore aggiunto:** Ridurre peso e tempi di caricamento mantenendo qualità visiva e responsive. **Azione / gate:** Inventario provenienza/diritti, misure byte/resa/LCP e confronto prima/dopo; nessuna redistribuzione di asset non autorizzati. |
 | 6.1 | ○ *Radix UI* |  | A — Da avviare | **Scopo originario:** Valutare primitive Radix UI selezionate per elementi accessibili (ad esempio dialoghi, menu, controlli) dove davvero utili. **Valore aggiunto:** Interazioni più consistenti e accessibili, evitando di reinventare comportamenti complessi. **Azione / gate:** Non introdurre automaticamente una nuova libreria: valutare necessità, compatibilità, licenze, peso, mockup e test; fase 6 non avviata globalmente. |
-| 6.2 | 🚧 Lucide Icons | v3.7.46 (adozione iconografia Account; non globale) | P — Work in progress... — 50% | **Scopo originario:** Rendere coerente l’iconografia Lucide nei componenti del portale, con etichette accessibili e gestione attribuzioni. **Valore aggiunto:** Linguaggio visivo riconoscibile e azioni intuitive senza accumulare set eterogenei. **Azione / gate:** Icone Account/attribuzioni presenti; inventario e sistematizzazione globale solo dopo design approvato, test di resa e accessibilità. [Gate](AVANZAMENTO-GATE.md). |
+| 6.2 | 🚧 Lucide Icons | v3.7.46 (adozione iconografia Account; non globale) | P — Work in progress... — 75% | **Scopo originario:** Rendere coerente l’iconografia Lucide nei componenti del portale, con etichette accessibili e gestione attribuzioni. **Valore aggiunto:** Linguaggio visivo riconoscibile e azioni intuitive senza accumulare set eterogenei. **Azione / gate:** Inventario verificato, mockup approvato, candidato integrato con QA sintetica. Precheck sui file installati e accettazione finale ancora residui; nessuna nuova release assegnata. [Gate](AVANZAMENTO-GATE.md). |
 | 6.3 | ○ *Grafici SVG / Chart.js* |  | A — Da avviare | **Scopo originario:** Valutare grafici SVG o Chart.js per comparazioni attuali su osservazioni consentite, non uno storico permanente. **Valore aggiunto:** Rendere differenze e dati comparativi leggibili senza inventare serie temporali o nuove persistenze. **Azione / gate:** Definire dati ammissibili, correttezza, accessibilità e possibilità di fallback; niente storico prezzi o nuovi dataset. |
 | 6.4 | 🚧 Design System |  | P — Work in progress... — 40% | **Scopo originario:** Design System unitario: token di colore/spaziatura, tipografia, card, pulsanti, stati, componenti e responsive. **Valore aggiunto:** Coerenza dell’interfaccia, modifiche meno costose e regressioni minori nel tempo. **Azione / gate:** Fondazioni e rifiniture Account presenti; inventario comune, mockup approvato e integrazione progressiva verificata. Non riscrivere il frontend prima dell’approvazione. [Gate](AVANZAMENTO-GATE.md). |
 | 6.5 | ○ *Restyling DealSeek-inspired* |  | A — Da avviare | **Scopo originario:** Restyling definitivo responsive ispirato all’esperienza DealSeek, con una UI originale e senza duplicare asset o codice. **Valore aggiunto:** Portale più moderno e intuitivo, con navigazione e componenti coerenti, preservando il motore DealFinder. **Azione / gate:** Proporre e approvare mockup/design system prima delle modifiche generali; verificare tutte le funzioni esistenti, sette lingue, accessibilità e parità. |
@@ -318,7 +317,7 @@ Legenda: **C** concluso nel perimetro accettato; **P** documentato o parzialment
 | Tranche di lavoro | Obiettivo | Esito richiesto prima di accorpamento/rilascio |
 |---|---|---|
 | 0 — Baseline | Allineare .46 e distinguere evidenze già acquisite | Inventari e checkpoint, niente riapertura di LKI o C |
-| 1 — 6.2 Lucide Icons | Completare il restante 50% (gate 3 e 4) | [Inventario, approvazione del design, integrazione e collaudo](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) |
+| 1 — 6.2 Lucide Icons | Completare il restante 25% (gate 4: precheck, collaudo e accettazione) | [Inventario, approvazione del design, integrazione e collaudo](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) |
 | 2 — Verifiche residue 5.3/5.4 | Recuperare prove su percorso ricerca, coupon già ammessi, Web Push e sincronizzazione | Esiti documentati o deroga esplicita, senza nuove integrazioni |
 | 3 — 5.5 | Audit misurato e ottimizzazioni mirate | Performance, SEO, errori, accessibilità, immagini proprie, analytics minimizzata e collaudi |
 | 4 — Resto della fase 6 | Progettare e realizzare frontend definitivo | Mockup approvato, token, transizione incrementale e parità funzionale |

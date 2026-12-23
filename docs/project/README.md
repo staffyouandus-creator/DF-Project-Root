@@ -4,7 +4,7 @@
 
 DealFinder è un portale web multilingue orientato alla ricerca, alla comparazione e alla scoperta di prodotti e offerte, sviluppato nel contesto di un progetto di tesi. Il dossier racconta l'evoluzione, il perimetro funzionale, le decisioni di progettazione, i risultati documentati e gli interventi residui. Non è un pacchetto da installare né una pubblicazione della tesi integrale.
 
-**Prossimo intervento:** [completamento di 6.2 — Lucide Icons (50%, 2/4 gate)](PROSSIMO-INTERVENTO-6.2-LUCIDE.md), priorità approvata il 23 dicembre.
+**Prossimo intervento:** [completamento di 6.2 — Lucide Icons (75%, 3/4 gate)](PROSSIMO-INTERVENTO-6.2-LUCIDE.md), priorità approvata il 23 dicembre.
 
 ## Guida alla lettura
 
