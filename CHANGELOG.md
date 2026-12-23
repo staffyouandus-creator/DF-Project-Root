@@ -2,6 +2,14 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Tetto dedicato Brand e totale nell’hero della directory (candidato)
+
+- Riscontro operativo dell’owner: primo ciclo Worker senza errori ma HTTP 204, registro italiano generato automaticamente con 458 identità verificate e primo marchio selezionato. Nessuna nuova pubblicazione confermata. Il limite generale locale risulta esplicitamente disattivato, quota ufficiale Amazon non nota: la precedente guardia del residuo finito impedisce nuove richieste Brand in tale modalità.
+- Decisione esplicita owner: in presenza del cap generale disattivato, massimo iniziale di 12 consumi Brand al giorno (o cap privato inferiore), verificati nello stesso stato condiviso e nell'aggiornamento atomico SQL. Non trasformare stato sconosciuto/corrotto o contabilizzazione incompleta in permesso; non dichiarare una riserva numerica con quota ignota. Con cap finito politica preesistente invariata; TPS, circuiti, vincoli mercato, lock e priorità degli altri consumatori invariati. Nessun mutamento del cap generale, schema, TTL o quota ufficiale.
+- Directory Tutti i brand: hero con totale reale delle offerte nell'intera directory, distinto dal numero di marchi in rotazione, singolare/plurale e sola bandiera accessibile del mercato, sette lingue. Se il conteggio non è completo, descrizione senza quantità. Dettaglio Brand e altre hero invariati.
+- 2.662/2.662 test budget inclusi confronto regressivo con gli altri consumatori, SQL repository con PDO sintetico, tredicesimo consumo negato e contabilità non confermata; 366/366 Brand/hero; 274/274 rotazione, 10/10 ingressi endpoint isolati, 322/322 scoperta e 42/42 ingressi acquisizione sintetici; 2.408/2.408 render dei conteggi, 1.276/1.276 parser, 28/28 fingerprint/revisioni su PHP WASM 8.0.30/8.4.28. 9 sostituzioni; replay/rollback 1.667/1.667, 59/59 precheck. 462 HTML statici identici, tre fingerprint/sidecar aggiornati. Nessuna richiesta Amazon, DB reale, contesa nativa o deploy effettuati.
+- Patch ed evidenze private Draft `4d41186fb86825bea90c01aa3b962a62740e1532`. Pin accettato, QA pubblico, release e gate invariati. Attendono il precheck owner e il primo ciclo di acquisizione confermato.
+
 ## 23 dicembre 2026 — Scoperta automatica dei marchi e rotazione permanente (candidato)
 
 - L’owner riferisce Worker Brand creato, configurato e attivo; schermata mostra la creazione, non ancora un'esecuzione registrata. Richiede espressamente la scoperta automatica, senza manutenzione di elenchi di marchi a mano.

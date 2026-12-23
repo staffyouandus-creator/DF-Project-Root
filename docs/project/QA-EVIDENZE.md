@@ -108,6 +108,12 @@ Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata 
 - 13:54 CET: owner conferma esito complessivo soddisfacente e chiusura. Precedenti schermate attestano successo cron LKI, postcheck MySQL e connessione browser; distinguere da test end-to-end indipendenti, non eseguiti. Collaudi sintetici dei singoli candidati già riportati, senza sommare suite sovrapposte.
 - Consolidamento: 1.661/1.661 file, 25 modifiche e un nuovo SVG rispetto ai 1.660 file Lucide. Verifiche complete dei blob Git/percorsi/byte sul remoto privato e inventario SHA-256 locale; replay cumulativo e rollback 1.661/1.661 e 1.660/1.660 con rimozione esplicita dell’unico nuovo file. Nessuna pubblicazione codice privato, nessun altro gate o modifica schema.
 
+## Candidato cap dedicato Brand e hero directory — 23 dicembre 2026
+
+- Owner: ciclo Worker HTTP 204; registro automatico IT creato e 458 identità nel JSON fornito. Prova di scoperta e selezione, non di nuovo aggiornamento Amazon. Pannello evidenzia cap locale disattivato e quota ufficiale ignota; il blocco preventivo con residuo non finito è riprodotto.
+- 1.331/1.331 test budget per runtime, incluse decisioni degli altri consumatori identiche alla baseline, cap finito identico, massimo dedicato 12, TPS/UTC/hold, stato incompleto e percorso effettivo del repository SQL con PDO sintetico (commit, contesa simulata, checksum, esito non confermato). 183/183 Brand/hero per runtime; 137/137 rotazione, 5/5 ingressi endpoint isolati, 161/161 scoperta, 21/21 ingresso acquisizione e 1.204/1.204 render conteggi per runtime. 638/638 parser e 14/14 fingerprint/revisioni per PHP WASM 8.0.30 e 8.4.28. Nessuna acquisizione reale o contesa nativa.
+- 9 sostituzioni, 1.667/1.667 replay e rollback, 59/59 precheck. 462 route/HTML statici identici, fingerprint/sidecar del renderer ripinnati. Artefatti privati in Draft `4d41186fb86825bea90c01aa3b962a62740e1532`. Pin accettato e gate invariati, prova operativa e accettazione pendenti.
+
 ## Candidato scoperta automatica Brand — 23 dicembre 2026
 
 - Owner riferisce creazione/configurazione/attivazione Worker e chiede che i marchi siano scoperti automaticamente. Schermata senza prime esecuzioni visibili; non attestare attività reale o accettazione.
