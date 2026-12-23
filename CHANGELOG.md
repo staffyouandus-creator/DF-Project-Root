@@ -2,6 +2,13 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Sorgente completo nella repository privata Draft
+
+- Draft resa privata dal responsabile e visibilità verificata; Root e QA rimangono pubbliche. GitHub Actions disabilitate in Draft, nessuna build o deploy.
+- Importazione fast-forward della baseline source-only v3.7.46 e dei riferimenti privati di rilascio, senza credenziali, dump, cache o dati operativi reali. Clone remoto indipendente: 1.660/1.660 percorsi, byte e SHA-256 conformi all'inventario già verificato. Il riferimento non è una copia FTP installabile.
+- La genealogia storica pubblicata (quattro punte e 65 commit) era già conservata nel merge Root. I 22 residui dell'albero storico di Draft sono separati dal ramo attivo; commit, branch di archivio, tag e asset storico conservati, nessuna riscrittura o nuova pubblicazione di archivi strategici.
+- La guida di ripartenza ora permette di usare Draft privata con accesso autorizzato e Root per conoscenze/roadmap, senza reinviare sorgenti o dipendere dalle chat. Il kit offline resta un backup verificato. Baseline v3.7.46 invariata, nessuna spesa aggiuntiva.
+
 ## 23 dicembre 2026 — Audit completezza, roadmap visiva e continuità indipendente dalle chat
 
 - Conformità documentale: 34/34 requisiti e stati preservati; spunta e grassetto per C/C/R nel perimetro accettato, peso normale per parziali/ridotti senza conclusione e corsivo per aperti/ritirati. Nessuna release futura attribuita.

@@ -51,7 +51,7 @@ Queste sono **proposte di metodo o mitigazioni** collegate alle priorità già a
 - Budget incrementale €0, limiti/quota e condizioni dei servizi verificati prima di ogni adozione.
 - Nessun polling commerciale continuo, dati inventati, conservazione eccedente i diritti, esposizione di quote/identità non autorizzate, né trasmissione di payload privati a CI/AI.
 - Nessun deploy automatico, modifica schema, cancellazione o cambiamento del design generale impliciti; backup/rollback verificati.
-- Pubblico: documenti sanificati, fixture e sorgenti autorizzati; privato: ROOT completa, credenziali, dump, prove operative, inventari dettagliati, kit e dati reali.
+- Pubblico: documenti sanificati, fixture e sorgenti autorizzati; Draft privata: sorgenti completi source-only e riferimenti privati; fuori da Git restano credenziali, dump, configurazioni reali, dati utente e cache. Kit offline e backup separati.
 - Aggiornare sempre [CHANGELOG](../../CHANGELOG.md), roadmap e checkpoint pertinenti; registrare esito e limiti anche se il lavoro è solo documentale.
 - Preservare il [registro delle superfici esistenti](REGISTRO-FUNZIONALITA.md): il prossimo frontend non deve perdere funzioni già implementate.
 

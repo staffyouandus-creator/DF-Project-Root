@@ -26,6 +26,8 @@ Gli identificativi di seguito organizzano le decisioni del dossier. Non riassegn
 | ADR-20 | Segnalazioni offerte ritirate | Richiesta di rimozione e intervento confermato; non riaprirle come requisito residuo | Esclusa |
 | ADR-21 | Registrare ogni aggiornamento nel progetto canonico | Protocollo e CHANGELOG, evidenze, stati e release effettive; repository Root, QA e Draft distinte | Vincolante |
 
+| ADR-22 | Draft privata per sorgenti completi | Root e QA pubbliche restano sanificate; fonte di sviluppo privata, kit offline indipendente, storia preservata; nessun costo o CI privata implicita | Approvata il 23 dicembre 2026 |
+
 ## Alternative non selezionate / non attivate
 
 Microservizi distribuiti e nuovi database o infrastrutture non sono necessari per l'obiettivo attuale. Ricerche semantiche avanzate, librerie alternative, modelli AI, cron/service provider e design system di terze parti sono valutazioni storiche o future subordinate ai gate, non dipendenze obbligatorie già introdotte. Deal Score e storico prezzi permanente sono esplicitamente fuori perimetro. Il mantenimento della storia Git non autorizza l'esposizione di nuovi materiali strategici né la cancellazione del repository storico.
