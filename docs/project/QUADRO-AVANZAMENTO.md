@@ -4,6 +4,8 @@
 
 ## 1. Dove siamo
 
+Per il dettaglio visivo, aprire il [cruscotto con checklist per fase](ROADMAP.md#cruscotto-di-avanzamento): barre di avanzamento, evidenze acquisite e attività residue, senza confondere le chiusure ridotte con le realizzazioni integrali.
+
 | Ambito | Quadro attuale | Prossimo risultato |
 |---|---|---|
 | ✅ **Architettura, backend e replatform (1–4)** | Monolite modulare C consolidato, PHP/MySQL e Next.js ibrido | Preservare confini, contratti pubblici, dati e parcheggio delle idee non adottate |

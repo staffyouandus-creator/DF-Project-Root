@@ -2,6 +2,12 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Cruscotto visivo e checklist di completamento
+
+- Cruscotto in cima alla [roadmap corrente](docs/project/ROADMAP.md#cruscotto-di-avanzamento): riepilogo dei 34 requisiti, barre a dieci segmenti, percentuali completate e residue, conteggi per fase e sezioni espandibili. Per i dieci punti parziali, checklist distinte sui 45 gate documentati con collegamenti alle evidenze; attività non avviate e decisioni sospese/ridotte/ritirate separate.
+- Regola permanente e verifica CI: vista derivata dalla matrice e dal registro gate, rigenerabile senza duplicare la fonte di verità. Corrette le spunte grafiche delle tranche proposte (non concluse).
+- Nessun requisito, stato, percentuale effettiva, release o sorgente del portale modificato; baseline v3.7.46 invariata.
+
 ## 23 dicembre 2026 — Matrice dettagliata e percentuali verificabili
 
 - Tutti i 34 requisiti riportano scopo originario, valore aggiunto atteso e gate/decisione specifica. Nessuna nuova funzionalità autorizzata, nessuno stato o release riassegnati.

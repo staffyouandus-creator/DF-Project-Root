@@ -9,6 +9,241 @@
 - [Audit di completezza del 23 dicembre](AUDIT-COMPLETEZZA-2026-12-23.md): evidenze, rischi e interventi documentali.
 - [Registro delle decisioni](DECISIONI.md): scelte vincolanti e motivazioni.
 
+<!-- dashboard:begin -->
+## Cruscotto di avanzamento
+
+> **34 requisiti originari** · ✅ **9 conclusi** (8 integrali + 1 in perimetro ridotto) · 🚧 10 parziali · ○ 6 da avviare · ⏸️ 1 sospeso · ↪ 6 ridimensionati · ❌ 2 esclusi.
+
+La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti indicativi) riportano il valore esatto arrotondato e il residuo al 100%; non sono una stima delle ore. Un requisito parziale contribuisce alla percentuale anche se non ha ancora una spunta di chiusura. Il dettaglio espandibile separa le evidenze acquisite dal lavoro residuo. Un gate verificato sul codice o in laboratorio non equivale a una funzionalità collaudata in produzione. Per la fase 6 il restyling globale non è ancora avviato: le percentuali dei singoli interventi non costituiscono un avanzamento globale.
+
+| Fase | Avanzamento nel perimetro attivo | ✅ Conclusi | 🚧 Parziali | ○ Da avviare | Fuori dal calcolo |
+|---|---|---:|---:|---:|---:|
+| 5.1 — Interoperabilità | ✅ Conclusa | 5 | 0 | 0 | 0 |
+| 5.2 — AI-Native | ✅ Chiusa ridotta | 1 | 0 | 0 | 7 |
+| 5.3 — Evoluzione commerciale | 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ **80%** · residuo 20% | 3 | 1 | 0 | 2 |
+| 5.4 — PWA e fidelizzazione | 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ **53%** · residuo 47% | 0 | 4 | 0 | 0 |
+| 5.5 — Performance e qualità | 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ **17%** · residuo 83% | 0 | 3 | 3 | 0 |
+| 6 — Frontend definitivo | ○ Restyling da avviare | 0 | 2 | 3 | 0 |
+
+### Checklist per fase
+
+Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali, le attività ancora da avviare e le decisioni fuori perimetro. I numeri dei gate rimandano alla [base di calcolo e alle evidenze](AVANZAMENTO-GATE.md).
+
+
+<details>
+<summary>5.1 — Interoperabilità · conclusi: 5 · parziali: 0 · da avviare: 0 · fuori perimetro: 0</summary>
+
+#### Conclusi nel perimetro accettato
+
+- 5.1.1 — ✅ **OpenAPI 3.1** · v3.7.42 (C)
+- 5.1.2 — ✅ **llms.txt** · v3.7.42 (C)
+- 5.1.3 — ✅ **Documentazione API** · v3.7.42 (C)
+- 5.1.4 — ✅ **Accesso controllato alle risorse** · v3.7.42 (C)
+- 5.1.5 — ✅ **MCP Gateway** · v3.7.42 (C)
+
+</details>
+
+<details>
+<summary>5.2 — AI-Native · conclusi: 1 · parziali: 0 · da avviare: 0 · fuori perimetro: 7</summary>
+
+#### Conclusi nel perimetro accettato
+
+- 5.2.1 — ✅ **AI Product Enrichment** · v3.7.44.1 (Smart Titles) (C/R)
+
+#### Sospesi, ridimensionati o esclusi
+
+- 5.2.2 — ↪ AI Semantic Search: La fase 5.2 è chiusa ridotta con autocomplete globale, non motore semantico completo; non assegnare release né riaprire senza decisione e benchmark autorizzati.
+- 5.2.3 — ❌ *Gift Finder*: Sperimentato poi rimosso per decisione utente, perché poco utile nel perimetro osservato; nessun gate di riattivazione.
+- 5.2.4 — ↪ Orama / Fuse.js: Nessuna nuova adozione attestata; valutazione non obbliga a introdurre librerie, indici o motori in parallelo.
+- 5.2.5 — ↪ Traduzione contestuale AI: UI multilingue documentata; pipeline AI integrale e copertura articolo per articolo non attestate. Nessun nuovo lavoro AI automatico; verificare contenuti già autorizzati.
+- 5.2.6 — ↪ Guide intelligenti: Guide/editorialità presenti, ma integrazione AI completa non attestata; mantenere chiusura ridotta e diritti, niente nuove raccomandazioni generate automaticamente.
+- 5.2.7 — ↪ GitHub Actions AI Pipeline: CI pubblica sintetica presente; non dimostra l’elaborazione AI di dati reali. Nessun trasferimento di payload commerciali/privati o riattivazione implicita.
+- 5.2.8 — ↪ AI Code Review: Revisione assistita svolta durante sviluppo, ma automazione integrale non attestata; non sostituire i test né inviare codice riservato.
+
+</details>
+
+<details>
+<summary>5.3 — Evoluzione commerciale · conclusi: 3 · parziali: 1 · da avviare: 0 · fuori perimetro: 2</summary>
+
+#### Conclusi nel perimetro accettato
+
+- 5.3.2 — ✅ **Directory brand** · v3.7.44.2–.44.3 (C)
+- 5.3.3 — ✅ **Schede dedicate ASIN** · v3.7.44.2–.45.x (rifiniture) (C)
+- 5.3.6 — ✅ **Prodotti simili** · Famiglia v3.7.44 (C)
+
+#### Work in progress... — evidenze e residuo
+
+5.3.1 — 🚧 Ricerca intelligente MySQL · 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ **20%** · residuo 80% · 1/5 gate
+
+**Acquisito / verificato**
+
+- [x] Gate 1 — Implementazione ricerca su snapshot MySQL riscontrata nel sorgente ricostruito; [audit](AUDIT-COMPLETEZZA-2026-12-23.md)
+
+**Residuo da completare / verificare**
+
+- [ ] Gate 2 — Tracciare percorso attivo e condizioni di selezione nel contesto autorizzato; distinzione Search/Compare
+- [ ] Gate 3 — Verificare brand, categorie, budget, input identificatore, locale/market e ranking su fixture
+- [ ] Gate 4 — Verificare risultati vuoti/scaduti, fallback e assenza di incremento delle richieste al provider
+- [ ] Gate 5 — Misurare query e latenza, registrare esito e regressioni; accettazione o decisione esplicita sul perimetro
+
+
+#### Sospesi, ridimensionati o esclusi
+
+- 5.3.4 — ⏸️ *Coupon evoluti*: Flusso automatico sospeso per decisione utente; percorso parziale esistente non equivale a fonte operativa. Verificare diritto e percorso già ammesso oppure formalizzare rinvio; nessuna riattivazione.
+- 5.3.5 — ❌ *Segnalazione offerte*: Funzione pubblica esplicitamente ritirata per decisione utente e intervento confermato; preservare storico della decisione, non riaprire il modulo.
+
+</details>
+
+<details>
+<summary>5.4 — PWA e fidelizzazione · conclusi: 0 · parziali: 4 · da avviare: 0 · fuori perimetro: 0</summary>
+
+#### Work in progress... — evidenze e residuo
+
+5.4.1 — 🚧 Service Worker · 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ **50%** · residuo 50% · 2/4 gate
+
+**Acquisito / verificato**
+
+- [x] Gate 1 — Worker implementato e versione documentata; cache limitata a risorse proprie autorizzate; [QA](QA-EVIDENZE.md)
+- [x] Gate 2 — Verifica del sorgente ricostruito: esclusione di navigazione commerciale, risposte personali e risorse non ammesse; non prova di un browser reale
+
+**Residuo da completare / verificare**
+
+- [ ] Gate 3 — Prova browser installazione/aggiornamento, invalidazione cache, comportamento offline limitato e recupero
+- [ ] Gate 4 — Confermare su client compatibili e baseline effettiva l'attivazione, senza regressioni sulle superfici riservate
+
+5.4.2 — 🚧 Web Push e VAPID · 🟩🟩🟩🟩⬜⬜⬜⬜⬜⬜ **40%** · residuo 60% · 2/5 gate
+
+**Acquisito / verificato**
+
+- [x] Gate 1 — Componenti Web Push/VAPID documentati nella famiglia .45; [cronologia](history/05-roadmap-macrofase5.md)
+- [x] Gate 2 — Gestione opt-in, subscription e revoca documentata a livello funzionale; [roadmap e QA](QA-EVIDENZE.md)
+
+**Residuo da completare / verificare**
+
+- [ ] Gate 3 — Verificare consegna autorizzata anche a pagina chiusa su client compatibile e relativo esito
+- [ ] Gate 4 — Verificare revoca, deduplicazione, scadenze, errore e recupero della sottoscrizione
+- [ ] Gate 5 — Documentare copertura client/locale/mercato e apertura corretta della destinazione; accettazione
+
+5.4.3 — 🚧 Preferiti sincronizzati · 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ **60%** · residuo 40% · 3/5 gate
+
+**Acquisito / verificato**
+
+- [x] Gate 1 — Intenzione di preferito persistente indipendente dalle informazioni commerciali; [checkpoint .46](../../checkpoints/v3.7.46/README.md)
+- [x] Gate 2 — Superficie Account/Preferiti esistente e UI documentata nella famiglia .45–.46; [QA](QA-EVIDENZE.md)
+- [x] Gate 3 — Separazione concettuale e implementativa dagli snapshot temporanei, test locali LKI/Account; senza attestazione cross-device live
+
+**Residuo da completare / verificare**
+
+- [ ] Gate 4 — Verificare autenticazione e isolamento degli intenti tra account/mercati, in sessioni autorizzate
+- [ ] Gate 5 — Verificare sincronizzazione reale tra dispositivi/sessioni, aggiornamento/rimozione e accettazione
+
+5.4.4 — 🚧 Alert personalizzati · 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ **60%** · residuo 40% · 3/5 gate
+
+**Acquisito / verificato**
+
+- [x] Gate 1 — Soglie e intenti persistenti; controlli salva/rimuovi e distinzione alert configurati; [checkpoint](../../checkpoints/v3.7.46/README.md)
+- [x] Gate 2 — UI e casi con informazioni indisponibili/precedenti collaudati con fixture in sette lingue; [QA](QA-EVIDENZE.md)
+- [x] Gate 3 — Separazione identità/quotazione e scadenza fisica quote riscontrata nel controllo operativo, intenti intatti nel campione; [audit](AUDIT-COMPLETEZZA-2026-12-23.md)
+
+**Residuo da completare / verificare**
+
+- [ ] Gate 4 — Documentare naturale scadenza identità, limite manuale effettivo, ritardi manutenzione e valutazione soglia solo su prezzo ammissibile
+- [ ] Gate 5 — Prova autorizzata del ciclo di notifica, deduplicazione e assenza di falsi alert; accettazione
+
+
+</details>
+
+<details>
+<summary>5.5 — Performance e qualità · conclusi: 0 · parziali: 3 · da avviare: 3 · fuori perimetro: 0</summary>
+
+#### Work in progress... — evidenze e residuo
+
+5.5.2 — 🚧 SEO strutturata · 🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ **25%** · residuo 75% · 1/4 gate
+
+**Acquisito / verificato**
+
+- [x] Gate 1 — Base SEO preesistente e parità delle superfici renderizzate documentate; [replatform](history/04-replatform.md), [QA](QA-EVIDENZE.md)
+
+**Residuo da completare / verificare**
+
+- [ ] Gate 2 — Inventario canoniche, hreflang, sitemap, metadata, stato HTTP e redirect per superfici/locali
+- [ ] Gate 3 — Validare dati strutturati coerenti con contenuti realmente visibili e ruolo affiliato
+- [ ] Gate 4 — Documentare confronto e regressioni SEO, eseguire verifiche e accettazione globale
+
+5.5.3 — 🚧 Monitoraggio errori · 🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ **25%** · residuo 75% · 1/4 gate
+
+**Acquisito / verificato**
+
+- [x] Gate 1 — Diagnostica applicativa e amministrativa presente, collaudi e interventi di recupero storici documentati; [audit](AUDIT-COMPLETEZZA-2026-12-23.md)
+
+**Residuo da completare / verificare**
+
+- [ ] Gate 2 — Censire eventi PHP/JS utili, severità e comportamento in errore senza invadere il perimetro privato
+- [ ] Gate 3 — Testare redazione, minimizzazione, accesso e conservazione corretta dei log
+- [ ] Gate 4 — Verificare flusso di rilevazione/sintesi e regressioni sui percorsi rappresentativi; accettazione
+
+5.5.4 — 🚧 Browser e accessibilità · 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ **50%** · residuo 50% · 2/4 gate
+
+**Acquisito / verificato**
+
+- [x] Gate 1 — Suite Account browser sintetica 1.454/1.454, sette lingue, desktop/mobile; [QA](QA-EVIDENZE.md)
+- [x] Gate 2 — Build Next, controlli di parità e attivazione 462/462, fallback/regressioni documentati; [checkpoint .46](../../checkpoints/v3.7.46/README.md)
+
+**Residuo da completare / verificare**
+
+- [ ] Gate 3 — Completare suite trasversale sui percorsi del registro, viewport e browser supportati
+- [ ] Gate 4 — Verifica accessibilità globale: tastiera, focus, contrasto, semantica, screen reader e accettazione
+
+
+#### Da avviare
+
+- [ ] 5.5.1 — ○ *Core Web Vitals*: Scelta delle superfici, misure lab/campo distinte, budget e confronto prima/dopo; nessuna percentuale o prestazione inventata.
+- [ ] 5.5.5 — ○ *Analytics first-party*: L’eventuale tracciamento esistente non prova il requisito first-party. Definire metriche, minimizzazione, consenso e verifica prima di ogni adozione.
+- [ ] 5.5.6 — ○ *Ottimizzazione immagini proprie*: Inventario provenienza/diritti, misure byte/resa/LCP e confronto prima/dopo; nessuna redistribuzione di asset non autorizzati.
+
+</details>
+
+<details>
+<summary>6 — Frontend definitivo · conclusi: 0 · parziali: 2 · da avviare: 3 · fuori perimetro: 0</summary>
+
+#### Work in progress... — evidenze e residuo
+
+6.2 — 🚧 Lucide Icons · 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ **50%** · residuo 50% · 2/4 gate
+
+**Acquisito / verificato**
+
+- [x] Gate 1 — Iconografia Account già adottata, [UI/UX](UI-UX.md) e baseline .46
+- [x] Gate 2 — Attribuzioni delle icone incluse nel sottoinsieme pubblico approvato; [public-source](../../public-source/v3.7.46/README.md)
+
+**Residuo da completare / verificare**
+
+- [ ] Gate 3 — Inventario e criteri di uso uniforme delle icone, provenienza e compatibilità di tutte le superfici
+- [ ] Gate 4 — Approvazione design, integrazione sistematica e regressioni accessibilità/UI
+
+6.4 — 🚧 Design System · 🟩🟩🟩🟩⬜⬜⬜⬜⬜⬜ **40%** · residuo 60% · 2/5 gate
+
+**Acquisito / verificato**
+
+- [x] Gate 1 — Fondazioni storiche di token/componenti e razionalizzazione UI documentate; [origini](history/01-origini.md)
+- [x] Gate 2 — Rifiniture coerenti del sottoinsieme Account/Alert accettate nella .46; [checkpoint](../../checkpoints/v3.7.46/README.md)
+
+**Residuo da completare / verificare**
+
+- [ ] Gate 3 — Inventario globale dei token, componenti, stati, breakpoints e varianti delle sette lingue
+- [ ] Gate 4 — Mockup e design system unitario approvati, prima delle implementazioni generali
+- [ ] Gate 5 — Integrazione incrementale e parità funzionale/visuale sulle superfici; accettazione
+
+
+#### Da avviare
+
+- [ ] 6.1 — ○ *Radix UI*: Non introdurre automaticamente una nuova libreria: valutare necessità, compatibilità, licenze, peso, mockup e test; fase 6 non avviata globalmente.
+- [ ] 6.3 — ○ *Grafici SVG / Chart.js*: Definire dati ammissibili, correttezza, accessibilità e possibilità di fallback; niente storico prezzi o nuovi dataset.
+- [ ] 6.5 — ○ *Restyling DealSeek-inspired*: Proporre e approvare mockup/design system prima delle modifiche generali; verificare tutte le funzioni esistenti, sette lingue, accessibilità e parità.
+
+</details>
+
+<!-- dashboard:end -->
+
 ## Piano macrofasi
 
 **Legenda visiva permanente:** ✅ **Grassetto** = implementato e concluso nel perimetro accettato (C o C/R). 🚧 Work in progress... = intervento in corso o con verifica residua (P/C/P); non significa necessariamente che si stia lavorando in questo momento. ❌ *Corsivo* = escluso, bocciato o ritirato (E). ⏸️ = sospeso esplicitamente; ○ = da avviare (A); ↪ = ridimensionato, non attivo nel perimetro originale (R). Nessuna spunta per gli ultimi cinque casi. Le percentuali 🚧 misurano i gate documentati, non le ore o il completamento assoluto; la [base di calcolo e le prove residue](AVANZAMENTO-GATE.md) sono verificabili. Le percentuali di macrofase sono medie dei requisiti attivi: esclusi i ritirati/ridimensionati/sospesi.
@@ -81,13 +316,15 @@ Legenda: **C** concluso nel perimetro accettato; **P** documentato o parzialment
 | Tranche di lavoro | Obiettivo | Esito richiesto prima di accorpamento/rilascio |
 |---|---|---|
 | 0 — Baseline | Allineare .46 e distinguere evidenze già acquisite | Inventari e checkpoint, niente riapertura di LKI o C |
-| ✅ **1 — Verifiche residue 5.3/5.4** | Recuperare prove su percorso ricerca, coupon già ammessi, Web Push e sincronizzazione | Esiti documentati o deroga esplicita, senza nuove integrazioni |
-| ✅ **2 — 5.5** | Audit misurato e ottimizzazioni mirate | Performance, SEO, errori, accessibilità, immagini proprie, analytics minimizzata e collaudi |
-| ✅ **3 — 6** | Progettare e realizzare frontend definitivo | Mockup approvato, token, transizione incrementale e parità funzionale |
-| ✅ **4 — 7** | Collaudo globale e chiusura | Gate accettati, evidenze, limitazioni, documentazione e kit finale |
+| 1 — Verifiche residue 5.3/5.4 | Recuperare prove su percorso ricerca, coupon già ammessi, Web Push e sincronizzazione | Esiti documentati o deroga esplicita, senza nuove integrazioni |
+| 2 — 5.5 | Audit misurato e ottimizzazioni mirate | Performance, SEO, errori, accessibilità, immagini proprie, analytics minimizzata e collaudi |
+| 3 — 6 | Progettare e realizzare frontend definitivo | Mockup approvato, token, transizione incrementale e parità funzionale |
+| 4 — 7 | Collaudo globale e chiusura | Gate accettati, evidenze, limitazioni, documentazione e kit finale |
 
-Questa sequenza è una proposta operativa; non implica cinque release né scadenze fisse. Accorpare gli interventi compatibili per minimizzare l'impatto sull'utente, ma non comprimere i collaudi. La pulizia DB è una possibile attività separata, non autorizza DDL o cancellazioni. Nessun budget aggiuntivo, nuovo provider o produzione automatica.
+Questa sequenza è una proposta operativa, non un elenco di lavori già conclusi; non implica cinque release né scadenze fisse. Accorpare gli interventi compatibili per minimizzare l'impatto sull'utente, ma non comprimere i collaudi. La pulizia DB è una possibile attività separata, non autorizza DDL o cancellazioni. Nessun budget aggiuntivo, nuovo provider o produzione automatica.
 
 ## Come aggiornare
+
+Il cruscotto è una vista derivata dalla matrice corrente e da [AVANZAMENTO-GATE](AVANZAMENTO-GATE.md). Dopo aver allineato evidenze, stati e percentuali, rigenerarlo con `python3 ci/verify-project-governance.py --write-dashboard` dalla root; la CI verifica che riepilogo, checklist e 34 requisiti coincidano.
 
 Conservare la matrice di 34 ID. Applicare sempre la legenda visiva permanente: ✅ e grassetto solo a C e C/R accettati; 🚧 con “Work in progress...” ai P/C/P non sospesi; ❌ ai ritirati/esclusi; ⏸️ agli esplicitamente sospesi; ○ ai da avviare; ↪ ai ridimensionati. Gli stati sono basati su evidenza, non sulla sola pianificazione. Applicare ad ogni intervento il [protocollo di aggiornamento obbligatorio](PROTOCOLLO-AGGIORNAMENTI.md) e registrare il risultato nel [CHANGELOG](../../CHANGELOG.md). Per ogni modifica indicare decisione, release/checkpoint effettivo, prova e stato. Lasciare vuota la colonna release per i punti non ancora implementati o senza evidenza di implementazione; non attribuire release future. Preservare la previsione storica nel documento congelato. Non cambiare la roadmap congelata; se un requisito è sospeso o escluso annotare motivo e data, senza cancellarne la traccia. Percentuali e date storiche restano stime, non misure correnti.

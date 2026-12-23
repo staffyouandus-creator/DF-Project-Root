@@ -101,6 +101,110 @@ for line in (PROJECT/"QUADRO-AVANZAMENTO.md").read_text(encoding="utf-8").splitl
 print(f"PASS 34 detailed requirement descriptions; {wip_count} WIP values calculated from {len(gate_rows)} documented gates; active macro averages consistent")
 
 
+# Dashboard is a derived view of the current roadmap and the gate ledger; it is not a second source of truth.
+from collections import Counter
+import sys
+
+def dashboard_group(row):
+    status = row[3].split(" — ", 1)[0]
+    if status in {"C", "C/R"}:
+        return "done"
+    if "Work in progress..." in row[3]:
+        return "wip"
+    if status == "A":
+        return "open"
+    return "out"
+
+def progress_bar(percent):
+    filled = rounded(Fraction(percent, 10))
+    return "🟩" * filled + "⬜" * (10 - filled) + f" **{percent}%** · residuo {100-percent}%"
+
+def build_dashboard():
+    phases = [
+        ("5.1", "Interoperabilità"), ("5.2", "AI-Native"),
+        ("5.3", "Evoluzione commerciale"), ("5.4", "PWA e fidelizzazione"),
+        ("5.5", "Performance e qualità"), ("6", "Frontend definitivo")
+    ]
+    group_counts = Counter(dashboard_group(row) for row in current)
+    status_counts = Counter(row[3].split(" — ",1)[0] for row in current)
+    suspended = sum(" — Sospeso" in row[3] for row in current)
+    phase_rows = {phase:[row for row in current if row[0].rsplit(".",1)[0] == phase] for phase,_ in phases}
+    counts = {phase:Counter(dashboard_group(row) for row in values) for phase,values in phase_rows.items()}
+    macro_lines = {}
+    for line in (PROJECT/"ROADMAP.md").read_text(encoding="utf-8").splitlines():
+        match = re.match(r"^\| (?:✅ \*\*|🚧 |○ \*)([0-9]+(?:\.[0-9]+)?) — ", line)
+        if match:
+            macro_lines[match.group(1)] = line
+    lines = [
+        "<!-- dashboard:begin -->",
+        "## Cruscotto di avanzamento", "",
+        f"> **{len(current)} requisiti originari** · ✅ **{group_counts['done']} conclusi** ({status_counts['C']} integrali + {status_counts['C/R']} in perimetro ridotto) · 🚧 {group_counts['wip']} parziali · ○ {group_counts['open']} da avviare · ⏸️ {suspended} sospeso · ↪ {status_counts['R']} ridimensionati · ❌ {status_counts['E']} esclusi.", "",
+        "La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti indicativi) riportano il valore esatto arrotondato e il residuo al 100%; non sono una stima delle ore. Un requisito parziale contribuisce alla percentuale anche se non ha ancora una spunta di chiusura. Il dettaglio espandibile separa le evidenze acquisite dal lavoro residuo. Un gate verificato sul codice o in laboratorio non equivale a una funzionalità collaudata in produzione. Per la fase 6 il restyling globale non è ancora avviato: le percentuali dei singoli interventi non costituiscono un avanzamento globale." if macro_lines["6"].startswith("| ○ ") else "La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti indicativi) riportano il valore esatto arrotondato e il residuo al 100%; non sono una stima delle ore. Un requisito parziale contribuisce alla percentuale anche se non ha ancora una spunta di chiusura. Il dettaglio espandibile separa le evidenze acquisite dal lavoro residuo. Un gate verificato sul codice o in laboratorio non equivale a una funzionalità collaudata in produzione.", "",
+        "| Fase | Avanzamento nel perimetro attivo | ✅ Conclusi | 🚧 Parziali | ○ Da avviare | Fuori dal calcolo |",
+        "|---|---|---:|---:|---:|---:|",
+    ]
+    for phase, name in phases:
+        line = macro_lines[phase]
+        if line.startswith("| 🚧 "):
+            label = progress_bar(macro[phase])
+        elif line.startswith("| ✅ "):
+            label = "✅ Chiusa ridotta" if "Chiusa ridotta" in line else "✅ Conclusa"
+        else:
+            label = "○ Restyling da avviare" if phase == "6" else "○ Da avviare"
+        c = counts[phase]
+        lines.append(f"| {phase} — {name} | {label} | {c['done']} | {c['wip']} | {c['open']} | {c['out']} |")
+    lines += ["", "### Checklist per fase", "",
+        "Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali, le attività ancora da avviare e le decisioni fuori perimetro. I numeri dei gate rimandano alla [base di calcolo e alle evidenze](AVANZAMENTO-GATE.md).", ""]
+    for phase, name in phases:
+        c = counts[phase]
+        lines += ["<details>", f"<summary>{phase} — {name} · conclusi: {c['done']} · parziali: {c['wip']} · da avviare: {c['open']} · fuori perimetro: {c['out']}</summary>", ""]
+        for group, heading in [
+            ("done","Conclusi nel perimetro accettato"),
+            ("wip","Work in progress... — evidenze e residuo"),
+            ("open","Da avviare"),
+            ("out","Sospesi, ridimensionati o esclusi"),
+        ]:
+            entries = [row for row in phase_rows[phase] if dashboard_group(row)==group]
+            if not entries:
+                continue
+            lines += [f"#### {heading}", ""]
+            for ident,title,release,status,detail in entries:
+                if group == "wip":
+                    records = sorted((row for row in gate_rows if row[0]==ident), key=lambda row:int(row[1]))
+                    ok = [row for row in records if row[2]=="✅"]
+                    rest = [row for row in records if row[2]=="○"]
+                    percent = rounded(Fraction(100*len(ok),len(records)))
+                    lines += [f"{ident} — {title} · {progress_bar(percent)} · {len(ok)}/{len(records)} gate", "", "**Acquisito / verificato**", ""]
+                    lines += [f"- [x] Gate {row[1]} — {row[3]}" for row in ok]
+                    lines += ["", "**Residuo da completare / verificare**", ""]
+                    lines += [f"- [ ] Gate {row[1]} — {row[3]}" for row in rest]
+                    lines.append("")
+                elif group == "done":
+                    lines.append(f"- {ident} — {title} · {release} ({status})")
+                else:
+                    checkbox = "- [ ]" if group=="open" else "-"
+                    action = detail.split("**Azione / gate:** ",1)[1]
+                    lines.append(f"{checkbox} {ident} — {title}: {action}")
+            lines.append("")
+        lines += ["</details>", ""]
+    lines.append("<!-- dashboard:end -->")
+    return "\n".join(lines)
+
+roadmap_path = PROJECT/"ROADMAP.md"
+roadmap_text = roadmap_path.read_text(encoding="utf-8")
+assert roadmap_text.count("<!-- dashboard:begin -->")==roadmap_text.count("<!-- dashboard:end -->")==1, "dashboard markers"
+pattern = re.compile(r"<!-- dashboard:begin -->.*?<!-- dashboard:end -->", re.S)
+expected_dashboard = build_dashboard()
+if "--write-dashboard" in sys.argv:
+    roadmap_text = pattern.sub(lambda _:expected_dashboard,roadmap_text)
+    roadmap_path.write_text(roadmap_text,encoding="utf-8")
+def nonblank(text):
+    return [line.rstrip() for line in text.splitlines() if line.strip()]
+assert nonblank(pattern.search(roadmap_text).group(0)) == nonblank(expected_dashboard), "dashboard out of sync: python3 ci/verify-project-governance.py --write-dashboard"
+assert not any(line.startswith("| ✅ **") for line in roadmap_text.split("## Sequenza consigliata:",1)[1].splitlines() if re.match(r"^\| ✅ \*\*[1-4] — ",line)), "proposed work must not be marked completed"
+print(f"PASS dashboard: {len(current)} requirements, {len(gate_rows)} evidence/remaining checklist gates, active phase totals synchronized")
+
+
 required = ["RIPARTENZA-SENZA-CHAT.md","ROADMAP.md","AVANZAMENTO-GATE.md","QUADRO-AVANZAMENTO.md","REGISTRO-FUNZIONALITA.md","AUDIT-COMPLETEZZA-2026-12-23.md","QA-EVIDENZE.md","ARCHITETTURA.md","DECISIONI.md","VISIONE-E-REQUISITI.md","UI-UX.md","OPERATIVITA.md","PROTOCOLLO-AGGIORNAMENTI.md"]
 for name in required: assert (PROJECT/name).is_file(), name
 assert (ROOT/"AGENTS.md").is_file() and (ROOT/"CHANGELOG.md").is_file()

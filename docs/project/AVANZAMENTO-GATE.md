@@ -54,4 +54,6 @@ Percentuale per requisito in corso = 100 × gate ✅ / gate totali, arrotondata 
 
 ## Regola permanente di aggiornamento
 
+La checklist espandibile nel [cruscotto della roadmap](ROADMAP.md#cruscotto-di-avanzamento) è derivata da questa tabella e dalla matrice corrente. Dopo aver aggiornato le evidenze e le percentuali, eseguire dalla root `python3 ci/verify-project-governance.py --write-dashboard`. La CI rifiuta discrepanze tra gate, spunte, residui e riepilogo; la lista non introduce nuovi requisiti.
+
 Ad ogni modifica, aggiornare i gate soltanto se esiste evidenza coerente con l'ambiente e il perimetro richiesti. Ricalcolare le percentuali dei punti in corso e della relativa macrofase; collegare la prova al checkpoint o al report. Se un requisito viene concluso o sospeso, riclassificarlo solo a fronte di evidenza/decisione approvata; non cancellare la storia. Questa tabella è una base di misurazione del lavoro, non nuovi requisiti o nuove release assegnate. L'elenco originale dei 34 ID resta congelato.
