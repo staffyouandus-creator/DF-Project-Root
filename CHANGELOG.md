@@ -2,6 +2,11 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — LKI: anomalia permessi ricorrente, evidenza operativa owner
+
+- Card Dashboard effettivamente visualizzata dall’owner; manutenzione HTTP 503 persistente e permessi nuovamente non conformi dopo ripristino riferito. Il ripristino PHP è stato rifiutato dal controllo di sicurezza delle directory previsto dalla sesta candidata; nessuna modifica eseguita da quel tentativo.
+- Audit sorgente ricostruito: nessun percorso applicativo individuato che riporti la configurazione LKI alla modalità non conforme, il cron legge il file senza modificarlo. Verifica del meccanismo reale ancora pendente: richiesta prova controllata FTP, immediata e dopo un ciclo, senza modifiche directory o chiavi. Non allentare la protezione; nessun gate/release modificato.
+
 ## 23 dicembre 2026 — Card Dashboard LKI e ripristino permessi (sesta candidata)
 
 - Superata la scelta del banner trasversale. Una singola card nel Dashboard per amministratore autenticato, stato anche quando conforme, ripristino esplicito al valore già collaudato con un pulsante; nessuna password, MFA recente o conferma aggiuntiva. Conservati la sessione ordinaria, l’ammissione writer e CSRF del controller esistente. Nessun comando pubblico.
