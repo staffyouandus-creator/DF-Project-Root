@@ -2,6 +2,11 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Allarme amministrativo permessi LKI (quinta candidata)
+
+- Su richiesta dell’owner, controllo automatico in sola lettura dei metadati del file di attivazione LKI al caricamento di ogni pagina amministrativa per amministratore con sessione TOTP verificata. Avviso persistente se permessi diversi dalla modalità collaudata o file assente/non verificabile; link alla diagnostica esistente. Nessuna lettura del contenuto privato, modifica di permessi, nuova route, interrogazione periodica o rinnovo della sessione.
+- Una sostituzione del sorgente Admin sopra la quarta candidata; nessuna modifica alle guardie LKI, al cron, al runtime, allo schema, alle quote o alla release. Estensione separata dal ripristino operativo, da confermare in produzione; nessun gate modificato. [QA](docs/project/QA-EVIDENZE.md).
+
 ## 23 dicembre 2026 — Quarta correzione candidata: Account Center, prezzo di riferimento e LKI
 
 - Evidenza operativa riferita dall’owner: scheduler ogni due minuti con HTTP 503; diagnostica Admin segnala configurazione privata di attivazione LKI non valida o non leggibile. Il lettore precedente è byte-identico alla fondazione già collaudata. L’owner ha successivamente documentato permessi del file non conformi alla protezione prevista. Ripristino del solo permesso già collaudato richiesto; eventuali blocchi successivi e causa della variazione dei permessi ancora da accertare. Nessun azzeramento delle ricevute, alterazione di chiavi, permessi, dati o quote.

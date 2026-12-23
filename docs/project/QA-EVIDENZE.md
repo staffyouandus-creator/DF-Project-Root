@@ -64,6 +64,11 @@ Evidenza operativa separata: la cancellazione delle quotazioni scadute è stata 
 - LKI: 43/43 osservazione manutenzione/clock, 33/33 esecuzione scheduler simulata, 151/151 parità validatore configurazione e diagnostica redatta per ciascun runtime (454 esecuzioni). Verificati esiti 204/404/429/503, scadenze versus snapshot validi, incidenti sticky, backlog e rollback SQL sintetico; nessuna modifica ai predicati di ammissione o retention. Evidenza operativa owner: cron regolare, HTTP 503; Admin indica configurazione privata non valida/non leggibile. La verifica FTP dell’owner ha documentato permessi non conformi; ripristino richiesto e cron da ricollaudare. Nessun test o correzione live indipendente.
 - Card portale: 184/184 casi PHP per runtime e 70/70 asserzioni Chromium/React su sette lingue e due viewport, 462/462 impronte route HTML; tre bundle aggiornati solo nei fingerprint di input e sidecar. Nessun nuovo prezzo, tipo fittizio, modifica TTL o policy della cache. Fixture isolate: non coinvolgono MySQL reale o provider. Attesa precheck e accettazione owner; nessun nuovo gate né release.
 
+## Admin — allarme permessi LKI (quinta correzione candidata, 23 dicembre 2026)
+
+- Una sostituzione, 23 prerequisiti invariati; replay candidato e rollback 1.661/1.661, precheck 24/24 più manifest e archivi. PHP WASM: 94/94 asserzioni per runtime 8.0.30 e 8.4.28 con dashboard effettiva e shell comune, file regolare e anomalo, ripristino, ruoli e sessioni simulative. Il runtime 8.0 ha richiesto un polyfill esclusivamente della fixture per una dipendenza AdminSystem preesistente (PHP 8.1); non incluso nella patch. Runtime live riferito PHP 8.4.29.
+- Chromium: 64/64 asserzioni su 8 viewport/tema, visibilità, link, semantics e focus. Nessun accesso al file privato effettivo, nessuna richiesta reale al portale/provider, nessun deploy. Attesa accettazione owner e collaudo operativo del cron. Non aumentare i gate.
+
 ## QA pubblica a budget zero
 
 | Perimetro | Evidenza |
