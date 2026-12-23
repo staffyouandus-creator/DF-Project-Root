@@ -1,4 +1,4 @@
-# DF-Project-Root — repository canonica del progetto DealFinder
+# DF-Project-Root — repository canonica del progetto
 
 **Rilascio stabile di riferimento: v3.7.46 (22 dicembre 2026).** Accettato dall'owner come nuova base di sviluppo. Questo è il repository pubblico di documentazione, checkpoint e materiali pubblicabili; non è una ROOT installabile e non contiene il rilascio operativo integrale.
 
