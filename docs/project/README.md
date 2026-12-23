@@ -17,6 +17,8 @@ DealFinder è un portale web multilingue orientato alla ricerca, alla comparazio
 | [Operatività, pubblicazione e continuità](OPERATIVITA.md) | Metodo di rilascio, rollback, gestione del repository pubblico |
 | [Cronologia delle release](CRONOLOGIA.md) | Evoluzione storica e significato dei checkpoint |
 | [Glossario](GLOSSARIO.md) | Terminologia funzionale e tecnica |
+| [Protocollo permanente aggiornamenti](PROTOCOLLO-AGGIORNAMENTI.md) | Regola di registrazione di ogni intervento in dealfinder-next |
+| [Registro aggiornamenti](../../CHANGELOG.md) | Cronologia delle modifiche documentate |
 
 ## Fonti canoniche e precedenze
 
@@ -25,6 +27,10 @@ DealFinder è un portale web multilingue orientato alla ricerca, alla comparazio
 3. Lo [stato consolidato al 22 dicembre](../ROADMAP-STATO-2026-12-22.md) e la [roadmap del dossier](ROADMAP.md) riconciliano gli stati successivi e le evidenze residue. Le decisioni approvate più recenti prevalgono se incompatibili con precedenti proposte.
 4. Le schede storiche sintetizzano i checkpoint e le conversazioni di sviluppo reperite nel progetto indicato. Non sono trascrizioni e non pretendono di certificare ogni file, evento o collaudo originario. "Dichiarato" indica una testimonianza o un report dell'epoca; "accettato" una conferma del responsabile; "verificato" una prova esplicitamente descritta; "proposto" un elemento non necessariamente realizzato.
 5. Il [subset pubblico](../../public-source/v3.7.46/README.md) contiene 128 file autorizzati; il [laboratorio di adattamenti](../../public-adapted/v3.7.46/README.md) contiene esempi autonomi per 138 candidati. Nessuno dei due equivale ai sorgenti operativi completi. I collaudi pubblici separati sono in [dealfinder-qa](https://github.com/staffyouandus-creator/dealfinder-qa).
+
+## Regola di continuità
+
+Ogni aggiornamento del progetto, inclusi fix, nuove funzionalità, modifiche UI, QA, decisioni e documentazione, deve essere registrato nel repository canonico prima della chiusura. Sono ammessi solo contenuti autorizzati e sanificati.
 
 ## Perimetro pubblico
 

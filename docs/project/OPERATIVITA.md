@@ -31,4 +31,6 @@ Il kit di continuità include in custodia privata baseline ricostruita, manifest
 
 ## Manutenzione della conoscenza
 
+Regola operativa vincolante: ogni aggiornamento, anche correttivo o soltanto documentale, è registrato nel repository canonico **dealfinder-next**. Per procedura, contenuti minimi, condizioni di chiusura e gestione dei blocchi, consultare il [protocollo permanente](PROTOCOLLO-AGGIORNAMENTI.md). Il [registro aggiornamenti](../../CHANGELOG.md) è il punto di ingresso per il lavoro successivo.
+
 Ad ogni modifica: aggiornare solo le righe requisiti/decisioni interessate, aggiungere l'eventuale nuovo checkpoint, distinguere report e prove effettive, documentare i gate mancanti, non modificare retroattivamente la roadmap congelata. Se la decisione cambia, registrare la nuova decisione e indicare quale precedente viene superata.

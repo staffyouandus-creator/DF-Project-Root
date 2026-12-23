@@ -1,0 +1,24 @@
+# Protocollo permanente — registrazione di tutti gli aggiornamenti
+
+Decisione del responsabile del progetto, 23 dicembre 2026. **dealfinder-next** è la fonte documentale canonica. Il protocollo vale per ogni ciclo di sviluppo, agente, conversazione e release, indipendentemente da rilevanza o dimensione della modifica.
+
+## Prima di chiudere ogni intervento
+
+1. Identificare la baseline accettata, lo stato della roadmap e l'intervento autorizzato.
+2. Registrare nel [CHANGELOG](../../CHANGELOG.md) data, tipo di modifica, descrizione, motivazione, impatto e stato: proposta, implementata, candidata, installata, collaudata, ritirata o sospesa. Per interventi riservati pubblicare solo descrizione sanificata e non dettagli operativi.
+3. Aggiornare i documenti interessati: [roadmap](ROADMAP.md), [decisioni](DECISIONI.md), [QA](QA-EVIDENZE.md), [architettura](ARCHITETTURA.md), [UI/UX](UI-UX.md) e checkpoint di release, ove pertinenti. Lasciare senza release i punti non ancora realizzati; mantenere storico e motivazioni delle decisioni superate.
+4. Registrare evidenze effettive: test eseguiti, conteggi, ambiente (sintetico/laboratorio/reale), esito, limiti e prove residue; distinguere candidato da accettazione. Aggiungere riferimenti Git e CI pubblici verificati, senza segreti o dati privati.
+5. Salvare con commit esplicito, non riscrivere cronologia, verificare branch remoto e collegamenti. Quando occorre QA aggiornarne il repository separato e conservare l'esito; non dichiarare test superati senza averli verificati.
+6. Allineare il kit privato e le istruzioni della conversazione successiva al nuovo checkpoint. Non pubblicare codice strategico, backup, credenziali, configurazioni, chat integrali, dati reali o contenuti commerciali non autorizzati.
+
+Per un cambiamento solo documentale non è necessaria una nuova release del portale; il commit e l'annotazione nel registro sono sufficienti. Per una release operativa applicare inoltre precheck, manifest, rollback e gate di accettazione, senza installare il kit di continuità. Se l'aggiornamento GitHub è bloccato, segnalarlo come pendente e conservare le evidenze privatamente; non dichiarare chiuso il ciclo finché la registrazione non è verificata.
+
+## Modello di registrazione
+
+- Data / versione (solo se effettiva) / riferimento del commit o checkpoint
+- Intervento e motivazione; requisiti/decisioni coinvolti
+- Perimetro modificato e impatto; stato reale
+- QA eseguita, esiti, limitazioni e regressioni
+- Gate residui, rollback se applicabile e prossima azione
+
+Ogni nuova registrazione si integra con le precedenti, senza riscrivere la roadmap storica congelata. La CI pubblica resta a costo incrementale zero e usa esclusivamente fixture e materiali pubblicabili.

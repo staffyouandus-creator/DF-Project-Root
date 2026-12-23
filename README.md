@@ -15,9 +15,13 @@
 - [Checkpoint v3.7.46](checkpoints/v3.7.46/README.md) e [roadmap aggiornata](docs/ROADMAP-STATO-2026-12-22.md).
 - [Roadmap storica approvata, 16 dicembre](docs/ROADMAP-APPROVATA-2026-12-16.md), mantenuta invariata; [checkpoint storico v3.7.41](checkpoints/v3.7.41/README.md).
 
+## Regola permanente di sviluppo e tracciabilità
+
+**Ogni aggiornamento del progetto deve essere registrato in dealfinder-next** prima di considerare concluso l’intervento. Aggiornare [CHANGELOG](CHANGELOG.md), roadmap e checkpoint pertinenti; registrare esito dei test, limiti, modifiche, decisioni e release solo se effettivamente assegnata. Le istruzioni per ogni nuovo ciclo o agente sono in [AGENTS.md](AGENTS.md) e nel [protocollo di aggiornamento](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). Includere solo materiale pubblico autorizzato; custodire separatamente sorgenti completi, segreti e dati privati.
+
 ## Repository e continuità
 
-- Questo repository è l'unico punto di riferimento corrente per **stato, roadmap e indice delle release**.
+- [dealfinder-next](https://github.com/staffyouandus-creator/dealfinder-next) è l'unico punto di riferimento corrente per **stato, roadmap e indice delle release**.
 - [dealfinder-production-root-vault](https://github.com/staffyouandus-creator/dealfinder-production-root-vault) è il repository storico di origine: l’intera sua genealogia Git è ora raggiungibile da questo repository canonico, senza importare i vecchi file e workflow nella struttura attiva. Le branch originali rimangono riferimenti storici; non usarle come base di deploy. Vedi [indice di provenienza](docs/INDICE-STORICO.md).
 - [dealfinder-qa](https://github.com/staffyouandus-creator/dealfinder-qa) rimane separato per i collaudi sintetici e la CI pubblica gratuita.
 - Le ROOT operative, i backup, le patch complete, i dati reali, i segreti e il kit di continuità completo rimangono in custodia privata dell'owner. Non caricarli su GitHub.
