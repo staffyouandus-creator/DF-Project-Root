@@ -2,6 +2,10 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — LKI: persistenza dei permessi hosting da accertare
+
+- Due riscontri owner distinti: configurazione con permesso conforme alle 12:37, nuovamente non conforme alle 12:59. Nessuna evidenza che l’applicazione lo abbia modificato; il meccanismo dell’hosting resta da accertare. Il riarmo autorizzato non deve forzare l’attivazione in assenza dei prerequisiti. Richiesto chiarimento sulla possibilità di mantenere il permesso collaudato o utilizzare un deposito protetto equivalente; nessun allentamento di guardie, modifica chiavi o nuova release.
+
 ## 23 dicembre 2026 — Riarmo straordinario del solo incidente prezzi LKI (candidato separato approvato)
 
 - Evidenza owner: modalità file prevista osservata, cron ancora 503, diagnostica con ricevuta fresca e registro manutenzione leggibile. Query aggregata: incidente storico sui prezzi, nessun dato attualmente dovuto; origine puntuale del flag non determinata. Owner ha approvato un intervento di revisione circoscritto, non un reset generico.
