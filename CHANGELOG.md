@@ -2,6 +2,10 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 23 dicembre 2026 — Caselle dei titoli allineate alle checklist
+
+- Nei titoli espandibili si utilizzano caselle quadrate, come nei gate: ✅ concluso, ☑︎ neutra per fase parziale con percentuale 🚧, ☐ vuota per fase non avviata. La spunta neutra non equivale a chiusura; stati e percentuali invariati. Generatore e regola permanente allineati.
+
 ## 23 dicembre 2026 — Indicatori nei titoli delle checklist
 
 - Titoli delle sezioni espandibili: ✅ e grassetto per fase conclusa (chiusura ridotta esplicita), ◐ con percentuale 🚧 per fase parziale, ○ per fase da avviare. Generazione e verifica CI dalla matrice corrente; nessun cambiamento a stati, gate, release o sorgenti.
