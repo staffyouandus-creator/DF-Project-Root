@@ -1,4 +1,6 @@
-# Prossimo intervento autorizzato — restyling mirato Admin Center
+# Piano storico — restyling mirato Admin Center
+
+**CONCLUSO il 24 dicembre 2026 alle 12:23 CET:** [chiusura Admin Center 08](CHIUSURA-ADMIN-CENTER-2026-12-24.md). Il piano sotto è storico; non ripetere. Riprendere 5.3.1 dal 20% (1/5).
 
 **Decisione owner 23 dicembre 2026, 19:13 CET:** il ciclo Brand è accettato. Priorità al restyling dell'Admin Center con la stessa meticolosità, qualità, ordine, equilibrio visivo e cura UX/UI del lavoro Account Center. Non è il restyling generale del frontend, né una nuova funzionalità o un nuovo requisito/gate. 5.3.1 resta **20%** (residuo 80% · 1/5 gate) e viene ripreso dopo questa priorità; 6.2 resta **100%** (4/4). Nessuna nuova versione è associata alla proposta prima dell'implementazione.
 

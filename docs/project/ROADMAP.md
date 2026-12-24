@@ -1,6 +1,6 @@
 # Roadmap completa — percorso verso la conclusione
 
-**Aggiornamento documentale:** 23 dicembre 2026, baseline v3.7.46. Il target operativo concordato è verso v3.7.48; la numerazione storica fino alla .49 è una previsione, non obbliga a creare una release in più. Il piano non aggiunge requisiti né anticipa nuove implementazioni.
+**Aggiornamento documentale:** 24 dicembre 2026, baseline v3.7.46. Il target operativo concordato è verso v3.7.48; la numerazione storica fino alla .49 è una previsione, non obbliga a creare una release in più. Il piano non aggiunge requisiti né anticipa nuove implementazioni.
 
 - [Roadmap originaria congelata (34 requisiti)](../ROADMAP-APPROVATA-2026-12-16.md): invariata.
 - [Stato consolidato precedente](../ROADMAP-STATO-2026-12-22.md): fotografia del checkpoint, con precisazione sul ritiro delle segnalazioni e sospensione coupon.
@@ -9,9 +9,9 @@
 - [Audit di completezza del 23 dicembre](AUDIT-COMPLETEZZA-2026-12-23.md): evidenze, rischi e interventi documentali.
 - [Registro delle decisioni](DECISIONI.md): scelte vincolanti e motivazioni.
 
-**Prossimo intervento richiesto:** [piano Admin Center](PIANO-PRIMO-INTERVENTO-ADMIN-CENTER.md); 5.3.1 — ricerca intelligente MySQL (20%, 1/5) resta sospeso temporaneamente, successivamente 5.4 residue. [6.2 — Lucide Icons (100%, 4/4 gate)](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) concluso e accettato il 23 dicembre, senza anticipare il restyling generale né nuova numerazione di release.
+**Prossimo intervento richiesto:** 5.3.1 — ricerca intelligente MySQL, 20% (1/5 gate), riprende dopo [chiusura Admin Center 08](CHIUSURA-ADMIN-CENTER-2026-12-24.md); gate 2–5 da acquisire, poi 5.4 residue. [6.2 Lucide](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) 100% (4/4), concluso. Versione v3.7.46 invariata.
 
-**Nota operativa:** Account Center e Brand accettati dall’owner (23 dicembre, 13:54 e 19:13 CET). Sorgente privato consolidato. L’owner dà priorità al restyling mirato Admin Center: audit, mockup, approvazione, applicazione incrementale e QA. 34 requisiti originari e 45 gate invariati; nessuna anticipazione della macrofase frontend generale.
+**Nota operativa:** Account Center e Brand accettati il 23 dicembre; Admin Center 08 concluso 24 dicembre alle 12:23 CET, sorgente consolidato privato. 34 requisiti originari e 45 gate invariati; nessuna anticipazione della macrofase frontend generale, nessun gate incrementato.
 
 <!-- dashboard:begin -->
 ## Cruscotto di avanzamento

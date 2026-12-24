@@ -4,13 +4,14 @@
 
 DealFinder è un portale web multilingue orientato alla ricerca, alla comparazione e alla scoperta di prodotti e offerte, sviluppato nel contesto di un progetto di tesi. Il dossier racconta l'evoluzione, il perimetro funzionale, le decisioni di progettazione, i risultati documentati e gli interventi residui. Non è un pacchetto da installare né una pubblicazione della tesi integrale.
 
-**Prossimo intervento:** [piano Admin Center](PIANO-PRIMO-INTERVENTO-ADMIN-CENTER.md), audit e mockup approvato. 5.3.1 ricerca MySQL effettiva sospeso 20% (1/5), poi 5.4 residue. [6.2 — Lucide Icons (100%, 4/4 gate)](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) concluso e accettato il 23 dicembre.
+**Prossimo intervento:** 5.3.1 ricerca intelligente MySQL, 20% (1/5) invariato, gate 2–5, dopo la [chiusura Admin Center 08](CHIUSURA-ADMIN-CENTER-2026-12-24.md). Poi 5.4 residue. [6.2 Lucide](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) concluso e accettato 4/4.
 
 ## Guida alla lettura
 
 | Documento | Utilizzo |
 |---|---|
-| [piano Admin Center](PIANO-PRIMO-INTERVENTO-ADMIN-CENTER.md) | Primo intervento mirato, prima audit e mockup da approvare |
+| [Chiusura Admin Center 08](CHIUSURA-ADMIN-CENTER-2026-12-24.md) | Perimetro accettato, QA, baseline e ripresa 5.3.1 |
+| [Piano storico Admin Center](PIANO-PRIMO-INTERVENTO-ADMIN-CENTER.md) | Metodo approvato, intervento già concluso |
 | [Intervento concluso 6.2 — Lucide Icons](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) | Audit, mockup, test e accettazione del requisito concluso |
 | [Ripartire senza chat](RIPARTENZA-SENZA-CHAT.md) | Procedura autonoma, fonti, prompt e checklist di ripresa |
 | [Quadro d’insieme e priorità](QUADRO-AVANZAMENTO.md) | Punto di ingresso per il prossimo ciclo di sviluppo, migliorie e vincoli |
@@ -35,7 +36,7 @@ DealFinder è un portale web multilingue orientato alla ricerca, alla comparazio
 2. La [roadmap congelata del 16 dicembre](../ROADMAP-APPROVATA-2026-12-16.md) conserva i **34 requisiti** e le esclusioni originarie; è un documento storico, non una lista di funzionalità già implementate.
 3. Lo [stato consolidato al 22 dicembre](../ROADMAP-STATO-2026-12-22.md) è una fotografia storica; la [roadmap del dossier](ROADMAP.md) è la sola matrice di stato corrente. Il [quadro d’insieme](QUADRO-AVANZAMENTO.md) ne facilita la lettura e l’avanzamento. Le decisioni approvate più recenti prevalgono se incompatibili con precedenti proposte.
 4. Le schede storiche sintetizzano i checkpoint e le conversazioni di sviluppo reperite nel progetto indicato. Non sono trascrizioni e non pretendono di certificare ogni file, evento o collaudo originario. "Dichiarato" indica una testimonianza o un report dell'epoca; "accettato" una conferma del responsabile; "verificato" una prova esplicitamente descritta; "proposto" un elemento non necessariamente realizzato.
-5. La [repository privata Private](https://github.com/staffyouandus-creator/DF-Project-Private) custodisce il riferimento source-only completo per gli sviluppi autorizzati. Il [subset pubblico](../../public-source/v3.7.46/README.md) contiene 128 file autorizzati; il [laboratorio di adattamenti](../../public-adapted/v3.7.46/README.md) contiene esempi autonomi per 138 candidati. Nessuno dei due equivale ai sorgenti operativi completi. I collaudi pubblici separati sono in [DF-Project-QA](https://github.com/staffyouandus-creator/DF-Project-QA).
+5. La [repository privata DF-Project-Private](https://github.com/staffyouandus-creator/DF-Project-Private) custodisce il riferimento source-only completo per gli sviluppi autorizzati. Il [subset pubblico](../../public-source/v3.7.46/README.md) contiene 128 file autorizzati; il [laboratorio di adattamenti](../../public-adapted/v3.7.46/README.md) contiene esempi autonomi per 138 candidati. Nessuno dei due equivale ai sorgenti operativi completi. I collaudi pubblici separati sono in [DF-Project-QA](https://github.com/staffyouandus-creator/DF-Project-QA).
 
 ## Regola di continuità
 

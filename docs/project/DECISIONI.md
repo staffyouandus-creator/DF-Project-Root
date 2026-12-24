@@ -52,6 +52,8 @@ Gli identificativi di seguito organizzano le decisioni del dossier. Non riassegn
 
 | ADR-35 | Priorità al restyling mirato Admin Center | Stessa qualità UX/UI dell’Account Center, audit in sola lettura, mockup approvato, intervento incrementale e parità funzionale/sicurezza. Nessuna estensione del perimetro pubblico, schema o backend. 5.3.1 sospeso, gate invariati. | Decisione owner 23 dicembre ore 19:13; piano predisposto, audit e mockup non ancora eseguiti |
 
+| ADR-36 | Chiusura Admin Center 08 e ripresa 5.3.1 | Restyling accettato, editor Blog nativo unificato, SunEditor esterno rinviato. Fonte privata consolidata v3.7.46; 5.3.1 20% (1/5 gate) invariato. Nessun DB, frontend grafico o deploy. | Owner 24 dicembre 12:23 CET; [chiusura](CHIUSURA-ADMIN-CENTER-2026-12-24.md) |
+
 Nota successiva a ADR-33: 24h è il massimo di cache previsto per contenuti coperti dalle condizioni Amazon.it, non una semplice raccomandazione. 12 è il default locale. Non usare valori Brand di test 0/>1440 con contenuti coperti in produzione; sorgente usa TTL effettivo anche in lettura/proiezione/retention. Nessuna verifica configurazione live o modifica automatica.
 
 ## Alternative non selezionate / non attivate
@@ -61,16 +63,3 @@ Microservizi distribuiti e nuovi database o infrastrutture non sono necessari pe
 Le idee, i miglioramenti e le loro condizioni di ammissibilità sono nel [quadro d’insieme](QUADRO-AVANZAMENTO.md). Sono proposte di metodo, non nuove decisioni di implementazione.
 
 Documentazione di riferimento: [roadmap approvata](../ROADMAP-APPROVATA-2026-12-16.md), [stato consolidato](../ROADMAP-STATO-2026-12-22.md), [checkpoint](../../checkpoints/v3.7.46/README.md).
-
-
-**Aggiornamento operativo ADR-35, 23 dicembre 2026 19:54–19:59 CET:** approvata la direzione visuale per i due campioni. Rimuovere la card Sicurezza dal solo cockpit; conservare sessione/MFA e modulo dedicato. Raggruppare le informazioni esistenti secondo pertinenza, rendere coerenti i titoli HTML, stampare in un’unica operazione i pannelli autorizzati già caricati, senza richieste aggiuntive, esposizione di segreti o modifiche ai contratti. Candidato offline verificato; accettazione operativa pendente. Nessun nuovo gate né modifica ai requisiti congelati.
-
-
-**Aggiornamento operativo ADR-35, 23 dicembre 2026 20:45 CET:** riduzione pesi tipografici con gerarchia; menu senza sottotitoli e indicatori decorativi globali eliminati, rinnovo MFA nella sezione dedicata. Audit di pertinenza: rimuovere soltanto rappresentazioni dimostrate ridondanti, conservare funzioni e verifiche specialistiche; raggruppare autorità/revisioni. Ogni panoramica descrive le funzioni delle schede con dati disponibili e indicazione N/D, senza acquisizioni, scritture o ampliamenti dei privilegi; Dashboard include tutte le sezioni operative eccetto Sicurezza. Stampa fedele al tema e alla struttura delle schede già caricate, redatta per input modificabili, segreti e azioni operative. Candidato 02, collaudo owner pendente. Nessun gate o avanzamento aggiunto.
-
-
-**Aggiornamento operativo ADR-35, 23 dicembre 2026 21:17 CET:** quattro colonne per i cockpit dove disponibili, due/una quando la superficie utile si riduce; non modificare l’operazione sottostante. Guida campo con spiegazione di cosa è, a cosa serve, esempio e consiglio verificabili; evitare testo superfluo o indicazioni che alterano le protezioni. Correzione puntuale Account Center: il conteggio Collezioni comprende entrambi i livelli commerciali già rilevati, deduplicati per ASIN nel mercato; non anticipa nuove acquisizioni o risultati non in snapshot. Brand e altre funzioni accettate restano invariati. Nessun nuovo gate; candidato 03 in attesa di collaudo.
-
-## 24 dicembre 2026 — Admin Center 03 accettato, restyling pannelli proposto
-
-A seguito della valutazione multidisciplinare offline, l'owner approva la preparazione di mockup desktop/mobile per un restyling mirato dei pannelli operativi di tutte le sezioni, senza rifare la shell, la navigazione o i flussi già accettati. Priorità: gerarchia e componenti comuni, KPI senza ripetizioni, tabelle/filtri/stati, form e anteprime, pannelli specialistici; mantenere cockpit e quattro colonne delle Panoramiche, dashboard senza blocco Sicurezza, stampa fedele e redatta. Approvazione dei mockup necessaria prima di implementare la nuova patch. Nessun costo, deploy, modifica DB, configurazioni, guardie, quote, cron o acquisizione. 5.3.1 resta sospeso 20% (1/5), Admin Center ancora in corso, 34 requisiti/45 gate immutati.

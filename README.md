@@ -8,7 +8,7 @@
 
 **[Ripartire senza chat](docs/project/RIPARTENZA-SENZA-CHAT.md)** · **[Quadro d’insieme](docs/project/QUADRO-AVANZAMENTO.md)** · [Audit di completezza](docs/project/AUDIT-COMPLETEZZA-2026-12-23.md) · [Funzionalità da preservare](docs/project/REGISTRO-FUNZIONALITA.md)
 
-**Prossimo intervento scelto dall’owner:** [restyling mirato Admin Center](docs/project/PIANO-PRIMO-INTERVENTO-ADMIN-CENTER.md), audit e mockup da approvare; 5.3.1 ricerca MySQL (1/5) sospeso fino a chiusura del ciclo. [6.2 — Lucide Icons, 100%, 4/4 gate](docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md) concluso e accettato il 23 dicembre; versione applicativa v3.7.46 invariata. Nessun avvio del restyling generale.
+**Prossimo intervento:** 5.3.1 ricerca intelligente MySQL (20%, 1/5 gate), riattivata dopo [chiusura Admin Center 08](docs/project/CHIUSURA-ADMIN-CENTER-2026-12-24.md). [6.2 — Lucide Icons, 100%, 4/4 gate](docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md) concluso e accettato. Versione v3.7.46 invariata. Nessun avvio del restyling generale.
 
 ## Stato corrente
 
@@ -16,8 +16,7 @@
 - Transizione C al monolite modulare completata nelle quattro tranche v3.7.45.24–.27. Il portale mantiene PHP/MySQL e le superfici Next.js già consolidate.
 - Problema LKI risolto e collaudato sul sito nella famiglia v3.7.45.28; v3.7.46 consolida l'architettura, la gestione dei preferiti e degli alert e le ultime rifiniture UI. Nessuna verifica continua del prezzo in tempo reale promessa.
 - 632 modelli Next.js (170 superfici pubbliche e 462 catalogo); la promozione .46 ha ricostruito la parte interessata e verificato la parità.
-- Rifiniture Account Center accettate il 23 dicembre, cron LKI ripristinato e migrazione preferenza notifiche verificata secondo evidenze owner; sorgente poi consolidato con Brand in Draft privata, 1.672 file, owner conferma 19:13 CET. Nessuna nuova versione applicativa.
-- Admin Center 03 accettato il 24 dicembre alle 07:38 CET; riferimento privato source-only consolidato 1.673 file. Restyling dei pannelli operativi in corso; mockup da approvare prima del codice.
+- Account Center e Brand accettati il 23 dicembre; cron LKI ripristinato, migrazione preferenza notifiche verificata secondo owner. Admin Center 08 accettato 24 dicembre ore 12:23 CET: 1.673 file source-only consolidati nella repository privata, nessuna nuova versione applicativa o verifica autonoma FTP.
 - [Checkpoint v3.7.46](checkpoints/v3.7.46/README.md) e [roadmap corrente con requisiti e spunte](docs/project/ROADMAP.md).
 - [Roadmap storica approvata, 16 dicembre](docs/ROADMAP-APPROVATA-2026-12-16.md), mantenuta invariata; [checkpoint storico v3.7.41](checkpoints/v3.7.41/README.md).
 
@@ -27,12 +26,12 @@
 
 ## Repository e continuità
 
-**Nomi verificati il 24 dicembre 2026:** [DF-Project-Root](https://github.com/staffyouandus-creator/DF-Project-Root), [DF-Project-QA](https://github.com/staffyouandus-creator/DF-Project-QA), [DF-Project-Private](https://github.com/staffyouandus-creator/DF-Project-Private) (privata). DF-Project-Private è il nuovo nome di DF-Project-Draft; identità GitHub e storia dei tre repository conservate. Il nome del prodotto resta DealFinder.
+**Nomi verificati il 24 dicembre 2026 (Draft rinominata Private):** [DF-Project-Root](https://github.com/staffyouandus-creator/DF-Project-Root), [DF-Project-QA](https://github.com/staffyouandus-creator/DF-Project-QA), [DF-Project-Private](https://github.com/staffyouandus-creator/DF-Project-Private) (privata). Identità GitHub e storia dei tre repository conservate. Il nome del prodotto resta DealFinder.
 
 - [DF-Project-Root](https://github.com/staffyouandus-creator/DF-Project-Root) è l'unico punto di riferimento corrente per **stato, roadmap e indice delle release**.
 - [DF-Project-Private](https://github.com/staffyouandus-creator/DF-Project-Private) è la repository privata dei sorgenti completi, accessibile soltanto con autorizzazione. La genealogia originale già pubblicabile è raggiungibile da Root tramite il merge verificato; i rami e gli asset storici rimangono separati dalla linea attiva. Vedi [indice di provenienza](docs/INDICE-STORICO.md).
 - [DF-Project-QA](https://github.com/staffyouandus-creator/DF-Project-QA) rimane separato per i collaudi sintetici e la CI pubblica gratuita.
-- I sorgenti completi source-only e i riferimenti di rilascio sono custoditi nella repository privata Draft. Le ROOT operative, i backup live, i dati reali, i segreti e il kit offline rimangono in custodia privata dell'owner; non pubblicarli in Root o QA né committare segreti o dump in Draft.
+- I sorgenti completi source-only e i riferimenti di rilascio sono custoditi nella repository privata DF-Project-Private. Le ROOT operative, i backup live, i dati reali, i segreti e il kit offline rimangono in custodia privata dell'owner; non pubblicarli in Root o QA né committare segreti o dump in DF-Project-Private.
 
 ## Organizzazione
 
