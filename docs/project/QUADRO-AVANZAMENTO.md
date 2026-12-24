@@ -23,13 +23,14 @@ I 34 requisiti sono classificati nella [matrice](ROADMAP.md): **9 C**, **1 C/R**
 
 ## 2. Sequenza operativa raccomandata
 
-**Priorità operativa owner:** 5.3.1 MySQL 20% (1/5) riprende dopo [chiusura Admin Center 08](CHIUSURA-ADMIN-CENTER-2026-12-24.md); poi 5.4 residue. [6.2 Lucide](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) accettato 4/4. Preflight obbligatorio, non autorizza nuovi interventi P0.
+**Priorità operativa owner:** [audit globale sorgenti](PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md), dopo Admin Center 08 accettato; 5.3.1 MySQL 20% (1/5) resta da riprendere dopo audit/razionalizzazione. [6.2 Lucide](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) 4/4 accettato. Preflight obbligatorio.
 
 | Priorità | Lavoro | Gate / risultato verificabile |
 |---|---|---|
 | P0 — Salvaguardia | Identità baseline realmente installata, continuità e protezione degli asset; verifica sicurezza del runtime, legittimità delle fonti e perimetro CI | Prova privata di versione/corrispondenza, nessun accesso non autorizzato; inventario e decisione su rischi infrastrutturali senza deploy |
 | ✅ 6.2 Lucide Icons | Inventario, uniformazione e integrazione approvata | 4/4 gate; QA sintetica e accettazione finale owner, [evidenze](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) |
 | Chiuso — Admin Center 08 | Audit, mockup, implementazione incrementale e collaudo accettati | [Consolidamento](CHIUSURA-ADMIN-CENTER-2026-12-24.md); nessun gate aggiunto o chiuso implicitamente |
+| Priorità owner — audit globale sorgenti | Censimento, contratti, conflitti, duplicati, bridge e redirect | [Piano](PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md); solo lettura, prove prima di pulizia approvata; nessun gate nuovo |
 | P1 — 5.3/5.4 residue | Percorso ricerca MySQL, conservazione/expiry naturale LKI, limite manuale deciso, Web Push e sincronizzazione | [Gate QA](QA-EVIDENZE.md) con evidenze sintetiche/operative separate; niente nuove chiamate provider solo per collaudo grafico. Coupon automatico non riattivato; segnalazioni non riproposte |
 | P2 — 5.5 | Misurare prima di ottimizzare: runtime, query, CWV, SEO, errori, accessibilità, consenso e asset | Misure baseline/dopo su percorsi rappresentativi; obiettivi documentati; regressioni e rollback, nessun dato riservato pubblico |
 | P3 — 6 | Design system e frontend definitivo | Inventario componenti e preferenze già approvate, mockup prima del codice, demo sintetica, implementazione progressiva e 7 lingue |
@@ -65,4 +66,4 @@ Queste sono **proposte di metodo o mitigazioni** collegate alle priorità già a
 
 ## 5. Per la prossima sessione
 
-Prima di qualsiasi nuova release, leggere baseline/checkpoint, roadmap corrente, [verifiche residue](QA-EVIDENZE.md), [rischi](AUDIT-COMPLETEZZA-2026-12-23.md), [protocollo](PROTOCOLLO-AGGIORNAMENTI.md). Il requisito [6.2 Lucide](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) è concluso e accettato; riprendere P1 dal percorso MySQL 5.3.1 in sola lettura e con fixture, prima delle prove live autorizzate. Non è autorizzata una modifica del runtime o il restyling generale. Riutilizzare test ed evidenze attendibili; non riaprire C/LKI o replatform solo per cambiare nomi. Ogni gate deve avere esito, limite o decisione esplicita, non una percentuale presunta.
+Prima di qualsiasi nuova release, leggere baseline/checkpoint, roadmap corrente, [verifiche residue](QA-EVIDENZE.md), [rischi](AUDIT-COMPLETEZZA-2026-12-23.md), [protocollo](PROTOCOLLO-AGGIORNAMENTI.md). Il requisito [6.2 Lucide](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) è concluso e accettato; iniziare dal nuovo audit globale sorgenti in sola lettura; quindi riprendere P1 dal percorso MySQL 5.3.1 con fixture, prima delle prove live autorizzate. Non è autorizzata una modifica del runtime o il restyling generale. Riutilizzare test ed evidenze attendibili; non riaprire C/LKI o replatform solo per cambiare nomi. Ogni gate deve avere esito, limite o decisione esplicita, non una percentuale presunta.

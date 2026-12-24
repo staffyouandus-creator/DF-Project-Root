@@ -8,7 +8,7 @@
 
 **[Ripartire senza chat](docs/project/RIPARTENZA-SENZA-CHAT.md)** · **[Quadro d’insieme](docs/project/QUADRO-AVANZAMENTO.md)** · [Audit di completezza](docs/project/AUDIT-COMPLETEZZA-2026-12-23.md) · [Funzionalità da preservare](docs/project/REGISTRO-FUNZIONALITA.md)
 
-**Prossimo intervento:** 5.3.1 ricerca intelligente MySQL (20%, 1/5 gate), riattivata dopo [chiusura Admin Center 08](docs/project/CHIUSURA-ADMIN-CENTER-2026-12-24.md). [6.2 — Lucide Icons, 100%, 4/4 gate](docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md) concluso e accettato. Versione v3.7.46 invariata. Nessun avvio del restyling generale.
+**Prossimo intervento scelto dall’owner:** [audit completo e razionalizzazione sorgenti](docs/project/PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md), dopo [chiusura Admin Center 08](docs/project/CHIUSURA-ADMIN-CENTER-2026-12-24.md). 5.3.1 MySQL conserva 20% (1/5 gate), da riprendere dopo audit/razionalizzazione. [6.2 Lucide](docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md) 4/4 accettato. Versione v3.7.46 invariata.
 
 ## Stato corrente
 

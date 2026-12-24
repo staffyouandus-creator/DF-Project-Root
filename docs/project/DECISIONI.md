@@ -54,6 +54,8 @@ Gli identificativi di seguito organizzano le decisioni del dossier. Non riassegn
 
 | ADR-36 | Chiusura Admin Center 08 e ripresa 5.3.1 | Restyling accettato, editor Blog nativo unificato, SunEditor esterno rinviato. Fonte privata consolidata v3.7.46; 5.3.1 20% (1/5 gate) invariato. Nessun DB, frontend grafico o deploy. | Owner 24 dicembre 12:23 CET; [chiusura](CHIUSURA-ADMIN-CENTER-2026-12-24.md) |
 
+| ADR-37 | Audit globale e razionalizzazione sorgenti come prossima priorità | Evoluzione da app distinte a portale integrato: censimento e prove per conflitti, duplicati, wrapper, redirect e file obsoleti. Riduzione solo dopo perimetro approvato e QA; 5.3.1 20% invariato, da riprendere dopo. | Owner 24 dicembre ore 12:30; [piano](PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md) |
+
 Nota successiva a ADR-33: 24h è il massimo di cache previsto per contenuti coperti dalle condizioni Amazon.it, non una semplice raccomandazione. 12 è il default locale. Non usare valori Brand di test 0/>1440 con contenuti coperti in produzione; sorgente usa TTL effettivo anche in lettura/proiezione/retention. Nessuna verifica configurazione live o modifica automatica.
 
 ## Alternative non selezionate / non attivate

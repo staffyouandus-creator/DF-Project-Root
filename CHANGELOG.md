@@ -2,6 +2,10 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 24 dicembre 2026 — nuova priorità: audit completo e razionalizzazione sorgenti
+
+**Decisione owner successiva — 24 dicembre 2026, 12:30 CET:** prossimo intervento [audit completo e snellimento sorgenti](docs/project/PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md). Prima audit in sola lettura, grafo dipendenze e evidenze, quindi proposta di consolidamento/rimozione e lotti autorizzati con rollback. 5.3.1 rimane al 20% (1/5), da riprendere dopo questa priorità; nessun gate o avanzamento implicito. Baseline 08 accettata invariata, nessuna modifica applicativa in questa registrazione.
+
 ## Chiusura 24 dicembre 2026 — Admin Center 08 accettato
 
 Alle 12:23 CET l’owner ha dichiarato concluso il capitolo Admin Center e chiesto consolidamento GitHub e kit di continuità. Versione applicativa **v3.7.46** invariata, sorgente privato 1.673 file source-only, pin accettato 331ecb003840925996c4f5be098e7a88529d6dbc, tree a0cb0117811ecf4349cb85f65e08c2a5e291d268. Dal pin 03 accettato: sei sostituzioni, 1.667 file invariati, zero aggiunte/rimozioni. Verificati 1.673/1.673 blob Git, percorsi e byte sul riferimento remoto privato, e hash locali; non equivale a verifica autonoma dell'installazione FTP, runtime o DB di produzione. Le prove e i rollback privati 01–08 restano conservati, i precedenti pin restano storici. Ultima patch incrementale 08 da 07, non reinstallare sul riferimento accettato.
