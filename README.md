@@ -8,7 +8,7 @@
 
 **[Ripartire senza chat](docs/project/RIPARTENZA-SENZA-CHAT.md)** · **[Quadro d’insieme](docs/project/QUADRO-AVANZAMENTO.md)** · [Audit di completezza](docs/project/AUDIT-COMPLETEZZA-2026-12-23.md) · [Funzionalità da preservare](docs/project/REGISTRO-FUNZIONALITA.md)
 
-**Priorità corrente:** [audit e razionalizzazione sorgenti](docs/project/PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md). Ritiro controllato dei residui dati legacy accettato dall’owner il 24 dicembre 2026 alle 19:23 CET; baseline v3.7.46 con 1.619 file source-only. Cache, stati e registry legacy a zero, coordinamento protetto. Candidata di consolidamento architetturale e layout Admin (1.595 file) in attesa di verifica live; inventario MySQL di sola lettura richiesto, nessun DDL/DML autorizzato. 5.3.1 resta al 20% (1/5 gate). [6.2 Lucide](docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md) 4/4 accettato.
+**Priorità corrente:** [audit e razionalizzazione sorgenti](docs/project/PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md). Ritiro controllato dei residui dati legacy accettato dall’owner il 24 dicembre 2026 alle 19:23 CET; baseline v3.7.46 con 1.619 file source-only. Cache, stati e registry legacy a zero, coordinamento protetto. Candidata di consolidamento architetturale e layout Admin (1.595 file) in attesa di verifica live; audit e compattazione MySQL accettati alle 20:05 CET, senza variazioni logiche o cancellazioni. 5.3.1 resta al 20% (1/5 gate). [6.2 Lucide](docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md) 4/4 accettato.
 
 ## Stato corrente
 
