@@ -4,6 +4,12 @@
 
 Il progetto separa collaudo statico, test di contratti/componenti, test integrati con fixture, parità delle superfici renderizzate, collaudo di infrastruttura e verifica operativa esplicitamente autorizzata. Un test sintetico verde dimostra il comportamento del caso testato, non l'equivalenza con marketplace, rete, account, database o notifiche in produzione. Le prove storiche possono riferirsi a versioni diverse: non sommare conteggi sovrapposti o parzialmente ripetuti.
 
+## 5.3.1 hotfix NL/PL — laboratorio
+
+- PHP nativo 8.4.27: 623/623 file parse; PHP WASM 8.0.30 e 8.4.28: 630/630 controlli di fixture, 274/274 controlli del percorso endpoint candidato. Baseline: 80 rifiuti inaspettati NL/PL, 190 tracce dei cinque mercati restanti identiche prima/dopo. Batch Compare: 213/213 verifiche con provider e conversione sintetici.
+- Motore MySQL Community 8.0.45 isolato, inizializzazione offline: 263 lookup preparati su dati sintetici, 25 righe restituite. PHP nativo: 71/71 verifiche dei controlli, del repository, della proiezione e della barriera usando risultati esportati dal motore. Il canale diretto PDO non era disponibile: replay dichiarato, non prova end-to-end con DB attivo. I tempi includono cattura delle righe, non prestazioni di produzione. Nessuna chiamata a provider o accesso al sito live.
+- Una sostituzione, rollback byte-esatto e replay dell'inventario completo 1.595/1.595; manifest versione e superfici renderizzate invariati. Ramo candidato privato, non accettato. Verifiche effettive residue, gate 2–5 aperti e percentuale 20% (1/5). Nessun sorgente riservato o dato commerciale pubblicato.
+
 ## Checkpoint v3.7.46
 
 Riferimento: [checkpoint stabile 22 dicembre](../../checkpoints/v3.7.46/README.md).
