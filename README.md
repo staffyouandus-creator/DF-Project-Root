@@ -8,7 +8,7 @@
 
 **[Ripartire senza chat](docs/project/RIPARTENZA-SENZA-CHAT.md)** · **[Quadro d’insieme](docs/project/QUADRO-AVANZAMENTO.md)** · [Audit di completezza](docs/project/AUDIT-COMPLETEZZA-2026-12-23.md) · [Funzionalità da preservare](docs/project/REGISTRO-FUNZIONALITA.md)
 
-**Prossimo intervento scelto dall’owner:** [audit completo e razionalizzazione sorgenti](docs/project/PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md), dopo [chiusura Admin Center 08](docs/project/CHIUSURA-ADMIN-CENTER-2026-12-24.md). 5.3.1 MySQL conserva 20% (1/5 gate), da riprendere dopo audit/razionalizzazione. [6.2 Lucide](docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md) 4/4 accettato. Versione v3.7.46 invariata.
+**Priorità corrente:** [audit e razionalizzazione sorgenti](docs/project/PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md). Snellimento sorgenti e repliche commerciali SQL-only (accettati dall’owner il 24 dicembre 2026 alle 18:27 CET), 1.618 file source-only, versione v3.7.46 invariata. Restano da verificare i residui dati legacy in sola lettura prima della chiusura del ciclo; 5.3.1 resta al 20% (1/5 gate). [6.2 Lucide](docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md) 4/4 accettato.
 
 ## Stato corrente
 
@@ -17,6 +17,7 @@
 - Problema LKI risolto e collaudato sul sito nella famiglia v3.7.45.28; v3.7.46 consolida l'architettura, la gestione dei preferiti e degli alert e le ultime rifiniture UI. Nessuna verifica continua del prezzo in tempo reale promessa.
 - 632 modelli Next.js (170 superfici pubbliche e 462 catalogo); la promozione .46 ha ricostruito la parte interessata e verificato la parità.
 - Account Center e Brand accettati il 23 dicembre; cron LKI ripristinato, migrazione preferenza notifiche verificata secondo owner. Admin Center 08 accettato 24 dicembre ore 12:23 CET: 1.673 file source-only consolidati nella repository privata, nessuna nuova versione applicativa o verifica autonoma FTP.
+- Snellimento e repliche commerciali SQL-only accettati, 1.618 file source-only consolidati nella repository privata. Verifica finale dei residui ancora aperta; non rimuovere elementi protetti per il solo conteggio.
 - [Checkpoint v3.7.46](checkpoints/v3.7.46/README.md) e [roadmap corrente con requisiti e spunte](docs/project/ROADMAP.md).
 - [Roadmap storica approvata, 16 dicembre](docs/ROADMAP-APPROVATA-2026-12-16.md), mantenuta invariata; [checkpoint storico v3.7.41](checkpoints/v3.7.41/README.md).
 

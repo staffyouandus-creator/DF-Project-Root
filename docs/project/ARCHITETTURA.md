@@ -71,3 +71,7 @@ L'architettura ibrida non presuppone un processo Node persistente sull'hosting. 
 ## Confine pubblico / privato
 
 Il repository canonico contiene documentazione, materiale pubblicabile e laboratori sintetici; il repository QA ospita collaudi gratuiti isolati. Sorgenti completi, configurazioni, dati effettivi e prove operative rimangono privati. Il [registro decisioni](DECISIONI.md) spiega il perché di questi confini.
+
+## Aggiornamento 24 dicembre — repliche commerciali su richiesta
+
+Con il ciclo di snellimento v3.7.46 accettato, MySQL rimane la fonte autorevole delle categorie commerciali migrate; le copie locali equivalenti sono state ritirate mediante preflight e conferma esplicita, senza cambio di autorità. Ricostruzione verificata delle repliche prima di tornare al filesystem o eseguire un rollback sorgente; le protezioni di concorrenza rimangono in vigore. Nessun ampliamento di architettura, quota o requisito. Dettagli operativi e prove riservati in Private.

@@ -9,7 +9,7 @@
 - [Audit di completezza del 23 dicembre](AUDIT-COMPLETEZZA-2026-12-23.md): evidenze, rischi e interventi documentali.
 - [Registro delle decisioni](DECISIONI.md): scelte vincolanti e motivazioni.
 
-**Prossimo intervento richiesto:** [audit completo e razionalizzazione sorgenti](PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md), deciso 24 dicembre alle 12:30 CET. 5.3.1 — ricerca intelligente MySQL 20% (1/5 gate) invariato, gate 2–5 da acquisire dopo questa priorità, quindi 5.4 residue. [Admin Center 08](CHIUSURA-ADMIN-CENTER-2026-12-24.md) e [6.2 Lucide](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) accettati. Versione v3.7.46 invariata.
+**Priorità corrente:** [audit e razionalizzazione sorgenti](PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md). Snellimento sorgenti e repliche commerciali SQL-only (accettati dall’owner il 24 dicembre 2026 alle 18:27 CET), 1.618 file source-only, versione v3.7.46 invariata. Restano da verificare i residui dati legacy in sola lettura prima della chiusura del ciclo; 5.3.1 resta al 20% (1/5 gate). Gate 2–5 da acquisire dopo questa priorità, quindi 5.4 residue. [Admin Center 08](CHIUSURA-ADMIN-CENTER-2026-12-24.md) e [6.2 Lucide](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) accettati.
 
 **Nota operativa:** Account Center e Brand accettati il 23 dicembre; Admin Center 08 concluso 24 dicembre alle 12:23 CET; alle 12:30 owner ha scelto audit globale sorgenti e snellimento quale prossimo ciclo. 34 requisiti originari e 45 gate invariati; nessun gate incrementato e nessuna anticipazione della macrofase frontend generale.
 

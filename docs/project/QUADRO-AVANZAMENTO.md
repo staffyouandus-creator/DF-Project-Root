@@ -23,7 +23,7 @@ I 34 requisiti sono classificati nella [matrice](ROADMAP.md): **9 C**, **1 C/R**
 
 ## 2. Sequenza operativa raccomandata
 
-**Priorità operativa owner:** [audit globale sorgenti](PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md), dopo Admin Center 08 accettato; 5.3.1 MySQL 20% (1/5) resta da riprendere dopo audit/razionalizzazione. [6.2 Lucide](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) 4/4 accettato. Preflight obbligatorio.
+**Priorità operativa owner:** [audit globale sorgenti](PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md). Snellimento sorgenti e repliche commerciali SQL-only (accettati dall’owner il 24 dicembre 2026 alle 18:27 CET), 1.618 file source-only, versione v3.7.46 invariata. Restano da verificare i residui dati legacy in sola lettura prima della chiusura del ciclo; 5.3.1 resta al 20% (1/5 gate). [6.2 Lucide](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) 4/4 accettato. Preflight obbligatorio.
 
 | Priorità | Lavoro | Gate / risultato verificabile |
 |---|---|---|
