@@ -27,10 +27,10 @@
 
 ## Repository e continuità
 
-**Nomi verificati dal 23 dicembre 2026:** [DF-Project-Root](https://github.com/staffyouandus-creator/DF-Project-Root), [DF-Project-QA](https://github.com/staffyouandus-creator/DF-Project-QA), [DF-Project-Draft](https://github.com/staffyouandus-creator/DF-Project-Draft) (privata). Identità GitHub e storia dei tre repository conservate. Il nome del prodotto resta DealFinder.
+**Nomi verificati il 24 dicembre 2026:** [DF-Project-Root](https://github.com/staffyouandus-creator/DF-Project-Root), [DF-Project-QA](https://github.com/staffyouandus-creator/DF-Project-QA), [DF-Project-Private](https://github.com/staffyouandus-creator/DF-Project-Private) (privata). DF-Project-Private è il nuovo nome di DF-Project-Draft; identità GitHub e storia dei tre repository conservate. Il nome del prodotto resta DealFinder.
 
 - [DF-Project-Root](https://github.com/staffyouandus-creator/DF-Project-Root) è l'unico punto di riferimento corrente per **stato, roadmap e indice delle release**.
-- [DF-Project-Draft](https://github.com/staffyouandus-creator/DF-Project-Draft) è la repository privata dei sorgenti completi, accessibile soltanto con autorizzazione. La genealogia originale già pubblicabile è raggiungibile da Root tramite il merge verificato; i rami e gli asset storici rimangono separati dalla linea attiva. Vedi [indice di provenienza](docs/INDICE-STORICO.md).
+- [DF-Project-Private](https://github.com/staffyouandus-creator/DF-Project-Private) è la repository privata dei sorgenti completi, accessibile soltanto con autorizzazione. La genealogia originale già pubblicabile è raggiungibile da Root tramite il merge verificato; i rami e gli asset storici rimangono separati dalla linea attiva. Vedi [indice di provenienza](docs/INDICE-STORICO.md).
 - [DF-Project-QA](https://github.com/staffyouandus-creator/DF-Project-QA) rimane separato per i collaudi sintetici e la CI pubblica gratuita.
 - I sorgenti completi source-only e i riferimenti di rilascio sono custoditi nella repository privata Draft. Le ROOT operative, i backup live, i dati reali, i segreti e il kit offline rimangono in custodia privata dell'owner; non pubblicarli in Root o QA né committare segreti o dump in Draft.
 

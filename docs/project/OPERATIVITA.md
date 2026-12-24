@@ -21,7 +21,7 @@ Manutenzione schedulata a costo zero ove consentita, con separazione delle respo
 
 - [DF-Project-Root](https://github.com/staffyouandus-creator/DF-Project-Root): indice canonico dello stato, release, dossier, roadmap, storia e sottoinsiemi autorizzati.
 - [DF-Project-QA](https://github.com/staffyouandus-creator/DF-Project-QA): ambiente di collaudo pubblico separato, fixture e CI standard gratuita; nessun deploy.
-- [DF-Project-Draft](https://github.com/staffyouandus-creator/DF-Project-Draft), repository privata dei sorgenti completi source-only e riferimenti di release. La genealogia storica è preservata nel canonico e in rami separati; non ripubblicare archivi o oggetti storici perché erano pubblici. Nessun deploy automatico o CI privata implicita, conservare backup offline.
+- [DF-Project-Private](https://github.com/staffyouandus-creator/DF-Project-Private), repository privata dei sorgenti completi source-only e riferimenti di release. La genealogia storica è preservata nel canonico e in rami separati; non ripubblicare archivi o oggetti storici perché erano pubblici. Nessun deploy automatico o CI privata implicita, conservare backup offline.
 
 In Draft la baseline source-only completa è versionata e l’inventario 1.660/1.660 è verificato mediante clone remoto indipendente. I precedenti quattro rami, tag e asset storico sono conservati; la nuova radice attiva è distinta dal ramo di archivio. Actions private disattivate: l’eventuale riattivazione richiede decisione e limiti di costo/riservatezza.
 
