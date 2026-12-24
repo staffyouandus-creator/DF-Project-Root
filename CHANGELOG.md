@@ -2,6 +2,10 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 24 dicembre 2026 — Mockup finali dei pannelli, in attesa di approvazione
+
+- Prototipo HTML locale navigabile e raccolta PDF di 14 schermate consegnati all’owner. Sei viste rappresentative (Dashboard, Configurazioni, API e cache, Blog, Newsletter, Promozioni): card e gerarchie leggere, tab e azioni differenziate, tabelle/filtri, letture e form separati, anteprima editoriale; SEO, Sistema e Sicurezza da recepire con gli stessi componenti. Viste parziali, dati sintetici, nessuna operazione reale. QA del solo mockup: 12 scenari Chromium 1440/390 px, nessun overflow di pagina, errore JS o richiesta esterna, corretto titolo e scroll; 2 render tema scuro, navigazione mobile, cambio tema e viewport anteprima PASS. Nessuna modifica applicativa, implementazione da autorizzare dopo approvazione visiva; baseline accettata 03 e 5.3.1 sospeso invariati, €0.
+
 ## 24 dicembre 2026 — Admin Center 03 accettato, restyling pannelli proposto
 
 - Il 24 dicembre 2026 alle 07:38 CET l'owner ha confermato installata e funzionante la patch Admin Center 03 (alternativa incrementale DA-ADMIN-CENTER-02). Nuovo riferimento Draft privata `6ef772bc22a31082f4375b2ce156aff562ebc7b6`, source tree `411af0e25e4611241ffe2a2adb0f9ae43e3375c1`, 1.673 file source-only; 25 sostituzioni +1 aggiunta rispetto al pin Brand, 0 rimozioni, 1.647/1.672 hash immutati. Inventario e hash Git/SHA256 corrispondenti all’albero remoto; precedente pin e archivi preservati. La versione applicativa resta v3.7.46. Accettazione dell'owner, non accesso o verifica autonoma dell'hosting in produzione.
