@@ -23,7 +23,7 @@ I 34 requisiti sono classificati nella [matrice](ROADMAP.md): **9 C**, **1 C/R**
 
 ## 2. Sequenza operativa raccomandata
 
-**Priorità operativa owner:** [audit globale sorgenti](PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md). Ritiro controllato dei residui dati legacy accettato dall’owner il 24 dicembre 2026 alle 19:23 CET; baseline v3.7.46 con 1.619 file source-only. Cache, stati e registry legacy a zero, coordinamento protetto. Candidata di consolidamento architetturale e layout Admin (1.595 file) in attesa di verifica live; audit e compattazione MySQL accettati alle 20:05 CET, senza variazioni logiche o cancellazioni. 5.3.1 resta al 20% (1/5 gate). [6.2 Lucide](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) 4/4 accettato. Preflight obbligatorio.
+**Ciclo concluso owner:** [audit globale sorgenti](PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md). Ciclo snellimento v3.7.46 accettato e concluso dall’owner il 24 dicembre 2026 alle 20:06 CET: 1.595 file source-only. Ritiro dei dati legacy completato, coordinamento protetto; compattazione MySQL verificata senza variazioni logiche o cancellazioni. Riprendere 5.3.1 — ricerca intelligente MySQL, 20% (1/5 gate), poi 5.4. [6.2 Lucide](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) 4/4 accettato. Preflight obbligatorio.
 
 | Priorità | Lavoro | Gate / risultato verificabile |
 |---|---|---|
@@ -66,4 +66,4 @@ Queste sono **proposte di metodo o mitigazioni** collegate alle priorità già a
 
 ## 5. Per la prossima sessione
 
-Prima di qualsiasi nuova release, leggere baseline/checkpoint, roadmap corrente, [verifiche residue](QA-EVIDENZE.md), [rischi](AUDIT-COMPLETEZZA-2026-12-23.md), [protocollo](PROTOCOLLO-AGGIORNAMENTI.md). Il requisito [6.2 Lucide](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) è concluso e accettato; iniziare dal nuovo audit globale sorgenti in sola lettura; quindi riprendere P1 dal percorso MySQL 5.3.1 con fixture, prima delle prove live autorizzate. Non è autorizzata una modifica del runtime o il restyling generale. Riutilizzare test ed evidenze attendibili; non riaprire C/LKI o replatform solo per cambiare nomi. Ogni gate deve avere esito, limite o decisione esplicita, non una percentuale presunta.
+Prima di qualsiasi nuova release, leggere baseline/checkpoint, roadmap corrente, [verifiche residue](QA-EVIDENZE.md), [rischi](AUDIT-COMPLETEZZA-2026-12-23.md), [protocollo](PROTOCOLLO-AGGIORNAMENTI.md). Il requisito [6.2 Lucide](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) è concluso e accettato; audit globale sorgenti concluso; riprendere P1 dal percorso MySQL 5.3.1 con fixture, prima delle prove live autorizzate. Non è autorizzata una modifica del runtime o il restyling generale. Riutilizzare test ed evidenze attendibili; non riaprire C/LKI o replatform solo per cambiare nomi. Ogni gate deve avere esito, limite o decisione esplicita, non una percentuale presunta.
