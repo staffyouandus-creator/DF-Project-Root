@@ -70,3 +70,7 @@ Documentazione di riferimento: [roadmap approvata](../ROADMAP-APPROVATA-2026-12-
 
 
 **Aggiornamento operativo ADR-35, 23 dicembre 2026 21:17 CET:** quattro colonne per i cockpit dove disponibili, due/una quando la superficie utile si riduce; non modificare l’operazione sottostante. Guida campo con spiegazione di cosa è, a cosa serve, esempio e consiglio verificabili; evitare testo superfluo o indicazioni che alterano le protezioni. Correzione puntuale Account Center: il conteggio Collezioni comprende entrambi i livelli commerciali già rilevati, deduplicati per ASIN nel mercato; non anticipa nuove acquisizioni o risultati non in snapshot. Brand e altre funzioni accettate restano invariati. Nessun nuovo gate; candidato 03 in attesa di collaudo.
+
+## 24 dicembre 2026 — Admin Center 03 accettato, restyling pannelli proposto
+
+A seguito della valutazione multidisciplinare offline, l'owner approva la preparazione di mockup desktop/mobile per un restyling mirato dei pannelli operativi di tutte le sezioni, senza rifare la shell, la navigazione o i flussi già accettati. Priorità: gerarchia e componenti comuni, KPI senza ripetizioni, tabelle/filtri/stati, form e anteprime, pannelli specialistici; mantenere cockpit e quattro colonne delle Panoramiche, dashboard senza blocco Sicurezza, stampa fedele e redatta. Approvazione dei mockup necessaria prima di implementare la nuova patch. Nessun costo, deploy, modifica DB, configurazioni, guardie, quote, cron o acquisizione. 5.3.1 resta sospeso 20% (1/5), Admin Center ancora in corso, 34 requisiti/45 gate immutati.

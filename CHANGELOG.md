@@ -2,6 +2,11 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 24 dicembre 2026 — Admin Center 03 accettato, restyling pannelli proposto
+
+- Il 24 dicembre 2026 alle 07:38 CET l'owner ha confermato installata e funzionante la patch Admin Center 03 (alternativa incrementale DA-ADMIN-CENTER-02). Nuovo riferimento Draft privata `6ef772bc22a31082f4375b2ce156aff562ebc7b6`, source tree `411af0e25e4611241ffe2a2adb0f9ae43e3375c1`, 1.673 file source-only; 25 sostituzioni +1 aggiunta rispetto al pin Brand, 0 rimozioni, 1.647/1.672 hash immutati. Inventario e hash Git/SHA256 corrispondenti all’albero remoto; precedente pin e archivi preservati. La versione applicativa resta v3.7.46. Accettazione dell'owner, non accesso o verifica autonoma dell'hosting in produzione.
+- A seguito della valutazione multidisciplinare offline, l'owner approva la preparazione di mockup desktop/mobile per un restyling mirato dei pannelli operativi di tutte le sezioni, senza rifare la shell, la navigazione o i flussi già accettati. Priorità: gerarchia e componenti comuni, KPI senza ripetizioni, tabelle/filtri/stati, form e anteprime, pannelli specialistici; mantenere cockpit e quattro colonne delle Panoramiche, dashboard senza blocco Sicurezza, stampa fedele e redatta. Approvazione dei mockup necessaria prima di implementare la nuova patch. Nessun costo, deploy, modifica DB, configurazioni, guardie, quote, cron o acquisizione. 5.3.1 resta sospeso 20% (1/5), Admin Center ancora in corso, 34 requisiti/45 gate immutati.
+
 ## 23 dicembre 2026 — Admin Center: quattro colonne e help; Preferiti Collezioni (candidato 03)
 
 - Alle 21:17 CET l’owner chiede quattro colonne nelle Panoramiche, guida completa dei controlli e conteggi delle collezioni nei Preferiti comprensivi delle occasioni supplementari. Candidato 03: cockpit a quattro colonne quando il workspace lo permette, due/una nei layout più stretti; quattro gruppi di Configurazioni con le stesse destinazioni e valori. Help riscritti con funzione, scopo, esempio e consiglio, senza modifiche ai contratti.

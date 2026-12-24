@@ -17,6 +17,7 @@
 - Problema LKI risolto e collaudato sul sito nella famiglia v3.7.45.28; v3.7.46 consolida l'architettura, la gestione dei preferiti e degli alert e le ultime rifiniture UI. Nessuna verifica continua del prezzo in tempo reale promessa.
 - 632 modelli Next.js (170 superfici pubbliche e 462 catalogo); la promozione .46 ha ricostruito la parte interessata e verificato la parità.
 - Rifiniture Account Center accettate il 23 dicembre, cron LKI ripristinato e migrazione preferenza notifiche verificata secondo evidenze owner; sorgente poi consolidato con Brand in Draft privata, 1.672 file, owner conferma 19:13 CET. Nessuna nuova versione applicativa.
+- Admin Center 03 accettato il 24 dicembre alle 07:38 CET; riferimento privato source-only consolidato 1.673 file. Restyling dei pannelli operativi in corso; mockup da approvare prima del codice.
 - [Checkpoint v3.7.46](checkpoints/v3.7.46/README.md) e [roadmap corrente con requisiti e spunte](docs/project/ROADMAP.md).
 - [Roadmap storica approvata, 16 dicembre](docs/ROADMAP-APPROVATA-2026-12-16.md), mantenuta invariata; [checkpoint storico v3.7.41](checkpoints/v3.7.41/README.md).
 
