@@ -1,6 +1,6 @@
 # Roadmap completa — percorso verso la conclusione
 
-**Aggiornamento documentale:** 24 dicembre 2026, baseline v3.7.46. Il target operativo concordato è verso v3.7.48; la numerazione storica fino alla .49 è una previsione, non obbliga a creare una release in più. Il piano non aggiunge requisiti né anticipa nuove implementazioni.
+**Aggiornamento documentale:** 25 dicembre 2026, baseline v3.7.46. Il target operativo concordato è verso v3.7.48; la numerazione storica fino alla .49 è una previsione, non obbliga a creare una release in più. Il piano non aggiunge requisiti né anticipa nuove implementazioni.
 
 - [Roadmap originaria congelata (34 requisiti)](../ROADMAP-APPROVATA-2026-12-16.md): invariata.
 - [Stato consolidato precedente](../ROADMAP-STATO-2026-12-22.md): fotografia del checkpoint, con precisazione sul ritiro delle segnalazioni e sospensione coupon.
@@ -9,14 +9,14 @@
 - [Audit di completezza del 23 dicembre](AUDIT-COMPLETEZZA-2026-12-23.md): evidenze, rischi e interventi documentali.
 - [Registro delle decisioni](DECISIONI.md): scelte vincolanti e motivazioni.
 
-**Ciclo concluso:** [audit e razionalizzazione sorgenti](PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md). Ciclo snellimento v3.7.46 accettato e concluso dall’owner il 24 dicembre 2026 alle 20:06 CET: 1.595 file source-only. Ritiro dei dati legacy completato, coordinamento protetto; compattazione MySQL verificata senza variazioni logiche o cancellazioni. Riprendere 5.3.1 — ricerca intelligente MySQL, 20% (1/5 gate), poi 5.4. Gate 2–5 da acquisire ora, quindi 5.4 residue. [Admin Center 08](CHIUSURA-ADMIN-CENTER-2026-12-24.md) e [6.2 Lucide](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) accettati.
+**Ciclo concluso:** [audit e razionalizzazione sorgenti](PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md). Ciclo snellimento v3.7.46 accettato e concluso dall’owner il 24 dicembre 2026 alle 20:06 CET: 1.595 file source-only. Ritiro dei dati legacy completato, coordinamento protetto; compattazione MySQL verificata senza variazioni logiche o cancellazioni. 5.3.1 — ricerca intelligente MySQL chiusa (5/5 gate nel perimetro approvato) dal proprietario il 25/12 alle 08:15. Prima della 5.4 correzione localizzazione Search/Compare richiesta dall’owner. [Admin Center 08](CHIUSURA-ADMIN-CENTER-2026-12-24.md) e [6.2 Lucide](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) accettati.
 
-**Nota operativa:** Account Center e Brand accettati il 23 dicembre; Admin Center 08 concluso 24 dicembre alle 12:23 CET; alle 12:30 owner ha scelto audit globale sorgenti e snellimento quale prossimo ciclo. 34 requisiti originari e 45 gate invariati; nessun gate incrementato e nessuna anticipazione della macrofase frontend generale.
+**Nota operativa:** Account Center e Brand accettati il 23 dicembre; Admin Center 08 concluso 24 dicembre alle 12:23 CET; alle 12:30 owner ha scelto audit globale sorgenti e snellimento quale prossimo ciclo. 34 requisiti originari e 45 gate invariati; la chiusura 5.3.1 non anticipa la macrofase frontend generale.
 
 <!-- dashboard:begin -->
 ## Cruscotto di avanzamento
 
-> **34 requisiti originari** · ✅ **10 conclusi** (9 integrali + 1 in perimetro ridotto) · 🚧 9 parziali · ○ 6 da avviare · ⏸️ 1 sospeso · ↪ 6 ridimensionati · ❌ 2 esclusi.
+> **34 requisiti originari** · ✅ **11 conclusi** (9 integrali + 2 in perimetro ridotto) · 🚧 8 parziali · ○ 6 da avviare · ⏸️ 1 sospeso · ↪ 6 ridimensionati · ❌ 2 esclusi.
 
 La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti indicativi) riportano il valore esatto arrotondato e il residuo al 100%; non sono una stima delle ore. Un requisito parziale contribuisce alla percentuale anche se non ha ancora una spunta di chiusura. Il dettaglio espandibile separa le evidenze acquisite dal lavoro residuo. Un gate verificato sul codice o in laboratorio non equivale a una funzionalità collaudata in produzione. Per la fase 6 il restyling globale non è ancora avviato: le percentuali dei singoli interventi non costituiscono un avanzamento globale.
 
@@ -24,7 +24,7 @@ La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti 
 |---|---|---:|---:|---:|---:|
 | 5.1 — Interoperabilità | ✅ Conclusa | 5 | 0 | 0 | 0 |
 | 5.2 — AI-Native | ✅ Chiusa ridotta | 1 | 0 | 0 | 7 |
-| 5.3 — Evoluzione commerciale | 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ **80%** · residuo 20% | 3 | 1 | 0 | 2 |
+| 5.3 — Evoluzione commerciale | ✅ Chiusa ridotta | 4 | 0 | 0 | 2 |
 | 5.4 — PWA e fidelizzazione | 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ **53%** · residuo 47% | 0 | 4 | 0 | 0 |
 | 5.5 — Performance e qualità | 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ **17%** · residuo 83% | 0 | 3 | 3 | 0 |
 | 6 — Frontend definitivo | ○ Restyling da avviare | 1 | 1 | 3 | 0 |
@@ -66,29 +66,14 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 </details>
 
 <details>
-<summary><img src="assets/roadmap-status/phase-5-3.svg" width="18" height="18" alt="☑︎"> 5.3 — Evoluzione commerciale · 🚧 <strong>80%</strong> completato · conclusi: 3 · parziali: 1 · da avviare: 0 · fuori perimetro: 2</summary>
+<summary><img src="assets/roadmap-status/phase-5-3.svg" width="18" height="18" alt="✅"> <strong>5.3 — Evoluzione commerciale</strong> · Chiusa ridotta · conclusi: 4 · parziali: 0 · da avviare: 0 · fuori perimetro: 2</summary>
 
 #### Conclusi nel perimetro accettato
 
+- 5.3.1 — ✅ **Ricerca intelligente MySQL** · v3.7.46 (accettata 25/12/2026) (C/R)
 - 5.3.2 — ✅ **Directory brand** · v3.7.44.2–.44.3 (C)
 - 5.3.3 — ✅ **Schede dedicate ASIN** · v3.7.44.2–.45.x (rifiniture) (C)
 - 5.3.6 — ✅ **Prodotti simili** · Famiglia v3.7.44 (C)
-
-#### Work in progress... — evidenze e residuo
-
-**5.3.1 — 🚧 Ricerca intelligente MySQL** · 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ **20%** · (residuo 80% · 1/5 gate)
-
-**Già acquisiti:**
-
-- [x] Motore di ricerca sugli snapshot MySQL già individuato nel sorgente, da verificare sul sito effettivamente attivo.
-
-**Da completare:**
-
-- [ ] Verificare quando Search e Compare utilizzano MySQL o un percorso alternativo.
-- [ ] Collaudare ricerca per marchio, categoria, fascia di prezzo e identificatore, ordine dei risultati, lingue e mercati.
-- [ ] Verificare risultati vuoti e scaduti, fallback e numero di richieste esterne, evitando prezzi non validi.
-- [ ] Misurare query e tempi prima/dopo, verificare regressioni e approvare il perimetro effettivo.
-
 
 #### Sospesi, ridimensionati o esclusi
 
@@ -253,7 +238,7 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 | ✅ **4 — Replatform Next.js** | v3.7.32–v3.7.41, chiusa su .41 | Conclusa nel perimetro accettato | Parità superfici e URL |
 | ✅ **5.1 — Interoperabilità** | v3.7.42 | Conclusa nel perimetro approvato | Mantenere contratti e risorse consentite |
 | ✅ **5.2 — AI-Native** | v3.7.43.5, perimetro ridotto; v3.7.44.1 Smart Titles | Chiusa ridotta per decisioni successive | Non riaprire automaticamente le sperimentazioni |
-| 🚧 5.3 — Evoluzione commerciale | v3.7.44.2–v3.7.45.4, evidenze parziali | Work in progress... — 80% — Sostanzialmente implementata con limiti documentati | Recuperare solo evidenze residue coerenti con decisioni |
+| ✅ **5.3 — Evoluzione commerciale** | v3.7.44.2–v3.7.46 | Chiusa ridotta nel perimetro attivo approvato | Coupon sospesi e segnalazioni ritirate; non riaprire automaticamente |
 | 🚧 5.4 — PWA/Fidelizzazione | v3.7.45.1–v3.7.46, consolidata in parte | Work in progress... — 53% — Account e LKI consolidate | Prove end-to-end residue, ove applicabili |
 | 🚧 5.5 — Performance/qualità |  | Work in progress... — 17% — In corso, non conclusa | Misure, audit SEO, errori, accessibilità, analytics e asset |
 | ○ *6 — Frontend definitivo* |  | Programmata | Mockup approvato, design system, regressioni |
@@ -282,7 +267,7 @@ Legenda: **C** concluso nel perimetro accettato; **P** documentato o parzialment
 | 5.2.6 | ↪ Guide intelligenti |  | R — Ridimensionato | **Scopo originario:** Guide d’acquisto intelligenti con raccomandazioni pertinenti e filtri basati su contenuti/offerte ammesse e attuali. **Valore aggiunto:** Aiutare a scegliere attraverso criteri trasparenti anziché una lista generica. **Azione / gate:** Guide/editorialità presenti, ma integrazione AI completa non attestata; mantenere chiusura ridotta e diritti, niente nuove raccomandazioni generate automaticamente. |
 | 5.2.7 | ↪ GitHub Actions AI Pipeline |  | R — Ridimensionato | **Scopo originario:** Pipeline incrementale di elaborazione AI su GitHub Actions per contenuti ammessi, con validazione e gate. **Valore aggiunto:** Ripetibilità e controllo delle trasformazioni con costo operativo minimo. **Azione / gate:** CI pubblica sintetica presente; non dimostra l’elaborazione AI di dati reali. Nessun trasferimento di payload commerciali/privati o riattivazione implicita. |
 | 5.2.8 | ↪ AI Code Review |  | R — Ridimensionato | **Scopo originario:** Supportare la revisione del codice con AI su diff autorizzati, segnalando rischi o incongruenze. **Valore aggiunto:** Individuare prima errori o regressioni e migliorare la qualità del processo di revisione. **Azione / gate:** Revisione assistita svolta durante sviluppo, ma automazione integrale non attestata; non sostituire i test né inviare codice riservato. |
-| 5.3.1 | 🚧 Ricerca intelligente MySQL |  | P — Work in progress... — 20% | **Scopo originario:** Ricerca intelligente sugli snapshot MySQL con brand, categoria, budget, ranking, locale e mercato. **Valore aggiunto:** Filtraggio più utile e pertinente sui dati già disponibili, risposta rapida senza nuove richieste al provider. **Azione / gate:** Implementazione riscontrata nel sorgente ricostruito; verificare percorso effettivamente attivo, input, filtri, ranking, fallback e latenza. Non riscrivere il motore; vedere [gate](AVANZAMENTO-GATE.md). |
+| 5.3.1 | ✅ **Ricerca intelligente MySQL** | v3.7.46 (accettata 25/12/2026) | C/R | **Scopo originario:** Ricerca intelligente sugli snapshot MySQL con brand, categoria, budget, ranking, locale e mercato. **Valore aggiunto:** Filtraggio più utile e pertinente sui dati già disponibili, risposta rapida senza nuove richieste al provider. **Azione / gate:** 5/5 gate chiusi nel perimetro accettato: lettore SQL effettivo, prove pubbliche, regressioni e decisione esplicita sul limite del benchmark provider. Non riscrivere il motore; vedere [gate](AVANZAMENTO-GATE.md). |
 | 5.3.2 | ✅ **Directory brand** | v3.7.44.2–.44.3 | C | **Scopo originario:** Directory Brand, indice e pagina del singolo marchio con prodotti e contenuti autorizzati. **Valore aggiunto:** Nuovo percorso di discovery per marchio, orientamento, navigazione e accesso alle offerte pertinenti. **Azione / gate:** Collaudata nella famiglia .44; preservare indicizzazione corretta, lingua/market, stato vuoto, SEO e UI. |
 | 5.3.3 | ✅ **Schede dedicate ASIN** | v3.7.44.2–.45.x (rifiniture) | C | **Scopo originario:** Pagina dedicata per identificatore ASIN con gallery, informazioni consentite, recensioni se disponibili e CTA verso Amazon. **Valore aggiunto:** Accesso a maggiori dettagli, varianti, confronto e decisioni d’acquisto senza ridondanze o informazioni inventate. **Azione / gate:** Collaudata .44 e rifinita .45: preservare lightbox, miniature, titoli, link corretti, dati ammissibili e fallback se scaduti. |
 | 5.3.4 | ⏸️ *Coupon evoluti* |  | P — Sospeso | **Scopo originario:** Coupon evoluti: mostrare e permettere la copia di codici validi verificati, con condizioni/fonte autorizzata e possibile acquisizione automatica. **Valore aggiunto:** Facilitare il risparmio reale e ridurre codici scaduti o non validi. **Azione / gate:** Flusso automatico sospeso per decisione utente; percorso parziale esistente non equivale a fonte operativa. Verificare diritto e percorso già ammesso oppure formalizzare rinvio; nessuna riattivazione. |
