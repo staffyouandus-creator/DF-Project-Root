@@ -48,3 +48,5 @@ Ogni aggiornamento del progetto, inclusi fix, nuove funzionalità, modifiche UI,
 La documentazione è stata riorganizzata per preservare il significato tecnico senza pubblicare conversazioni integrali, link privati, allegati riservati, dati personali, credenziali, inventari operativi sensibili, procedure di accesso, archivi SQL, payload commerciali o algoritmi strategici. Le evidenze dettagliate e la matrice di provenienza rimangono in custodia privata. Non si autorizzano nuovi servizi, accessi o costi attraverso la sola documentazione.
 
 La storia Git precedente resta conservata. Nessun aggiornamento del dossier modifica runtime, schema dati, hosting o release. 
+
+**Audit anticipato 5.5:** 21%, inventario SEO live campionario acquisito; i miglioramenti semantici, cache, diagnostica e collaudi globali restano da consolidare. [Evidenze](QA-EVIDENZE.md). 5.4 ancora in collaudo.

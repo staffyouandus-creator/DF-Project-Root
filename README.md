@@ -44,3 +44,5 @@
 - Nessun deploy automatico, nessun accesso di CI ai dati privati o ai provider reali, budget incrementale €0.
 
 La chiusura architetturale e LKI non chiude automaticamente tutti i requisiti commerciali, di performance, privacy, accessibilità o UX del progetto di laurea. La roadmap distingue ciò che è verificato da ciò che richiede ancora evidenze.
+
+Audit 5.5 anticipato il 25/12 su richiesta owner: inventario SEO e precheck qualità acquisiti (21%, 5.4 ancora 85%). [Evidenze](docs/project/QA-EVIDENZE.md). Nessuna nuova release.

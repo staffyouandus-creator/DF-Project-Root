@@ -26,7 +26,7 @@ La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti 
 | 5.2 — AI-Native | ✅ Chiusa ridotta | 1 | 0 | 0 | 7 |
 | 5.3 — Evoluzione commerciale | ✅ Chiusa ridotta | 4 | 0 | 0 | 2 |
 | 5.4 — PWA e fidelizzazione | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ **85%** · residuo 15% | 2 | 2 | 0 | 0 |
-| 5.5 — Performance e qualità | 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ **17%** · residuo 83% | 0 | 3 | 3 | 0 |
+| 5.5 — Performance e qualità | 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ **21%** · residuo 79% | 0 | 3 | 3 | 0 |
 | 6 — Frontend definitivo | ○ Restyling da avviare | 1 | 1 | 3 | 0 |
 
 ### Checklist per fase
@@ -122,19 +122,19 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 </details>
 
 <details>
-<summary><img src="assets/roadmap-status/phase-5-5.svg" width="18" height="18" alt="☑︎"> 5.5 — Performance e qualità · 🚧 <strong>17%</strong> completato · conclusi: 0 · parziali: 3 · da avviare: 3 · fuori perimetro: 0</summary>
+<summary><img src="assets/roadmap-status/phase-5-5.svg" width="18" height="18" alt="☑︎"> 5.5 — Performance e qualità · 🚧 <strong>21%</strong> completato · conclusi: 0 · parziali: 3 · da avviare: 3 · fuori perimetro: 0</summary>
 
 #### Work in progress... — evidenze e residuo
 
-**5.5.2 — 🚧 SEO strutturata** · 🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ **25%** · (residuo 75% · 1/4 gate)
+**5.5.2 — 🚧 SEO strutturata** · 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ **50%** · (residuo 50% · 2/4 gate)
 
 **Già acquisiti:**
 
 - [x] Base SEO preesistente e parità delle pagine renderizzate documentate dopo il replatform.
+- [x] Sitemap e inventario URL/lingue verificati; 38 pagine campione, quattro alias e 404 controllati.
 
 **Da completare:**
 
-- [ ] Censire URL canonici, varianti linguistiche, sitemap, metadati, codici HTTP e redirect nelle diverse superfici.
 - [ ] Validare i dati strutturati rispetto ai contenuti realmente visibili e al ruolo di affiliato.
 - [ ] Documentare confronto SEO prima/dopo, regressioni ed esiti e approvare il perimetro globale.
 
@@ -220,7 +220,7 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 | ✅ **5.2 — AI-Native** | v3.7.43.5, perimetro ridotto; v3.7.44.1 Smart Titles | Chiusa ridotta per decisioni successive | Non riaprire automaticamente le sperimentazioni |
 | ✅ **5.3 — Evoluzione commerciale** | v3.7.44.2–v3.7.46 | Chiusa ridotta nel perimetro attivo approvato | Coupon sospesi e segnalazioni ritirate; non riaprire automaticamente |
 | 🚧 5.4 — PWA/Fidelizzazione | v3.7.45.1–v3.7.46, consolidata in parte | Work in progress... — 85% — Service Worker e preferiti conclusi; revoca, dedup e scadenze in laboratorio | Consegna reale notifica a schede chiuse, destinazione e accettazione del perimetro |
-| 🚧 5.5 — Performance/qualità |  | Work in progress... — 17% — In corso, non conclusa | Misure, audit SEO, errori, accessibilità, analytics e asset |
+| 🚧 5.5 — Performance/qualità |  | Work in progress... — 21% — Inventario SEO live campionario e precheck asset/accessibilità | Core Web Vitals, semantica SEO, errori, accessibilità globale, analytics e asset |
 | ○ *6 — Frontend definitivo* |  | Programmata | Mockup approvato, design system, regressioni |
 | ○ *7 — Collaudo conclusivo* |  | Da svolgere | Accettazione globale e dossier finale |
 
@@ -258,7 +258,7 @@ Legenda: **C** concluso nel perimetro accettato; **P** documentato o parzialment
 | 5.4.3 | ✅ **Preferiti sincronizzati** | v3.7.45.x → v3.7.46 (Account; sincronizzazione confermata 25/12/2026) | C | **Scopo originario:** Preferiti autenticati sincronizzati tra dispositivi e sessioni, con intenti durevoli indipendenti dai dati temporanei del prodotto. **Valore aggiunto:** Ritrovare prodotti e preferenze anche se si cambia dispositivo o l’informazione commerciale è scaduta. **Azione / gate:** Account e separazione intenti/LKI consolidate; isolamento tra account e market verificato in fixture; sincronizzazione aggiunta/rimozione Edge e Chrome confermata dall’owner; correzione account-only accettata, nessuna mutazione da ospite. [Gate](AVANZAMENTO-GATE.md). |
 | 5.4.4 | 🚧 Alert personalizzati | v3.7.45.28 → v3.7.46 (LKI e UI) | C/P — Work in progress... — 80% | **Scopo originario:** Alert personalizzati per soglia prezzo, mercato e prodotto, configurazione/rimozione e verifica su osservazioni ammesse. **Valore aggiunto:** Permettere all’utente di seguire un obiettivo di prezzo senza perdere le soglie o presentare un dato scaduto come attuale. **Azione / gate:** LKI e UI soglie consolidate, scadenza quote osservata; scadenza e soglia verificate in fixture; hotfix expiry installato secondo owner, attendere notifica autorizzata reale, senza polling continuo. [Gate](AVANZAMENTO-GATE.md). |
 | 5.5.1 | ○ *Core Web Vitals* |  | A — Da avviare | **Scopo originario:** Misurare e migliorare Core Web Vitals (LCP, INP, CLS) con baseline e confronti ripetibili. **Valore aggiunto:** Ridurre ritardi percepiti, instabilità del layout e interazioni lente, migliorando la fruibilità. **Azione / gate:** Scelta delle superfici, misure lab/campo distinte, budget e confronto prima/dopo; nessuna percentuale o prestazione inventata. |
-| 5.5.2 | 🚧 SEO strutturata |  | P — Work in progress... — 25% | **Scopo originario:** Consolidare SEO tecnica e dati strutturati JSON-LD coerenti con ruolo affiliato e contenuto visibile; canonical, hreflang, sitemap e HTTP. **Valore aggiunto:** Facilitare comprensione e navigazione delle pagine da motori e utenti, senza promettere ranking. **Azione / gate:** Base SEO preesistente; audit complessivo e validazione delle singole superfici/lingue ancora residui. [Gate](AVANZAMENTO-GATE.md). |
+| 5.5.2 | 🚧 SEO strutturata |  | P — Work in progress... — 50% | **Scopo originario:** Consolidare SEO tecnica e dati strutturati JSON-LD coerenti con ruolo affiliato e contenuto visibile; canonical, hreflang, sitemap e HTTP. **Valore aggiunto:** Facilitare comprensione e navigazione delle pagine da motori e utenti, senza promettere ranking. **Azione / gate:** Inventario effettivo e precheck live campionario acquisiti; validazione semantica, allineamento breadcrumb/redirect, regressioni e accettazione ancora aperti. [Gate](AVANZAMENTO-GATE.md). |
 | 5.5.3 | 🚧 Monitoraggio errori |  | P — Work in progress... — 25% | **Scopo originario:** Monitorare errori PHP/JS con diagnostica sanificata, eventi utili, contesto minimo e controllo di accesso/retention. **Valore aggiunto:** Individuare regressioni e malfunzionamenti senza esporre credenziali, dati utente o commerciali. **Azione / gate:** Diagnostica esistente; completare inventario eventi, redazione, minimizzazione, sicurezza e prove di rilevazione. [Gate](AVANZAMENTO-GATE.md). |
 | 5.5.4 | 🚧 Browser e accessibilità | v3.7.46 (test browser eseguiti; accessibilità globale aperta) | P — Work in progress... — 50% | **Scopo originario:** Collaudi browser e accessibilità su interazioni, responsive, lingue, focus, tastiera, contrasto e semantica. **Valore aggiunto:** Ridurre regressioni visive/funzionali e rendere il portale utilizzabile da utenti e dispositivi diversi. **Azione / gate:** Suite Account e Next/parità superate; completare verifica globale dei percorsi, client e criteri di accessibilità. [Gate](AVANZAMENTO-GATE.md). |
 | 5.5.5 | ○ *Analytics first-party* |  | A — Da avviare | **Scopo originario:** Analytics first-party con statistiche aggregate, finalità chiare, consenso/revoca e privacy by design. **Valore aggiunto:** Misurare l’uso e la qualità del portale senza raccolta sproporzionata o dipendenza implicita da tracciamento di terzi. **Azione / gate:** L’eventuale tracciamento esistente non prova il requisito first-party. Definire metriche, minimizzazione, consenso e verifica prima di ogni adozione. |

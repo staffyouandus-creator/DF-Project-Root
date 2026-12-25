@@ -13,7 +13,7 @@ Per il dettaglio visivo, aprire il [cruscotto con checklist per fase](ROADMAP.md
 | ✅ **AI-Native (5.2, perimetro ridotto)** | Smart Product Titles Advanced e autocomplete; Gift Finder ritirato | Non riaprire automaticamente semantic search, AI pipeline o altre sperimentazioni |
 | ✅ **Evoluzione commerciale (5.3, perimetro ridotto)** | Brand, ASIN, simili e ricerca MySQL collaudati; coupon automatici sospesi, segnalazioni ritirate | Manutenzione e regressioni senza riaprire il perimetro |
 | 🚧 PWA, Account e Alert (5.4) | Work in progress... — 85% — Worker e preferiti conclusi; isolamento, revoca e scadenze collaudati localmente | Notifica reale a schede chiuse, apertura corretta e accettazione del perimetro |
-| 🚧 Performance e qualità (5.5) | Work in progress... — 17% — Fondazioni e suite già presenti; fase non conclusa | Baseline misurata, sicurezza, SEO, errori, accessibilità, analytics e asset propri |
+| 🚧 Performance e qualità (5.5) | Work in progress... — 21% — Inventario SEO e precheck asset/accessibilità acquisiti; fase non conclusa | Baseline misurata, sicurezza, SEO, errori, accessibilità, analytics e asset propri |
 | ○ *Frontend definitivo (6)* | Rifiniture precedenti non equivalgono a restyling globale | Mockup approvato, design system, parità funzionale |
 | ○ *Collaudo finale (7)* | Da svolgere | Accettazione globale, evidenze, dossier e kit finale |
 
