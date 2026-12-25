@@ -12,7 +12,7 @@ Per il dettaglio visivo, aprire il [cruscotto con checklist per fase](ROADMAP.md
 | ✅ **Interoperabilità (5.1)** | Risorse pubblicabili e contratti nel perimetro accettato | Manutenzione e regressioni |
 | ✅ **AI-Native (5.2, perimetro ridotto)** | Smart Product Titles Advanced e autocomplete; Gift Finder ritirato | Non riaprire automaticamente semantic search, AI pipeline o altre sperimentazioni |
 | ✅ **Evoluzione commerciale (5.3, perimetro ridotto)** | Brand, ASIN, simili e ricerca MySQL collaudati; coupon automatici sospesi, segnalazioni ritirate | Manutenzione e regressioni senza riaprire il perimetro |
-| 🚧 PWA, Account e Alert (5.4) | Work in progress... — 53% — Intenti e LKI consolidate, aggiornamento su richiesta | Verificare quota, ciclo notifica, revoca e sincronizzazione |
+| 🚧 PWA, Account e Alert (5.4) | Work in progress... — 74% — Worker, isolamento, revoca e scadenze collaudati localmente | Installazione hotfix, attivazione e sincronizzazione live, notifica reale o deroga esplicita |
 | 🚧 Performance e qualità (5.5) | Work in progress... — 17% — Fondazioni e suite già presenti; fase non conclusa | Baseline misurata, sicurezza, SEO, errori, accessibilità, analytics e asset propri |
 | ○ *Frontend definitivo (6)* | Rifiniture precedenti non equivalgono a restyling globale | Mockup approvato, design system, parità funzionale |
 | ○ *Collaudo finale (7)* | Da svolgere | Accettazione globale, evidenze, dossier e kit finale |
@@ -23,7 +23,7 @@ I 34 requisiti sono classificati nella [matrice](ROADMAP.md): **9 C**, **2 C/R**
 
 ## 2. Sequenza operativa raccomandata
 
-**Ciclo concluso owner:** [audit globale sorgenti](PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md). Ciclo snellimento v3.7.46 accettato e concluso dall’owner il 24 dicembre 2026 alle 20:06 CET: 1.595 file source-only. Ritiro dei dati legacy completato, coordinamento protetto; compattazione MySQL verificata senza variazioni logiche o cancellazioni. 5.3.1 conclusa e accettata 25/12. Correzione localizzazione Search/Compare prima di 5.4. [6.2 Lucide](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) 4/4 accettato. Preflight obbligatorio.
+**Ciclo concluso owner:** [audit globale sorgenti](PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md). Ciclo snellimento v3.7.46 accettato e concluso dall’owner il 24 dicembre 2026 alle 20:06 CET: 1.595 file source-only. Ritiro dei dati legacy completato, coordinamento protetto; compattazione MySQL verificata senza variazioni logiche o cancellazioni. 5.3.1 conclusa e accettata 25/12. Correzione localizzazione Search/Compare e titoli accettata alle 08:42; 5.4 in collaudo. [6.2 Lucide](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) 4/4 accettato. Preflight obbligatorio.
 
 | Priorità | Lavoro | Gate / risultato verificabile |
 |---|---|---|
@@ -66,4 +66,4 @@ Queste sono **proposte di metodo o mitigazioni** collegate alle priorità già a
 
 ## 5. Per la prossima sessione
 
-Prima di qualsiasi nuova release, leggere baseline/checkpoint, roadmap corrente, [verifiche residue](QA-EVIDENZE.md), [rischi](AUDIT-COMPLETEZZA-2026-12-23.md), [protocollo](PROTOCOLLO-AGGIORNAMENTI.md). Il requisito [6.2 Lucide](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) è concluso e accettato; audit globale sorgenti concluso; 5.3.1 conclusa nel perimetro approvato; riprendere P1 dalla 5.4 dopo la correzione localizzazione richiesta. Non è autorizzata una modifica del runtime o il restyling generale. Riutilizzare test ed evidenze attendibili; non riaprire C/LKI o replatform solo per cambiare nomi. Ogni gate deve avere esito, limite o decisione esplicita, non una percentuale presunta.
+Prima di qualsiasi nuova release, leggere baseline/checkpoint, roadmap corrente, [verifiche residue](QA-EVIDENZE.md), [rischi](AUDIT-COMPLETEZZA-2026-12-23.md), [protocollo](PROTOCOLLO-AGGIORNAMENTI.md). Il requisito [6.2 Lucide](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) è concluso e accettato; audit globale sorgenti concluso; 5.3.1 conclusa nel perimetro approvato; proseguire soltanto con i residui 5.4 dopo il collaudo di laboratorio. Non è autorizzata una modifica del runtime o il restyling generale. Riutilizzare test ed evidenze attendibili; non riaprire C/LKI o replatform solo per cambiare nomi. Ogni gate deve avere esito, limite o decisione esplicita, non una percentuale presunta.
