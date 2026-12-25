@@ -2,7 +2,9 @@
 
 22 dicembre 2026. Versione stabile consegnata e accettata come riferimento dall'owner. Il rilascio operativo e le prove dettagliate rimangono negli archivi privati dell'owner, non in questo repository pubblico. Il checkpoint non è un installatore.
 
-**Riferimento corrente consolidato 24 dicembre 2026:** Ciclo snellimento v3.7.46 accettato e concluso dall’owner il 24 dicembre 2026 alle 20:06 CET: 1.595 file source-only. Ritiro dei dati legacy completato, coordinamento protetto; compattazione MySQL verificata senza variazioni logiche o cancellazioni. Riprendere 5.3.1 — ricerca intelligente MySQL, 20% (1/5 gate), poi 5.4. Pin privato `8a73c6142f246696f54a815468e77896eeced0c6`, tree `d4cf9c207f134063ce3312d8c370b5a2d4bbabc4`. Admin Center 08 (1.673 file) resta checkpoint storico. <br>Ciclo chiuso: [consolidamento architetturale e inventario MySQL](../../docs/project/PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md). La storia seguente mantiene lo stato e le evidenze alle date originarie.
+**Riferimento corrente (25 dicembre 2026):** hotfix NL/PL installato secondo conferma owner. Pin privato accettato `a16fda37879de376a587a79a364c78dcd29173a0`, tree `29ab1f280483b286d026140ad654c4bdd78d0565`. 1.595 sorgenti, versione v3.7.46 invariata; il collaudo operativo resta aperto.
+
+**Riferimento consolidato precedente (24 dicembre 2026):** Ciclo snellimento v3.7.46 accettato e concluso dall’owner il 24 dicembre 2026 alle 20:06 CET: 1.595 file source-only. Ritiro dei dati legacy completato, coordinamento protetto; compattazione MySQL verificata senza variazioni logiche o cancellazioni. Riprendere 5.3.1 — ricerca intelligente MySQL, 20% (1/5 gate), poi 5.4. Pin privato `8a73c6142f246696f54a815468e77896eeced0c6`, tree `d4cf9c207f134063ce3312d8c370b5a2d4bbabc4`. Admin Center 08 (1.673 file) resta checkpoint storico. <br>Ciclo chiuso: [consolidamento architetturale e inventario MySQL](../../docs/project/PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md). La storia seguente mantiene lo stato e le evidenze alle date originarie.
 
 ## Risultato
 
@@ -143,3 +145,7 @@ Alle 20:06 CET il proprietario conferma installazione della patch e rimozione de
 ## Addendum 24 dicembre — 5.3.1: candidata hotfix NL/PL
 
 La baseline accettata non cambia. Collaudo di laboratorio e correzione mirata documentati in [QA](../../docs/project/QA-EVIDENZE.md#5-3-1-hotfix-nl-pl--laboratorio) e [registro](../../CHANGELOG.md). Patch privata non installata, nessun gate incrementato.
+
+## 25 dicembre 2026 — conferma installazione hotfix NL/PL
+
+Il 25 dicembre 2026 alle 07:20 CET il proprietario conferma l'installazione dell'hotfix NL/PL v3.7.46. Una sola sostituzione, 1.595 sorgenti, zero aggiunte/rimozioni; versione applicativa invariata. Il pin privato accettato è `a16fda37879de376a587a79a364c78dcd29173a0`, source tree `29ab1f280483b286d026140ad654c4bdd78d0565`. La conferma è di installazione, non verifica autonoma dell'hosting o del percorso live. 5.3.1 resta 20% (1/5 gate): prossimo passo lettura della configurazione e delle metriche effettive, poi verifica controllata di fallback, filtri, casi vuoti/scaduti, conteggi e prestazioni. Nessuna chiamata Amazon aggiuntiva non autorizzata, modifica DB, quote, cron, frontend, deploy automatico o costo.

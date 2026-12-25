@@ -2,6 +2,10 @@
 
 Registro incrementale canonico del progetto DealFinder. Ogni aggiornamento successivo è registrato qui secondo il [protocollo permanente](docs/project/PROTOCOLLO-AGGIORNAMENTI.md). La cronologia precedente è preservata nel [dossier](docs/project/CRONOLOGIA.md), nei checkpoint e nella storia Git. Le versioni del portale non cambiano per aggiornamenti solamente documentali.
 
+## 25 dicembre 2026 — hotfix NL/PL: installazione confermata
+
+Il 25 dicembre 2026 alle 07:20 CET il proprietario conferma l'installazione dell'hotfix NL/PL v3.7.46. Una sola sostituzione, 1.595 sorgenti, zero aggiunte/rimozioni; versione applicativa invariata. Il pin privato accettato è `a16fda37879de376a587a79a364c78dcd29173a0`, source tree `29ab1f280483b286d026140ad654c4bdd78d0565`. La conferma è di installazione, non verifica autonoma dell'hosting o del percorso live. 5.3.1 resta 20% (1/5 gate): prossimo passo lettura della configurazione e delle metriche effettive, poi verifica controllata di fallback, filtri, casi vuoti/scaduti, conteggi e prestazioni. Nessuna chiamata Amazon aggiuntiva non autorizzata, modifica DB, quote, cron, frontend, deploy automatico o costo.
+
 ## 24 dicembre 2026 — hotfix validazione mercati NL/PL e collaudo 5.3.1 (candidata)
 
 Riprodotto in laboratorio il rifiuto della ricerca iniziale per i mercati NL/PL prima del fornitore; correzione mirata, una sola sostituzione, nessuna aggiunta o rimozione. Il frontend, il manifest v3.7.46 e le politiche di ammissione non cambiano. Patch e rollback privati verificati, non installati né accettati sul sito. Collaudo sintetico e MySQL isolato 8.0.45 in modalità offline, con collegamento PHP riprodotto su risultati reali del motore (non una sessione PDO diretta). Nessun accesso Amazon, dati reali o hosting. [Evidenze e limiti](docs/project/QA-EVIDENZE.md#5-3-1-hotfix-nl-pl--laboratorio). 5.3.1 resta 20% (1/5 gate): verifiche operative e misure effettive residue, 34 requisiti originari / 45 gate invariati. Nessun nuovo numero di versione fino al consolidamento organico.

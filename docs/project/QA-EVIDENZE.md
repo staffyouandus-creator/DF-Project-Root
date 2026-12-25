@@ -4,6 +4,10 @@
 
 Il progetto separa collaudo statico, test di contratti/componenti, test integrati con fixture, parità delle superfici renderizzate, collaudo di infrastruttura e verifica operativa esplicitamente autorizzata. Un test sintetico verde dimostra il comportamento del caso testato, non l'equivalenza con marketplace, rete, account, database o notifiche in produzione. Le prove storiche possono riferirsi a versioni diverse: non sommare conteggi sovrapposti o parzialmente ripetuti.
 
+## 25 dicembre 2026 — conferma installazione hotfix NL/PL
+
+Il 25 dicembre 2026 alle 07:20 CET il proprietario conferma l'installazione dell'hotfix NL/PL v3.7.46. Una sola sostituzione, 1.595 sorgenti, zero aggiunte/rimozioni; versione applicativa invariata. Il pin privato accettato è `a16fda37879de376a587a79a364c78dcd29173a0`, source tree `29ab1f280483b286d026140ad654c4bdd78d0565`. La conferma è di installazione, non verifica autonoma dell'hosting o del percorso live. 5.3.1 resta 20% (1/5 gate): prossimo passo lettura della configurazione e delle metriche effettive, poi verifica controllata di fallback, filtri, casi vuoti/scaduti, conteggi e prestazioni. Nessuna chiamata Amazon aggiuntiva non autorizzata, modifica DB, quote, cron, frontend, deploy automatico o costo.
+
 ## 5.3.1 hotfix NL/PL — laboratorio
 
 - PHP nativo 8.4.27: 623/623 file parse; PHP WASM 8.0.30 e 8.4.28: 630/630 controlli di fixture, 274/274 controlli del percorso endpoint candidato. Baseline: 80 rifiuti inaspettati NL/PL, 190 tracce dei cinque mercati restanti identiche prima/dopo. Batch Compare: 213/213 verifiche con provider e conversione sintetici.
