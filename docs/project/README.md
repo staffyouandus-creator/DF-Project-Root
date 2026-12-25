@@ -4,7 +4,7 @@
 
 DealFinder è un portale web multilingue orientato alla ricerca, alla comparazione e alla scoperta di prodotti e offerte, sviluppato nel contesto di un progetto di tesi. Il dossier racconta l'evoluzione, il perimetro funzionale, le decisioni di progettazione, i risultati documentati e gli interventi residui. Non è un pacchetto da installare né una pubblicazione della tesi integrale.
 
-**Prossimo intervento:** 5.4 all’85%; correzioni scadenza alert e preferiti account installate e worker/sincronizzazione confermati dall’owner. Resta notifica reale, destinazione e accettazione del perimetro. 5.3.1 resta chiusa 5/5 nel perimetro approvato (C/R).
+**Prossimo intervento:** 5.5 Performance e qualità (21%); 5.4 chiusa al 100%, 19/19 gate dopo consegna reale con schede chiuse e destinazione Amazon confermate. 5.3.1 resta chiusa 5/5 nel perimetro approvato (C/R).
 
 ## Guida alla lettura
 
@@ -49,4 +49,4 @@ La documentazione è stata riorganizzata per preservare il significato tecnico s
 
 La storia Git precedente resta conservata. Nessun aggiornamento del dossier modifica runtime, schema dati, hosting o release. 
 
-**Audit anticipato 5.5:** 21%, inventario SEO live campionario acquisito; i miglioramenti semantici, cache, diagnostica e collaudi globali restano da consolidare. [Evidenze](QA-EVIDENZE.md). 5.4 ancora in collaudo.
+**Audit anticipato 5.5:** 21%, inventario SEO live campionario acquisito; i miglioramenti semantici, cache, diagnostica e collaudi globali restano da consolidare. [Evidenze](QA-EVIDENZE.md). 5.4 oggi conclusa.

@@ -8,7 +8,7 @@
 
 **[Ripartire senza chat](docs/project/RIPARTENZA-SENZA-CHAT.md)** · **[Quadro d’insieme](docs/project/QUADRO-AVANZAMENTO.md)** · [Audit di completezza](docs/project/AUDIT-COMPLETEZZA-2026-12-23.md) · [Funzionalità da preservare](docs/project/REGISTRO-FUNZIONALITA.md)
 
-**Ciclo concluso:** [audit e razionalizzazione sorgenti](docs/project/PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md). Ciclo snellimento v3.7.46 accettato e concluso dall’owner il 24 dicembre 2026 alle 20:06 CET: 1.595 file source-only. Ritiro dei dati legacy completato, coordinamento protetto; compattazione MySQL verificata senza variazioni logiche o cancellazioni. 5.3.1 chiusa 5/5 nel perimetro approvato il 25 dicembre; hotfix localizzazione Search/Compare e titoli Search accettato dall’owner; 5.4 all’85%, correzioni scadenza alert e preferiti account installate secondo owner; worker e sincronizzazione conclusi, ultima prova push reale aperta. [6.2 Lucide](docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md) 4/4 accettato.
+**Ciclo concluso:** [audit e razionalizzazione sorgenti](docs/project/PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md). Ciclo snellimento v3.7.46 accettato e concluso dall’owner il 24 dicembre 2026 alle 20:06 CET: 1.595 file source-only. Ritiro dei dati legacy completato, coordinamento protetto; compattazione MySQL verificata senza variazioni logiche o cancellazioni. 5.3.1 chiusa 5/5 nel perimetro approvato il 25 dicembre; hotfix localizzazione Search/Compare e titoli Search accettato dall’owner; 5.4 conclusa 100% (19/19 gate); notifica reale a schede chiuse e destinazione Amazon confermate il 25/12. [6.2 Lucide](docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md) 4/4 accettato.
 
 ## Stato corrente
 
@@ -45,4 +45,6 @@
 
 La chiusura architetturale e LKI non chiude automaticamente tutti i requisiti commerciali, di performance, privacy, accessibilità o UX del progetto di laurea. La roadmap distingue ciò che è verificato da ciò che richiede ancora evidenze.
 
-Audit 5.5 anticipato il 25/12 su richiesta owner: inventario SEO e precheck qualità acquisiti (21%, 5.4 ancora 85%). [Evidenze](docs/project/QA-EVIDENZE.md). Nessuna nuova release.
+Audit 5.5 anticipato il 25/12 su richiesta owner: inventario SEO e precheck qualità acquisiti (21%, mentre 5.4 era in collaudo). [Evidenze](docs/project/QA-EVIDENZE.md). Nessuna nuova release.
+
+**Chiusura 5.4:** consegna reale, destinazione e deduplicazione del campione confermate; prossimo intervento 5.5 (21%). [Evidenze](docs/project/QA-EVIDENZE.md).
