@@ -4,13 +4,13 @@
 
 DealFinder è un portale web multilingue orientato alla ricerca, alla comparazione e alla scoperta di prodotti e offerte, sviluppato nel contesto di un progetto di tesi. Il dossier racconta l'evoluzione, il perimetro funzionale, le decisioni di progettazione, i risultati documentati e gli interventi residui. Non è un pacchetto da installare né una pubblicazione della tesi integrale.
 
-**Prossimo intervento:** [audit completo e razionalizzazione sorgenti](PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md), dopo [chiusura Admin Center 08](CHIUSURA-ADMIN-CENTER-2026-12-24.md); 5.3.1 ricerca MySQL resta al 20% (1/5), da riprendere dopo audit/razionalizzazione, poi 5.4 residue.
+**Prossimo intervento:** hotfix localizzazione Search/Compare e titoli Search consegnato, in attesa di installazione e riscontro owner. La 5.3.1 è già chiusa 5/5 nel perimetro approvato (C/R); dopo l’accettazione dell’hotfix riprendere i gate residui della 5.4.
 
 ## Guida alla lettura
 
 | Documento | Utilizzo |
 |---|---|
-| [Audit globale sorgenti](PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md) | Nuovo prossimo intervento: censimento, conflitti, dipendenze, piano e QA prima di rimozioni |
+| [Audit globale sorgenti](PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md) | Intervento concluso: censimento, conflitti, dipendenze, piano e QA prima di rimozioni |
 | [Chiusura Admin Center 08](CHIUSURA-ADMIN-CENTER-2026-12-24.md) | Perimetro accettato, QA, baseline e ripresa 5.3.1 |
 | [Piano storico Admin Center](PIANO-PRIMO-INTERVENTO-ADMIN-CENTER.md) | Metodo approvato, intervento già concluso |
 | [Intervento concluso 6.2 — Lucide Icons](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) | Audit, mockup, test e accettazione del requisito concluso |
