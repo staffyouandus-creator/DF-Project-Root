@@ -16,7 +16,7 @@
 <!-- dashboard:begin -->
 ## Cruscotto di avanzamento
 
-> **34 requisiti originari** · ✅ **11 conclusi** (9 integrali + 2 in perimetro ridotto) · 🚧 8 parziali · ○ 6 da avviare · ⏸️ 1 sospeso · ↪ 6 ridimensionati · ❌ 2 esclusi.
+> **34 requisiti originari** · ✅ **13 conclusi** (11 integrali + 2 in perimetro ridotto) · 🚧 6 parziali · ○ 6 da avviare · ⏸️ 1 sospeso · ↪ 6 ridimensionati · ❌ 2 esclusi.
 
 La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti indicativi) riportano il valore esatto arrotondato e il residuo al 100%; non sono una stima delle ore. Un requisito parziale contribuisce alla percentuale anche se non ha ancora una spunta di chiusura. Il dettaglio espandibile separa le evidenze acquisite dal lavoro residuo. Un gate verificato sul codice o in laboratorio non equivale a una funzionalità collaudata in produzione. Per la fase 6 il restyling globale non è ancora avviato: le percentuali dei singoli interventi non costituiscono un avanzamento globale.
 
@@ -25,7 +25,7 @@ La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti 
 | 5.1 — Interoperabilità | ✅ Conclusa | 5 | 0 | 0 | 0 |
 | 5.2 — AI-Native | ✅ Chiusa ridotta | 1 | 0 | 0 | 7 |
 | 5.3 — Evoluzione commerciale | ✅ Chiusa ridotta | 4 | 0 | 0 | 2 |
-| 5.4 — PWA e fidelizzazione | 🟩🟩🟩🟩🟩🟩🟩⬜⬜⬜ **74%** · residuo 26% | 0 | 4 | 0 | 0 |
+| 5.4 — PWA e fidelizzazione | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ **85%** · residuo 15% | 2 | 2 | 0 | 0 |
 | 5.5 — Performance e qualità | 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ **17%** · residuo 83% | 0 | 3 | 3 | 0 |
 | 6 — Frontend definitivo | ○ Restyling da avviare | 1 | 1 | 3 | 0 |
 
@@ -83,21 +83,14 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 </details>
 
 <details>
-<summary><img src="assets/roadmap-status/phase-5-4.svg" width="18" height="18" alt="☑︎"> 5.4 — PWA e fidelizzazione · 🚧 <strong>74%</strong> completato · conclusi: 0 · parziali: 4 · da avviare: 0 · fuori perimetro: 0</summary>
+<summary><img src="assets/roadmap-status/phase-5-4.svg" width="18" height="18" alt="☑︎"> 5.4 — PWA e fidelizzazione · 🚧 <strong>85%</strong> completato · conclusi: 2 · parziali: 2 · da avviare: 0 · fuori perimetro: 0</summary>
+
+#### Conclusi nel perimetro accettato
+
+- 5.4.1 — ✅ **Service Worker** · Famiglia v3.7.45; consolidata v3.7.46 (C)
+- 5.4.3 — ✅ **Preferiti sincronizzati** · v3.7.45.x → v3.7.46 (Account; sincronizzazione confermata 25/12/2026) (C)
 
 #### Work in progress... — evidenze e residuo
-
-**5.4.1 — 🚧 Service Worker** · 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ **75%** · (residuo 25% · 3/4 gate)
-
-**Già acquisiti:**
-
-- [x] Service Worker già implementato e versionato; cache limitata alle risorse proprie consentite.
-- [x] Esclusione dalla cache delle pagine commerciali e personalizzate già riscontrata nel sorgente.
-- [x] Collaudare installazione, aggiornamento, invalidazione della cache, uso offline consentito e ritorno online nel browser.
-
-**Da completare:**
-
-- [ ] Confermare l'attivazione sulla versione installata e sui client compatibili, senza regressioni sulle sezioni riservate.
 
 **5.4.2 — 🚧 Web Push e VAPID** · 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ **60%** · (residuo 40% · 3/5 gate)
 
@@ -111,19 +104,6 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 
 - [ ] Verificare la consegna di una notifica autorizzata anche quando la pagina del sito è chiusa.
 - [ ] Verificare apertura della destinazione corretta, compatibilità dei browser, lingue e mercati, quindi approvare gli esiti.
-
-**5.4.3 — 🚧 Preferiti sincronizzati** · 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ **80%** · (residuo 20% · 4/5 gate)
-
-**Già acquisiti:**
-
-- [x] Preferiti persistenti anche quando le informazioni temporanee sul prodotto scadono.
-- [x] Sezione Account Center / Preferiti già presente e documentata nella famiglia .45–.46.
-- [x] Separazione fra preferiti e snapshot temporanei collaudata a livello locale, senza prova cross-device reale.
-- [x] Verificare autenticazione e isolamento dei preferiti fra account e mercati.
-
-**Da completare:**
-
-- [ ] Collaudare aggiunta, aggiornamento e rimozione sincronizzati fra due dispositivi o sessioni dello stesso account.
 
 **5.4.4 — 🚧 Alert personalizzati** · 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ **80%** · (residuo 20% · 4/5 gate)
 
@@ -239,7 +219,7 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 | ✅ **5.1 — Interoperabilità** | v3.7.42 | Conclusa nel perimetro approvato | Mantenere contratti e risorse consentite |
 | ✅ **5.2 — AI-Native** | v3.7.43.5, perimetro ridotto; v3.7.44.1 Smart Titles | Chiusa ridotta per decisioni successive | Non riaprire automaticamente le sperimentazioni |
 | ✅ **5.3 — Evoluzione commerciale** | v3.7.44.2–v3.7.46 | Chiusa ridotta nel perimetro attivo approvato | Coupon sospesi e segnalazioni ritirate; non riaprire automaticamente |
-| 🚧 5.4 — PWA/Fidelizzazione | v3.7.45.1–v3.7.46, consolidata in parte | Work in progress... — 74% — Worker, isolamento, revoca e scadenze verificati in laboratorio | Installazione hotfix e singolo collaudo live/accettazione del perimetro |
+| 🚧 5.4 — PWA/Fidelizzazione | v3.7.45.1–v3.7.46, consolidata in parte | Work in progress... — 85% — Service Worker e preferiti conclusi; revoca, dedup e scadenze in laboratorio | Consegna reale notifica a schede chiuse, destinazione e accettazione del perimetro |
 | 🚧 5.5 — Performance/qualità |  | Work in progress... — 17% — In corso, non conclusa | Misure, audit SEO, errori, accessibilità, analytics e asset |
 | ○ *6 — Frontend definitivo* |  | Programmata | Mockup approvato, design system, regressioni |
 | ○ *7 — Collaudo conclusivo* |  | Da svolgere | Accettazione globale e dossier finale |
@@ -273,10 +253,10 @@ Legenda: **C** concluso nel perimetro accettato; **P** documentato o parzialment
 | 5.3.4 | ⏸️ *Coupon evoluti* |  | P — Sospeso | **Scopo originario:** Coupon evoluti: mostrare e permettere la copia di codici validi verificati, con condizioni/fonte autorizzata e possibile acquisizione automatica. **Valore aggiunto:** Facilitare il risparmio reale e ridurre codici scaduti o non validi. **Azione / gate:** Flusso automatico sospeso per decisione utente; percorso parziale esistente non equivale a fonte operativa. Verificare diritto e percorso già ammesso oppure formalizzare rinvio; nessuna riattivazione. |
 | 5.3.5 | ❌ *Segnalazione offerte* |  | E — Escluso / ritirato | **Scopo originario:** Consentire agli utenti di segnalare offerte, con moderazione e limitazione delle richieste. **Valore aggiunto:** Potenziale contributo della comunità alla qualità e scoperta delle offerte. **Azione / gate:** Funzione pubblica esplicitamente ritirata per decisione utente e intervento confermato; preservare storico della decisione, non riaprire il modulo. |
 | 5.3.6 | ✅ **Prodotti simili** | Famiglia v3.7.44 | C | **Scopo originario:** Presentare alternative pertinenti e prodotti simili con informazioni attuali e ammissibili. **Valore aggiunto:** Agevolare confronto e discovery, senza obbligare l’utente a una nuova ricerca. **Azione / gate:** Collaudata famiglia .44; preservare rilevanza, non duplicazione, mercato, validità e fallback quando mancano dati. |
-| 5.4.1 | 🚧 Service Worker | Famiglia v3.7.45; consolidata v3.7.46 | C/P — Work in progress... — 75% | **Scopo originario:** Service Worker con gestione versionata delle risorse proprie e autorizzate della PWA, invalidazione e fallback. **Valore aggiunto:** Più resilienza e caricamento coerente degli asset, evitando cache non consentite. **Azione / gate:** Worker e vincoli di esclusione documentati; install/update, cache e offline verificati localmente; confermare attivazione sui client reali. Nessuna cache commerciale offline. [Gate](AVANZAMENTO-GATE.md). |
+| 5.4.1 | ✅ **Service Worker** | Famiglia v3.7.45; consolidata v3.7.46 | C | **Scopo originario:** Service Worker con gestione versionata delle risorse proprie e autorizzate della PWA, invalidazione e fallback. **Valore aggiunto:** Più resilienza e caricamento coerente degli asset, evitando cache non consentite. **Azione / gate:** Worker e vincoli di esclusione documentati; install/update, cache e offline verificati localmente; attivazione Edge confermata dall’owner e risorse pubbliche byte-identiche; nessuna attestazione di ogni client esistente. Nessuna cache commerciale offline. [Gate](AVANZAMENTO-GATE.md). |
 | 5.4.2 | 🚧 Web Push e VAPID | v3.7.45.4 (componenti Web Push; collaudo end-to-end ancora aperto) | P — Work in progress... — 60% | **Scopo originario:** Web Push tramite VAPID, sottoscrizioni con consenso, revoca, scadenze e consegna su client compatibili anche a pagina chiusa. **Valore aggiunto:** Notificare eventi pertinenti su richiesta dell’utente senza necessità di restare sul sito. **Azione / gate:** Componenti documentati; revoca, deduplicazione e scadenze verificate in fixture; resta consegna reale e accettazione client/locale. Non promettere consegna E2E non attestata. [Gate](AVANZAMENTO-GATE.md). |
-| 5.4.3 | 🚧 Preferiti sincronizzati | v3.7.45.x → v3.7.46 (Account; sincronizzazione da verificare) | C/P — Work in progress... — 80% | **Scopo originario:** Preferiti autenticati sincronizzati tra dispositivi e sessioni, con intenti durevoli indipendenti dai dati temporanei del prodotto. **Valore aggiunto:** Ritrovare prodotti e preferenze anche se si cambia dispositivo o l’informazione commerciale è scaduta. **Azione / gate:** Account e separazione intenti/LKI consolidate; isolamento tra account e market verificato in fixture; sincronizzazione reale fra sessioni da confermare. [Gate](AVANZAMENTO-GATE.md). |
-| 5.4.4 | 🚧 Alert personalizzati | v3.7.45.28 → v3.7.46 (LKI e UI) | C/P — Work in progress... — 80% | **Scopo originario:** Alert personalizzati per soglia prezzo, mercato e prodotto, configurazione/rimozione e verifica su osservazioni ammesse. **Valore aggiunto:** Permettere all’utente di seguire un obiettivo di prezzo senza perdere le soglie o presentare un dato scaduto come attuale. **Azione / gate:** LKI e UI soglie consolidate, scadenza quote osservata; scadenza e soglia verificate in fixture; hotfix expiry consegnato, attendere riscontro e notifica autorizzata reale, senza polling continuo. [Gate](AVANZAMENTO-GATE.md). |
+| 5.4.3 | ✅ **Preferiti sincronizzati** | v3.7.45.x → v3.7.46 (Account; sincronizzazione confermata 25/12/2026) | C | **Scopo originario:** Preferiti autenticati sincronizzati tra dispositivi e sessioni, con intenti durevoli indipendenti dai dati temporanei del prodotto. **Valore aggiunto:** Ritrovare prodotti e preferenze anche se si cambia dispositivo o l’informazione commerciale è scaduta. **Azione / gate:** Account e separazione intenti/LKI consolidate; isolamento tra account e market verificato in fixture; sincronizzazione aggiunta/rimozione Edge e Chrome confermata dall’owner; correzione account-only accettata, nessuna mutazione da ospite. [Gate](AVANZAMENTO-GATE.md). |
+| 5.4.4 | 🚧 Alert personalizzati | v3.7.45.28 → v3.7.46 (LKI e UI) | C/P — Work in progress... — 80% | **Scopo originario:** Alert personalizzati per soglia prezzo, mercato e prodotto, configurazione/rimozione e verifica su osservazioni ammesse. **Valore aggiunto:** Permettere all’utente di seguire un obiettivo di prezzo senza perdere le soglie o presentare un dato scaduto come attuale. **Azione / gate:** LKI e UI soglie consolidate, scadenza quote osservata; scadenza e soglia verificate in fixture; hotfix expiry installato secondo owner, attendere notifica autorizzata reale, senza polling continuo. [Gate](AVANZAMENTO-GATE.md). |
 | 5.5.1 | ○ *Core Web Vitals* |  | A — Da avviare | **Scopo originario:** Misurare e migliorare Core Web Vitals (LCP, INP, CLS) con baseline e confronti ripetibili. **Valore aggiunto:** Ridurre ritardi percepiti, instabilità del layout e interazioni lente, migliorando la fruibilità. **Azione / gate:** Scelta delle superfici, misure lab/campo distinte, budget e confronto prima/dopo; nessuna percentuale o prestazione inventata. |
 | 5.5.2 | 🚧 SEO strutturata |  | P — Work in progress... — 25% | **Scopo originario:** Consolidare SEO tecnica e dati strutturati JSON-LD coerenti con ruolo affiliato e contenuto visibile; canonical, hreflang, sitemap e HTTP. **Valore aggiunto:** Facilitare comprensione e navigazione delle pagine da motori e utenti, senza promettere ranking. **Azione / gate:** Base SEO preesistente; audit complessivo e validazione delle singole superfici/lingue ancora residui. [Gate](AVANZAMENTO-GATE.md). |
 | 5.5.3 | 🚧 Monitoraggio errori |  | P — Work in progress... — 25% | **Scopo originario:** Monitorare errori PHP/JS con diagnostica sanificata, eventi utili, contesto minimo e controllo di accesso/retention. **Valore aggiunto:** Individuare regressioni e malfunzionamenti senza esporre credenziali, dati utente o commerciali. **Azione / gate:** Diagnostica esistente; completare inventario eventi, redazione, minimizzazione, sicurezza e prove di rilevazione. [Gate](AVANZAMENTO-GATE.md). |

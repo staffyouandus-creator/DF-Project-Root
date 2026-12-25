@@ -12,14 +12,14 @@ Per il dettaglio visivo, aprire il [cruscotto con checklist per fase](ROADMAP.md
 | ✅ **Interoperabilità (5.1)** | Risorse pubblicabili e contratti nel perimetro accettato | Manutenzione e regressioni |
 | ✅ **AI-Native (5.2, perimetro ridotto)** | Smart Product Titles Advanced e autocomplete; Gift Finder ritirato | Non riaprire automaticamente semantic search, AI pipeline o altre sperimentazioni |
 | ✅ **Evoluzione commerciale (5.3, perimetro ridotto)** | Brand, ASIN, simili e ricerca MySQL collaudati; coupon automatici sospesi, segnalazioni ritirate | Manutenzione e regressioni senza riaprire il perimetro |
-| 🚧 PWA, Account e Alert (5.4) | Work in progress... — 74% — Worker, isolamento, revoca e scadenze collaudati localmente | Installazione hotfix, attivazione e sincronizzazione live, notifica reale o deroga esplicita |
+| 🚧 PWA, Account e Alert (5.4) | Work in progress... — 85% — Worker e preferiti conclusi; isolamento, revoca e scadenze collaudati localmente | Notifica reale a schede chiuse, apertura corretta e accettazione del perimetro |
 | 🚧 Performance e qualità (5.5) | Work in progress... — 17% — Fondazioni e suite già presenti; fase non conclusa | Baseline misurata, sicurezza, SEO, errori, accessibilità, analytics e asset propri |
 | ○ *Frontend definitivo (6)* | Rifiniture precedenti non equivalgono a restyling globale | Mockup approvato, design system, parità funzionale |
 | ○ *Collaudo finale (7)* | Da svolgere | Accettazione globale, evidenze, dossier e kit finale |
 
 La simbologia è la stessa della roadmap: ✅ concluso, 🚧 Work in progress..., ❌ escluso, ⏸️ sospeso, ○ da avviare, ↪ ridimensionato.
 
-I 34 requisiti sono classificati nella [matrice](ROADMAP.md): **9 C**, **2 C/R** (conclusi nel perimetro ridotto), 3 C/P, 6 P, 6 R, 6 A, 2 E. Le undici spunte comprendono due chiusure ridotte; non sono undici realizzazioni integrali. I 6 R non equivalgono a nuovi lavori già autorizzati. Non esiste una percentuale verificata delle ore di sviluppo residue. Le percentuali in corso sono la media dei gate documentati per requisiti attivi, secondo [AVANZAMENTO-GATE](AVANZAMENTO-GATE.md), non stime temporali.
+I 34 requisiti sono classificati nella [matrice](ROADMAP.md): **11 C**, **2 C/R** (conclusi nel perimetro ridotto), 1 C/P, 6 P, 6 R, 6 A, 2 E. Le tredici spunte comprendono due chiusure ridotte; non sono tredici realizzazioni integrali. I 6 R non equivalgono a nuovi lavori già autorizzati. Non esiste una percentuale verificata delle ore di sviluppo residue. Le percentuali in corso sono la media dei gate documentati per requisiti attivi, secondo [AVANZAMENTO-GATE](AVANZAMENTO-GATE.md), non stime temporali.
 
 ## 2. Sequenza operativa raccomandata
 
@@ -31,7 +31,7 @@ I 34 requisiti sono classificati nella [matrice](ROADMAP.md): **9 C**, **2 C/R**
 | ✅ 6.2 Lucide Icons | Inventario, uniformazione e integrazione approvata | 4/4 gate; QA sintetica e accettazione finale owner, [evidenze](PROSSIMO-INTERVENTO-6.2-LUCIDE.md) |
 | Chiuso — Admin Center 08 | Audit, mockup, implementazione incrementale e collaudo accettati | [Consolidamento](CHIUSURA-ADMIN-CENTER-2026-12-24.md); nessun gate aggiunto o chiuso implicitamente |
 | Priorità owner — audit globale sorgenti | Censimento, contratti, conflitti, duplicati, bridge e redirect | [Piano](PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md); solo lettura, prove prima di pulizia approvata; nessun gate nuovo |
-| P1 — 5.4 residue | Conservazione/expiry naturale LKI, limite manuale deciso, Web Push e sincronizzazione | [Gate QA](QA-EVIDENZE.md) con evidenze sintetiche/operative separate; niente nuove chiamate provider solo per collaudo grafico. Coupon automatico non riattivato; segnalazioni non riproposte |
+| P1 — 5.4 residue | Web Push reale e accettazione soglie; scadenza identità naturale live non osservata | [Gate QA](QA-EVIDENZE.md) con evidenze sintetiche/operative separate; niente nuove chiamate provider solo per collaudo grafico. Coupon automatico non riattivato; segnalazioni non riproposte |
 | P2 — 5.5 | Misurare prima di ottimizzare: runtime, query, CWV, SEO, errori, accessibilità, consenso e asset | Misure baseline/dopo su percorsi rappresentativi; obiettivi documentati; regressioni e rollback, nessun dato riservato pubblico |
 | P3 — 6 | Design system e frontend definitivo | Inventario componenti e preferenze già approvate, mockup prima del codice, demo sintetica, implementazione progressiva e 7 lingue |
 | P4 — 7 | Collaudo complessivo | Tutti i gate applicabili chiusi oppure deroga/ritiro esplicito, integrità patch e rollback, accettazione, documentazione finale |
