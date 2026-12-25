@@ -1,5 +1,10 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+
+## 25 dicembre 2026 — API e cache, rifiniture accettate alle 22:04 CET
+
+Sorgente accettato: `07ac0f12574dc9f666c44592e0867fbaf12e0b4a` (1.608 file); commit privato `1378d68074535703aad2ce91b9d7c558faacf5d0`. Report indipendenti, tab manutenzione cache, pannelli affiancati responsive, icone e titoli uniformati, aggiornamento lettura solo in Panoramica. Contatori e date in Budget e storico, azioni espanse con conferme inalterate. Test statici e guardie polling superati, collaudo visivo confermato dall’owner. Nessuna modifica ai gate, API, database o quote. [Registro dettagliato](docs/project/ESTENSIONI-ACCOUNT-ADMIN-2026-12-25.md).
+
 ## 25 dicembre 2026 — consolidamento Account/Admin accettato alle 21:27 CET
 
 **Aggiornamento corrente, 25/12/2026 ore 21:27 CET:** baseline v3.7.46 accettata dall’owner, 1.608 file source-only, pin privato `d631e3c59eb4856f79d717a8050cdd850938217b` (tree sorgente `cb0e36ec067f59659cd473379b710c05586f82d0`). 5.4 resta 100% (19/19), 5.5 resta 21%. Email e rinnovo LKI in modalità test; ricezione email, persistenza prezzo, limiti e UI verificati. Restano controllo del calendario interno dopo mezzanotte italiana e nuovo rilevamento automatico dopo 6 ore; attivazione generale solo dopo evidenze e autorizzazione. [Evidenze, decisioni e limiti](docs/project/ESTENSIONI-ACCOUNT-ADMIN-2026-12-25.md).
