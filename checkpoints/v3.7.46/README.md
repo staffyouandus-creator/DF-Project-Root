@@ -1,8 +1,10 @@
 # DealFinder — checkpoint v3.7.46 stabile
 
+**Aggiornamento corrente, 25/12/2026 ore 21:27 CET:** baseline v3.7.46 accettata dall’owner, 1.608 file source-only, pin privato `d631e3c59eb4856f79d717a8050cdd850938217b` (tree sorgente `cb0e36ec067f59659cd473379b710c05586f82d0`). 5.4 resta 100% (19/19), 5.5 resta 21%. Email e rinnovo LKI in modalità test; ricezione email, persistenza prezzo, limiti e UI verificati. Restano controllo del calendario interno dopo mezzanotte italiana e nuovo rilevamento automatico dopo 6 ore; attivazione generale solo dopo evidenze e autorizzazione. [Registro dettagliato](../../docs/project/ESTENSIONI-ACCOUNT-ADMIN-2026-12-25.md).
+
 22 dicembre 2026. Versione stabile consegnata e accettata come riferimento dall'owner. Il rilascio operativo e le prove dettagliate rimangono negli archivi privati dell'owner, non in questo repository pubblico. Il checkpoint non è un installatore.
 
-**Riferimento installato secondo owner (25 dicembre 2026, 14:47 CET):** v3.7.46 consolidata dopo collaudo reale 5.4, 1.595 sorgenti; tree 7af0954c9b9013192fbd4f1cbb01871fa6be799a, pin privato ac3ecab9c2cdd7cb5117207046d6b95199cea8f0. 5.4 chiusa 19/19; 5.3.1 conclusa nel perimetro approvato. Nessun accesso autonomo al filesystem FTP.
+**Riferimento precedente secondo owner (25 dicembre 2026, 14:47 CET):** v3.7.46 consolidata dopo collaudo reale 5.4, 1.595 sorgenti; tree 7af0954c9b9013192fbd4f1cbb01871fa6be799a, pin privato ac3ecab9c2cdd7cb5117207046d6b95199cea8f0. 5.4 chiusa 19/19; 5.3.1 conclusa nel perimetro approvato. Nessun accesso autonomo al filesystem FTP.
 
 **Riferimento consolidato precedente (24 dicembre 2026):** Ciclo snellimento v3.7.46 accettato e concluso dall’owner il 24 dicembre 2026 alle 20:06 CET: 1.595 file source-only. Ritiro dei dati legacy completato, coordinamento protetto; compattazione MySQL verificata senza variazioni logiche o cancellazioni. Riprendere 5.3.1 — ricerca intelligente MySQL, 20% (1/5 gate), poi 5.4. Pin privato `8a73c6142f246696f54a815468e77896eeced0c6`, tree `d4cf9c207f134063ce3312d8c370b5a2d4bbabc4`. Admin Center 08 (1.673 file) resta checkpoint storico. <br>Ciclo chiuso: [consolidamento architetturale e inventario MySQL](../../docs/project/PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md). La storia seguente mantiene lo stato e le evidenze alle date originarie.
 

@@ -1,5 +1,7 @@
 # Roadmap completa — percorso verso la conclusione
 
+**Aggiornamento corrente, 25/12/2026 ore 21:27 CET:** baseline v3.7.46 accettata dall’owner, 1.608 file source-only, pin privato `d631e3c59eb4856f79d717a8050cdd850938217b` (tree sorgente `cb0e36ec067f59659cd473379b710c05586f82d0`). 5.4 resta 100% (19/19), 5.5 resta 21%. Email e rinnovo LKI in modalità test; ricezione email, persistenza prezzo, limiti e UI verificati. Restano controllo del calendario interno dopo mezzanotte italiana e nuovo rilevamento automatico dopo 6 ore; attivazione generale solo dopo evidenze e autorizzazione. [Registro dettagliato](ESTENSIONI-ACCOUNT-ADMIN-2026-12-25.md).
+
 **Aggiornamento documentale:** 25 dicembre 2026, baseline v3.7.46. Il target operativo concordato è verso v3.7.48; la numerazione storica fino alla .49 è una previsione, non obbliga a creare una release in più. Il piano non aggiunge requisiti né anticipa nuove implementazioni.
 
 - [Roadmap originaria congelata (34 requisiti)](../ROADMAP-APPROVATA-2026-12-16.md): invariata.

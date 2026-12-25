@@ -1,5 +1,7 @@
 # Ripartire da DF-Project senza cronologia delle chat
 
+**Aggiornamento corrente, 25/12/2026 ore 21:27 CET:** baseline v3.7.46 accettata dall’owner, 1.608 file source-only, pin privato `d631e3c59eb4856f79d717a8050cdd850938217b` (tree sorgente `cb0e36ec067f59659cd473379b710c05586f82d0`). 5.4 resta 100% (19/19), 5.5 resta 21%. Email e rinnovo LKI in modalità test; ricezione email, persistenza prezzo, limiti e UI verificati. Restano controllo del calendario interno dopo mezzanotte italiana e nuovo rilevamento automatico dopo 6 ore; attivazione generale solo dopo evidenze e autorizzazione. [Registro dettagliato](ESTENSIONI-ACCOUNT-ADMIN-2026-12-25.md).
+
 **Scopo:** la repository canonica sia la fonte di conoscenza sufficiente per orientare un nuovo ciclo di sviluppo, anche quando le conversazioni precedenti non siano disponibili.
 
 **Importante:** DF-Project-Root è pubblico e intenzionalmente non contiene il motore operativo integrale. Per continuare davvero a modificare il portale e collaudare il codice senza regressioni usare il riferimento completo della baseline in DF-Project-Private privata, con accesso autorizzato; conservare anche il kit offline verificato come backup indipendente da GitHub. La repository pubblica non sostituisce un backup del sito o dei dati. Non eliminare le conversazioni o i file necessari prima di aver scaricato e verificato una copia del kit privato indipendente dalle chat.
