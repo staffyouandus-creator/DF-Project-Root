@@ -1,5 +1,13 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — v3.7.47.2 installata, v3.7.47.3 candidata
+- 19/19 sonde HTTP passive confermano l'installazione di .47.2, senza dichiarare una verifica manuale owner non acquisita.
+- Evoluzione autorizzata dei suggerimenti: snapshot per marketplace da autocomplete, fonte esplicita e scadenza, ingress firmato e disattivato senza configurazione privata; limite giornaliero e cadenza. Nessun aggiornamento on-demand all'apertura, nessuna dipendenza funzionale del portale, nessuna raccolta di cronologia utente; niente volumi o ranking ufficiali dichiarati. «Di tendenza» soltanto per 24 termini recenti di origine autocomplete; fallback editoriale «Ricerche suggerite». Il Worker è fornito separatamente; attivazione a cura dell'owner.
+- Pannello 640 px a viewport desktop con 6 colonne, mobile/medio e risultati digitati immutati. Bottoni newsletter e contatti: arancione storico ripristinato e coordinato, contrasto AA del testo preservato, geometria e animazione busta immutate. Placeholder: dissolvenza di 220 ms a ogni cambio, annullata su focus/input e disabilitata con movimento ridotto/contrasto forzato; nessun nuovo effetto sul pannello aperto.
+- Candidata privata 13ec547be06c46fd95d040b3e9e66fcb7fb1134c, tree ff7ee00e624134f9cc2407194ca2df5f2f5ec2a4, 1.672 sorgenti. Patch incrementale 21 file, 4 nuovi, nessuna cancellazione, 177.845 byte DOS/Windows, SHA256 dee078d38749f93967c40e02683126afb3e0dd46c40b1a5b69ab18573c8fea59; CRC e hash verificati.
+- QA PHP 8.0.30 5.922/5.922 (210 rendering), 72/72 scheduler fixture, 4/4 HTTP ingress, Worker 8/8 mock; 462/462 shell Next attive con payload immutati. Browser 72 scenari 1.889/1.889; verifiche mirate larghezza 521/521, colori 234/234, animazione 38/38; geometrie header chiuso 53/53. Sonda nominale isolata timeout senza retry; disponibilità effettiva dal sito e attivazione owner pendenti. Nessun deploy automatico, DB o modifica dei budget Creators.
+
+
 ## 26 dicembre 2026 — v3.7.47.1 installata, v3.7.47.2 candidata
 - Screenshot owner delle 16:56 con footer v3.7.47.1 e pannello aperto; 18/18 verifiche live passive. L’owner segnala alone interno e regressione della busta preesistente; chiede suggerimenti e card a rotazione.
 - Busta: osservazione della sezione anticipava l’animazione prima dell’ingresso del pulsante nella viewport. L’osservatore ora attende il pulsante al 50% di visibilità; click riavvia le keyframe esistenti, rispetto del movimento ridotto.
