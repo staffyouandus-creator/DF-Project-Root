@@ -1,6 +1,6 @@
 # Architettura attuale e confini
 
-**Checkpoint:** v3.7.46. Il modello scelto è **C — monolite modulare**. Le decisioni precedenti del POC Next.js e della fase di mirror SQL sono storiche; non corrispondono allo stato corrente.
+**Checkpoint architetturale storico:** v3.7.46; baseline di sviluppo corrente v3.7.47.6. Il modello scelto è **C — monolite modulare**. Le decisioni precedenti del POC Next.js e della fase di mirror SQL sono storiche; non corrispondono allo stato corrente.
 
 ## Panoramica logica
 

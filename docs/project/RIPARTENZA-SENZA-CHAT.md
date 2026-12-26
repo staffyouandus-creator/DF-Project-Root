@@ -1,6 +1,6 @@
 # Ripartire da DF-Project senza cronologia delle chat
 
-**Aggiornamento corrente, 26/12/2026 ore 19:21 CET:** v3.7.47.5 installata (14/14 viste, 4/4 asset byte-identici), pin privato 829a86c8bfbc88411a210083774971f40b7c877c, tree sorgente 480814399ba5efb9ce5d1f2bd0243279401703d9 (1.672 sorgenti). Worker attivato dall'owner; 7/7 mercati ancora editoriali al controllo delle 19:18, monitoraggio programmato. Candidata v3.7.47.6: parità esatta del focus dei campi Contatti rispetto a Search/Compare (bordo e alone arancione senza contorno aggiuntivo; tastiera e colori forzati conservati). Nessuna altra modifica grafica o funzionale. Tree sorgente adaf2317754cded68382d2978e0a7754f74adad9, 1.672 sorgenti, patch 11 file, 0 aggiunte, 0 cancellazioni. PHP 8.0.30 sintassi 2/2, 462 payload Next invariati e fingerprint riconciliati; 351/351 controlli in 12 scenari Chromium, markup reale acquisito e CSS locali, confronto computed border/box-shadow/outline con Search/Compare. Installazione manuale pendente. 6.5 C/R concluso nel perimetro mirato Smart Search 4/4, fase 6 100% (4/4 attivi; 6.3 escluso), 24/34 requisiti originari conclusi (21 integrali, 3 ridotti), 24/24 attivi accettati, 6 ridimensionati, 1 sospeso, 3 esclusi. Fase 7 collaudo complessivo ancora da avviare. Pulizia quattro asset obsoleti distinta, alias/rimozione non ancora confermati. CrUX 28/01/2027. Kit esclusivamente su richiesta. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/2eb76707fa51365c83d6d335c4bbd37766d39c94).
+**Aggiornamento corrente, 26/12/2026 ore 19:31 CET:** v3.7.47.6 accettata dall’owner alle 19:29; 16/16 route HTTP 200, versione e revisioni Smart Search corrette, 15/15 superfici con Contatti caricano nuovo CSS (Account non include il modulo), 5/5 asset byte-identici. Baseline privata c5c463005ce31ea8b588c0b962e8b76aed56d813, tree sorgente adaf2317754cded68382d2978e0a7754f74adad9, 1.672 file source-only integralmente ricostruiti e verificati. Parità focus Contatti/Search/Compare collaudata (351/351 controlli). Worker attivato dall’owner; 7/7 marketplace ancora editoriali al controllo, popolamento snapshot non attestato; monitoraggio passivo separato. Chiusura fase di sviluppo 6 nel perimetro approvato (6.3 escluso, 6.5 C/R 4/4, fase 6 100%); 24/34 requisiti originari conclusi (21 integrali, 3 ridotti), 24/24 attivi accettati, 6 ridimensionati, 1 sospeso, 3 esclusi; 0 parziali, 0 da avviare nella matrice. Fase 7 collaudo complessivo da avviare nella prossima conversazione, separata dai 34 requisiti; alias/rimozione quattro asset obsoleti non ancora confermati. CrUX 28/01/2027. Kit richiesto esplicitamente dall’owner, non installabile. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/fd010a51ecc59dd837ea931bb578095d0b62d61d).
 
 **Checkpoint precedente, 26/12/2026 ore 09:07 CET:** baseline v3.7.46 accettata dall’owner, 1.608 file source-only, pin privato `ccadd830e98bc41096f09cd081fdcb6b5bfdbe12` (tree sorgente `4bb5b3e623d8aa1dd28486608d4c9bf504d97e41`). Rifiniture Account Center/Configurazioni accettate: 43/43 casi PHP 8.0.30, 28/28 Chromium Account/Preferiti in sette lingue, 24/24 verifiche tab su tre larghezze e temi, in fixture; collaudo live riferito dall’owner. Tetti interni Europe/Rome verificati distinti da UTC; nuovi timestamp LKI e stato scheduler verificati in perimetro test. Email/rinnovo restano test fino a decisione separata. Nessun nuovo gate: 5.4 100% (19/19), 5.5 21%, SEO 50%. Prossimo intervento SEO. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/44ec5d244162e9b7c4862b65f2f9671259c0ab48).
 
@@ -16,8 +16,8 @@
 |---|---|
 | Repository canonica | [DF-Project-Root](https://github.com/staffyouandus-creator/DF-Project-Root): documentazione, decisioni, roadmap, storia e sottoinsiemi pubblicabili |
 | QA separata | [DF-Project-QA](https://github.com/staffyouandus-creator/DF-Project-QA): prove sintetiche, manifest e riferimenti immutabili |
-| Sorgente privato | [DF-Project-Private](https://github.com/staffyouandus-creator/DF-Project-Private): albero source-only v3.7.46 + Lucide + Account Center + Brand + Admin Center 08, snellimento e SQL-only commerciale accettati e riferimenti privati; storico separato e conservato, non deploy automatico |
-| Baseline di sviluppo v3.7.46 | Source-only consolidato: 1.610 file, catena dei delta, inventario/manifest e patch/rollback; non è una ROOT da installare |
+| Sorgente privato | [DF-Project-Private](https://github.com/staffyouandus-creator/DF-Project-Private): albero source-only v3.7.47.6, consolidamento, Smart Search e rifiniture accettate; riferimenti privati; storico separato e conservato, non deploy automatico |
+| Baseline di sviluppo v3.7.47.6 | Source-only consolidato: 1.672 file, inventario/manifest e patch; non è una ROOT da installare |
 | Ambiente reale | Hosting e configurazioni protette dell'owner; solo consultazione autorizzata per accertare la baseline realmente installata. Non inviare dati o credenziali alle repository pubbliche |
 | Backup reale separato | Copie ripristinabili autorizzate di configurazioni/dati previsti, rispetto diritti e retention; il kit non è un dump DB o backup FTP live |
 
@@ -27,14 +27,14 @@ Conservare il kit privato su un supporto proprio, con il suo checksum e le istru
 
 ### Accesso al sorgente completo
 
-**Pin corrente Private (accesso autorizzato):** 113819c524993a155c430fa1a3e8c87dcf9576b7 — v3.7.46, 1.665 sorgenti, tree f0640493390c9d52b63366fefa301c02f27109d4, branch accepted/v3.7.46-design-system-2026-12-26. Design System installato e accettato 14:47, 28/28 verifiche HTTP; pulizia asset separata, non confermata. Configurazioni e dati operativi esterni al sorgente.
+**Pin corrente Private (accesso autorizzato):** c5c463005ce31ea8b588c0b962e8b76aed56d813 — v3.7.47.6, 1.672 sorgenti, tree adaf2317754cded68382d2978e0a7754f74adad9, branch accepted/v3.7.47.6-continuity-2026-12-26. Configurazioni e dati operativi protetti, non confondere con ROOT live.
 
 Verificato il tree Git e la catena dei delta rispetto alla baseline locale con inventario SHA-256; sorgente completo in Private. Non occorre riallegare il kit se il nuovo ambiente ha accesso autorizzato a DF-Project-Private. Clonare la repository privata e verificare l’inventario corrente; il kit originale insieme ai delta accettati è riferimento offline, non installatore. Non trasferire file riservati in Root/QA. DF-Project-Private ha GitHub Actions disabilitate; un’eventuale CI privata deve essere valutata e autorizzata entro il budget.
 
 ## 2. Ordine di lettura obbligatorio per chi riprende
 
 1. [README Root](../../README.md), [AGENTS.md](../../AGENTS.md) e [CHANGELOG](../../CHANGELOG.md): riferimento corrente, vincoli e modifiche recenti.
-2. [Checkpoint v3.7.46](../../checkpoints/v3.7.46/README.md), [quadro d'insieme](QUADRO-AVANZAMENTO.md) e [roadmap](ROADMAP.md): punto di partenza e gate.
+2. [Checkpoint v3.7.47.6](../../checkpoints/v3.7.47.6/README.md), [quadro d'insieme](QUADRO-AVANZAMENTO.md) e [roadmap](ROADMAP.md): punto di partenza e gate.
 3. [Visione](VISIONE-E-REQUISITI.md), [decisioni](DECISIONI.md), [architettura](ARCHITETTURA.md), [registro funzionalità](REGISTRO-FUNZIONALITA.md), [UI/UX](UI-UX.md): cosa preservare e perché.
 4. [Audit](AUDIT-COMPLETEZZA-2026-12-23.md), [QA](QA-EVIDENZE.md), [operatività](OPERATIVITA.md), [protocollo](PROTOCOLLO-AGGIORNAMENTI.md): prove, criticità, separazione pubblico/privato, regole di rilascio.
 5. [Cronologia](CRONOLOGIA.md) e [roadmap congelata](../ROADMAP-APPROVATA-2026-12-16.md) per decisioni storiche; non trattare baseline candidate come attuali.
@@ -44,7 +44,7 @@ Verificato il tree Git e la catena dei delta rispetto alla baseline locale con i
 
 Il [ciclo Admin Center 08](CHIUSURA-ADMIN-CENTER-2026-12-24.md) e il successivo snellimento con SQL-only commerciale sono accettati. Concluso anche [consolidamento architetturale](PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md); 5.3.1 è ora chiusa in perimetro approvato. Usare il prompt dettagliato del prossimo kit privato.
 
-> Riprendi DealFinder dalla baseline installata v3.7.47.5 (pin privato 829a86c8bfbc88411a210083774971f40b7c877c, tree 480814399ba5efb9ce5d1f2bd0243279401703d9). Candidata v3.7.47.6 (tree adaf2317754cded68382d2978e0a7754f74adad9) da installare; Worker attivato, verifica popolamento pendente. Fase 6 conclusa nel perimetro attivo, fase 7 da avviare. Kit solo su richiesta.
+> Riprendi DealFinder dalla baseline accettata v3.7.47.6 (pin privato c5c463005ce31ea8b588c0b962e8b76aed56d813, tree adaf2317754cded68382d2978e0a7754f74adad9, 1.672 sorgenti). Worker attivato; verifica popolamento pendente. Fase 6 conclusa nel perimetro attivo; fase 7 collaudo globale da avviare. Kit soltanto su richiesta. Nessun deploy automatico.
 
 ## 4. Checklist di autonomia
 

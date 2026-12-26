@@ -23,7 +23,7 @@ Manutenzione schedulata a costo zero ove consentita, con separazione delle respo
 - [DF-Project-QA](https://github.com/staffyouandus-creator/DF-Project-QA): ambiente di collaudo pubblico separato, fixture e CI standard gratuita; nessun deploy.
 - [DF-Project-Private](https://github.com/staffyouandus-creator/DF-Project-Private), repository privata dei sorgenti completi source-only e riferimenti di release. La genealogia storica è preservata nel canonico e in rami separati; non ripubblicare archivi o oggetti storici perché erano pubblici. Nessun deploy automatico o CI privata implicita, conservare backup offline.
 
-In DF-Project-Private la baseline source-only corrente è 1.673 file, Admin Center 08 accettato 24 dicembre alle 12:23 CET, tree remoto e SHA locali verificati. Non backup FTP/live. I rami, tag e asset storici sono conservati; Actions private disattivate. Conservare kit completo in custodia privata e verificare precheck prima di ciascuna installazione manuale; niente deploy automatico.
+In DF-Project-Private la baseline source-only corrente è v3.7.47.6, 1.672 file, pin c5c463005ce31ea8b588c0b962e8b76aed56d813, tree adaf2317754cded68382d2978e0a7754f74adad9, verificati. Non backup FTP/live. I rami, tag e asset storici sono conservati; niente deploy automatico.
 
 Perimetro pubblico .46: 128 file originali autorizzati, più 80 file autonomi di adattamenti (138 candidati, con varianti consolidate), manifest e documentazione. Non installabili come ROOT. I dettagli del motore, i materiali strategici e tutti i dati privati restano fuori.
 

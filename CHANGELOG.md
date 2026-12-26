@@ -1,5 +1,11 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — v3.7.47.6 accettata e chiusura fase di sviluppo
+
+- Il proprietario conferma «sembra funzioni tutto» alle 19:29 CET e chiede kit di continuità completo. Controllo passivo: 16/16 route HTTP 200, 15/15 superfici con Contatti correttamente revisionate (Account non include il modulo), 5/5 asset byte-identici. Worker attivato ma popolamento commerciale dinamico ancora da verificare: 7/7 homepage editoriali al primo controllo. Nessun trigger né scrittura.
+- Baseline privata accettata: `c5c463005ce31ea8b588c0b962e8b76aed56d813`, tree source-only `adaf2317754cded68382d2978e0a7754f74adad9`, 1.672 file. Ricostruzione dalla baseline .46 e catena dei delta accettati verifica esattamente il tree remoto. Il sorgente completo NON è backup FTP/DB, né pacchetto da installare in produzione; nessuna chiave locale reale o dato live incluso.
+- Conclusa fase 6 ridotta, 24/24 requisiti attivi accettati; 6.3 escluso, coupon sospesi, nessuna riapertura di requisiti ridimensionati o esclusi. Fase 7 collaudo complessivo da avviare su nuova conversazione. Conservare monitoraggio Worker, evidenze campo CrUX e verifica alias asset obsoleti separati; non anticipare release future.
+
 ## 26 dicembre 2026 — v3.7.47.5 installata, v3.7.47.6 candidata
 
 - Installazione .47.5 verificata: 14/14 viste HTTP 200 con versione e revisioni, 4/4 asset byte-identici. Owner precisa che l’alone di focus dei campi Contatti deve essere identico a Search/Compare.
