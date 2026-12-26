@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — candidata browser e accessibilità
+
+- Candidata 11 sostituzioni (pin accettato invariato), nomi nativi, combobox/tastiera, contrasto e aree interattive localizzate. Baseline 14 scenari pubblici, 265 occorrenze axe; 18 scansioni finali Chromium 0 violazioni automatiche, 593 incomplete da valutare manualmente, sei verifiche focus, 2 Home PHP, otto flussi interattivi, 22/22 PHP, sette lingue Search. Firefox/WebKit non avviabili nel laboratorio; lettori di schermo reali non attestati. Nessuna dichiarazione globale WCAG o nuova chiamata provider. 5.5.4 50%, macro 5.5 58%, attesa installazione e accettazione del perimetro. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/fd22e32441ee833ebdf89083e28fda260b4f57f1).
+
 ## 26 dicembre 2026 — Core Web Vitals installati e collaudati
 
 - Owner conferma installazione e proseguimento; 20/20 controlli HTTP live senza forzare provider: sette superfici 200, sette asset byte-identici, Admin 401, app 403, alias HTTPS, tre Home ulteriori con preload coerente. Pin privato `97c7cc913ce5dccc485bfb70ac6d7a378042092f`, tree sorgente `31d3434a5e408758872e194694fa0973f396f352`, 1.610 file. 5.5.1 100% (4/4) nel perimetro collaudato, macro 5.5 58%. CrUX desktop origine, periodo prepatch 22/11–19/12: LCP p75 463 ms, CLS 0,00, INP N/D; mobile N/D. CDN 1/7 giorni, immutable annuale non attestato; LCP mobile replay 2.90→1.65 s distinta da campo. Follow-up dati campo 28/01/2027. Prossimo: browser e accessibilità. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/245ee00c7fbaa2d5b1d636e1c34c17cf5a488003).
