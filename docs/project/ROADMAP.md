@@ -1,6 +1,6 @@
 # Roadmap completa — percorso verso la conclusione
 
-**Aggiornamento corrente, 26/12/2026 ore 14:57 CET:** v3.7.46 accettata dall’owner 14:47 (patch Design System installata e funzionamento confermato), 1.665 sorgenti source-only, pin privato `113819c524993a155c430fa1a3e8c87dcf9576b7` (tree `f0640493390c9d52b63366fefa301c02f27109d4`). Design System 6.4 chiuso 100% (5/5): 520 equivalenze esatte, 52 replay Chromium, 462/462 Next attivi in PHP 8.0.30 e 28/28 sonde HTTP live (14 CSS byte-identici, 14 pagine con revisioni aggiornate, 7 lingue). Fase 6 al 60% (3/5 requisiti conclusi), 23/34 requisiti originari conclusi, di cui 2 in perimetro ridotto. 5.4 100% (19/19), 5.5 chiusa 100%, 5.3.1 C/R. 6.3 grafici e 6.5 restyling da avviare: owner richiede mockup prima di decidere; proposta SVG opzionale offline desktop/mobile validata, dati simulati, decisione pendente e nessuna implementazione. Preservare frontend identico: nessuna modifica grafica generale senza approvazione. Pulizia quattro asset obsoleti distinta, 404 alle sonde HEAD, alias e rimozione fisica non confermate. CrUX 28/01/2027. Kit esclusivamente su richiesta. Nessun deploy automatico, modifica DB o provider. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/98cf068045b51bdbff5783b9a1572744eb609e69).
+**Aggiornamento corrente, 26/12/2026 ore 15:00 CET:** v3.7.46 accettata dall’owner 14:47 (patch Design System installata e funzionamento confermato), 1.665 sorgenti source-only, pin privato `113819c524993a155c430fa1a3e8c87dcf9576b7` (tree `f0640493390c9d52b63366fefa301c02f27109d4`). Design System 6.4 chiuso 100% (5/5): 520 equivalenze esatte, 52 replay Chromium, 462/462 Next attivi in PHP 8.0.30 e 28/28 sonde HTTP live (14 CSS byte-identici, 14 pagine con revisioni aggiornate, 7 lingue). Fase 6 al 75% (3/4 requisiti attivi conclusi), 23/34 requisiti originari conclusi, di cui 2 in perimetro ridotto. 5.4 100% (19/19), 5.5 chiusa 100%, 5.3.1 C/R. 6.3 grafici escluso esplicitamente dall’owner alle 14:59, dopo visione mockup; non implementato, tabella e indicatore attuali invariati. 6.5 eventuale restyling unico requisito attivo residuo, da valutare senza alterazioni non approvate. Preservare frontend identico: nessuna modifica grafica generale senza approvazione. Pulizia quattro asset obsoleti distinta, 404 alle sonde HEAD, alias e rimozione fisica non confermate. CrUX 28/01/2027. Kit esclusivamente su richiesta. Nessun deploy automatico, modifica DB o provider. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/98cf068045b51bdbff5783b9a1572744eb609e69).
 
 **Checkpoint precedente, 25/12/2026 ore 22:04 CET:** baseline v3.7.46 accettata dall’owner, 1.608 file source-only, pin privato `1378d68074535703aad2ce91b9d7c558faacf5d0` (tree sorgente `07ac0f12574dc9f666c44592e0867fbaf12e0b4a`). 5.4 resta 100% (19/19), 5.5 resta 21%. Email e rinnovo LKI in modalità test; ricezione email, persistenza prezzo, limiti e UI verificati, incluse le rifiniture API e cache confermate dall’owner. Restano controllo del calendario interno dopo mezzanotte italiana e nuovo rilevamento automatico dopo 6 ore; attivazione generale solo dopo evidenze e autorizzazione. [Registro dettagliato](ESTENSIONI-ACCOUNT-ADMIN-2026-12-25.md).
 
@@ -20,7 +20,7 @@
 <!-- dashboard:begin -->
 ## Cruscotto di avanzamento
 
-> **34 requisiti originari** · ✅ **23 conclusi** (21 integrali + 2 in perimetro ridotto) · 🚧 0 parziali · ○ 2 da avviare · ⏸️ 1 sospeso · ↪ 6 ridimensionati · ❌ 2 esclusi.
+> **34 requisiti originari** · ✅ **23 conclusi** (21 integrali + 2 in perimetro ridotto) · 🚧 0 parziali · ○ 1 da avviare · ⏸️ 1 sospeso · ↪ 6 ridimensionati · ❌ 3 esclusi.
 
 La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti indicativi) riportano il valore esatto arrotondato e il residuo al 100%; non sono una stima delle ore. Un requisito parziale contribuisce alla percentuale anche se non ha ancora una spunta di chiusura. Il dettaglio espandibile separa le evidenze acquisite dal lavoro residuo. Un gate verificato sul codice o in laboratorio non equivale a una funzionalità collaudata in produzione.
 
@@ -31,7 +31,7 @@ La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti 
 | 5.3 — Evoluzione commerciale | ✅ Chiusa ridotta | 4 | 0 | 0 | 2 |
 | 5.4 — PWA e fidelizzazione | ✅ Conclusa | 4 | 0 | 0 | 0 |
 | 5.5 — Performance e qualità | ✅ Conclusa | 6 | 0 | 0 | 0 |
-| 6 — Frontend definitivo | 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ **60%** · residuo 40% | 3 | 0 | 2 | 0 |
+| 6 — Frontend definitivo | 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ **75%** · residuo 25% | 3 | 0 | 1 | 1 |
 
 ### Checklist per fase
 
@@ -113,7 +113,7 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 </details>
 
 <details>
-<summary><img src="assets/roadmap-status/phase-6.svg" width="18" height="18" alt="☑︎"> 6 — Frontend definitivo · 🚧 <strong>60%</strong> completato · conclusi: 3 · parziali: 0 · da avviare: 2 · fuori perimetro: 0</summary>
+<summary><img src="assets/roadmap-status/phase-6.svg" width="18" height="18" alt="☑︎"> 6 — Frontend definitivo · 🚧 <strong>75%</strong> completato · conclusi: 3 · parziali: 0 · da avviare: 1 · fuori perimetro: 1</summary>
 
 #### Conclusi nel perimetro accettato
 
@@ -123,8 +123,11 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 
 #### Da avviare
 
-- [ ] 6.3 — ○ *Grafici SVG / Chart.js*: Definire dati ammissibili, correttezza, accessibilità e possibilità di fallback; niente storico prezzi o nuovi dataset.
 - [ ] 6.5 — ○ *Restyling DealSeek-inspired*: Proporre e approvare mockup/design system prima delle modifiche generali; verificare tutte le funzioni esistenti, sette lingue, accessibilità e parità.
+
+#### Sospesi, ridimensionati o esclusi
+
+- 6.3 — ❌ *Grafici SVG / Chart.js*: Owner esclude esplicitamente 26/12 ore 14:59 dopo mockup desktop/mobile; dati comparativi già disponibili nella tabella e indicatore esistenti, grafico ridondante. Nessuna implementazione, nessun nuovo storico/dataset.
 
 </details>
 
@@ -147,7 +150,7 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 | ✅ **5.3 — Evoluzione commerciale** | v3.7.44.2–v3.7.46 | Chiusa ridotta nel perimetro attivo approvato | Coupon sospesi e segnalazioni ritirate; non riaprire automaticamente |
 | ✅ **5.4 — PWA/Fidelizzazione** | v3.7.45.1–v3.7.46 | Conclusa nel perimetro accettato — 100%, 19/19 gate | Preservare consenso, TTL, deduplicazione, destinazione e prestazioni |
 | ✅ **5.5 — Performance/qualità** | v3.7.46 | Conclusa nel perimetro accettato — 100%, tutti e sei i requisiti chiusi | Preservare qualità, consenso, accessibilità e monitoraggio campo |
-| 🚧 6 — Frontend definitivo |  | Work in progress... — 60% — Radix, Lucide e Design System accettati | 6.3 grafici e 6.5 decisione restyling; pausa richiesta owner |
+| 🚧 6 — Frontend definitivo |  | Work in progress... — 75% — Radix, Lucide e Design System accettati | 6.3 escluso; 6.5 decisione restyling, nessuna modifica grafica non approvata |
 | ○ *7 — Collaudo conclusivo* |  | Da svolgere | Accettazione globale e dossier finale |
 
 La transizione C (.24–.27) e la risoluzione LKI (.28 e .46) sono attività di consolidamento trasversali concluse nel loro perimetro. La loro chiusura non chiude automaticamente 5.3, 5.4 o 5.5.
@@ -191,7 +194,7 @@ Legenda: **C** concluso nel perimetro accettato; **P** documentato o parzialment
 | 5.5.6 | ✅ **Ottimizzazione immagini proprie** | v3.7.46 (accettata 13:26 CET) | C — Concluso | **Scopo originario:** Ottimizzare solo immagini e asset proprietari/autorizzati con dimensioni e formati come WebP/AVIF quando opportuno. **Valore aggiunto:** Ridurre peso e tempi di caricamento mantenendo qualità visiva e responsive. **Azione / gate:** Inventario 693 raster, 43 varianti di 22 creatività proprie, originali invariati; QA responsive, byte, LCP replay e 462/462 export Next. Installata, 80/80 controlli live e sei superfici Next verificate; accettazione owner 13:26 CET. [Gate](AVANZAMENTO-GATE.md). |
 | 6.1 | ✅ **Radix UI** | v3.7.46 (pilota Home accettato) | C — Concluso | **Scopo originario:** Valutare primitive Radix UI selezionate per elementi accessibili (ad esempio dialoghi, menu, controlli) dove davvero utili. **Valore aggiunto:** Interazioni più consistenti e accessibili, evitando di reinventare comportamenti complessi. **Azione / gate:** Audit e prova isolata 44/44 verifiche; owner sceglie integrazione pilota 13:45. Pilota Home accettato 14:00, correzione freccia 294/294 fixture e 5/5 live. Conservare adozione selettiva; nessuna estensione indistinta. [Audit](PROSSIMO-INTERVENTO-6-AUDIT-UI.md). |
 | 6.2 | ✅ **Lucide Icons** | v3.7.46 + intervento Lucide accettato 23 dicembre (manifest invariato) | C | **Scopo originario:** Rendere coerente l’iconografia Lucide nei componenti del portale, con etichette accessibili e gestione attribuzioni. **Valore aggiunto:** Linguaggio visivo riconoscibile e azioni intuitive senza accumulare set eterogenei. **Azione / gate:** Inventario, mockup, integrazione e QA sintetica completati; precheck e collaudo finale confermati dall’owner (4/4). Nessuna verifica indipendente live. [Gate](AVANZAMENTO-GATE.md). |
-| 6.3 | ○ *Grafici SVG / Chart.js* |  | A — Da avviare | **Scopo originario:** Valutare grafici SVG o Chart.js per comparazioni attuali su osservazioni consentite, non uno storico permanente. **Valore aggiunto:** Rendere differenze e dati comparativi leggibili senza inventare serie temporali o nuove persistenze. **Azione / gate:** Definire dati ammissibili, correttezza, accessibilità e possibilità di fallback; niente storico prezzi o nuovi dataset. |
+| 6.3 | ❌ *Grafici SVG / Chart.js* |  | E — Escluso | **Scopo originario:** Valutare grafici SVG o Chart.js per comparazioni attuali su osservazioni consentite, non uno storico permanente. **Valore aggiunto:** Rendere differenze e dati comparativi leggibili senza inventare serie temporali o nuove persistenze. **Azione / gate:** Owner esclude esplicitamente 26/12 ore 14:59 dopo mockup desktop/mobile; dati comparativi già disponibili nella tabella e indicatore esistenti, grafico ridondante. Nessuna implementazione, nessun nuovo storico/dataset. |
 | 6.4 | ✅ **Design System** | v3.7.46 (accettata 14:47 CET) | C — Concluso | **Scopo originario:** Design System unitario: token di colore/spaziatura, tipografia, card, pulsanti, stati, componenti e responsive. **Valore aggiunto:** Coerenza dell’interfaccia, modifiche meno costose e regressioni minori nel tempo. **Azione / gate:** Fondazioni e rifiniture Account presenti; inventario 37 CSS, 50 replay e sette lingue acquisito. Proposta conservativa approvata 14:34, 520 equivalenze, 52 replay, 462/462 Next attivi, 28/28 HTTP live e accettazione owner 14:47. Nessuna riscrittura grafica. [Gate](AVANZAMENTO-GATE.md). |
 | 6.5 | ○ *Restyling DealSeek-inspired* |  | A — Da avviare | **Scopo originario:** Restyling definitivo responsive ispirato all’esperienza DealSeek, con una UI originale e senza duplicare asset o codice. **Valore aggiunto:** Portale più moderno e intuitivo, con navigazione e componenti coerenti, preservando il motore DealFinder. **Azione / gate:** Proporre e approvare mockup/design system prima delle modifiche generali; verificare tutte le funzioni esistenti, sette lingue, accessibilità e parità. |
 

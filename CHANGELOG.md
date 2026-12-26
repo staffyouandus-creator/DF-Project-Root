@@ -1,5 +1,10 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — esclusione 6.3 per scelta owner
+
+- Alle 14:59 CET, dopo visione del mockup desktop/mobile, il proprietario seleziona esplicitamente «Escludi il punto 6.3 dalla roadmap». Stato E (escluso, non implementato, nessuna release associata); requisito conservato solo nella matrice storica dei 34 per tracciabilità e fuori dal denominatore attivo. Tabella comparativa, risparmio e indicatore attuali restano invariati. [QA mockup](https://github.com/staffyouandus-creator/DF-Project-QA/commit/98cf068045b51bdbff5783b9a1572744eb609e69).
+- Fase 6 al 75% (3/4 requisiti attivi); 23/24 attivi conclusi, 1 da avviare (6.5), 1 sospeso, 6 ridimensionati, 3 esclusi; 34 originari invariati. 6.5 da rivalutare alla luce del vincolo grafica identica; nessuna modifica generale autorizzata. Collaudo complessivo 7 ancora da avviare. Nessuna modifica applicativa, patch, deploy, DB o provider; pin accettato v3.7.46 invariato.
+
 ## 26 dicembre 2026 — Mockup 6.3, decisione ancora aperta
 
 - Owner chiede alle 14:54 CET un mockup prima di decidere sull'esclusione del punto 6.3. Valutazione: Compare dispone già di tabella, risparmio e indicatore posizione prezzo corrente; un secondo grafico aggiunge lettura visiva, non nuovi dati.

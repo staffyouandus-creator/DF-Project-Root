@@ -88,3 +88,9 @@ Quattro versioni precedenti del lightbox risultavano presenti anche live ma non 
 - Prototipo offline basato sull'effettiva card Compare, dati sintetici e SVG nativo. Grafico a barre opzionale sotto la tabella e prima dell'indicatore esistente; 5/7 mercati con prezzi simulati, due senza prezzo omessi, asse da zero, prezzo prodotto EUR separato da eventuali totali verificati, marketplace selezionato evidenziato. Desktop 1100 e mobile 390 px, nessun overflow, apertura/richiusura da tastiera, tabella e indicatore esistenti conservati; zero richieste esterne e errori JS. Non è patch, nessuna implementazione o modifica sorgente/installazione. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/98cf068045b51bdbff5783b9a1572744eb609e69).
 - Decisione owner pendente: integrare solo se utile, oppure escludere esplicitamente il requisito dal perimetro, senza dichiararlo implementato. Stato 6.3 ancora A (da avviare), fase 6 60%, pin accettato v3.7.46 invariato.
 
+
+## 26 dicembre 2026 — esclusione 6.3 per scelta owner
+
+- Alle 14:59 CET, dopo visione del mockup desktop/mobile, il proprietario seleziona esplicitamente «Escludi il punto 6.3 dalla roadmap». Stato E (escluso, non implementato, nessuna release associata); requisito conservato solo nella matrice storica dei 34 per tracciabilità e fuori dal denominatore attivo. Tabella comparativa, risparmio e indicatore attuali restano invariati. [QA mockup](https://github.com/staffyouandus-creator/DF-Project-QA/commit/98cf068045b51bdbff5783b9a1572744eb609e69).
+- Fase 6 al 75% (3/4 requisiti attivi); 23/24 attivi conclusi, 1 da avviare (6.5), 1 sospeso, 6 ridimensionati, 3 esclusi; 34 originari invariati. 6.5 da rivalutare alla luce del vincolo grafica identica; nessuna modifica generale autorizzata. Collaudo complessivo 7 ancora da avviare. Nessuna modifica applicativa, patch, deploy, DB o provider; pin accettato v3.7.46 invariato.
+
