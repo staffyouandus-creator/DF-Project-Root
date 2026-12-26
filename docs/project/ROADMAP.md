@@ -130,6 +130,8 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 
 <!-- dashboard:end -->
 
+**Input per il prossimo ciclo (26 dicembre ore 19:40 CET):** [pagina Offerte per categoria e Scelte rapide](PROSSIMO-INTERVENTO-OFFERTE-CATEGORIE.md), richiesta nuova dell’owner, non implementata né associata a release. Questo non cambia i 34 requisiti originari / 64 gate né riapre la fase 6; fase 7 rimane pendente.
+
 ## Piano macrofasi
 
 **Legenda visiva permanente:** ✅ **Grassetto** = implementato e concluso nel perimetro accettato (C o C/R). 🚧 Work in progress... = intervento in corso o con verifica residua (P/C/P); non significa necessariamente che si stia lavorando in questo momento. ❌ *Corsivo* = escluso, bocciato o ritirato (E). ⏸️ = sospeso esplicitamente; ○ = da avviare (A); ↪ = ridimensionato, non attivo nel perimetro originale (R). Nessuna spunta per gli ultimi cinque casi. Le percentuali 🚧 misurano i gate documentati, non le ore o il completamento assoluto; la [base di calcolo e le prove residue](AVANZAMENTO-GATE.md) sono verificabili. Le percentuali di macrofase sono medie dei requisiti attivi: esclusi i ritirati/ridimensionati/sospesi.

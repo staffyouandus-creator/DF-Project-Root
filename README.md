@@ -16,6 +16,8 @@
 
 **Nuovo approfondimento richiesto:** [proposta Smart Search](docs/project/SMART-SEARCH-PIANO.md), v3.7.47.6 accettata, Worker attivato e verifica snapshot separata; fase 6 chiusa, fase 7 da avviare.
 
+**Prossimo intervento richiesto dall’owner (26/12 ore 19:40 CET):** [pagina Offerte per categoria e Scelte rapide](docs/project/PROSSIMO-INTERVENTO-OFFERTE-CATEGORIE.md). Pianificato, non implementato; baseline .47.6 invariata. Fase 7 collaudo globale resta distinta e pendente.
+
 ## Stato corrente
 
 - Macrofasi 1–4 e 5.1 concluse; 5.2 chiusa nel perimetro ridotto approvato (Smart Product Titles Advanced, niente Gift Finder).

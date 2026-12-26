@@ -46,6 +46,8 @@ Il [ciclo Admin Center 08](CHIUSURA-ADMIN-CENTER-2026-12-24.md) e il successivo 
 
 > Riprendi DealFinder dalla baseline accettata v3.7.47.6 (pin privato c5c463005ce31ea8b588c0b962e8b76aed56d813, tree adaf2317754cded68382d2978e0a7754f74adad9, 1.672 sorgenti). Worker attivato; verifica popolamento pendente. Fase 6 conclusa nel perimetro attivo; fase 7 collaudo globale da avviare. Kit soltanto su richiesta. Nessun deploy automatico.
 
+**Nuovo input owner (26/12 ore 19:40 CET):** [pagina Offerte per categoria e Scelte rapide](PROSSIMO-INTERVENTO-OFFERTE-CATEGORIE.md) come prossimo intervento; non è ancora implementata e la versione .47.6 resta stabile. Prima audit dei sorgenti e proposta, poi realizzazione con approvazione.
+
 ## 4. Checklist di autonomia
 
 - [ ] È disponibile la documentazione canonica attuale e il checkpoint dell'ultima versione accettata.

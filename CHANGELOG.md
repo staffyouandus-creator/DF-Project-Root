@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 ore 19:40 — prossimo intervento richiesto, nessuna nuova release
+
+- L’owner desidera una pagina di offerte raggruppate per categorie con sezione Scelte rapide esistenti in homepage, preferibilmente carosello. [Piano preliminare](docs/project/PROSSIMO-INTERVENTO-OFFERTE-CATEGORIE.md). Analisi e implementazione nella prossima conversazione; baseline v3.7.47.6 e matrice invariati.
+
 ## 26 dicembre 2026 — v3.7.47.6 accettata e chiusura fase di sviluppo
 
 - Il proprietario conferma «sembra funzioni tutto» alle 19:29 CET e chiede kit di continuità completo. Controllo passivo: 16/16 route HTTP 200, 15/15 superfici con Contatti correttamente revisionate (Account non include il modulo), 5/5 asset byte-identici. Worker attivato ma popolamento commerciale dinamico ancora da verificare: 7/7 homepage editoriali al primo controllo. Nessun trigger né scrittura.

@@ -8,7 +8,7 @@
 
 DealFinder è un portale web multilingue orientato alla ricerca, alla comparazione e alla scoperta di prodotti e offerte, sviluppato nel contesto di un progetto di tesi. Il dossier racconta l'evoluzione, il perimetro funzionale, le decisioni di progettazione, i risultati documentati e gli interventi residui. Non è un pacchetto da installare né una pubblicazione della tesi integrale.
 
-**Prossimo intervento:** avviare fase 7, collaudo complessivo, nella prossima conversazione. Monitoraggio snapshot del Worker separato; baseline accettata .47.6.
+**Prossimo intervento richiesto:** [pagina Offerte per categoria e Scelte rapide](PROSSIMO-INTERVENTO-OFFERTE-CATEGORIE.md) da analizzare/progettare nella prossima conversazione. Baseline .47.6 invariata; fase 7 collaudo complessivo e monitoraggio snapshot distinti e pendenti.
 
 **Nuovo approfondimento richiesto:** [proposta Smart Search](SMART-SEARCH-PIANO.md), candidata v3.7.47 consegnata; dati opzionali non integrati e accettazione pendente.
 
