@@ -1,6 +1,6 @@
 # Roadmap completa — percorso verso la conclusione
 
-**Aggiornamento corrente, 26/12/2026 ore 13:20 CET:** v3.7.46 accettata, 1.614 file source-only, pin privato `0843ced341bb3c27e1a73a89a35702524abc7d5e` (tree sorgente `79e67a8441de793a2726e798abe55113a60da264`). 5.5: 96%; Analytics first-party 100% (4/4) nel perimetro documentato, conferma Admin/owner ore 13:00; 13/13 sonde HTTP, 4/4 scenari live, unica POST 204, revoca senza altre misure. Informative pubblicate, CMP granulare; altri motori, contesa MySQL/retention durante inattività e conformità giuridica completa non attestati. 5.5.6 Immagini proprie 75% (3/4), patch installata 51 file (43 nuove varianti responsive di 22 creatività proprie, 8 sostituzioni), 693 raster censiti e originali invariati; campione mobile 390/DPR2 -61,4% byte, desktop DPR1 -43,4%, DPR2 invariato. 94 coppie browser, 4/4 preload, 462/462 frammenti Next attivi in PHP 8.0.30 dopo riallineamento fingerprint e srcset; LCP replay due casi circa -13%, non dati campo. 80/80 sonde live, 43 varianti e 22 originali byte-identici, sei superfici Next effettivamente rese; pin tecnico 5eb1845aba86484576b6973b3d44f14580e1e3dd tree 4c5e861ae677700b4fed2e3ebbc4d87e246b9906 (1.657 file), attesa accettazione. Browser/accessibilità 100% nel perimetro Chromium accettato: 15/15 live, 18 scansioni automatiche senza violazioni riportate, 593 incomplete; Firefox/WebKit e lettori di schermo reali non attestati. SEO, monitoraggio errori, CWV 4/4 ciascuno nei perimetri documentati; CrUX desktop prepatch periodo 22/11–19/12 LCP p75 463 ms, CLS 0,00, INP N/D; nessun dato mobile separato. Follow-up campo 28/01/2027. 5.4 100% (19/19), 5.3.1 C/R. Nessun deploy automatico, modifica DB o nuova chiamata provider; email/rinnovo LKI non generalizzati. Kit continuità esclusivamente su richiesta. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/346f1687ad0ee0aab938ee9e97be43326b1d4fa0).
+**Aggiornamento corrente, 26/12/2026 ore 13:40 CET:** v3.7.46 accettata (immagini proprie confermate 13:26), 1.657 file source-only, pin privato `2f9ab56c9413a1c9dad528adeff1c707bcff90cb` (tree sorgente `4c5e861ae677700b4fed2e3ebbc4d87e246b9906`). 5.5 chiusa 100% nel perimetro documentato; 5.4 100% (19/19), 5.3.1 C/R. Fase 6 avviata solo in audit, 45%, Radix 67% e Design System 60%; frontend immutato. Candidata pulizia quattro bundle obsoleti separata (188e1fafcae846f7bfe9d8eb9052bd1dbcbcf2df, 1.653 file previsti, 436.591 byte recuperabili); 34 controlli Apache e 48 browser fixture positivi; attesa installazione .htaccess, conferma alias live e rimozione manuale. Nessun pacchetto rollback per questo intervento su indicazione owner; nessun deploy automatico, modifica DB o provider. Limiti qualità documentati: CrUX follow-up campo 28/01/2027; test Chromium campionari, altri motori non attestati. Kit esclusivamente su richiesta. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/85eac881d5cd9c045940c05e1caacf4e9f6a567c).
 
 **Checkpoint precedente, 25/12/2026 ore 22:04 CET:** baseline v3.7.46 accettata dall’owner, 1.608 file source-only, pin privato `1378d68074535703aad2ce91b9d7c558faacf5d0` (tree sorgente `07ac0f12574dc9f666c44592e0867fbaf12e0b4a`). 5.4 resta 100% (19/19), 5.5 resta 21%. Email e rinnovo LKI in modalità test; ricezione email, persistenza prezzo, limiti e UI verificati, incluse le rifiniture API e cache confermate dall’owner. Restano controllo del calendario interno dopo mezzanotte italiana e nuovo rilevamento automatico dopo 6 ore; attivazione generale solo dopo evidenze e autorizzazione. [Registro dettagliato](ESTENSIONI-ACCOUNT-ADMIN-2026-12-25.md).
 
@@ -20,9 +20,9 @@
 <!-- dashboard:begin -->
 ## Cruscotto di avanzamento
 
-> **34 requisiti originari** · ✅ **20 conclusi** (18 integrali + 2 in perimetro ridotto) · 🚧 2 parziali · ○ 3 da avviare · ⏸️ 1 sospeso · ↪ 6 ridimensionati · ❌ 2 esclusi.
+> **34 requisiti originari** · ✅ **21 conclusi** (19 integrali + 2 in perimetro ridotto) · 🚧 2 parziali · ○ 2 da avviare · ⏸️ 1 sospeso · ↪ 6 ridimensionati · ❌ 2 esclusi.
 
-La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti indicativi) riportano il valore esatto arrotondato e il residuo al 100%; non sono una stima delle ore. Un requisito parziale contribuisce alla percentuale anche se non ha ancora una spunta di chiusura. Il dettaglio espandibile separa le evidenze acquisite dal lavoro residuo. Un gate verificato sul codice o in laboratorio non equivale a una funzionalità collaudata in produzione. Per la fase 6 il restyling globale non è ancora avviato: le percentuali dei singoli interventi non costituiscono un avanzamento globale.
+La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti indicativi) riportano il valore esatto arrotondato e il residuo al 100%; non sono una stima delle ore. Un requisito parziale contribuisce alla percentuale anche se non ha ancora una spunta di chiusura. Il dettaglio espandibile separa le evidenze acquisite dal lavoro residuo. Un gate verificato sul codice o in laboratorio non equivale a una funzionalità collaudata in produzione.
 
 | Fase | Avanzamento nel perimetro attivo | ✅ Conclusi | 🚧 Parziali | ○ Da avviare | Fuori dal calcolo |
 |---|---|---:|---:|---:|---:|
@@ -30,8 +30,8 @@ La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti 
 | 5.2 — AI-Native | ✅ Chiusa ridotta | 1 | 0 | 0 | 7 |
 | 5.3 — Evoluzione commerciale | ✅ Chiusa ridotta | 4 | 0 | 0 | 2 |
 | 5.4 — PWA e fidelizzazione | ✅ Conclusa | 4 | 0 | 0 | 0 |
-| 5.5 — Performance e qualità | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 **96%** · residuo 4% | 5 | 1 | 0 | 0 |
-| 6 — Frontend definitivo | ○ Restyling da avviare | 1 | 1 | 3 | 0 |
+| 5.5 — Performance e qualità | ✅ Conclusa | 6 | 0 | 0 | 0 |
+| 6 — Frontend definitivo | 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ **45%** · residuo 55% | 1 | 2 | 2 | 0 |
 
 ### Checklist per fase
 
@@ -99,7 +99,7 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 </details>
 
 <details>
-<summary><img src="assets/roadmap-status/phase-5-5.svg" width="18" height="18" alt="☑︎"> 5.5 — Performance e qualità · 🚧 <strong>96%</strong> completato · conclusi: 5 · parziali: 1 · da avviare: 0 · fuori perimetro: 0</summary>
+<summary><img src="assets/roadmap-status/phase-5-5.svg" width="18" height="18" alt="✅"> <strong>5.5 — Performance e qualità</strong> · Conclusa · conclusi: 6 · parziali: 0 · da avviare: 0 · fuori perimetro: 0</summary>
 
 #### Conclusi nel perimetro accettato
 
@@ -108,26 +108,12 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 - 5.5.3 — ✅ **Monitoraggio errori** · v3.7.46 (C)
 - 5.5.4 — ✅ **Browser e accessibilità** · v3.7.46 (perimetro Chromium accettato) (C — Concluso)
 - 5.5.5 — ✅ **Analytics first-party** · v3.7.46 (perimetro accettato) (C — Concluso)
-
-#### Work in progress... — evidenze e residuo
-
-**5.5.6 — 🚧 Ottimizzazione immagini proprie** · 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ **75%** · (residuo 25% · 3/4 gate)
-
-**Già acquisiti:**
-
-- [x] Inventario e selezione delle immagini proprie acquisiti.
-- [x] Candidata e QA visuale, responsive e performance acquisiti.
-- [x] Installazione e verifiche live di immagini, routing e parità.
-
-**Da completare:**
-
-- [ ] Accettazione delle immagini ottimizzate e chiusura del perimetro.
-
+- 5.5.6 — ✅ **Ottimizzazione immagini proprie** · v3.7.46 (accettata 13:26 CET) (C — Concluso)
 
 </details>
 
 <details>
-<summary><img src="assets/roadmap-status/phase-6.svg" width="18" height="18" alt="☐"> 6 — Frontend definitivo · Da avviare · conclusi: 1 · parziali: 1 · da avviare: 3 · fuori perimetro: 0</summary>
+<summary><img src="assets/roadmap-status/phase-6.svg" width="18" height="18" alt="☑︎"> 6 — Frontend definitivo · 🚧 <strong>45%</strong> completato · conclusi: 1 · parziali: 2 · da avviare: 2 · fuori perimetro: 0</summary>
 
 #### Conclusi nel perimetro accettato
 
@@ -135,23 +121,33 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 
 #### Work in progress... — evidenze e residuo
 
-**6.4 — 🚧 Design System** · 🟩🟩🟩🟩⬜⬜⬜⬜⬜⬜ **40%** · (residuo 60% · 2/5 gate)
+**6.1 — 🚧 Radix UI** · 🟩🟩🟩🟩🟩🟩🟩⬜⬜⬜ **67%** · (residuo 33% · 2/3 gate)
+
+**Già acquisiti:**
+
+- [x] Audit comparativo e compatibilità acquisiti.
+- [x] Prototipo, accessibilità e stima di peso acquisiti.
+
+**Da completare:**
+
+- [ ] Decisione e eventuale integrazione verificata.
+
+**6.4 — 🚧 Design System** · 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ **60%** · (residuo 40% · 3/5 gate)
 
 **Già acquisiti:**
 
 - [x] Fondazioni di stile, token e componenti UI già documentate.
 - [x] Rifiniture coerenti di Account Center e Alert già accettate nella v3.7.46.
+- [x] Censire token, componenti, stati, breakpoint e varianti delle sette lingue nell'intero portale.
 
 **Da completare:**
 
-- [ ] Censire token, componenti, stati, breakpoint e varianti delle sette lingue nell'intero portale.
 - [ ] Progettare mockup e approvare un design system unitario prima delle modifiche generali.
 - [ ] Integrare progressivamente il sistema, verificando parità funzionale e visiva e approvando gli esiti.
 
 
 #### Da avviare
 
-- [ ] 6.1 — ○ *Radix UI*: Non introdurre automaticamente una nuova libreria: valutare necessità, compatibilità, licenze, peso, mockup e test; fase 6 non avviata globalmente.
 - [ ] 6.3 — ○ *Grafici SVG / Chart.js*: Definire dati ammissibili, correttezza, accessibilità e possibilità di fallback; niente storico prezzi o nuovi dataset.
 - [ ] 6.5 — ○ *Restyling DealSeek-inspired*: Proporre e approvare mockup/design system prima delle modifiche generali; verificare tutte le funzioni esistenti, sette lingue, accessibilità e parità.
 
@@ -175,8 +171,8 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 | ✅ **5.2 — AI-Native** | v3.7.43.5, perimetro ridotto; v3.7.44.1 Smart Titles | Chiusa ridotta per decisioni successive | Non riaprire automaticamente le sperimentazioni |
 | ✅ **5.3 — Evoluzione commerciale** | v3.7.44.2–v3.7.46 | Chiusa ridotta nel perimetro attivo approvato | Coupon sospesi e segnalazioni ritirate; non riaprire automaticamente |
 | ✅ **5.4 — PWA/Fidelizzazione** | v3.7.45.1–v3.7.46 | Conclusa nel perimetro accettato — 100%, 19/19 gate | Preservare consenso, TTL, deduplicazione, destinazione e prestazioni |
-| 🚧 5.5 — Performance/qualità |  | Work in progress... — 96% — SEO, monitoraggio errori, CWV, accessibilità e analytics chiusi nei perimetri accettati; immagini proprie 75%, installata e verificata live, attesa accettazione | Core Web Vitals, semantica SEO, errori, accessibilità globale, analytics e asset |
-| ○ *6 — Frontend definitivo* |  | Programmata | Mockup approvato, design system, regressioni |
+| ✅ **5.5 — Performance/qualità** | v3.7.46 | Conclusa nel perimetro accettato — 100%, tutti e sei i requisiti chiusi | Preservare qualità, consenso, accessibilità e monitoraggio campo |
+| 🚧 6 — Frontend definitivo |  | Work in progress... — 45% — solo audit e prova isolata, nessuna variazione frontend | Design System conservativo e decisione Radix; parità visiva e funzionale |
 | ○ *7 — Collaudo conclusivo* |  | Da svolgere | Accettazione globale e dossier finale |
 
 La transizione C (.24–.27) e la risoluzione LKI (.28 e .46) sono attività di consolidamento trasversali concluse nel loro perimetro. La loro chiusura non chiude automaticamente 5.3, 5.4 o 5.5.
@@ -217,11 +213,11 @@ Legenda: **C** concluso nel perimetro accettato; **P** documentato o parzialment
 | 5.5.3 | ✅ **Monitoraggio errori** | v3.7.46 | C | **Scopo originario:** Monitorare errori PHP/JS con diagnostica sanificata, eventi utili, contesto minimo e controllo di accesso/retention. **Valore aggiunto:** Individuare regressioni e malfunzionamenti senza esporre credenziali, dati utente o commerciali. **Azione / gate:** Inventario, gravità, minimizzazione, accesso e conservazione dei log Creators verificati nel perimetro sintetico; 11/11 controlli HTTP live e conferma del pannello autenticato dall’owner. Non attesta telemetria pubblica JS o monitoraggio globale automatico, né retention hosting. [Gate](AVANZAMENTO-GATE.md). |
 | 5.5.4 | ✅ **Browser e accessibilità** | v3.7.46 (perimetro Chromium accettato) | C — Concluso | **Scopo originario:** Collaudi browser e accessibilità su interazioni, responsive, lingue, focus, tastiera, contrasto e semantica. **Valore aggiunto:** Ridurre regressioni visive/funzionali e rendere il portale utilizzabile da utenti e dispositivi diversi. **Azione / gate:** Suite Account e Next/parità superate; accessibilità Chromium accettata dopo 15/15 controlli live; Firefox/WebKit, screen reader e incomplete axe restano limiti dichiarati, non certificazione WCAG. [Gate](AVANZAMENTO-GATE.md). |
 | 5.5.5 | ✅ **Analytics first-party** | v3.7.46 (perimetro accettato) | C — Concluso | **Scopo originario:** Analytics first-party con statistiche aggregate, finalità chiare, consenso/revoca e privacy by design. **Valore aggiunto:** Misurare l’uso e la qualità del portale senza raccolta sproporzionata o dipendenza implicita da tracciamento di terzi. **Azione / gate:** Inventario, modello minimizzato e candidata collaudati in fixture; Informative, attivazione e CMP granulare verificate: 13/13 HTTP, 4/4 browser live, 204 reale e conferma card Admin/accettazione owner; limiti documentati. [Gate](AVANZAMENTO-GATE.md). |
-| 5.5.6 | 🚧 Ottimizzazione immagini proprie | v3.7.46 (installata) | P — Work in progress... — 75% | **Scopo originario:** Ottimizzare solo immagini e asset proprietari/autorizzati con dimensioni e formati come WebP/AVIF quando opportuno. **Valore aggiunto:** Ridurre peso e tempi di caricamento mantenendo qualità visiva e responsive. **Azione / gate:** Inventario 693 raster, 43 varianti di 22 creatività proprie, originali invariati; QA responsive, byte, LCP replay e 462/462 export Next. Installata, 80/80 controlli live e sei superfici Next verificate; attendere accettazione. [Gate](AVANZAMENTO-GATE.md). |
-| 6.1 | ○ *Radix UI* |  | A — Da avviare | **Scopo originario:** Valutare primitive Radix UI selezionate per elementi accessibili (ad esempio dialoghi, menu, controlli) dove davvero utili. **Valore aggiunto:** Interazioni più consistenti e accessibili, evitando di reinventare comportamenti complessi. **Azione / gate:** Non introdurre automaticamente una nuova libreria: valutare necessità, compatibilità, licenze, peso, mockup e test; fase 6 non avviata globalmente. |
+| 5.5.6 | ✅ **Ottimizzazione immagini proprie** | v3.7.46 (accettata 13:26 CET) | C — Concluso | **Scopo originario:** Ottimizzare solo immagini e asset proprietari/autorizzati con dimensioni e formati come WebP/AVIF quando opportuno. **Valore aggiunto:** Ridurre peso e tempi di caricamento mantenendo qualità visiva e responsive. **Azione / gate:** Inventario 693 raster, 43 varianti di 22 creatività proprie, originali invariati; QA responsive, byte, LCP replay e 462/462 export Next. Installata, 80/80 controlli live e sei superfici Next verificate; accettazione owner 13:26 CET. [Gate](AVANZAMENTO-GATE.md). |
+| 6.1 | 🚧 Radix UI |  | P — Work in progress... — 67% | **Scopo originario:** Valutare primitive Radix UI selezionate per elementi accessibili (ad esempio dialoghi, menu, controlli) dove davvero utili. **Valore aggiunto:** Interazioni più consistenti e accessibili, evitando di reinventare comportamenti complessi. **Azione / gate:** Audit e prova isolata 44/44 verifiche; peso e parità misurati. Attesa decisione adozione selettiva; nessuna modifica al portale. [Audit](PROSSIMO-INTERVENTO-6-AUDIT-UI.md). |
 | 6.2 | ✅ **Lucide Icons** | v3.7.46 + intervento Lucide accettato 23 dicembre (manifest invariato) | C | **Scopo originario:** Rendere coerente l’iconografia Lucide nei componenti del portale, con etichette accessibili e gestione attribuzioni. **Valore aggiunto:** Linguaggio visivo riconoscibile e azioni intuitive senza accumulare set eterogenei. **Azione / gate:** Inventario, mockup, integrazione e QA sintetica completati; precheck e collaudo finale confermati dall’owner (4/4). Nessuna verifica indipendente live. [Gate](AVANZAMENTO-GATE.md). |
 | 6.3 | ○ *Grafici SVG / Chart.js* |  | A — Da avviare | **Scopo originario:** Valutare grafici SVG o Chart.js per comparazioni attuali su osservazioni consentite, non uno storico permanente. **Valore aggiunto:** Rendere differenze e dati comparativi leggibili senza inventare serie temporali o nuove persistenze. **Azione / gate:** Definire dati ammissibili, correttezza, accessibilità e possibilità di fallback; niente storico prezzi o nuovi dataset. |
-| 6.4 | 🚧 Design System |  | P — Work in progress... — 40% | **Scopo originario:** Design System unitario: token di colore/spaziatura, tipografia, card, pulsanti, stati, componenti e responsive. **Valore aggiunto:** Coerenza dell’interfaccia, modifiche meno costose e regressioni minori nel tempo. **Azione / gate:** Fondazioni e rifiniture Account presenti; inventario comune, mockup approvato e integrazione progressiva verificata. Non riscrivere il frontend prima dell’approvazione. [Gate](AVANZAMENTO-GATE.md). |
+| 6.4 | 🚧 Design System |  | P — Work in progress... — 60% | **Scopo originario:** Design System unitario: token di colore/spaziatura, tipografia, card, pulsanti, stati, componenti e responsive. **Valore aggiunto:** Coerenza dell’interfaccia, modifiche meno costose e regressioni minori nel tempo. **Azione / gate:** Fondazioni e rifiniture Account presenti; inventario 37 CSS, 50 replay e sette lingue acquisito. Attesa approvazione proposta conservativa e integrazione progressiva verificata. Non riscrivere il frontend prima dell’approvazione. [Gate](AVANZAMENTO-GATE.md). |
 | 6.5 | ○ *Restyling DealSeek-inspired* |  | A — Da avviare | **Scopo originario:** Restyling definitivo responsive ispirato all’esperienza DealSeek, con una UI originale e senza duplicare asset o codice. **Valore aggiunto:** Portale più moderno e intuitivo, con navigazione e componenti coerenti, preservando il motore DealFinder. **Azione / gate:** Proporre e approvare mockup/design system prima delle modifiche generali; verificare tutte le funzioni esistenti, sette lingue, accessibilità e parità. |
 
 **Riconciliazione storica:** la fotografia del 22 dicembre qualificava 5.3.5 come parziale sulla base della moderazione documentata. La revisione della decisione diretta precedente ha riscontrato che l'owner ha richiesto la rimozione della funzione pubblica e ha confermato il relativo intervento nella famiglia v3.7.45. Viene quindi registrata come ritirata nel perimetro corrente, senza cancellare il requisito originario o la sua storia. Il flusso coupon automatico è stato esplicitamente rinviato, non dichiarato operativo.

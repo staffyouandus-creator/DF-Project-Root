@@ -1,5 +1,11 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — immagini accettate, audit frontend e pulizia mirata candidata
+
+- Owner accetta immagini alle 13:26 CET: 5.5 complessivo 100% nei perimetri documentati; 80/80 sonde live già positive, 43 varianti responsive, 22 originali immutati. Pin accettato 2f9ab56c9413a1c9dad528adeff1c707bcff90cb, tree 4c5e861ae677700b4fed2e3ebbc4d87e246b9906, 1.657 sorgenti.
+- Avvio fase 6 solo audit: 6.1 2/3 (67%), 6.4 3/5 (60%), macro 45%; 34 requisiti originari invariati. [Audit frontend](docs/project/PROSSIMO-INTERVENTO-6-AUDIT-UI.md). Nessuna implementazione visuale.
+- Owner autorizza pulizia dei quattro bundle legacy alle 13:36, senza pacchetto rollback. Candidata 188e1fafcae846f7bfe9d8eb9052bd1dbcbcf2df, 1.653 file previsti; modifica unica regole alias e quattro rimozioni. 34 controlli Apache, 48 Chromium in fixture; non ancora collaudata live. Installare patch, verificare gli alias, poi eliminare manualmente i quattro file. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/85eac881d5cd9c045940c05e1caacf4e9f6a567c).
+
 ## 26 dicembre 2026 — immagini proprie installate
 
 Owner ore 13:18 CET conferma installazione. 80/80 sonde HTTP: 43 nuove derivate e 22 originali byte-identici, 12 superfici 200 con H1 unico; Home tre slide abilitate con srcset e preload attivo allineato, sei categorie/collezioni/offerte con markup Next reso e srcset; Search/Compare srcset, Blog, Account e Preferiti guest OK. Admin 401, app 403, alias 301 HTTPS. Slide rossa non attiva nel campione; asset integro. Nessuna POST, DB o nuova chiamata provider; URL commerciali non seguiti. Pin tecnico installato `5eb1845aba86484576b6973b3d44f14580e1e3dd`, source tree `4c5e861ae677700b4fed2e3ebbc4d87e246b9906`, 1.657 file, invariato dalla candidata. 5.5.6 3/4 (75%), macro 5.5 96%; attesa accettazione owner. LCP campo non attestato; follow-up CrUX 28 gennaio. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/346f1687ad0ee0aab938ee9e97be43326b1d4fa0).
