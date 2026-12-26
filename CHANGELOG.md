@@ -1,5 +1,12 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — SEO strutturata, candidata v3.7.46
+
+- Correzioni dei breadcrumb editoriali/localizzati e della lingua dei dati strutturati del portale; 404 per articoli inesistenti, 302 conservato per traduzioni mancanti di articoli esistenti, omissione date di modifica incoerenti. Redirect 301 circoscritti a pagine pubbliche legacy GET/HEAD; logica commerciale, frontend e DB invariati.
+- QA in fixture PHP 8.0.30: 201 casi Blog prima/dopo, 167 edizioni articoli, 483 percorsi/lingue portale, 208 simulazioni di regole di redirect (non collaudo Apache live). ZIP e rollback verificati. Candidata consegnata, non ancora accettata. Nessun dato commerciale o sorgente operativo pubblicato, nessun accesso in produzione o chiamata Amazon.
+- 5.5 resta 21% e SEO 50% fino all’accettazione e alle evidenze residue; pin accettato precedente invariato.
+
+
 ## 26 dicembre 2026 — Account Center e Configurazioni, v3.7.46 accettata
 
 - Rifinitura di presentazione: sezione Price Alert e collegamenti non visibili quando disattivata; link diretto alla sezione disabilitata riporta al profilo. Impostazioni: titoli e unità uniformi, valori/configurazioni invariati.
