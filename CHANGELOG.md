@@ -1,5 +1,11 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — header installato e proposta 6.4
+
+- Conferma installazione dell’owner 14:28 CET e autorizzazione a proseguire. Pin privato 5e0d2c6019aa5e340d80c7bb47649ff25294d745, tree 41ca4f96e5bb3745791713ee5fe83cf947076d82, 1.665 sorgenti. Verifica HTTP passiva 4/4 asset byte-identici, 10/10 pagine con label e revisioni corrette (sette lingue Home; Search, Compare, Blog IT); Radix solo Home, fallback nativo nelle altre pagine. Nessuna nuova chiamata provider. Hover/focus verificati in fixture, non simulati in produzione. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/9f466577c53fa88d60fb7cae7c7ef9ca42a45287).
+- Proposta 6.4: riuso dei 19 token `--df-ui-*` già definiti, mappatura soltanto per equivalenza esatta e mantenimento varianti locali: footer scuro, verde Compare, raggi speciali, contrasto accessibile, hover/focus/active, responsive, sette lingue. Mockup illustrativa prima/dopo su 1200 e 390 px: equivalenza stili e dimensioni, nessun overflow; non è patch né prova di parità globale. Attesa approvazione per l'integrazione incrementale; gate 4 non ancora chiuso. Passo successivo dopo approvazione: inventario riferimenti equivalenti, selezione per componenti e confronto stili calcolati, screenshot e comportamento con rollback tecnico di ogni modifica prima del rilascio, senza toccare il layout.
+- Pulizia separata: quattro risorse obsolete 404 alle sonde HEAD; non dedurre cancellazione fisica o installazione alias. Nessuna cancellazione automatica.
+
 ## 26 dicembre 2026 — viewport installato, proposta header approvata e candidata
 
 - Guard viewport 5ce8a4ad7e1ab5ba48728ba0dc15725468ef9225 installato, 3/3 live (guard byte-identico, Home Radix e Search nativa). Owner segnala bordo durante hover; riprodotto outline focus-visible sulle opzioni puntate a causa del roving focus Radix, non del riposizionamento. Correzione distingue puntatore e tastiera, conserva forced colors e indicatori di focus.
