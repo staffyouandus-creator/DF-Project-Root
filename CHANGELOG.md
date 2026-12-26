@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — accettazione SEO strutturata
+
+- Owner conferma di procedere con chiusura SEO nel perimetro collaudato. 5.5.2 chiusa: 100% (4/4 gate), macro 5.5 al 29%; nessun nuovo file applicativo, baseline privata invariata. Il campione non attesta tutti i 763 URL live né il posizionamento. Prossimo: 5.5.3 monitoraggio errori.
+
 ## 26 dicembre 2026 — collaudo SEO/HTTPS e baseline tecnica installata
 
 - Owner conferma entrambe le installazioni; 13/13 controlli Blog live e 15/15 redirect live positivi (Location HTTPS e query conservate, senza seguire destinazioni commerciali). Correzione del proxy risolta nel campione; nessun ulteriore intervento sui file necessario.
