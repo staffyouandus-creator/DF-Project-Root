@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — Analytics first-party installata, raccolta disattivata
+
+Owner conferma 12:09 CET. 15/15 controlli live: nove superfici HTTP 200 senza script di misurazione nuovo e con CSS precedente; JS pubblico identico, endpoint 404 no-store senza body, due percorsi interni 403, Admin 401 e alias 301 HTTPS. Pin tecnico installato `86dc4279c841a440e616723f11e534932d3dd35f`, tree source-only `0e48b9d4f4c627e8850ed35670e2f0d0a7d08c85`, 1.614 file, invariato dalla candidata. Pin accettato accessibilità rimane separato fino all'accettazione funzionale analytics. Nessuna POST, credenziale, DDL, raccolta, provider o quota di test. Informativa pubblica consultata: sezione misurazione GA4, assente descrizione specifica della nuova misurazione; proporre revisione informativa/CMP, import della sola tabella dedicata e attivazione autorizzata. Admin autenticato non osservato direttamente. 5.5.5 resta 2/4 (50%), macro 5.5 75%. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/06f346c34e89c130628d430028f6c97562a9c622).
+
 ## 26 dicembre 2026 — accessibilità accettata e candidata Analytics first-party
 
 - 5.5.4 100% (4/4 gate) nel perimetro Chromium: owner installazione 11:36 e accettazione 11:48 CET, 15/15 controlli live; 9 superfici 200, tre asset identici, Admin 401, app 403, alias 301 HTTPS. Pin privato `34b818430ef8db53dfcab81c20423efe2ff1b3a9`, source tree `dcb7f99d293ebba2f7d2906b6f3a8ba78cd2b2d5`, 1.610 file verificati con ricostruzione hash Git. Firefox/WebKit, lettori di schermo reali e 593 incomplete axe non chiusi come certificazione WCAG.
