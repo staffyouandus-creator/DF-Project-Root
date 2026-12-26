@@ -1,6 +1,6 @@
 # Roadmap completa — percorso verso la conclusione
 
-**Aggiornamento corrente, 26/12/2026 ore 10:20 CET:** v3.7.46 installata e verificata nel perimetro documentato, 1.608 file source-only, pin privato `b8d236959a52babca6adffdf09ad5e414e9253a3` (tree sorgente `db2a032cb2a88e4e0236a9fbd72fa8ddf3ed6260`). SEO strutturata: 4/4 gate, 100%, perimetro campionario accettato dall’owner; 5.5: 29%; 5.4 100% (19/19) invariata. 13/13 controlli Blog live e 15/15 redirect HTTPS live positivi, senza seguire destinazioni commerciali. Nessun deploy automatico, modifica DB o nuova chiamata provider di test; email/rinnovo LKI non generalizzati. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/fef236e352282a956ca360a0ad5484eddd79a0b1).
+**Aggiornamento corrente, 26/12/2026 ore 10:27 CET:** v3.7.46 installata e verificata nel perimetro documentato, 1.608 file source-only, pin privato `b8d236959a52babca6adffdf09ad5e414e9253a3` (tree sorgente `db2a032cb2a88e4e0236a9fbd72fa8ddf3ed6260`). SEO strutturata: 4/4 gate, 100%, perimetro campionario accettato dall’owner; 5.5: 33%; Monitoraggio errori 50% (2/4), inventario e gravità acquisiti; candidata da cinque file, 47/47 PHP e 30/30 Chromium in fixture, attesa installazione e accettazione.  5.4 100% (19/19) invariata. 13/13 controlli Blog live e 15/15 redirect HTTPS live positivi, senza seguire destinazioni commerciali. Nessun deploy automatico, modifica DB o nuova chiamata provider di test; email/rinnovo LKI non generalizzati. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/f85738d393d884ac09196c5ec473aa2776898fe6).
 
 **Checkpoint precedente, 25/12/2026 ore 22:04 CET:** baseline v3.7.46 accettata dall’owner, 1.608 file source-only, pin privato `1378d68074535703aad2ce91b9d7c558faacf5d0` (tree sorgente `07ac0f12574dc9f666c44592e0867fbaf12e0b4a`). 5.4 resta 100% (19/19), 5.5 resta 21%. Email e rinnovo LKI in modalità test; ricezione email, persistenza prezzo, limiti e UI verificati, incluse le rifiniture API e cache confermate dall’owner. Restano controllo del calendario interno dopo mezzanotte italiana e nuovo rilevamento automatico dopo 6 ore; attivazione generale solo dopo evidenze e autorizzazione. [Registro dettagliato](ESTENSIONI-ACCOUNT-ADMIN-2026-12-25.md).
 
@@ -30,7 +30,7 @@ La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti 
 | 5.2 — AI-Native | ✅ Chiusa ridotta | 1 | 0 | 0 | 7 |
 | 5.3 — Evoluzione commerciale | ✅ Chiusa ridotta | 4 | 0 | 0 | 2 |
 | 5.4 — PWA e fidelizzazione | ✅ Conclusa | 4 | 0 | 0 | 0 |
-| 5.5 — Performance e qualità | 🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ **29%** · residuo 71% | 1 | 2 | 3 | 0 |
+| 5.5 — Performance e qualità | 🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ **33%** · residuo 67% | 1 | 2 | 3 | 0 |
 | 6 — Frontend definitivo | ○ Restyling da avviare | 1 | 1 | 3 | 0 |
 
 ### Checklist per fase
@@ -99,7 +99,7 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 </details>
 
 <details>
-<summary><img src="assets/roadmap-status/phase-5-5.svg" width="18" height="18" alt="☑︎"> 5.5 — Performance e qualità · 🚧 <strong>29%</strong> completato · conclusi: 1 · parziali: 2 · da avviare: 3 · fuori perimetro: 0</summary>
+<summary><img src="assets/roadmap-status/phase-5-5.svg" width="18" height="18" alt="☑︎"> 5.5 — Performance e qualità · 🚧 <strong>33%</strong> completato · conclusi: 1 · parziali: 2 · da avviare: 3 · fuori perimetro: 0</summary>
 
 #### Conclusi nel perimetro accettato
 
@@ -107,15 +107,15 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 
 #### Work in progress... — evidenze e residuo
 
-**5.5.3 — 🚧 Monitoraggio errori** · 🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ **25%** · (residuo 75% · 1/4 gate)
+**5.5.3 — 🚧 Monitoraggio errori** · 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ **50%** · (residuo 50% · 2/4 gate)
 
 **Già acquisiti:**
 
 - [x] Diagnostica applicativa e amministrativa già presente, con collaudi e interventi di recupero documentati.
+- [x] Censire errori PHP/JavaScript utili, relativa gravità e comportamento in errore senza invadere il perimetro privato.
 
 **Da completare:**
 
-- [ ] Censire errori PHP/JavaScript utili, relativa gravità e comportamento in errore senza invadere il perimetro privato.
 - [ ] Testare minimizzazione, redazione, accesso autorizzato e conservazione corretta dei log.
 - [ ] Collaudare rilevazione e sintesi degli errori, recupero e regressioni dei percorsi rappresentativi; approvare gli esiti.
 
@@ -189,7 +189,7 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 | ✅ **5.2 — AI-Native** | v3.7.43.5, perimetro ridotto; v3.7.44.1 Smart Titles | Chiusa ridotta per decisioni successive | Non riaprire automaticamente le sperimentazioni |
 | ✅ **5.3 — Evoluzione commerciale** | v3.7.44.2–v3.7.46 | Chiusa ridotta nel perimetro attivo approvato | Coupon sospesi e segnalazioni ritirate; non riaprire automaticamente |
 | ✅ **5.4 — PWA/Fidelizzazione** | v3.7.45.1–v3.7.46 | Conclusa nel perimetro accettato — 100%, 19/19 gate | Preservare consenso, TTL, deduplicazione, destinazione e prestazioni |
-| 🚧 5.5 — Performance/qualità |  | Work in progress... — 29% — SEO strutturata accettata nel perimetro documentato; prossimo monitoraggio errori | Core Web Vitals, semantica SEO, errori, accessibilità globale, analytics e asset |
+| 🚧 5.5 — Performance/qualità |  | Work in progress... — 33% — SEO accettata; monitoraggio errori 50%, candidata | Core Web Vitals, semantica SEO, errori, accessibilità globale, analytics e asset |
 | ○ *6 — Frontend definitivo* |  | Programmata | Mockup approvato, design system, regressioni |
 | ○ *7 — Collaudo conclusivo* |  | Da svolgere | Accettazione globale e dossier finale |
 
@@ -228,7 +228,7 @@ Legenda: **C** concluso nel perimetro accettato; **P** documentato o parzialment
 | 5.4.4 | ✅ **Alert personalizzati** | v3.7.45.28 → v3.7.46 (collaudo reale 25/12/2026) | C | **Scopo originario:** Alert personalizzati per soglia prezzo, mercato e prodotto, configurazione/rimozione e verifica su osservazioni ammesse. **Valore aggiunto:** Permettere all’utente di seguire un obiettivo di prezzo senza perdere le soglie o presentare un dato scaduto come attuale. **Azione / gate:** Ciclo soglia, scadenza, consegna reale e claim unici accettati; redirect verso Amazon esatto; nessun polling real-time né garanzia di tutte le quotazioni. Preservare quote/TTL e intenti. [Gate](AVANZAMENTO-GATE.md). |
 | 5.5.1 | ○ *Core Web Vitals* |  | A — Da avviare | **Scopo originario:** Misurare e migliorare Core Web Vitals (LCP, INP, CLS) con baseline e confronti ripetibili. **Valore aggiunto:** Ridurre ritardi percepiti, instabilità del layout e interazioni lente, migliorando la fruibilità. **Azione / gate:** Scelta delle superfici, misure lab/campo distinte, budget e confronto prima/dopo; nessuna percentuale o prestazione inventata. |
 | 5.5.2 | ✅ **SEO strutturata** | v3.7.46 | C | **Scopo originario:** Consolidare SEO tecnica e dati strutturati JSON-LD coerenti con ruolo affiliato e contenuto visibile; canonical, hreflang, sitemap e HTTP. **Valore aggiunto:** Facilitare comprensione e navigazione delle pagine da motori e utenti, senza promettere ranking. **Azione / gate:** Inventario effettivo, validazione semantica, breadcrumb e redirect HTTPS collaudati; confronto prima/dopo documentato, perimetro campionario accettato dall’owner, senza garanzia di indicizzazione o copertura live totale. [Gate](AVANZAMENTO-GATE.md). |
-| 5.5.3 | 🚧 Monitoraggio errori |  | P — Work in progress... — 25% | **Scopo originario:** Monitorare errori PHP/JS con diagnostica sanificata, eventi utili, contesto minimo e controllo di accesso/retention. **Valore aggiunto:** Individuare regressioni e malfunzionamenti senza esporre credenziali, dati utente o commerciali. **Azione / gate:** Diagnostica esistente; completare inventario eventi, redazione, minimizzazione, sicurezza e prove di rilevazione. [Gate](AVANZAMENTO-GATE.md). |
+| 5.5.3 | 🚧 Monitoraggio errori |  | P — Work in progress... — 50% | **Scopo originario:** Monitorare errori PHP/JS con diagnostica sanificata, eventi utili, contesto minimo e controllo di accesso/retention. **Valore aggiunto:** Individuare regressioni e malfunzionamenti senza esporre credenziali, dati utente o commerciali. **Azione / gate:** Inventario e gravità acquisiti; candidata 47/47 PHP e 30/30 Chromium in fixture; residuo installazione, verifiche accesso/retention e accettazione senza raccolta JS aggiuntiva. [Gate](AVANZAMENTO-GATE.md). |
 | 5.5.4 | 🚧 Browser e accessibilità | v3.7.46 (test browser eseguiti; accessibilità globale aperta) | P — Work in progress... — 50% | **Scopo originario:** Collaudi browser e accessibilità su interazioni, responsive, lingue, focus, tastiera, contrasto e semantica. **Valore aggiunto:** Ridurre regressioni visive/funzionali e rendere il portale utilizzabile da utenti e dispositivi diversi. **Azione / gate:** Suite Account e Next/parità superate; completare verifica globale dei percorsi, client e criteri di accessibilità. [Gate](AVANZAMENTO-GATE.md). |
 | 5.5.5 | ○ *Analytics first-party* |  | A — Da avviare | **Scopo originario:** Analytics first-party con statistiche aggregate, finalità chiare, consenso/revoca e privacy by design. **Valore aggiunto:** Misurare l’uso e la qualità del portale senza raccolta sproporzionata o dipendenza implicita da tracciamento di terzi. **Azione / gate:** L’eventuale tracciamento esistente non prova il requisito first-party. Definire metriche, minimizzazione, consenso e verifica prima di ogni adozione. |
 | 5.5.6 | ○ *Ottimizzazione immagini proprie* |  | A — Da avviare | **Scopo originario:** Ottimizzare solo immagini e asset proprietari/autorizzati con dimensioni e formati come WebP/AVIF quando opportuno. **Valore aggiunto:** Ridurre peso e tempi di caricamento mantenendo qualità visiva e responsive. **Azione / gate:** Inventario provenienza/diritti, misure byte/resa/LCP e confronto prima/dopo; nessuna redistribuzione di asset non autorizzati. |

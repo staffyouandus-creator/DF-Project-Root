@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — candidata monitoraggio errori
+
+- Inventario e severità acquisiti; 5.5.3 50% (2/4), macro 5.5 33%. Candidata di cinque file: valori ed eventi minimizzati, log giornalieri bounded, scadenza UTC configurata dei soli file diagnostici Creators, separazione OAuth/catalogo, schema contatori file/SQL allineato e controlli inode/link. 47/47 PHP 8.0.30 e 30/30 Chromium in fixture; hardlink/contesa/MySQL live non collaudati. Nessun deploy automatico, modifica DB, provider o nuova raccolta JS. Attesa installazione e accettazione, pin privato accettato invariato. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/f85738d393d884ac09196c5ec473aa2776898fe6).
+
 ## 26 dicembre 2026 — accettazione SEO strutturata
 
 - Owner conferma di procedere con chiusura SEO nel perimetro collaudato. 5.5.2 chiusa: 100% (4/4 gate), macro 5.5 al 29%; nessun nuovo file applicativo, baseline privata invariata. Il campione non attesta tutti i 763 URL live né il posizionamento. Prossimo: 5.5.3 monitoraggio errori.
