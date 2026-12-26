@@ -1,5 +1,11 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — v3.7.47 candidata Smart Search
+
+- Owner approva integrazione autonoma nell'header attuale alle 16:13 CET; alle 16:14 chiede avanzamento numerico delle release. Il nuovo componente TypeScript è precompilato senza runtime aggiuntivo, usa form nativo, sorgente editoriale interna per i sette mercati, otto keyword con rotazione 3 s, undici tile di categorie/collezioni con miniature proprie e autocomplete preesistente con fallback. Suggerimenti editoriali, non un'affermazione di classifiche di ricerca esterne. Modulo indipendente da fornitori opzionali; nessuna nuova interrogazione provider in discovery/rotazione, niente persistenza ricerche o cambi DB/CMP.
+- QA in fixture: 140 casi PHP 8.0.30 / 2.968 controlli, 462/462 Next attivi e HTML/chiavi invariati (fingerprint manifest riconciliati), 65 casi Chromium / 1.430 verifiche, 53/53 header chiusi con geometria e stili registrati identici, 4 scansioni axe mirate senza violazioni, fallback asset/JS, race, IME, touch, colori forzati e movimento ridotto. Nessuna prova live o certificazione generale accessibilità. [QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/commit/8f388a8a459226e2d16defa9fb72266c89c78838).
+- Candidata privata 33ee4ad447730229479083f4e716e736c96e4438, source tree 333132140ac8e48331cba4b2c1439871e51c0521, 1.668 sorgenti. Patch v3.7.47 da v3.7.46: 16 file (3 nuovi, 0 cancellazioni), ZIP DOS/Windows 141.460 byte, SHA256 fff7e6db3a5b977c79b93dc00b4f7ebdaa75d448199ec3630293f7ffcefb579f, CRC/metadati e manifest ultimo verificati. 6.5 in corso 3/4 gate (75%), fase 6 94%. Candidata consegnata, installazione manuale e accettazione owner pendenti. Pin accettato .46 invariato.
+
 ## 26 dicembre 2026 — riservatezza della ricerca di mercato
 
 - Sanificazione documentale delle copie pubbliche, preservati i requisiti e gli stati della matrice storica; fonti e analisi comparative conservate nell'archivio privato. Nessuna modifica al portale o alla baseline.
