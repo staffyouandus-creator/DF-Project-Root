@@ -1,5 +1,10 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — Design System accettato, pausa roadmap
+
+- Owner conferma installazione e funzionamento 14:47 CET. 28/28 sonde HTTP passive: 14 CSS (11 tokenizzati e 3 import di compatibilità) byte-identici, 14 pagine con revisioni corrette, lingua header coerente; 7 lingue Home. Pin privato 113819c524993a155c430fa1a3e8c87dcf9576b7, tree f0640493390c9d52b63366fefa301c02f27109d4, 1.665 sorgenti. 6.4 chiusa 5/5 (100% nel perimetro approvato, nessun restyling), fase 6 60%, 23 requisiti con spunta (21 integrali, 2 ridotti). [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/dadba96a6097c0a519568d2e1a11b8befea29726).
+- 14:48 owner chiede arresto e quadro roadmap. 6.3 grafici: solo lettura preliminare del comparatore, che possiede già tabella verificata e indicatore posizione prezzo corrente; nessun codice o nuovo grafico implementato. 6.5 eventuale restyling subordinato a esplicita decisione owner, grafica attuale da preservare. Collaudo complessivo fase 7 ancora da avviare; kit solo su richiesta.
+
 ## 26 dicembre 2026 — Design System approvato e candidata conservativa
 
 - Owner approva esplicitamente la proposta alle 14:34 CET con grafica identica; 6.4 4/5 gate, 80%; fase 6 56%. Riferimento ai 19 token esistenti, solo equivalenze di valori esatti con fallback originale. 520 dichiarazioni in 11 CSS, verifica roundtrip byte-identico dopo inversione, mantenuti selettori/ordine, stati, temi, valori specifici e contrasto. Vendor, Admin e Hub separati non modificati; nessuna modifica JS, DB, provider o .htaccess. Revisioni asset e tre import compatibili aggiornati.
