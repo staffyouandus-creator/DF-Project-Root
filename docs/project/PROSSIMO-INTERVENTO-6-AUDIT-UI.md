@@ -48,3 +48,16 @@ Quattro versioni precedenti del lightbox risultavano presenti anche live ma non 
 - Owner conferma installazione alle 13:55 CET e segnala assenza effetto rotazione freccina. Pin tecnico installato 97c74c44d5268176cdb3fa6d4c6a928cc7c7e7fe; 7/7 sonde live, 5 asset nuovi byte-identici, loader Home presente e Search nativa. Non ancora accettato.
 - Riproduzione precedente: angolo aperto 0°; candidata 2d5e7f756c8219d0ec01b52ae05a4e89df50837d, 3 sostituzioni CSS/loader/manifest (cache revision e SRI aggiornate, bundle intatto). Riproduce il megamenu 180°/150 ms ease, ritorno 0°, rispetto reduced motion; 294/294 verifiche dopo correzione, 28 scenari 7 lingue, 2 viewport, 2 preferenze movimento; 10/10 riproduzione precedente e 13/13 PHP 8.0.30. Nessuna modifica layout, DB, provider o .htaccess. Attesa installazione e accettazione, 6.1 resta 67%. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/a19d6d048c779b25ef9ae296d2ae1529efd2e457).
 
+
+## 26 dicembre 2026 — Radix accettato e candidata bordo finestra
+
+- Owner conferma 14:00 funzionamento della rotazione e dispone prosecuzione. 5/5 live: tre asset byte-identici e due percorsi. Pin accettato 1f8bc8e9760ace3c403a430a8f2e2dfbfd3b01f7, tree b0ac32e0965b5bdf7fbd7f35d113614eb525ac6e, 1.662 sorgenti. 6.1 100% (3/3) nel perimetro pilota Home; fase 6 52%, Design System 60%, 34 requisiti originari invariati.
+- Candidata 5ce8a4ad7e1ab5ba48728ba0dc15725468ef9225 correzione bordo orizzontale menu lingua nativo/Radix, solo se fuori viewport. 823/823 Chromium (68 scenari principali + 1 CSP; 56 Home, 7 lingue, 4 viewport, Search/Compare campionati), 13/13 PHP 8.0.30; 32 posizioni corrette e 30 già visibili immutate nella matrice principale; 3 file patch, 1.663 sorgenti previsti. Attesa installazione/collaudo live; no DB/provider/.htaccess, pulizia asset distinta. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/bb08b330b93f144b469791a602f1e1307486d016).
+
+
+## 26 dicembre 2026 — viewport installato, proposta header approvata e candidata
+
+- Guard viewport 5ce8a4ad7e1ab5ba48728ba0dc15725468ef9225 installato, 3/3 live (guard byte-identico, Home Radix e Search nativa). Owner segnala bordo durante hover; riprodotto outline focus-visible sulle opzioni puntate a causa del roving focus Radix, non del riposizionamento. Correzione distingue puntatore e tastiera, conserva forced colors e indicatori di focus.
+- Owner propone nuove diciture 14:05, approva mockup sette lingue 14:08 e bordo 1px discreto 14:10. 42/42 combinazioni mockup; IT 1440 form 564→491px, a 390 resta 358px; nessuna sovrapposizione. Dizionario header circoscritto, invarianti link e form; bordo token esistente e stati invariati.
+- Candidata b58b007b017eb64069c199b9ca1ca04e3c7be4e0, 7 file (2 nuovi), tree 41ca4f96e5bb3745791713ee5fe83cf947076d82, 1.665 sorgenti previsti. 49/49 rendering header PHP 8.0.30 identici esclusi due label, 642/642 Chromium su 54 casi, di cui 14 hover/focus; nessuna modifica bundle, guard, fingerprint Next, DB/provider/.htaccess. Attesa installazione e accettazione. 6.1 resta conclusa nel perimetro pilota accettato; 6.4 non chiusa implicitamente. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/6fc863e166415fa2569846611c230bf5baea2fb3).
+

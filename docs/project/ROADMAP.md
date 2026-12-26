@@ -1,6 +1,6 @@
 # Roadmap completa — percorso verso la conclusione
 
-**Aggiornamento corrente, 26/12/2026 ore 13:58 CET:** v3.7.46 accettata (immagini proprie confermate 13:26), 1.657 file source-only, pin privato `2f9ab56c9413a1c9dad528adeff1c707bcff90cb` (tree sorgente `4c5e861ae677700b4fed2e3ebbc4d87e246b9906`). 5.5 chiusa 100% nel perimetro documentato; 5.4 100% (19/19), 5.3.1 C/R. Fase 6 al 45%, Radix 67% e Design System 60%; candidata pilota Home autorizzata (97c74c44d5268176cdb3fa6d4c6a928cc7c7e7fe, 7 file patch, 1.662 sorgenti previsti indipendenti dalla candidata pulizia), 970/970 fixture browser e 13/13 PHP 8.0.30; parità visiva, installata e 7/7 verifiche live positive (5 asset byte-identici), owner segnala mancata rotazione freccia. Candidata correzione 2d5e7f756c8219d0ec01b52ae05a4e89df50837d (3 sostituzioni; 294/294 verifiche Chromium dopo correzione, 180°/150ms), attesa installazione e accettazione. Candidata rimozione quattro bundle obsoleti distinta (1.653 file previsti, 436.591 byte recuperabili); 34 controlli Apache e 48 browser fixture positivi; attesa installazione .htaccess, conferma alias live e rimozione manuale. Nessun deploy automatico, modifica DB o provider. CrUX follow-up campo 28/01/2027; test Chromium campionari. Kit esclusivamente su richiesta. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/a19d6d048c779b25ef9ae296d2ae1529efd2e457).
+**Aggiornamento corrente, 26/12/2026 ore 14:14 CET:** v3.7.46 accettata (pilota Radix Home e rotazione freccia confermati 14:00), 1.662 file source-only, pin privato `1f8bc8e9760ace3c403a430a8f2e2dfbfd3b01f7` (tree sorgente `b0ac32e0965b5bdf7fbd7f35d113614eb525ac6e`). 5.5 chiusa 100% nel perimetro documentato; 5.4 100% (19/19), 5.3.1 C/R. Fase 6 al 52%, Radix 100% nel perimetro pilota accettato e Design System 60%; frontend grafico invariato salvo animazione mirata. Candidata correzione ritaglio orizzontale menu lingue 5ce8a4ad7e1ab5ba48728ba0dc15725468ef9225 (1.663 sorgenti, patch 3 file), 823/823 fixture e 13/13 PHP; installata e 3/3 sonde live; owner segnala bordo hover. Candidata b58b007b017eb64069c199b9ca1ca04e3c7be4e0 (1.665 sorgenti previsti, 7 file) correzione hover + scorciatoie 7 lingue e bordo discreto approvati; 642/642 Chromium, 49/49 header PHP. Attesa installazione/accettazione. Candidata rimozione quattro bundle obsoleti distinta, attesa installazione verifica alias live e rimozione manuale. Nessun deploy automatico, modifica DB o provider. CrUX follow-up campo 28/01/2027; test Chromium campionari. Kit esclusivamente su richiesta. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/6fc863e166415fa2569846611c230bf5baea2fb3).
 
 **Checkpoint precedente, 25/12/2026 ore 22:04 CET:** baseline v3.7.46 accettata dall’owner, 1.608 file source-only, pin privato `1378d68074535703aad2ce91b9d7c558faacf5d0` (tree sorgente `07ac0f12574dc9f666c44592e0867fbaf12e0b4a`). 5.4 resta 100% (19/19), 5.5 resta 21%. Email e rinnovo LKI in modalità test; ricezione email, persistenza prezzo, limiti e UI verificati, incluse le rifiniture API e cache confermate dall’owner. Restano controllo del calendario interno dopo mezzanotte italiana e nuovo rilevamento automatico dopo 6 ore; attivazione generale solo dopo evidenze e autorizzazione. [Registro dettagliato](ESTENSIONI-ACCOUNT-ADMIN-2026-12-25.md).
 
@@ -20,7 +20,7 @@
 <!-- dashboard:begin -->
 ## Cruscotto di avanzamento
 
-> **34 requisiti originari** · ✅ **21 conclusi** (19 integrali + 2 in perimetro ridotto) · 🚧 2 parziali · ○ 2 da avviare · ⏸️ 1 sospeso · ↪ 6 ridimensionati · ❌ 2 esclusi.
+> **34 requisiti originari** · ✅ **22 conclusi** (20 integrali + 2 in perimetro ridotto) · 🚧 1 parziali · ○ 2 da avviare · ⏸️ 1 sospeso · ↪ 6 ridimensionati · ❌ 2 esclusi.
 
 La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti indicativi) riportano il valore esatto arrotondato e il residuo al 100%; non sono una stima delle ore. Un requisito parziale contribuisce alla percentuale anche se non ha ancora una spunta di chiusura. Il dettaglio espandibile separa le evidenze acquisite dal lavoro residuo. Un gate verificato sul codice o in laboratorio non equivale a una funzionalità collaudata in produzione.
 
@@ -31,7 +31,7 @@ La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti 
 | 5.3 — Evoluzione commerciale | ✅ Chiusa ridotta | 4 | 0 | 0 | 2 |
 | 5.4 — PWA e fidelizzazione | ✅ Conclusa | 4 | 0 | 0 | 0 |
 | 5.5 — Performance e qualità | ✅ Conclusa | 6 | 0 | 0 | 0 |
-| 6 — Frontend definitivo | 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ **45%** · residuo 55% | 1 | 2 | 2 | 0 |
+| 6 — Frontend definitivo | 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ **52%** · residuo 48% | 2 | 1 | 2 | 0 |
 
 ### Checklist per fase
 
@@ -113,24 +113,14 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 </details>
 
 <details>
-<summary><img src="assets/roadmap-status/phase-6.svg" width="18" height="18" alt="☑︎"> 6 — Frontend definitivo · 🚧 <strong>45%</strong> completato · conclusi: 1 · parziali: 2 · da avviare: 2 · fuori perimetro: 0</summary>
+<summary><img src="assets/roadmap-status/phase-6.svg" width="18" height="18" alt="☑︎"> 6 — Frontend definitivo · 🚧 <strong>52%</strong> completato · conclusi: 2 · parziali: 1 · da avviare: 2 · fuori perimetro: 0</summary>
 
 #### Conclusi nel perimetro accettato
 
+- 6.1 — ✅ **Radix UI** · v3.7.46 (pilota Home accettato) (C — Concluso)
 - 6.2 — ✅ **Lucide Icons** · v3.7.46 + intervento Lucide accettato 23 dicembre (manifest invariato) (C)
 
 #### Work in progress... — evidenze e residuo
-
-**6.1 — 🚧 Radix UI** · 🟩🟩🟩🟩🟩🟩🟩⬜⬜⬜ **67%** · (residuo 33% · 2/3 gate)
-
-**Già acquisiti:**
-
-- [x] Audit comparativo e compatibilità acquisiti.
-- [x] Prototipo, accessibilità e stima di peso acquisiti.
-
-**Da completare:**
-
-- [ ] Decisione e eventuale integrazione verificata.
 
 **6.4 — 🚧 Design System** · 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ **60%** · (residuo 40% · 3/5 gate)
 
@@ -172,7 +162,7 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 | ✅ **5.3 — Evoluzione commerciale** | v3.7.44.2–v3.7.46 | Chiusa ridotta nel perimetro attivo approvato | Coupon sospesi e segnalazioni ritirate; non riaprire automaticamente |
 | ✅ **5.4 — PWA/Fidelizzazione** | v3.7.45.1–v3.7.46 | Conclusa nel perimetro accettato — 100%, 19/19 gate | Preservare consenso, TTL, deduplicazione, destinazione e prestazioni |
 | ✅ **5.5 — Performance/qualità** | v3.7.46 | Conclusa nel perimetro accettato — 100%, tutti e sei i requisiti chiusi | Preservare qualità, consenso, accessibilità e monitoraggio campo |
-| 🚧 6 — Frontend definitivo |  | Work in progress... — 45% — audit e candidata pilota senza variazioni grafiche | Design System conservativo e decisione Radix; parità visiva e funzionale |
+| 🚧 6 — Frontend definitivo |  | Work in progress... — 52% — audit e pilota Radix accettato | Design System conservativo e decisione Radix; parità visiva e funzionale |
 | ○ *7 — Collaudo conclusivo* |  | Da svolgere | Accettazione globale e dossier finale |
 
 La transizione C (.24–.27) e la risoluzione LKI (.28 e .46) sono attività di consolidamento trasversali concluse nel loro perimetro. La loro chiusura non chiude automaticamente 5.3, 5.4 o 5.5.
@@ -214,7 +204,7 @@ Legenda: **C** concluso nel perimetro accettato; **P** documentato o parzialment
 | 5.5.4 | ✅ **Browser e accessibilità** | v3.7.46 (perimetro Chromium accettato) | C — Concluso | **Scopo originario:** Collaudi browser e accessibilità su interazioni, responsive, lingue, focus, tastiera, contrasto e semantica. **Valore aggiunto:** Ridurre regressioni visive/funzionali e rendere il portale utilizzabile da utenti e dispositivi diversi. **Azione / gate:** Suite Account e Next/parità superate; accessibilità Chromium accettata dopo 15/15 controlli live; Firefox/WebKit, screen reader e incomplete axe restano limiti dichiarati, non certificazione WCAG. [Gate](AVANZAMENTO-GATE.md). |
 | 5.5.5 | ✅ **Analytics first-party** | v3.7.46 (perimetro accettato) | C — Concluso | **Scopo originario:** Analytics first-party con statistiche aggregate, finalità chiare, consenso/revoca e privacy by design. **Valore aggiunto:** Misurare l’uso e la qualità del portale senza raccolta sproporzionata o dipendenza implicita da tracciamento di terzi. **Azione / gate:** Inventario, modello minimizzato e candidata collaudati in fixture; Informative, attivazione e CMP granulare verificate: 13/13 HTTP, 4/4 browser live, 204 reale e conferma card Admin/accettazione owner; limiti documentati. [Gate](AVANZAMENTO-GATE.md). |
 | 5.5.6 | ✅ **Ottimizzazione immagini proprie** | v3.7.46 (accettata 13:26 CET) | C — Concluso | **Scopo originario:** Ottimizzare solo immagini e asset proprietari/autorizzati con dimensioni e formati come WebP/AVIF quando opportuno. **Valore aggiunto:** Ridurre peso e tempi di caricamento mantenendo qualità visiva e responsive. **Azione / gate:** Inventario 693 raster, 43 varianti di 22 creatività proprie, originali invariati; QA responsive, byte, LCP replay e 462/462 export Next. Installata, 80/80 controlli live e sei superfici Next verificate; accettazione owner 13:26 CET. [Gate](AVANZAMENTO-GATE.md). |
-| 6.1 | 🚧 Radix UI |  | P — Work in progress... — 67% | **Scopo originario:** Valutare primitive Radix UI selezionate per elementi accessibili (ad esempio dialoghi, menu, controlli) dove davvero utili. **Valore aggiunto:** Interazioni più consistenti e accessibili, evitando di reinventare comportamenti complessi. **Azione / gate:** Audit e prova isolata 44/44 verifiche; owner sceglie integrazione pilota 13:45. Pilota Home installato 13:55, 7/7 live; segnalazione rotazione freccia, corretta in candidata con 294/294 fixture, attesa installazione e accettazione. [Audit](PROSSIMO-INTERVENTO-6-AUDIT-UI.md). |
+| 6.1 | ✅ **Radix UI** | v3.7.46 (pilota Home accettato) | C — Concluso | **Scopo originario:** Valutare primitive Radix UI selezionate per elementi accessibili (ad esempio dialoghi, menu, controlli) dove davvero utili. **Valore aggiunto:** Interazioni più consistenti e accessibili, evitando di reinventare comportamenti complessi. **Azione / gate:** Audit e prova isolata 44/44 verifiche; owner sceglie integrazione pilota 13:45. Pilota Home accettato 14:00, correzione freccia 294/294 fixture e 5/5 live. Conservare adozione selettiva; nessuna estensione indistinta. [Audit](PROSSIMO-INTERVENTO-6-AUDIT-UI.md). |
 | 6.2 | ✅ **Lucide Icons** | v3.7.46 + intervento Lucide accettato 23 dicembre (manifest invariato) | C | **Scopo originario:** Rendere coerente l’iconografia Lucide nei componenti del portale, con etichette accessibili e gestione attribuzioni. **Valore aggiunto:** Linguaggio visivo riconoscibile e azioni intuitive senza accumulare set eterogenei. **Azione / gate:** Inventario, mockup, integrazione e QA sintetica completati; precheck e collaudo finale confermati dall’owner (4/4). Nessuna verifica indipendente live. [Gate](AVANZAMENTO-GATE.md). |
 | 6.3 | ○ *Grafici SVG / Chart.js* |  | A — Da avviare | **Scopo originario:** Valutare grafici SVG o Chart.js per comparazioni attuali su osservazioni consentite, non uno storico permanente. **Valore aggiunto:** Rendere differenze e dati comparativi leggibili senza inventare serie temporali o nuove persistenze. **Azione / gate:** Definire dati ammissibili, correttezza, accessibilità e possibilità di fallback; niente storico prezzi o nuovi dataset. |
 | 6.4 | 🚧 Design System |  | P — Work in progress... — 60% | **Scopo originario:** Design System unitario: token di colore/spaziatura, tipografia, card, pulsanti, stati, componenti e responsive. **Valore aggiunto:** Coerenza dell’interfaccia, modifiche meno costose e regressioni minori nel tempo. **Azione / gate:** Fondazioni e rifiniture Account presenti; inventario 37 CSS, 50 replay e sette lingue acquisito. Attesa approvazione proposta conservativa e integrazione progressiva verificata. Non riscrivere il frontend prima dell’approvazione. [Gate](AVANZAMENTO-GATE.md). |
