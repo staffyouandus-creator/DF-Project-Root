@@ -10,6 +10,8 @@ DealFinder è un portale web multilingue orientato alla ricerca, alla comparazio
 
 **Prossimo intervento:** 5.5 e 5.4 concluse nei rispettivi perimetri. Fase 6: audit completato; owner autorizza pilota Radix Home, pilota e correggenda freccia accettati, 6.1 chiusa; viewport e header/hover installati, 14/14 live; 6.4 conclusa e accettata, 28/28 sonde live; 6.3 escluso dopo mockup, 6.5 da valutare prima di qualsiasi modifica grafica. Candidata rimozione mirata quattro bundle obsoleti, verifica live prima della cancellazione manuale.
 
+**Nuovo approfondimento richiesto:** [audit ricerca e mega-menu DealSeek](AUDIT-RICERCA-DEALSEEK-2026-12-26.md), proposta in attesa di perimetro attuativo; nessuna modifica applicativa.
+
 ## Guida alla lettura
 
 | Documento | Utilizzo |

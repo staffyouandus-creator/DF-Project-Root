@@ -317,3 +317,9 @@ Owner ore 13:18 CET conferma installazione. 80/80 sonde HTTP: 43 nuove derivate 
 - Alle 14:59 CET, dopo visione del mockup desktop/mobile, il proprietario seleziona esplicitamente «Escludi il punto 6.3 dalla roadmap». Stato E (escluso, non implementato, nessuna release associata); requisito conservato solo nella matrice storica dei 34 per tracciabilità e fuori dal denominatore attivo. Tabella comparativa, risparmio e indicatore attuali restano invariati. [QA mockup](https://github.com/staffyouandus-creator/DF-Project-QA/commit/98cf068045b51bdbff5783b9a1572744eb609e69).
 - Fase 6 al 75% (3/4 requisiti attivi); 23/24 attivi conclusi, 1 da avviare (6.5), 1 sospeso, 6 ridimensionati, 3 esclusi; 34 originari invariati. 6.5 da rivalutare alla luce del vincolo grafica identica; nessuna modifica generale autorizzata. Collaudo complessivo 7 ancora da avviare. Nessuna modifica applicativa, patch, deploy, DB o provider; pin accettato v3.7.46 invariato.
 
+
+
+## 26 dicembre 2026 — audit ricerca globale DealSeek (proposta)
+
+- Owner chiede un audit approfondito del motore di ricerca e del mega-menu su DealSeek per un'eventuale integrazione mirata nel portale. Verificati dal vivo rotazione, focus a campo vuoto con 8 keyword e 11 destinazioni, autocomplete, Escape, invio e recenti; individuati Next.js 16.4.6/App Router, React canary, struttura client delle API e segnali di ricerca semantica. Origine delle tendenze Amazon, backend e formula del ranking non verificabili.
+- Raccomandazione: prototipo isolato sull'header attuale, riuso di autocomplete/tassonomia/asset e snapshot propri per mercato, miglioramento progressivo compatibile con Altervista. Zero nuove chiamate provider per apertura/rotazione; nessuna classifica attribuita ad Amazon senza fonte verificata. Nessun sorgente, patch, deploy, DB o gate modificato; roadmap 34 requisiti e fase 6 al 75% invariati. [Audit e piano](../../docs/project/AUDIT-RICERCA-DEALSEEK-2026-12-26.md).
