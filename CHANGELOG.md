@@ -1,5 +1,13 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — Account Center e Configurazioni, v3.7.46 accettata
+
+- Rifinitura di presentazione: sezione Price Alert e collegamenti non visibili quando disattivata; link diretto alla sezione disabilitata riporta al profilo. Impostazioni: titoli e unità uniformi, valori/configurazioni invariati.
+- QA locale in fixture: 43/43 casi PHP 8.0.30; 28/28 Chromium Account/Preferiti (sette lingue), 24/24 schede Configurazioni (tre larghezze e temi), controlli e form nativi invariati. Owner conferma collaudo live alle 09:07 CET. Nessun deploy automatico, modifica DB o nuova chiamata provider di test.
+- Calendario dei tetti interni Europe/Rome verificato separatamente da UTC. Nuovo rilevamento LKI osservato in modalità test e stato scheduler verificato; modalità generale non implicita. [Evidenza QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/44ec5d244162e9b7c4862b65f2f9671259c0ab48).
+- Pin source-only privato aggiornato: `ccadd830e98bc41096f09cd081fdcb6b5bfdbe12`, tree `4bb5b3e623d8aa1dd28486608d4c9bf504d97e41` (1.608 file). 5.4 100%, 5.5 21%, SEO 50%, senza nuovi gate. Prossimo intervento: SEO strutturata.
+
+
 
 ## 25 dicembre 2026 — API e cache, rifiniture accettate alle 22:04 CET
 
