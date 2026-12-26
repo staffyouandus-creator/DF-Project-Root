@@ -1,6 +1,6 @@
 # Roadmap completa — percorso verso la conclusione
 
-**Aggiornamento corrente, 26/12/2026 ore 16:27 CET:** baseline v3.7.46 accettata dall’owner alle 14:47, 1.665 sorgenti source-only, pin privato 113819c524993a155c430fa1a3e8c87dcf9576b7 (tree f0640493390c9d52b63366fefa301c02f27109d4). Owner approva Smart Search autonomo 16:13 e incremento release 16:14. Candidata v3.7.47 (non ancora installata/accettata): 1.668 sorgenti, tree privato 333132140ac8e48331cba4b2c1439871e51c0521; 16 file patch, 3 aggiunte, nessuna cancellazione; 140 casi PHP 2.968 controlli, 462/462 Next attivi con HTML/chiavi immutati, 65 casi Chromium 1.430 verifiche, 53/53 parità geometrica header chiuso. 6.5 in corso 3/4 gate (75%), macrofase 6 al 94%; 23/34 requisiti originari conclusi, 23/24 attivi accettati. 6.3 escluso. 5.3.1 C/R, 5.4 100% (19/19), 5.5 chiusa. Nessun provider opzionale obbligatorio, nessuna chiamata commerciale per apertura/rotazione, nessun restyling generale o DB/deploy. Pulizia quattro asset obsoleti distinta e alias/rimozione non ancora confermati. CrUX 28/01/2027. Kit esclusivamente su richiesta. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/8f388a8a459226e2d16defa9fb72266c89c78838).
+**Aggiornamento corrente, 26/12/2026 ore 16:43 CET:** v3.7.47 accettata dall’owner 16:42:29, 1.668 sorgenti, pin privato 054b1ed65ef51a62b21d2324e1f3e09c0ed71f95 (tree 333132140ac8e48331cba4b2c1439871e51c0521), 8/8 sonde live: quattro pagine con template/revisioni e quattro asset byte-identici. 6.5 C/R concluso nel perimetro mirato Smart Search 4/4, fase 6 100% (4/4 attivi; 6.3 escluso), 24/34 requisiti originari conclusi (21 integrali, 3 ridotti), 24/24 attivi accettati, 6 ridimensionati, 1 sospeso, 3 esclusi. Fase 7 collaudo complessivo ancora da avviare. Candidata separata v3.7.47.1 consegnata (font 14px desktop, 16px mobile): tree 25599e1e38e87c9cb6541b1fc9960171f2be9051, 16 file cumulativi da .46, 2.968 controlli PHP, 462/462 Next, 1.536 verifiche browser, 53/53 geometria invariata e variazione tipografica esclusivamente approvata. Non ancora installata/accettata; pin .47 resta stabile. Nessun provider opzionale obbligatorio, nuova chiamata commerciale, restyling generale o DB/deploy. Pulizia quattro asset obsoleti distinta, alias/rimozione non ancora confermati. CrUX 28/01/2027. Kit esclusivamente su richiesta. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/978ce74db81f0a138d49503aaf1bb124c92fd357).
 
 **Checkpoint precedente, 25/12/2026 ore 22:04 CET:** baseline v3.7.46 accettata dall’owner, 1.608 file source-only, pin privato `1378d68074535703aad2ce91b9d7c558faacf5d0` (tree sorgente `07ac0f12574dc9f666c44592e0867fbaf12e0b4a`). 5.4 resta 100% (19/19), 5.5 resta 21%. Email e rinnovo LKI in modalità test; ricezione email, persistenza prezzo, limiti e UI verificati, incluse le rifiniture API e cache confermate dall’owner. Restano controllo del calendario interno dopo mezzanotte italiana e nuovo rilevamento automatico dopo 6 ore; attivazione generale solo dopo evidenze e autorizzazione. [Registro dettagliato](ESTENSIONI-ACCOUNT-ADMIN-2026-12-25.md).
 
@@ -20,7 +20,7 @@
 <!-- dashboard:begin -->
 ## Cruscotto di avanzamento
 
-> **34 requisiti originari** · ✅ **23 conclusi** (21 integrali + 2 in perimetro ridotto) · 🚧 1 parziali · ○ 0 da avviare · ⏸️ 1 sospeso · ↪ 6 ridimensionati · ❌ 3 esclusi.
+> **34 requisiti originari** · ✅ **24 conclusi** (21 integrali + 3 in perimetro ridotto) · 🚧 0 parziali · ○ 0 da avviare · ⏸️ 1 sospeso · ↪ 6 ridimensionati · ❌ 3 esclusi.
 
 La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti indicativi) riportano il valore esatto arrotondato e il residuo al 100%; non sono una stima delle ore. Un requisito parziale contribuisce alla percentuale anche se non ha ancora una spunta di chiusura. Il dettaglio espandibile separa le evidenze acquisite dal lavoro residuo. Un gate verificato sul codice o in laboratorio non equivale a una funzionalità collaudata in produzione.
 
@@ -31,7 +31,7 @@ La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti 
 | 5.3 — Evoluzione commerciale | ✅ Chiusa ridotta | 4 | 0 | 0 | 2 |
 | 5.4 — PWA e fidelizzazione | ✅ Conclusa | 4 | 0 | 0 | 0 |
 | 5.5 — Performance e qualità | ✅ Conclusa | 6 | 0 | 0 | 0 |
-| 6 — Frontend definitivo | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ **94%** · residuo 6% | 3 | 1 | 0 | 1 |
+| 6 — Frontend definitivo | ✅ Chiusa ridotta | 4 | 0 | 0 | 1 |
 
 ### Checklist per fase
 
@@ -113,28 +113,14 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 </details>
 
 <details>
-<summary><img src="assets/roadmap-status/phase-6.svg" width="18" height="18" alt="☑︎"> 6 — Frontend definitivo · 🚧 <strong>94%</strong> completato · conclusi: 3 · parziali: 1 · da avviare: 0 · fuori perimetro: 1</summary>
+<summary><img src="assets/roadmap-status/phase-6.svg" width="18" height="18" alt="✅"> <strong>6 — Frontend definitivo</strong> · Chiusa ridotta · conclusi: 4 · parziali: 0 · da avviare: 0 · fuori perimetro: 1</summary>
 
 #### Conclusi nel perimetro accettato
 
 - 6.1 — ✅ **Radix UI** · v3.7.46 (pilota Home accettato) (C — Concluso)
 - 6.2 — ✅ **Lucide Icons** · v3.7.46 + intervento Lucide accettato 23 dicembre (manifest invariato) (C)
 - 6.4 — ✅ **Design System** · v3.7.46 (accettata 14:47 CET) (C — Concluso)
-
-#### Work in progress... — evidenze e residuo
-
-**6.5 — 🚧 Evoluzione mirata del frontend (Smart Search)** · 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ **75%** · (residuo 25% · 3/4 gate)
-
-**Già acquisiti:**
-
-- [x] Perimetro Smart Search approvato.
-- [x] Implementazione candidata completata.
-- [x] QA candidata superata nel perimetro dichiarato.
-
-**Da completare:**
-
-- [ ] Installazione e accettazione ancora da acquisire.
-
+- 6.5 — ✅ **Evoluzione mirata del frontend (Smart Search)** · v3.7.47 (accettata 16:42 CET) (C/R — Concluso nel perimetro mirato)
 
 #### Sospesi, ridimensionati o esclusi
 
@@ -161,7 +147,7 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 | ✅ **5.3 — Evoluzione commerciale** | v3.7.44.2–v3.7.46 | Chiusa ridotta nel perimetro attivo approvato | Coupon sospesi e segnalazioni ritirate; non riaprire automaticamente |
 | ✅ **5.4 — PWA/Fidelizzazione** | v3.7.45.1–v3.7.46 | Conclusa nel perimetro accettato — 100%, 19/19 gate | Preservare consenso, TTL, deduplicazione, destinazione e prestazioni |
 | ✅ **5.5 — Performance/qualità** | v3.7.46 | Conclusa nel perimetro accettato — 100%, tutti e sei i requisiti chiusi | Preservare qualità, consenso, accessibilità e monitoraggio campo |
-| 🚧 6 — Frontend definitivo | v3.7.47 candidata | Work in progress... — 94% — Radix, Lucide e Design System accettati | 6.3 escluso; 6.5 Smart Search 75% in attesa di installazione e accettazione |
+| ✅ **6 — Frontend definitivo** | v3.7.47 | Chiusa ridotta — 100% nel perimetro attivo approvato | 6.3 escluso; 6.5 Smart Search accettato, 4/4 attivi |
 | ○ *7 — Collaudo conclusivo* |  | Da svolgere | Accettazione globale e dossier finale |
 
 La transizione C (.24–.27) e la risoluzione LKI (.28 e .46) sono attività di consolidamento trasversali concluse nel loro perimetro. La loro chiusura non chiude automaticamente 5.3, 5.4 o 5.5.
@@ -207,7 +193,7 @@ Legenda: **C** concluso nel perimetro accettato; **P** documentato o parzialment
 | 6.2 | ✅ **Lucide Icons** | v3.7.46 + intervento Lucide accettato 23 dicembre (manifest invariato) | C | **Scopo originario:** Rendere coerente l’iconografia Lucide nei componenti del portale, con etichette accessibili e gestione attribuzioni. **Valore aggiunto:** Linguaggio visivo riconoscibile e azioni intuitive senza accumulare set eterogenei. **Azione / gate:** Inventario, mockup, integrazione e QA sintetica completati; precheck e collaudo finale confermati dall’owner (4/4). Nessuna verifica indipendente live. [Gate](AVANZAMENTO-GATE.md). |
 | 6.3 | ❌ *Grafici SVG / Chart.js* |  | E — Escluso | **Scopo originario:** Valutare grafici SVG o Chart.js per comparazioni attuali su osservazioni consentite, non uno storico permanente. **Valore aggiunto:** Rendere differenze e dati comparativi leggibili senza inventare serie temporali o nuove persistenze. **Azione / gate:** Owner esclude esplicitamente 26/12 ore 14:59 dopo mockup desktop/mobile; dati comparativi già disponibili nella tabella e indicatore esistenti, grafico ridondante. Nessuna implementazione, nessun nuovo storico/dataset. |
 | 6.4 | ✅ **Design System** | v3.7.46 (accettata 14:47 CET) | C — Concluso | **Scopo originario:** Design System unitario: token di colore/spaziatura, tipografia, card, pulsanti, stati, componenti e responsive. **Valore aggiunto:** Coerenza dell’interfaccia, modifiche meno costose e regressioni minori nel tempo. **Azione / gate:** Fondazioni e rifiniture Account presenti; inventario 37 CSS, 50 replay e sette lingue acquisito. Proposta conservativa approvata 14:34, 520 equivalenze, 52 replay, 462/462 Next attivi, 28/28 HTTP live e accettazione owner 14:47. Nessuna riscrittura grafica. [Gate](AVANZAMENTO-GATE.md). |
-| 6.5 | 🚧 Evoluzione mirata del frontend (Smart Search) | v3.7.47 (candidata, non accettata) | C/P — Work in progress... — 75% | **Scopo originario:** Restyling definitivo responsive e originale, preservando la grafica approvata. **Valore aggiunto:** Scoperta prodotti e categorie più intuitiva; header esistente invariato nello stato chiuso. **Azione / gate:** Owner autorizza evoluzione Smart Search autonoma, candidata v3.7.47 e QA in fixture completate (3/4); resta installazione, verifica live e accettazione. Nessuna modifica grafica generale autorizzata. [Gate](AVANZAMENTO-GATE.md). |
+| 6.5 | ✅ **Evoluzione mirata del frontend (Smart Search)** | v3.7.47 (accettata 16:42 CET) | C/R — Concluso nel perimetro mirato | **Scopo originario:** Restyling definitivo responsive e originale, preservando la grafica approvata. **Valore aggiunto:** Scoperta prodotti e categorie più intuitiva; header esistente invariato nello stato chiuso. **Azione / gate:** Owner autorizza evoluzione Smart Search autonoma, v3.7.47 collaudata in fixture e 8/8 verifiche passive live; conferma esplicita owner 16:42:29 (4/4 gate nel perimetro mirato). Rifinitura tipografica .47.1 candidata distinta. Nessuna modifica grafica generale autorizzata. [Gate](AVANZAMENTO-GATE.md). |
 
 **Riconciliazione storica:** la fotografia del 22 dicembre qualificava 5.3.5 come parziale sulla base della moderazione documentata. La revisione della decisione diretta precedente ha riscontrato che l'owner ha richiesto la rimozione della funzione pubblica e ha confermato il relativo intervento nella famiglia v3.7.45. Viene quindi registrata come ritirata nel perimetro corrente, senza cancellare il requisito originario o la sua storia. Il flusso coupon automatico è stato esplicitamente rinviato, non dichiarato operativo.
 
