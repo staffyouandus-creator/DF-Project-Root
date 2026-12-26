@@ -1,5 +1,13 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — v3.7.47.4 installata, v3.7.47.5 candidata
+
+- Installazione .47.4 verificata: 14/14 pagine HTTP 200 con versione e revisioni, 4/4 asset corrispondenti. L’owner chiede ulteriore coerenza dei controlli, non un rifacimento generale.
+- Contatti: stessa palette dell'account e focus arancione dei campi, fix di visibilità/chiusura con movimento ridotto. Testo bianco su gradiente esistente replica scelta cromatica; non dichiarata conformità AA su quel testo.
+- Freccine: regole centralizzate sui menu lingua (incluso fallback non Radix), Search e Compare; native select con apertura reale nei browser compatibili, fallback statico sugli altri. Nessuna modifica ai controller; comportamento Escape/focusout del marketplace Search preesistente distinto.
+- Smart Search: larghezza max 560px, gutter minimo 8px; badge 32px e testo 12px desktop, 40px e 13px mobile; thumbnail 58px desktop, mobile invariato; zoom al passaggio del mouse solo nell'immagine, niente tinta o sovrapposizione, rispetto movimento ridotto, cessazione hover e focus visibile. Layout chiuso, risultati digitati e scheduler invariati.
+- QA Chromium locale su markup reale catturato: 255/255 contatti, 334/334 selettori, 308/308 layout, 80/80 hover, 384/384 regressione generale; 89 scenari candidati, 1.361/1.361 controlli. PHP 8.0.30 4/4 sintassi; 462 payload Next invariati, fingerprint e sidecar aggiornati. No test Firefox/WebKit e no chiamate commerciali. Variazioni circoscritte; patch 16 file modificati, nessuna aggiunta o rimozione; ZIP DOS/Windows con CRC valido, SHA-256 `42561d0268593365f079e8ef028c04639d24d80ca1df6db24fc654661e263d60`. Installazione manuale pendente.
+
 ## 26 dicembre 2026 — v3.7.47.3 installata, v3.7.47.4 candidata
 
 - Owner conferma installazione .47.3, configurazione privata e Worker. 7/7 homepage e 4/4 asset corrispondenti; primo controllo di popolamento ancora editoriale. Monitoraggio passivo senza trigger né nuove chiamate esterne.
