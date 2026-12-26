@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — preflight attivazione Analytics first-party
+
+Owner conferma import dello schema dedicato e modifica Iubenda. Verifica diretta Privacy Policy e Cookie Policy entrambe HTTP 200, ultima modifica 26 dicembre 2026, servizio Statistiche first-party e descrizione di finalità, aggregazione, durata, revoca e assenza identificativi. Consegnati archivi local-only ATTIVAZIONE e DISATTIVAZIONE, un file di configurazione ciascuno, CRC e hash verificati; non modificano il source tree e non contengono segreti. Nessuna attivazione automatica; schema DB e pannello Admin autenticato ancora da verificare. Attesa conferma installazione e collaudo effettivo CMP, rifiuto, consenso e revoca. 5.5.5 resta 2/4, macro 5.5 75%. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/5077b0123fdbe5231421da8aa7382581025229e1).
+
 ## 26 dicembre 2026 — Analytics first-party installata, raccolta disattivata
 
 Owner conferma 12:09 CET. 15/15 controlli live: nove superfici HTTP 200 senza script di misurazione nuovo e con CSS precedente; JS pubblico identico, endpoint 404 no-store senza body, due percorsi interni 403, Admin 401 e alias 301 HTTPS. Pin tecnico installato `86dc4279c841a440e616723f11e534932d3dd35f`, tree source-only `0e48b9d4f4c627e8850ed35670e2f0d0a7d08c85`, 1.614 file, invariato dalla candidata. Pin accettato accessibilità rimane separato fino all'accettazione funzionale analytics. Nessuna POST, credenziale, DDL, raccolta, provider o quota di test. Informativa pubblica consultata: sezione misurazione GA4, assente descrizione specifica della nuova misurazione; proporre revisione informativa/CMP, import della sola tabella dedicata e attivazione autorizzata. Admin autenticato non osservato direttamente. 5.5.5 resta 2/4 (50%), macro 5.5 75%. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/06f346c34e89c130628d430028f6c97562a9c622).
