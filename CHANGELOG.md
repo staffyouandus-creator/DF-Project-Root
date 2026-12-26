@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — monitoraggio errori accettato
+
+- Owner conferma che il pannello Admin mostra correttamente i due contatori catalogo/OAuth. 5.5.3 chiusa 100% (4/4 gate) nel perimetro documentato, macro 5.5 al 42%. Restano fuori dall’attestazione la telemetria browser pubblica, il monitoraggio automatico globale, MySQL/hardlink/contesa live e la retention dei log nativi hosting. Nessun nuovo file; pin accettato invariato. Prossimo: Core Web Vitals. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/fcd65d884ece48d9aadadd790885949eb5056a2f).
+
 ## 26 dicembre 2026 — monitoraggio errori installato
 
 - Owner conferma installazione. 11/11 controlli HTTP live: due Admin non autenticato 401, otto percorsi interni 403, Blog 200. Pin privato tecnico `7629d3fde71c7899b6156d8c4abe53a295c6d6b9`, tree sorgente `f598f923f4ea018637af01ecf788630f680edde9`; sorgente invariato dalla candidata. 5.5.3 75% (3/4), macro 5.5 38%; resta verifica del pannello autenticato e accettazione. Nessun log letto, errore artificiale, modifica DB o chiamata provider. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/d2dec58b0fedce21e4b7bbd7a2f31325ca8018bb).
