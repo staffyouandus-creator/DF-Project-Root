@@ -1,5 +1,12 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — collaudo SEO/HTTPS e baseline tecnica installata
+
+- Owner conferma entrambe le installazioni; 13/13 controlli Blog live e 15/15 redirect live positivi (Location HTTPS e query conservate, senza seguire destinazioni commerciali). Correzione del proxy risolta nel campione; nessun ulteriore intervento sui file necessario.
+- QA prima/dopo: 201 casi Blog in fixture, 167 edizioni, 483 percorsi/lingue del portale; 208 + 43 simulazioni redirect. Campione live, non certificazione totale sitemap o indicizzazione. Nessun dato riservato o commerciale pubblicato, nessuna richiesta provider eseguita dal collaudo. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/fef236e352282a956ca360a0ad5484eddd79a0b1).
+- Baseline tecnica installata e verificata: pin privato `b8d236959a52babca6adffdf09ad5e414e9253a3`, source tree `db2a032cb2a88e4e0236a9fbd72fa8ddf3ed6260`, 1.608 file. 5.5.2 75% (3/4), 5.5 25%; resta l’accettazione globale del perimetro da parte dell’owner.
+
+
 ## 26 dicembre 2026 — collaudo live SEO e candidata redirect HTTPS
 
 - Installazione SEO confermata. 13/13 controlli Blog live positivi: edizioni in cinque lingue, URL inesistenti 404, filtro noindex. Sei alias legacy restituiscono 301 e mantengono parametri, ma il proxy hosting genera Location HTTP invece di HTTPS; rilevata anche una canonica fisica non corretta.

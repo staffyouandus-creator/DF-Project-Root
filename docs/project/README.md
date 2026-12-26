@@ -1,12 +1,14 @@
 # DF-Project-Root — dossier canonico di DealFinder
 
-**Aggiornamento corrente, 25/12/2026 ore 22:04 CET:** baseline v3.7.46 accettata dall’owner, 1.608 file source-only, pin privato `1378d68074535703aad2ce91b9d7c558faacf5d0` (tree sorgente `07ac0f12574dc9f666c44592e0867fbaf12e0b4a`). 5.4 resta 100% (19/19), 5.5 resta 21%. Email e rinnovo LKI in modalità test; ricezione email, persistenza prezzo, limiti e UI verificati, incluse le rifiniture API e cache confermate dall’owner. Restano controllo del calendario interno dopo mezzanotte italiana e nuovo rilevamento automatico dopo 6 ore; attivazione generale solo dopo evidenze e autorizzazione. [Registro dettagliato](ESTENSIONI-ACCOUNT-ADMIN-2026-12-25.md).
+**Aggiornamento corrente, 26/12/2026 ore 09:56 CET:** v3.7.46 installata e verificata nel perimetro documentato, 1.608 file source-only, pin privato `b8d236959a52babca6adffdf09ad5e414e9253a3` (tree sorgente `db2a032cb2a88e4e0236a9fbd72fa8ddf3ed6260`). SEO strutturata: 3/4 gate, 75%; resta l’accettazione globale del perimetro campionario. 5.5: 25%; 5.4 100% (19/19) invariata. 13/13 controlli Blog live e 15/15 redirect HTTPS live positivi, senza seguire destinazioni commerciali. Nessun deploy automatico, modifica DB o nuova chiamata provider di test; email/rinnovo LKI non generalizzati. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/fef236e352282a956ca360a0ad5484eddd79a0b1).
+
+**Checkpoint precedente, 25/12/2026 ore 22:04 CET:** baseline v3.7.46 accettata dall’owner, 1.608 file source-only, pin privato `1378d68074535703aad2ce91b9d7c558faacf5d0` (tree sorgente `07ac0f12574dc9f666c44592e0867fbaf12e0b4a`). 5.4 resta 100% (19/19), 5.5 resta 21%. Email e rinnovo LKI in modalità test; ricezione email, persistenza prezzo, limiti e UI verificati, incluse le rifiniture API e cache confermate dall’owner. Restano controllo del calendario interno dopo mezzanotte italiana e nuovo rilevamento automatico dopo 6 ore; attivazione generale solo dopo evidenze e autorizzazione. [Registro dettagliato](ESTENSIONI-ACCOUNT-ADMIN-2026-12-25.md).
 
 **Baseline:** v3.7.46 stabile, accettata come riferimento il 22 dicembre 2026. **Obiettivo di sviluppo:** chiusura del progetto verso v3.7.48, secondo i gate concordati (le numerazioni intermedie sono indicative). **Budget incrementale:** €0.
 
 DealFinder è un portale web multilingue orientato alla ricerca, alla comparazione e alla scoperta di prodotti e offerte, sviluppato nel contesto di un progetto di tesi. Il dossier racconta l'evoluzione, il perimetro funzionale, le decisioni di progettazione, i risultati documentati e gli interventi residui. Non è un pacchetto da installare né una pubblicazione della tesi integrale.
 
-**Prossimo intervento:** 5.5 Performance e qualità (21%); 5.4 chiusa al 100%, 19/19 gate dopo consegna reale con schede chiuse e destinazione Amazon confermate. 5.3.1 resta chiusa 5/5 nel perimetro approvato (C/R).
+**Prossimo intervento:** 5.5 Performance e qualità (25%); SEO 75%, in attesa di accettazione del perimetro verificato, poi Monitoraggio errori; 5.4 chiusa al 100%, 19/19 gate dopo consegna reale con schede chiuse e destinazione Amazon confermate. 5.3.1 resta chiusa 5/5 nel perimetro approvato (C/R).
 
 ## Guida alla lettura
 
