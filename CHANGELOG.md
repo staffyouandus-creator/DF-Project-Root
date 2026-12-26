@@ -1,5 +1,11 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — collaudo live SEO e candidata redirect HTTPS
+
+- Installazione SEO confermata. 13/13 controlli Blog live positivi: edizioni in cinque lingue, URL inesistenti 404, filtro noindex. Sei alias legacy restituiscono 301 e mantengono parametri, ma il proxy hosting genera Location HTTP invece di HTTPS; rilevata anche una canonica fisica non corretta.
+- Candidata di correzione: destinazioni interne assolute HTTPS nei quattro file di configurazione Apache, senza alterare status, condizioni, autorizzazioni o cache. 43/43 casi di simulazione, ZIP e rollback verificati. Attesa verifica post-installazione; gate e pin accettato invariati. Nessun deploy automatico o chiamata Amazon.
+
+
 ## 26 dicembre 2026 — SEO strutturata, candidata v3.7.46
 
 - Correzioni dei breadcrumb editoriali/localizzati e della lingua dei dati strutturati del portale; 404 per articoli inesistenti, 302 conservato per traduzioni mancanti di articoli esistenti, omissione date di modifica incoerenti. Redirect 301 circoscritti a pagine pubbliche legacy GET/HEAD; logica commerciale, frontend e DB invariati.
