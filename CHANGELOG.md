@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — candidata Core Web Vitals
+
+- 5.5.1 avviata su indicazione owner; quattro gate definiti, 49 complessivi (34 requisiti invariati). 2/4 acquisiti, 5.5.1 al 50%, macro 5.5 al 50%. 21 sonde HTTP e 14 baseline replay; tre coppie LCP mobile mediana 2.900 → 1.652 ms; 12 prove viewport/carousel, quattro navigazioni cache, 12 PHP e sette lingue Search. Nove file sostituiti e due WebP responsive aggiunti (candidata, 1.610 file prospettici). Cache a hash esatto, nessun cambio layout o script; CDN/Apache e campo non attestati. Pin accettato invariato, attesa installazione e collaudo. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/09445b827a592ac8db3bb21da9abb2b9b181ddf3).
+
 ## 26 dicembre 2026 — monitoraggio errori accettato
 
 - Owner conferma che il pannello Admin mostra correttamente i due contatori catalogo/OAuth. 5.5.3 chiusa 100% (4/4 gate) nel perimetro documentato, macro 5.5 al 42%. Restano fuori dall’attestazione la telemetria browser pubblica, il monitoraggio automatico globale, MySQL/hardlink/contesa live e la retention dei log nativi hosting. Nessun nuovo file; pin accettato invariato. Prossimo: Core Web Vitals. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/fcd65d884ece48d9aadadd790885949eb5056a2f).
