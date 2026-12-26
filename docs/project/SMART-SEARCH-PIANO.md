@@ -1,6 +1,6 @@
 # Smart Search — proposta di evoluzione mirata
 
-26/12/2026. Owner approva Smart Search autonomo nell'header globale; le fonti commerciali restano opzionali e non integrate. v3.7.47.4 installata, Worker attivato; candidata v3.7.47.5 con mega-menu 560px, badge discreti e zoom miniature. Verifica delle fonti dinamiche pendente. Il dossier pubblico descrive esclusivamente requisiti e scelte del progetto DealFinder.
+26/12/2026. Owner approva Smart Search autonomo nell'header globale; le fonti commerciali restano opzionali e non integrate. v3.7.47.5 installata con mega-menu 560px, badge discreti e zoom miniature; Worker attivato. Candidata v3.7.47.6 riguarda esclusivamente il focus Contatti. Verifica fonti dinamiche pendente. Il dossier pubblico descrive esclusivamente requisiti e scelte del progetto DealFinder.
 
 ## Funzionalità
 

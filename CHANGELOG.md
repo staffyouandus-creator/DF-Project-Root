@@ -1,5 +1,11 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — v3.7.47.5 installata, v3.7.47.6 candidata
+
+- Installazione .47.5 verificata: 14/14 viste HTTP 200 con versione e revisioni, 4/4 asset byte-identici. Owner precisa che l’alone di focus dei campi Contatti deve essere identico a Search/Compare.
+- v3.7.47.6: rimozione outline aggiuntivo dei quattro campi testo; bordo `#f17800`, ombra `0 0 0 .2rem rgba(241,120,0,.18)` e outline trasparente come Search/Compare. Checkbox e colori forzati mantengono indicatori tastiera. Nessuna modifica al submit, agli altri selettori, all'apertura/chiusura o allo scheduler.
+- QA Chromium 351/351 controlli, 12 scenari con HTML catturato, desktop/mobile, tema chiaro/scuro, colori forzati e movimento ridotto; parità diretta stili computed Search/Compare, mouse e tastiera. PHP8.0.30 2/2 sintassi; 462 payload Next invariati, fingerprint e sidecar riconciliati. Patch 11 file, nessuna aggiunta o rimozione; ZIP DOS/Windows con CRC valido, SHA-256 `117788961f94f8b27ce2819413d63595de19bf12ed701e9cadc945bedbf4f3a7`. Installazione manuale pendente.
+
 ## 26 dicembre 2026 — v3.7.47.4 installata, v3.7.47.5 candidata
 
 - Installazione .47.4 verificata: 14/14 pagine HTTP 200 con versione e revisioni, 4/4 asset corrispondenti. L’owner chiede ulteriore coerenza dei controlli, non un rifacimento generale.
