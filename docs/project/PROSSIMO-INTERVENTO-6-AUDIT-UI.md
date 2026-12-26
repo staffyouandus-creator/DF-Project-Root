@@ -35,3 +35,10 @@ Fonti ufficiali: [Radix Primitives](https://www.radix-ui.com/primitives/docs/ove
 ## Pulizia separata
 
 Quattro versioni precedenti del lightbox risultavano presenti anche live ma non referenziate dal sorgente attivo. Candidata -436.591 byte, 1.653 file dopo la rimozione; per conservare compatibilità cache, quattro URL alias 302 verso la versione attiva. 34 controlli HTTP Apache 2.4.72 (16 alias e 18 estranei) e 48 assert Chromium (3 versioni URL, 2 viewport, 8 per scenario) positivi in fixture. Attendere installazione e controllo live prima di cancellare i quattro file; nessun pacchetto rollback richiesto. Non cancellare altre risorse o dati.
+
+## 26 dicembre 2026 — candidata Radix Home
+
+- Owner sceglie esplicitamente integrazione pilota alle 13:45 CET; scope Home, selettore lingue. Mantiene CSS e navigazione originale, fallback nativo automatico se modulo o CSS indisponibile, attivazione differita finché menu interagito. Altre pagine mantengono il comportamento nativo. 7 file patch (5 nuovi, 2 sostituiti), candidata privata 97c74c44d5268176cdb3fa6d4c6a928cc7c7e7fe, 1.662 sorgenti previsti sulla baseline accettata immagini, indipendente dalla candidata pulizia file.
+- 13/13 tag PHP 8.0.30; 970/970 controlli Chromium in 59 scenari, 28 coppie 7 lingue/4 larghezze e tre fallback; geometry menu identica e screenshot IT 390/1440 pixel identici, zero violazioni axe circoscritte al selettore. Delta y chiuso massimo 2 px da posizione scroll; 15 coppie mostrano ritaglio orizzontale preesistente (conservato per parità, proporre correzione separata). Peso gzip del modulo 97.850 B, loader 723 B e CSS 290 B.
+- Nessun deploy automatico, nessun DB/provider/.htaccess coinvolto, 6.1 resta 67% fino ad accettazione. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/315a630eb7834a39bf406c6c8046ed2302e5c524).
+
