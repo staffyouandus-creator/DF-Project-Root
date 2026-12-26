@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — immagini proprie installate
+
+Owner ore 13:18 CET conferma installazione. 80/80 sonde HTTP: 43 nuove derivate e 22 originali byte-identici, 12 superfici 200 con H1 unico; Home tre slide abilitate con srcset e preload attivo allineato, sei categorie/collezioni/offerte con markup Next reso e srcset; Search/Compare srcset, Blog, Account e Preferiti guest OK. Admin 401, app 403, alias 301 HTTPS. Slide rossa non attiva nel campione; asset integro. Nessuna POST, DB o nuova chiamata provider; URL commerciali non seguiti. Pin tecnico installato `5eb1845aba86484576b6973b3d44f14580e1e3dd`, source tree `4c5e861ae677700b4fed2e3ebbc4d87e246b9906`, 1.657 file, invariato dalla candidata. 5.5.6 3/4 (75%), macro 5.5 96%; attesa accettazione owner. LCP campo non attestato; follow-up CrUX 28 gennaio. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/346f1687ad0ee0aab938ee9e97be43326b1d4fa0).
+
 ## 26 dicembre 2026 — analytics accettata e candidata immagini proprie
 
 - 5.5.5 100% (4/4) nel perimetro documentato, owner conferma card Admin e autorizza prosecuzione ore 13:00. 13/13 HTTP, 4/4 browser live (204 reale, unica vista di prova, rifiuto/revoca senza trasmissioni ulteriori). Pin privato `0843ced341bb3c27e1a73a89a35702524abc7d5e`, source tree `79e67a8441de793a2726e798abe55113a60da264`, 1.614 file.
