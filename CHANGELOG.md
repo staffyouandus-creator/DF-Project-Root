@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — Core Web Vitals installati e collaudati
+
+- Owner conferma installazione e proseguimento; 20/20 controlli HTTP live senza forzare provider: sette superfici 200, sette asset byte-identici, Admin 401, app 403, alias HTTPS, tre Home ulteriori con preload coerente. Pin privato `97c7cc913ce5dccc485bfb70ac6d7a378042092f`, tree sorgente `31d3434a5e408758872e194694fa0973f396f352`, 1.610 file. 5.5.1 100% (4/4) nel perimetro collaudato, macro 5.5 58%. CrUX desktop origine, periodo prepatch 22/11–19/12: LCP p75 463 ms, CLS 0,00, INP N/D; mobile N/D. CDN 1/7 giorni, immutable annuale non attestato; LCP mobile replay 2.90→1.65 s distinta da campo. Follow-up dati campo 28/01/2027. Prossimo: browser e accessibilità. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/245ee00c7fbaa2d5b1d636e1c34c17cf5a488003).
+
 ## 26 dicembre 2026 — candidata Core Web Vitals
 
 - 5.5.1 avviata su indicazione owner; quattro gate definiti, 49 complessivi (34 requisiti invariati). 2/4 acquisiti, 5.5.1 al 50%, macro 5.5 al 50%. 21 sonde HTTP e 14 baseline replay; tre coppie LCP mobile mediana 2.900 → 1.652 ms; 12 prove viewport/carousel, quattro navigazioni cache, 12 PHP e sette lingue Search. Nove file sostituiti e due WebP responsive aggiunti (candidata, 1.610 file prospettici). Cache a hash esatto, nessun cambio layout o script; CDN/Apache e campo non attestati. Pin accettato invariato, attesa installazione e collaudo. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/09445b827a592ac8db3bb21da9abb2b9b181ddf3).
