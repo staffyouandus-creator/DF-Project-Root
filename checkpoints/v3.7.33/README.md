@@ -16,7 +16,7 @@ Il [delta cifrato](source-delta.zip.gpg.b64) contiene esclusivamente i file camb
 2. Collaudo e installazione: concluso.
 3. Consolidamento backend previsto: concluso.
 4. Replatform Next.js a parità grafica: in corso.
-5. Frontend definitivo ispirato a https://it.dealseek.com/: successivo.
+5. Frontend definitivo ispirato a benchmark UX riservato: successivo.
 6. Collaudo finale e conclusione: successivo.
 ## Prossimo obiettivo
 v3.7.34: passare dalla migrazione dei singoli componenti verso un percorso pubblico effettivamente servito da Next.js/static export e PHP, senza variazioni grafiche o URL/SEO, mantenendo fallback reversibile. Prima inventariare i componenti React già esistenti, riutilizzare i contratti v1 e le classi originali. Non sostituire l'intero frontend col prototipo R14. Non aggiungere fasi e non reinstallare versioni accettate. Le isole React attuali non equivalgono a routing Next attivo; misurare parità DOM e visiva e prestazioni, non dichiarare replatform concluso anticipatamente.

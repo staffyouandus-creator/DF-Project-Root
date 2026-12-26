@@ -72,11 +72,11 @@ Esecuzione [GitHub Actions #23](https://github.com/staffyouandus-creator/DF-Proj
 - [Report browser, screenshot e tracce Playwright](https://github.com/staffyouandus-creator/DF-Project-Root/actions/runs/48046563821/artifacts/16159204912)
 - [Preview statica + PHP](https://github.com/staffyouandus-creator/DF-Project-Root/actions/runs/48046563821/artifacts/16161540826)
 
-Gli artefatti sono temporanei (7 giorni). Le schermate mostrano un prototipo tecnico pulito e responsive, non ancora la UI/UX editoriale definitiva da allineare a DealSeek.
+Gli artefatti sono temporanei (7 giorni). Le schermate mostrano un prototipo tecnico pulito e responsive, non ancora la UI/UX editoriale definitiva da allineare a benchmark UX riservato.
 
 ## Gate ancora aperti
 
-- confronto visuale dettagliato con DealSeek e definizione del design system definitivo;
+- confronto visuale dettagliato con benchmark UX riservato e definizione del design system definitivo;
 - test browser su Safari/Firefox e dispositivi reali;
 - test su AlterVista reale (Apache, rewrite, MIME, fallback 404, API same-origin);
 - collegamento al database MySQL e migrazione controllata dei dati;

@@ -60,7 +60,7 @@ Legenda: **C** concluso nel perimetro verificato; **P** parziale o implementazio
 | 6.2 | 🚧 Lucide Icons | P — Work in progress... — iconografia utilizzata in alcune superfici; sistematizzazione globale da completare |
 | 6.3 | ○ *Grafici SVG / Chart.js* | A — Da avviare — solo comparazioni ammesse; niente storico prezzi permanente |
 | 6.4 | 🚧 Design System DealFinder | P — Work in progress... — rifiniture Account e componenti esistenti, restyling sistematico futuro |
-| 6.5 | ○ *Restyling ispirato a DealSeek* | A — Da avviare — macrofase successiva, mockup approvazione preventiva |
+| 6.5 | ○ *Restyling ispirato a benchmark UX riservato* | A — Da avviare — macrofase successiva, mockup approvazione preventiva |
 
 ## Risultati aggiuntivi della famiglia v3.7.45.x
 

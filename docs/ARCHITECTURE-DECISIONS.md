@@ -51,6 +51,6 @@ Fino al completamento e all'approvazione di tutti i gate, non attivare DML runti
 
 ## 6. Direzione strategica
 
-L'obiettivo è una piattaforma DealFinder con UX, discovery, catalogo, offerte, coupon, schede prodotto, SEO e strumenti editoriali comparabili al riferimento DealSeek, preservando il patrimonio DealFinder e rispettando i vincoli AlterVista.
+L'obiettivo è una piattaforma DealFinder con UX, discovery, catalogo, offerte, coupon, schede prodotto, SEO e strumenti editoriali comparabili al riferimento benchmark UX riservato, preservando il patrimonio DealFinder e rispettando i vincoli AlterVista.
 
 L'architettura deve mantenere separati frontend, contratti API, repository dati, ingestione, cache e processi Admin. La futura promozione di MySQL a fonte autorevole è una decisione distinta e subordinata ai gate del punto 4.

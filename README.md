@@ -14,7 +14,7 @@
 
 **Ciclo concluso:** [audit e razionalizzazione sorgenti](docs/project/PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md). Ciclo snellimento v3.7.46 accettato e concluso dall’owner il 24 dicembre 2026 alle 20:06 CET: 1.595 file source-only. Ritiro dei dati legacy completato, coordinamento protetto; compattazione MySQL verificata senza variazioni logiche o cancellazioni. 5.3.1 chiusa 5/5 nel perimetro approvato il 25 dicembre; hotfix localizzazione Search/Compare e titoli Search accettato dall’owner; 5.4 conclusa 100% (19/19 gate); notifica reale a schede chiuse e destinazione Amazon confermate il 25/12. [6.2 Lucide](docs/project/PROSSIMO-INTERVENTO-6.2-LUCIDE.md) 4/4 accettato.
 
-**Nuovo approfondimento richiesto:** [audit ricerca e mega-menu DealSeek](docs/project/AUDIT-RICERCA-DEALSEEK-2026-12-26.md), proposta senza modifiche operative.
+**Nuovo approfondimento richiesto:** [proposta Smart Search](docs/project/SMART-SEARCH-PIANO.md), principio approvato; verifica fonti prima di attuazione.
 
 ## Stato corrente
 

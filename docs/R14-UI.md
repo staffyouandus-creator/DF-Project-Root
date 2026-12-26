@@ -41,6 +41,6 @@ GitHub Actions run [#69](https://github.com/staffyouandus-creator/DF-Project-Roo
 3. Extend the contract for coupon code, terms, expiry and verification timestamp.
 4. Connect the read-only PHP repository to the authoritative MySQL schema after reviewing the live schema and repository.
 5. Add ingestion workers and market-by-market Creators API synchronization.
-6. Perform detailed visual comparison against DealSeek, cross-browser QA and a real AlterVista Apache/MIME/rewrite test.
+6. Perform detailed visual comparison against benchmark UX riservato, cross-browser QA and a real AlterVista Apache/MIME/rewrite test.
 
-R14 is a meaningful UI prototype and a browser-tested static export, not a finished DealSeek-equivalent service and not approved for deployment.
+R14 is a meaningful UI prototype and a browser-tested static export, not a finished fully benchmark-equivalent service and not approved for deployment.

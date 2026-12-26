@@ -30,4 +30,4 @@ Date: 16 December 2026.
 ## Roadmap and next action
 - User installs v3.7.38 differential patch on v3.7.37, additions first, release manifest last, confirms Admin, offers, seasonal, redirect, categories/collections, home, Search/Compare and second market. Do not deploy automatically.
 - Phase 4 remains in progress. Inventory remaining homepage and public tools (Search, Compare, Blog, Hub) and their existing React/Next integration. No premature redesign; bundle meaningful remaining compatible work, verify parity, do not claim a partial static shell is complete Next replatform. Decide based on actual AlterVista compatibility and preserved functionality; retain PHP for dynamic backend.
-- Frozen roadmap: 1–3 closed, 4 replatform, 5 frontend DealSeek-inspired redesign, 6 final validation. No new phases. No repeat backend migrations.
+- Frozen roadmap: 1–3 closed, 4 replatform, 5 frontend originale, ispirato a benchmark UX redesign, 6 final validation. No new phases. No repeat backend migrations.

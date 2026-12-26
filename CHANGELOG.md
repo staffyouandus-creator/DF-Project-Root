@@ -1,9 +1,13 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
-## 26 dicembre 2026 — audit ricerca globale DealSeek (proposta)
+## 26 dicembre 2026 — riservatezza della ricerca di mercato
 
-- Owner chiede un audit approfondito del motore di ricerca e del mega-menu su DealSeek per un'eventuale integrazione mirata nel portale. Verificati dal vivo rotazione, focus a campo vuoto con 8 keyword e 11 destinazioni, autocomplete, Escape, invio e recenti; individuati Next.js 16.4.6/App Router, React canary, struttura client delle API e segnali di ricerca semantica. Origine delle tendenze Amazon, backend e formula del ranking non verificabili.
-- Raccomandazione: prototipo isolato sull'header attuale, riuso di autocomplete/tassonomia/asset e snapshot propri per mercato, miglioramento progressivo compatibile con Altervista. Zero nuove chiamate provider per apertura/rotazione; nessuna classifica attribuita ad Amazon senza fonte verificata. Nessun sorgente, patch, deploy, DB o gate modificato; roadmap 34 requisiti e fase 6 al 75% invariati. [Audit e piano](docs/project/AUDIT-RICERCA-DEALSEEK-2026-12-26.md).
+- Sanificazione documentale delle copie pubbliche, preservati i requisiti e gli stati della matrice storica; fonti e analisi comparative conservate nell'archivio privato. Nessuna modifica al portale o alla baseline.
+
+## 26 dicembre 2026 — proposta evoluzione Smart Search
+
+- Il proprietario richiede un'evoluzione mirata del campo di ricerca globale: testo rotante, pannello esplorativo a campo vuoto e suggerimenti dinamici, mantenendo invariata la grafica esistente. Approvato il principio di implementazione, subordinato alla verifica delle fonti commerciali autorizzate.
+- Riuso di autocomplete, tassonomia, asset e snapshot propri per marketplace; zero nuove chiamate provider per apertura/rotazione. Nessuna affermazione di trend di un marketplace senza fonte verificata. Nessun sorgente, patch, deploy, DB o gate modificato; roadmap 34 requisiti e fase 6 al 75% invariati. [Proposta e piano](docs/project/SMART-SEARCH-PIANO.md).
 
 ## 26 dicembre 2026 — esclusione 6.3 per scelta owner
 

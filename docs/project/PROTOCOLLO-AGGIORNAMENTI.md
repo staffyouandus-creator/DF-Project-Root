@@ -22,3 +22,8 @@ Per un cambiamento solo documentale non è necessaria una nuova release del port
 - Gate residui, rollback se applicabile e prossima azione
 
 Ogni nuova registrazione si integra con le precedenti, senza riscrivere la roadmap storica congelata. La CI pubblica resta a costo incrementale zero e usa esclusivamente fixture e materiali pubblicabili.
+
+
+## Riservatezza della ricerca comparativa (decisione del 26/12/2026)
+
+Nei repository pubblici documentare esclusivamente requisiti, scelte, implementazioni ed evidenze proprie di DealFinder. Non riportare nomi, link, analisi, screenshot, asset o riferimenti identificanti di concorrenti o fornitori oggetto di indagine riservata. Conservare gli originali, le fonti e le valutazioni comparative nella repository privata. Le copie pubbliche di documenti storici possono essere sanificate nei soli riferimenti identificanti, preservando ID, stati, date e significato; non riscrivere la cronologia Git senza decisione esplicita.

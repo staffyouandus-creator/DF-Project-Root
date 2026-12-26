@@ -10,7 +10,7 @@ Stato: APPROVATA dall'utente, sviluppo non iniziato. Baseline produzione v3.7.41
 3. Consolidamento definitivo backend — concluso.
 4. Replatform Next.js — concluso.
 5. Evoluzione tecnologica e AI-Native — approvata, da avviare.
-6. Frontend definitivo ispirato a DealSeek — approvata, dopo 5.
+6. Frontend definitivo ispirato a benchmark UX riservato — approvata, dopo 5.
 7. Collaudo finale e conclusione — dopo 6.
 
 ## Requisiti approvati (34)
@@ -49,7 +49,7 @@ Stato: APPROVATA dall'utente, sviluppo non iniziato. Baseline produzione v3.7.41
 | 6.2 | Lucide Icons | Iconografia coerente | 3.7.48 |
 | 6.3 | Grafici SVG / Chart.js | Comparazioni attuali, non storico prezzi | 3.7.48 |
 | 6.4 | Design System DealFinder | Token, card, tipografia, pulsanti | 3.7.48 |
-| 6.5 | Restyling ispirato a DealSeek | Responsive, originale, senza copia di asset | 3.7.48 |
+| 6.5 | Restyling ispirato a benchmark UX riservato | Responsive, originale, senza copia di asset | 3.7.48 |
 
 Release obiettivo: 3.7.42–3.7.49 (3.7.49 QA finale). Raggruppare ulteriormente se compatibile; numeri indicativi, non nuove macrofasi. Non ampliare il perimetro. Deal Score e storico prezzi permanente NON approvati. Nessuna riscrittura del backend o nuova autorità dati.
 

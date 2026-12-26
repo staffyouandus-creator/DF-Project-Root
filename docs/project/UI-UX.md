@@ -6,7 +6,7 @@
 - Mobile e desktop: layout adattivo, controlli con area di interazione adeguata, stati di focus e tastiera.
 - Gerarchia visiva: identità, titolo, informazioni utili, prezzo verificato e azione; evitare ripetizioni, badge ridondanti e dati inventati.
 - Stato e disponibilità informativa devono essere comprensibili: il CTA verso la fonte è distinto dalla disponibilità di un prezzo verificato.
-- Ispirazione DealSeek come benchmark di UX, non replica di sorgenti, asset, claim o grafica. Design system generale solo dopo il mockup accettato.
+- Ispirazione benchmark UX riservato come benchmark di UX, non replica di sorgenti, asset, claim o grafica. Design system generale solo dopo il mockup accettato.
 
 ## Decisioni consolidate
 
