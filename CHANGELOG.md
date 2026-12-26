@@ -1,5 +1,11 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 26 dicembre 2026 — v3.7.47.3 installata, v3.7.47.4 candidata
+
+- Owner conferma installazione .47.3, configurazione privata e Worker. 7/7 homepage e 4/4 asset corrispondenti; primo controllo di popolamento ancora editoriale. Monitoraggio passivo senza trigger né nuove chiamate esterne.
+- v3.7.47.4: Contatti arancio solo su hover (bordo/iconografia coordinati, focus conservato); newsletter gradiente del pulsante account e testo bianco per scelta cromatica esplicita, senza dichiarare conformità AA; animazione verticale/rimbalzo solo testo nel campo vuoto, interrotta al focus, digitazione o movimento ridotto; coccarde numerate nella lista finale senza alterare dati commerciali o ordine.
+- QA: PHP 8.0.30 5/5 sintassi, 35/35 fixture numerazione, 384/384 controlli browser su 16 scenari (7 mercati, desktop/mobile, movimento ridotto e colori forzati), 462 payload Next invariati e fingerprint aggiornati, CRC ZIP DOS/Windows; 17 file modificati, nessuna aggiunta o rimozione. SHA-256 `3fb4e9aafef60434b188885fea67b68dfb872ba2332fcc365378fe1eb195c689`. Nessuna modifica al Worker. Installazione manuale .47.4 pendente.
+
 ## 26 dicembre 2026 — v3.7.47.2 installata, v3.7.47.3 candidata
 - 19/19 sonde HTTP passive confermano l'installazione di .47.2, senza dichiarare una verifica manuale owner non acquisita.
 - Evoluzione autorizzata dei suggerimenti: snapshot per marketplace da autocomplete, fonte esplicita e scadenza, ingress firmato e disattivato senza configurazione privata; limite giornaliero e cadenza. Nessun aggiornamento on-demand all'apertura, nessuna dipendenza funzionale del portale, nessuna raccolta di cronologia utente; niente volumi o ranking ufficiali dichiarati. «Di tendenza» soltanto per 24 termini recenti di origine autocomplete; fallback editoriale «Ricerche suggerite». Il Worker è fornito separatamente; attivazione a cura dell'owner.

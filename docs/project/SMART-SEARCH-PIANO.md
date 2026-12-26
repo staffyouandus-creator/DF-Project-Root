@@ -1,6 +1,6 @@
 # Smart Search — proposta di evoluzione mirata
 
-26/12/2026. Owner approva Smart Search autonomo nell'header globale; le fonti commerciali restano opzionali e non integrate. v3.7.47.2 installata; candidata v3.7.47.3 con snapshot opzionali e affinamenti, installazione e conferma pendenti. Il dossier pubblico descrive esclusivamente requisiti e scelte del progetto DealFinder.
+26/12/2026. Owner approva Smart Search autonomo nell'header globale; le fonti commerciali restano opzionali e non integrate. v3.7.47.3 installata, Worker attivato; candidata v3.7.47.4 con rifiniture UI e numerazione offerte. Verifica delle fonti dinamiche pendente. Il dossier pubblico descrive esclusivamente requisiti e scelte del progetto DealFinder.
 
 ## Funzionalità
 
@@ -50,3 +50,9 @@ Le analisi comparative, i riferimenti di mercato e la documentazione di fornitor
 - Pannello 640 px a viewport desktop con 6 colonne, mobile/medio e risultati digitati immutati. Bottoni newsletter e contatti: arancione storico ripristinato e coordinato, contrasto AA del testo preservato, geometria e animazione busta immutate. Placeholder: dissolvenza di 220 ms a ogni cambio, annullata su focus/input e disabilitata con movimento ridotto/contrasto forzato; nessun nuovo effetto sul pannello aperto.
 - Candidata privata 13ec547be06c46fd95d040b3e9e66fcb7fb1134c, tree ff7ee00e624134f9cc2407194ca2df5f2f5ec2a4, 1.672 sorgenti. Patch incrementale 21 file, 4 nuovi, nessuna cancellazione, 177.845 byte DOS/Windows, SHA256 dee078d38749f93967c40e02683126afb3e0dd46c40b1a5b69ab18573c8fea59; CRC e hash verificati.
 - QA PHP 8.0.30 5.922/5.922 (210 rendering), 72/72 scheduler fixture, 4/4 HTTP ingress, Worker 8/8 mock; 462/462 shell Next attive con payload immutati. Browser 72 scenari 1.889/1.889; verifiche mirate larghezza 521/521, colori 234/234, animazione 38/38; geometrie header chiuso 53/53. Sonda nominale isolata timeout senza retry; disponibilità effettiva dal sito e attivazione owner pendenti. Nessun deploy automatico, DB o modifica dei budget Creators.
+
+## 26 dicembre 2026 — v3.7.47.3 installata, v3.7.47.4 candidata
+
+- Owner conferma installazione .47.3, configurazione privata e Worker. 7/7 homepage e 4/4 asset corrispondenti; primo controllo di popolamento ancora editoriale. Monitoraggio passivo senza trigger né nuove chiamate esterne.
+- v3.7.47.4: Contatti arancio solo su hover (bordo/iconografia coordinati, focus conservato); newsletter gradiente del pulsante account e testo bianco per scelta cromatica esplicita, senza dichiarare conformità AA; animazione verticale/rimbalzo solo testo nel campo vuoto, interrotta al focus, digitazione o movimento ridotto; coccarde numerate nella lista finale senza alterare dati commerciali o ordine.
+- QA: PHP 8.0.30 5/5 sintassi, 35/35 fixture numerazione, 384/384 controlli browser su 16 scenari (7 mercati, desktop/mobile, movimento ridotto e colori forzati), 462 payload Next invariati e fingerprint aggiornati, CRC ZIP DOS/Windows; 17 file modificati, nessuna aggiunta o rimozione. SHA-256 `3fb4e9aafef60434b188885fea67b68dfb872ba2332fcc365378fe1eb195c689`. Nessuna modifica al Worker. Installazione manuale .47.4 pendente.
