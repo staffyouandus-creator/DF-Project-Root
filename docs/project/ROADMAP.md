@@ -1,6 +1,6 @@
 # Roadmap completa — percorso verso la conclusione
 
-**Aggiornamento corrente, 26/12/2026 ore 12:57 CET:** v3.7.46 installata e verificata nel perimetro documentato, 1.610 file source-only, pin privato `34b818430ef8db53dfcab81c20423efe2ff1b3a9` (tree sorgente `dcb7f99d293ebba2f7d2906b6f3a8ba78cd2b2d5`). 5.5: 75%; Browser e accessibilità 100% (4/4) nel perimetro Chromium esplicitamente accettato dall’owner alle 11:48, 15/15 sonde live; 18 scansioni automatiche senza violazioni riportate, 593 incomplete; Firefox/WebKit e lettori di schermo reali non attestati. 5.5.5 Analytics first-party 50% (2/4), patch installata e configurazione attiva, 13 file (9 sostituzioni + 4 nuovi), 15/15 sonde live; pin tecnico installato 8c75a0a747639e0772d869bb787d550bfb2f4e00 (tree 79e67a8441de793a2726e798abe55113a60da264, 1.614 file), 263/263 controlli PHP 8.0.30 e 36/36 Chromium in fixture; attivazione owner 12:43 e correzione CMP installata 12:55; 13/13 sonde HTTP, 4/4 scenari live e 204 reale per unica POST consentita, nessun invio dopo revoca; GA4 invariata; entrambe le informative aggiornate e verificate, import schema riferito dall’owner, correzione CMP verificata, 130/130 PHP, 4/4 anteprima e 4/4 live; unico conteggio DB di prova, attesa conferma card Admin e accettazione. SEO strutturata e monitoraggio errori 4/4 ciascuno nel perimetro documentato; 13/13 Blog, 15/15 HTTPS e 11/11 controlli HTTP monitoraggio live. Core Web Vitals 100% (4/4) nel perimetro documentato: 20/20 HTTP live; LCP mobile replay mediana 2.900 → 1.652 ms. CrUX desktop prepatch periodo 22/11–19/12: LCP p75 463 ms, CLS 0,00, INP N/D; nessun dato mobile separato. CDN effettivo 1/7 giorni; follow-up campo 28/01/2027. 5.4 100% (19/19) invariata; 5.3.1 C/R. Nessun deploy automatico, modifica DB o nuova chiamata provider di test; email/rinnovo LKI non generalizzati. Kit continuità esclusivamente su richiesta dell’owner. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/0aaa8f175cb8ecbe38a1a6e40eb1bff0381691b9).
+**Aggiornamento corrente, 26/12/2026 ore 13:12 CET:** v3.7.46 accettata, 1.614 file source-only, pin privato `0843ced341bb3c27e1a73a89a35702524abc7d5e` (tree sorgente `79e67a8441de793a2726e798abe55113a60da264`). 5.5: 92%; Analytics first-party 100% (4/4) nel perimetro documentato, conferma Admin/owner ore 13:00; 13/13 sonde HTTP, 4/4 scenari live, unica POST 204, revoca senza altre misure. Informative pubblicate, CMP granulare; altri motori, contesa MySQL/retention durante inattività e conformità giuridica completa non attestati. 5.5.6 Immagini proprie 50% (2/4), candidata 51 file (43 nuove varianti responsive di 22 creatività proprie, 8 sostituzioni), 693 raster censiti e originali invariati; campione mobile 390/DPR2 -61,4% byte, desktop DPR1 -43,4%, DPR2 invariato. 94 coppie browser, 4/4 preload, 462/462 frammenti Next attivi in PHP 8.0.30 dopo riallineamento fingerprint e srcset; LCP replay due casi circa -13%, non dati campo. Attesa installazione e accettazione. Browser/accessibilità 100% nel perimetro Chromium accettato: 15/15 live, 18 scansioni automatiche senza violazioni riportate, 593 incomplete; Firefox/WebKit e lettori di schermo reali non attestati. SEO, monitoraggio errori, CWV 4/4 ciascuno nei perimetri documentati; CrUX desktop prepatch periodo 22/11–19/12 LCP p75 463 ms, CLS 0,00, INP N/D; nessun dato mobile separato. Follow-up campo 28/01/2027. 5.4 100% (19/19), 5.3.1 C/R. Nessun deploy automatico, modifica DB o nuova chiamata provider; email/rinnovo LKI non generalizzati. Kit continuità esclusivamente su richiesta. [QA pubblica](https://github.com/staffyouandus-creator/DF-Project-QA/commit/0015fe96baae49d056dc1275a16920780790b41d).
 
 **Checkpoint precedente, 25/12/2026 ore 22:04 CET:** baseline v3.7.46 accettata dall’owner, 1.608 file source-only, pin privato `1378d68074535703aad2ce91b9d7c558faacf5d0` (tree sorgente `07ac0f12574dc9f666c44592e0867fbaf12e0b4a`). 5.4 resta 100% (19/19), 5.5 resta 21%. Email e rinnovo LKI in modalità test; ricezione email, persistenza prezzo, limiti e UI verificati, incluse le rifiniture API e cache confermate dall’owner. Restano controllo del calendario interno dopo mezzanotte italiana e nuovo rilevamento automatico dopo 6 ore; attivazione generale solo dopo evidenze e autorizzazione. [Registro dettagliato](ESTENSIONI-ACCOUNT-ADMIN-2026-12-25.md).
 
@@ -20,7 +20,7 @@
 <!-- dashboard:begin -->
 ## Cruscotto di avanzamento
 
-> **34 requisiti originari** · ✅ **19 conclusi** (17 integrali + 2 in perimetro ridotto) · 🚧 2 parziali · ○ 4 da avviare · ⏸️ 1 sospeso · ↪ 6 ridimensionati · ❌ 2 esclusi.
+> **34 requisiti originari** · ✅ **20 conclusi** (18 integrali + 2 in perimetro ridotto) · 🚧 2 parziali · ○ 3 da avviare · ⏸️ 1 sospeso · ↪ 6 ridimensionati · ❌ 2 esclusi.
 
 La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti indicativi) riportano il valore esatto arrotondato e il residuo al 100%; non sono una stima delle ore. Un requisito parziale contribuisce alla percentuale anche se non ha ancora una spunta di chiusura. Il dettaglio espandibile separa le evidenze acquisite dal lavoro residuo. Un gate verificato sul codice o in laboratorio non equivale a una funzionalità collaudata in produzione. Per la fase 6 il restyling globale non è ancora avviato: le percentuali dei singoli interventi non costituiscono un avanzamento globale.
 
@@ -30,7 +30,7 @@ La tabella sintetizza i requisiti della matrice per fase. Le barre (10 segmenti 
 | 5.2 — AI-Native | ✅ Chiusa ridotta | 1 | 0 | 0 | 7 |
 | 5.3 — Evoluzione commerciale | ✅ Chiusa ridotta | 4 | 0 | 0 | 2 |
 | 5.4 — PWA e fidelizzazione | ✅ Conclusa | 4 | 0 | 0 | 0 |
-| 5.5 — Performance e qualità | 🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ **75%** · residuo 25% | 4 | 1 | 1 | 0 |
+| 5.5 — Performance e qualità | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ **92%** · residuo 8% | 5 | 1 | 0 | 0 |
 | 6 — Frontend definitivo | ○ Restyling da avviare | 1 | 1 | 3 | 0 |
 
 ### Checklist per fase
@@ -99,7 +99,7 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 </details>
 
 <details>
-<summary><img src="assets/roadmap-status/phase-5-5.svg" width="18" height="18" alt="☑︎"> 5.5 — Performance e qualità · 🚧 <strong>75%</strong> completato · conclusi: 4 · parziali: 1 · da avviare: 1 · fuori perimetro: 0</summary>
+<summary><img src="assets/roadmap-status/phase-5-5.svg" width="18" height="18" alt="☑︎"> 5.5 — Performance e qualità · 🚧 <strong>92%</strong> completato · conclusi: 5 · parziali: 1 · da avviare: 0 · fuori perimetro: 0</summary>
 
 #### Conclusi nel perimetro accettato
 
@@ -107,25 +107,22 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 - 5.5.2 — ✅ **SEO strutturata** · v3.7.46 (C)
 - 5.5.3 — ✅ **Monitoraggio errori** · v3.7.46 (C)
 - 5.5.4 — ✅ **Browser e accessibilità** · v3.7.46 (perimetro Chromium accettato) (C — Concluso)
+- 5.5.5 — ✅ **Analytics first-party** · v3.7.46 (perimetro accettato) (C — Concluso)
 
 #### Work in progress... — evidenze e residuo
 
-**5.5.5 — 🚧 Analytics first-party** · 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ **50%** · (residuo 50% · 2/4 gate)
+**5.5.6 — 🚧 Ottimizzazione immagini proprie** · 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ **50%** · (residuo 50% · 2/4 gate)
 
 **Già acquisiti:**
 
-- [x] Inventario e modello minimizzato documentati.
-- [x] Candidata minimizzata e collaudo sintetico acquisiti.
+- [x] Inventario e selezione delle immagini proprie acquisiti.
+- [x] Candidata e QA visuale, responsive e performance acquisiti.
 
 **Da completare:**
 
-- [ ] Installare inerte, rivedere informativa/CMP, autorizzare schema e attivazione.
-- [ ] Collaudo reale dei contatori, rifiuto e revoca; approvazione degli esiti.
+- [ ] Installazione e verifiche live di immagini, routing e parità.
+- [ ] Accettazione delle immagini ottimizzate e chiusura del perimetro.
 
-
-#### Da avviare
-
-- [ ] 5.5.6 — ○ *Ottimizzazione immagini proprie*: Inventario provenienza/diritti, misure byte/resa/LCP e confronto prima/dopo; nessuna redistribuzione di asset non autorizzati.
 
 </details>
 
@@ -178,7 +175,7 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 | ✅ **5.2 — AI-Native** | v3.7.43.5, perimetro ridotto; v3.7.44.1 Smart Titles | Chiusa ridotta per decisioni successive | Non riaprire automaticamente le sperimentazioni |
 | ✅ **5.3 — Evoluzione commerciale** | v3.7.44.2–v3.7.46 | Chiusa ridotta nel perimetro attivo approvato | Coupon sospesi e segnalazioni ritirate; non riaprire automaticamente |
 | ✅ **5.4 — PWA/Fidelizzazione** | v3.7.45.1–v3.7.46 | Conclusa nel perimetro accettato — 100%, 19/19 gate | Preservare consenso, TTL, deduplicazione, destinazione e prestazioni |
-| 🚧 5.5 — Performance/qualità |  | Work in progress... — 75% — SEO, monitoraggio errori, CWV e accessibilità chiusi nei perimetri accettati; analytics 50%, collaudo live superato, attesa Admin e accettazione | Core Web Vitals, semantica SEO, errori, accessibilità globale, analytics e asset |
+| 🚧 5.5 — Performance/qualità |  | Work in progress... — 92% — SEO, monitoraggio errori, CWV, accessibilità e analytics chiusi nei perimetri accettati; immagini proprie 50%, candidata | Core Web Vitals, semantica SEO, errori, accessibilità globale, analytics e asset |
 | ○ *6 — Frontend definitivo* |  | Programmata | Mockup approvato, design system, regressioni |
 | ○ *7 — Collaudo conclusivo* |  | Da svolgere | Accettazione globale e dossier finale |
 
@@ -219,8 +216,8 @@ Legenda: **C** concluso nel perimetro accettato; **P** documentato o parzialment
 | 5.5.2 | ✅ **SEO strutturata** | v3.7.46 | C | **Scopo originario:** Consolidare SEO tecnica e dati strutturati JSON-LD coerenti con ruolo affiliato e contenuto visibile; canonical, hreflang, sitemap e HTTP. **Valore aggiunto:** Facilitare comprensione e navigazione delle pagine da motori e utenti, senza promettere ranking. **Azione / gate:** Inventario effettivo, validazione semantica, breadcrumb e redirect HTTPS collaudati; confronto prima/dopo documentato, perimetro campionario accettato dall’owner, senza garanzia di indicizzazione o copertura live totale. [Gate](AVANZAMENTO-GATE.md). |
 | 5.5.3 | ✅ **Monitoraggio errori** | v3.7.46 | C | **Scopo originario:** Monitorare errori PHP/JS con diagnostica sanificata, eventi utili, contesto minimo e controllo di accesso/retention. **Valore aggiunto:** Individuare regressioni e malfunzionamenti senza esporre credenziali, dati utente o commerciali. **Azione / gate:** Inventario, gravità, minimizzazione, accesso e conservazione dei log Creators verificati nel perimetro sintetico; 11/11 controlli HTTP live e conferma del pannello autenticato dall’owner. Non attesta telemetria pubblica JS o monitoraggio globale automatico, né retention hosting. [Gate](AVANZAMENTO-GATE.md). |
 | 5.5.4 | ✅ **Browser e accessibilità** | v3.7.46 (perimetro Chromium accettato) | C — Concluso | **Scopo originario:** Collaudi browser e accessibilità su interazioni, responsive, lingue, focus, tastiera, contrasto e semantica. **Valore aggiunto:** Ridurre regressioni visive/funzionali e rendere il portale utilizzabile da utenti e dispositivi diversi. **Azione / gate:** Suite Account e Next/parità superate; accessibilità Chromium accettata dopo 15/15 controlli live; Firefox/WebKit, screen reader e incomplete axe restano limiti dichiarati, non certificazione WCAG. [Gate](AVANZAMENTO-GATE.md). |
-| 5.5.5 | 🚧 Analytics first-party | v3.7.46 (attivazione e CMP verificate) | P — Work in progress... — 50% | **Scopo originario:** Analytics first-party con statistiche aggregate, finalità chiare, consenso/revoca e privacy by design. **Valore aggiunto:** Misurare l’uso e la qualità del portale senza raccolta sproporzionata o dipendenza implicita da tracciamento di terzi. **Azione / gate:** Inventario, modello minimizzato e candidata collaudati in fixture; Informative, attivazione e CMP granulare verificate; 13/13 HTTP, 4/4 browser live e 204 reale; attendere conferma card Admin e accettazione. [Gate](AVANZAMENTO-GATE.md). |
-| 5.5.6 | ○ *Ottimizzazione immagini proprie* |  | A — Da avviare | **Scopo originario:** Ottimizzare solo immagini e asset proprietari/autorizzati con dimensioni e formati come WebP/AVIF quando opportuno. **Valore aggiunto:** Ridurre peso e tempi di caricamento mantenendo qualità visiva e responsive. **Azione / gate:** Inventario provenienza/diritti, misure byte/resa/LCP e confronto prima/dopo; nessuna redistribuzione di asset non autorizzati. |
+| 5.5.5 | ✅ **Analytics first-party** | v3.7.46 (perimetro accettato) | C — Concluso | **Scopo originario:** Analytics first-party con statistiche aggregate, finalità chiare, consenso/revoca e privacy by design. **Valore aggiunto:** Misurare l’uso e la qualità del portale senza raccolta sproporzionata o dipendenza implicita da tracciamento di terzi. **Azione / gate:** Inventario, modello minimizzato e candidata collaudati in fixture; Informative, attivazione e CMP granulare verificate: 13/13 HTTP, 4/4 browser live, 204 reale e conferma card Admin/accettazione owner; limiti documentati. [Gate](AVANZAMENTO-GATE.md). |
+| 5.5.6 | 🚧 Ottimizzazione immagini proprie | v3.7.46 (candidata) | P — Work in progress... — 50% | **Scopo originario:** Ottimizzare solo immagini e asset proprietari/autorizzati con dimensioni e formati come WebP/AVIF quando opportuno. **Valore aggiunto:** Ridurre peso e tempi di caricamento mantenendo qualità visiva e responsive. **Azione / gate:** Inventario 693 raster, 43 varianti di 22 creatività proprie, originali invariati; QA responsive, byte, LCP replay e 462/462 export Next. Attendere installazione e collaudo live, accettazione. [Gate](AVANZAMENTO-GATE.md). |
 | 6.1 | ○ *Radix UI* |  | A — Da avviare | **Scopo originario:** Valutare primitive Radix UI selezionate per elementi accessibili (ad esempio dialoghi, menu, controlli) dove davvero utili. **Valore aggiunto:** Interazioni più consistenti e accessibili, evitando di reinventare comportamenti complessi. **Azione / gate:** Non introdurre automaticamente una nuova libreria: valutare necessità, compatibilità, licenze, peso, mockup e test; fase 6 non avviata globalmente. |
 | 6.2 | ✅ **Lucide Icons** | v3.7.46 + intervento Lucide accettato 23 dicembre (manifest invariato) | C | **Scopo originario:** Rendere coerente l’iconografia Lucide nei componenti del portale, con etichette accessibili e gestione attribuzioni. **Valore aggiunto:** Linguaggio visivo riconoscibile e azioni intuitive senza accumulare set eterogenei. **Azione / gate:** Inventario, mockup, integrazione e QA sintetica completati; precheck e collaudo finale confermati dall’owner (4/4). Nessuna verifica indipendente live. [Gate](AVANZAMENTO-GATE.md). |
 | 6.3 | ○ *Grafici SVG / Chart.js* |  | A — Da avviare | **Scopo originario:** Valutare grafici SVG o Chart.js per comparazioni attuali su osservazioni consentite, non uno storico permanente. **Valore aggiunto:** Rendere differenze e dati comparativi leggibili senza inventare serie temporali o nuove persistenze. **Azione / gate:** Definire dati ammissibili, correttezza, accessibilità e possibilità di fallback; niente storico prezzi o nuovi dataset. |
