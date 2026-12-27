@@ -1,5 +1,10 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 27 dicembre 2026, 14:28 CET — v3.7.47.15 candidata
+
+- **Intervento candidato:** v3.7.47.15 — consegnata 27/12/2026 ore 14:28 CET, non ancora installata o accettata; pin privato `5d67ef4f1e2aeeb5b5dc688b569c59903150838a`, source tree `8b980bec144aa098ccd7281164cb754a251caab1` (1.755 file). Categorie: in assenza di offerte, prodotti verificati senza ribasso e senza badge sconto; pulizia badge correlati. Homepage CTA Scelte rapide verso Trends, nove quick-card ancora con le destinazioni Amazon originarie sino al perfezionamento del pilot. Mega-menu Categorie: eliminato footer duplicato, toolbar e 36 voci preservate. QA: 10 PHP lint 8.0.30, 1.028 fixture, 3.225 verifiche route, 3.920 Chromium, CMS e ZIP/CRC/hash. Nessuna nuova acquisizione, scrittura o modifica DB.
+- Nessun nuovo file o immagine, nessuna variazione di budget/worker/DB. 13 sostituzioni. Collaudo owner pendente; Trends resta noindex, i collegamenti individuali Quick Choices non diventano interni finché non è a punto il pilot.
+
 ## 27 dicembre 2026, 14:05 CET — v3.7.47.14 installata
 
 Conferma owner e osservazione read-only. Osservazione pubblica in sola lettura: 36 categorie, 29 con snapshot e 7 editoriali. Industria e scienza ha 10 prodotti verificati senza ribasso percentuale mostrato; nessun’altra occasione nel prefetch. Si valuta una fascia distinta di prodotti senza sconto; collaudo globale e decisione owner restano aperti. Sorgente invariato, pin installato `d6fe0b542194f3aad9d962fc9eade0ddcc388a17`, tree `e0d33bdafbf2b325b6715f3ab887a78e6e62f251` (1.755 file). Nessun cambiamento ai gate.
