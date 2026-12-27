@@ -1,0 +1,5 @@
+# v3.7.47.22 — candidata
+
+- **Intervento candidato:** v3.7.47.22, consegnata 27/12/2026 ore 16:28 CET; ultima installazione osservata .21 (controllo 16:29). Tre nuove composizioni originali 3D con luce bilanciata e colori più ricchi (Elettronica, Videogiochi, Bellezza), WebP 880×700; altre cinque byte-identiche, titoli originali, revisione selettiva v374722, nessuna duplicazione. Pin privato `a1b8c85ae550727c485bf5cf33e31e5182576fe6`, source tree `805fc46032296238f928fe3287d4ab4110ba98ec` (1.755 file), 7 sostituzioni (3 PHP, 1 CSS, 3 WebP), nessuna nuova directory. QA 800 route prima/dopo, 330 Chromium (15 viewport, sette lingue), PHP 8.0.30 lint, CRC/SHA/estrazione. Fragment IT autentico, fallback precedenti invariati; sitemap .21/.22 byte-identica, SEO/Trends/CTA e acquisizione invariati.
+
+Patch SHA-256 `3f481e337fbfb7dd6b79436844650520834b7cf6a9744764f5d89c6cf3dd8912`; rollback `c3cdbf8719229d9861c02e03c5e9965023d8378f1fdfcdec8c9bf3047c25661a`. Nessun file aggiunto/rimosso. [Roadmap](../../docs/project/ROADMAP.md).
