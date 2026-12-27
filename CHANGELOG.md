@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 27 dicembre 2026, 14:05 CET — v3.7.47.14 installata
+
+Conferma owner e osservazione read-only. Osservazione pubblica in sola lettura: 36 categorie, 29 con snapshot e 7 editoriali. Industria e scienza ha 10 prodotti verificati senza ribasso percentuale mostrato; nessun’altra occasione nel prefetch. Si valuta una fascia distinta di prodotti senza sconto; collaudo globale e decisione owner restano aperti. Sorgente invariato, pin installato `d6fe0b542194f3aad9d962fc9eade0ddcc388a17`, tree `e0d33bdafbf2b325b6715f3ab887a78e6e62f251` (1.755 file). Nessun cambiamento ai gate.
+
 ## 27 dicembre 2026 — Collezioni accettate, Trends installato, Categorie candidata e piano aperto
 
 - v3.7.47.11 — accettata dall’owner il 27/12/2026 alle 11:52 CET; pin privato `1483312445c57e7ee3630d8aa5c567ae096b8487`, branch `accepted/v3.7.47.11-collections-2026-12-27`, source tree `0f570e37d362c6be01df68208c680d90b3d769c4` (1.708 file). Concluso restyling Collezioni dopo i delta .7–.11: componenti condivisi, badge verificati, alternative reali, stato vuoto soltanto in assenza di prodotti nelle sezioni, immagini canoniche responsive. Cleanup manuale della sola directory versionata obsoleta ancora da confermare.
