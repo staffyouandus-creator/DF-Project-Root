@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 27 dicembre 2026 — ripristino immagini Collezioni
+
+**Aggiornamento 27/12/2026 — ripristino delle miniature Collezioni, v3.7.47.6 invariata.** Dopo la rimozione degli alias storici, cinque URL correnti nel mega-menu e nell'indice Collezioni risultavano 404 (23/28 immagini disponibili). Ripristinate cinque copie fisiche degli asset canonici byte-identici, senza riattivare alias né modificare codice o dati. Owner conferma alle 07:55 CET; 5/5 URL HTTP 200 WebP e SHA-256 corrispondente. Nuovo pin privato accettato `e97f0b02ef5eead95f7abb2e865dd76433934197`, branch `accepted/v3.7.47.6-collection-images-2026-12-27`, source tree `b94a76af927a964dbd552401ab9e81837f5c93a4` (1.677 file: +5, 0 modificati, 0 rimossi). Il pin e kit del 26/12 restano il riferimento storico integro; applicare il delta di cinque asset o utilizzare il nuovo pin durante la ripartenza. [Evidenza QA](https://github.com/staffyouandus-creator/DF-Project-QA/commit/a818e6ce2785191474ef9bbb0613cdb433d538c8). Nessuna nuova versione, nessun cambio dei 34 requisiti o 64 gate, fase 7 ancora da avviare.
+
 ## 26 dicembre 2026 ore 19:40 — prossimo intervento richiesto, nessuna nuova release
 
 - L’owner desidera una pagina di offerte raggruppate per categorie con sezione Scelte rapide esistenti in homepage, preferibilmente carosello. [Piano preliminare](docs/project/PROSSIMO-INTERVENTO-OFFERTE-CATEGORIE.md). Analisi e implementazione nella prossima conversazione; baseline v3.7.47.6 e matrice invariati.
