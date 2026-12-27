@@ -12,6 +12,8 @@
 
 **Importante:** DF-Project-Root è pubblico e intenzionalmente non contiene il motore operativo integrale. Per continuare davvero a modificare il portale e collaudare il codice senza regressioni usare il riferimento completo della baseline in DF-Project-Private privata, con accesso autorizzato; conservare anche il kit offline verificato come backup indipendente da GitHub. La repository pubblica non sostituisce un backup del sito o dei dati. Non eliminare le conversazioni o i file necessari prima di aver scaricato e verificato una copia del kit privato indipendente dalle chat.
 
+**Priorità autonoma registrata il 27/12/2026:** [6-bis — Snellimento e restyling strutturale](ROADMAP.md#6-bis--snellimento-e-restyling-strutturale). Dopo il collaudo degli interventi correnti, riprendere dalla baseline privata effettivamente accettata: prima audit e grafo delle dipendenze, quindi proposta di struttura canonica e lotti reversibili con verifica dei riferimenti, backup esterno alla ROOT e rimozioni manuali dell'owner soltanto verificate. Prima della fase 7 verificare e accettare il ciclo; 34 requisiti e 64 gate invariati. Fase da avviare, nessuna release attribuita.
+
 ## 1. Fonti necessarie e sufficienti per la ripartenza
 
 | Fonte | Dove / funzione |

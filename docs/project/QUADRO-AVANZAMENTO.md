@@ -38,9 +38,10 @@ I 34 requisiti sono classificati nella [matrice](ROADMAP.md): **21 C**, **3 C/R*
 | ✅ P1 — 5.4 | Web Push reale, soglie e destinazione accettati; identità naturale live non osservata | [Gate QA](QA-EVIDENZE.md), 19/19; niente nuove acquisizioni per il solo collaudo grafico |
 | P2 — 5.5 | Misurare prima di ottimizzare: runtime, query, CWV, SEO, errori, accessibilità, consenso e asset | Misure baseline/dopo su percorsi rappresentativi; obiettivi documentati; regressioni e rollback, nessun dato riservato pubblico |
 | P3 — 6 | Design system e frontend definitivo | Inventario componenti e preferenze già approvate, mockup prima del codice, demo sintetica, implementazione progressiva e 7 lingue |
-| P4 — 7 | Collaudo complessivo | Tutti i gate applicabili chiusi oppure deroga/ritiro esplicito, integrità patch e rollback, accettazione, documentazione finale |
+| P4 — 6-bis | Snellimento e restyling strutturale autonomo, da avviare | [Piano e criteri](ROADMAP.md#6-bis--snellimento-e-restyling-strutturale); inventario, dipendenze, struttura canonica, rimozioni motivate e verifiche per lotti reversibili; accettazione owner prima della fase 7 |
+| P5 — 7 | Collaudo complessivo | Tutti i gate applicabili chiusi oppure deroga/ritiro esplicito, integrità patch e rollback, accettazione, documentazione finale |
 
-P0–P4 sono priorità di audit, non release future. Accorpare soltanto dopo misure e gate. La pulizia DB e l'eventuale aggiornamento del runtime PHP sono attività tecniche separate da validare e approvare: non trattarle come presupposto di riscrittura.
+P0–P5 sono priorità operative, non release future. La fase 6-bis è autonoma e non modifica i 34 requisiti e 64 gate documentati. Accorpare soltanto dopo misure e gate. La pulizia DB e l'eventuale aggiornamento del runtime PHP sono attività tecniche separate da validare e approvare: non trattarle come presupposto di riscrittura.
 
 ## 3. Migliorie proposte, da valutare senza ampliare la roadmap
 

@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 27 dicembre 2026 — pianificazione della fase autonoma di snellimento e restyling strutturale
+
+- L'owner richiede una nuova fase di audit e consolidamento strutturale dell'intero DealFinder. Registrata come [6-bis](docs/project/ROADMAP.md#6-bis--snellimento-e-restyling-strutturale) prima del collaudo conclusivo 7, con directory e nomi canonici, deduplicazione documentata, ottimizzazione delle risorse, gestione revisioni/cache e rollback. Prima le evidenze, poi eventuali rimozioni manuali e verificate dell'owner; mantenere gli archivi fuori dalla ROOT pubblica. Fase da avviare; nessun gate o requisito originario riaperto/aggiunto, nessuna modifica applicativa, versione associata, deploy, cancellazione o costo attribuito alla registrazione. Il collaudo 7 resta da avviare.
+
 ## 27 dicembre 2026 — ripristino immagini Collezioni
 
 **Aggiornamento 27/12/2026 — ripristino delle miniature Collezioni, v3.7.47.6 invariata.** Dopo la rimozione degli alias storici, cinque URL correnti nel mega-menu e nell'indice Collezioni risultavano 404 (23/28 immagini disponibili). Ripristinate cinque copie fisiche degli asset canonici byte-identici, senza riattivare alias né modificare codice o dati. Owner conferma alle 07:55 CET; 5/5 URL HTTP 200 WebP e SHA-256 corrispondente. Nuovo pin privato accettato `e97f0b02ef5eead95f7abb2e865dd76433934197`, branch `accepted/v3.7.47.6-collection-images-2026-12-27`, source tree `b94a76af927a964dbd552401ab9e81837f5c93a4` (1.677 file: +5, 0 modificati, 0 rimossi). Il pin e kit del 26/12 restano il riferimento storico integro; applicare il delta di cinque asset o utilizzare il nuovo pin durante la ripartenza. [Evidenza QA](https://github.com/staffyouandus-creator/DF-Project-QA/commit/a818e6ce2785191474ef9bbb0613cdb433d538c8). Nessuna nuova versione, nessun cambio dei 34 requisiti o 64 gate, fase 7 ancora da avviare.

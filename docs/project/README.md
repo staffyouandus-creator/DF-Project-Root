@@ -12,6 +12,8 @@ DealFinder è un portale web multilingue orientato alla ricerca, alla comparazio
 
 **Nuovo approfondimento richiesto:** [proposta Smart Search](SMART-SEARCH-PIANO.md), candidata v3.7.47 consegnata; dati opzionali non integrati e accettazione pendente.
 
+**Nuova fase autonoma pianificata:** [6-bis — Snellimento e restyling strutturale](ROADMAP.md#6-bis--snellimento-e-restyling-strutturale), audit e consolidamento dell'intero portale prima del collaudo globale 7. Nessun nuovo requisito/gate, release o intervento già implementato.
+
 ## Guida alla lettura
 
 | Documento | Utilizzo |

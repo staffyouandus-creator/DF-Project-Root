@@ -20,6 +20,8 @@
 
 **Prossimo intervento richiesto dall’owner (26/12 ore 19:40 CET):** [pagina Offerte per categoria e Scelte rapide](docs/project/PROSSIMO-INTERVENTO-OFFERTE-CATEGORIE.md). Pianificato, non implementato; baseline .47.6 invariata. Fase 7 collaudo globale resta distinta e pendente.
 
+**Fase autonoma aggiunta alla roadmap (27/12/2026):** [6-bis — Snellimento e restyling strutturale](docs/project/ROADMAP.md#6-bis--snellimento-e-restyling-strutturale), da avviare dopo gli interventi correnti e prima della fase 7. Audit dell'intero progetto, directory e codice canonici, ottimizzazione delle risorse e rimozioni soltanto motivate, verificate e reversibili. I 34 requisiti originari e i 64 gate rimangono invariati; nessuna release ancora associata.
+
 ## Stato corrente
 
 - Macrofasi 1–4 e 5.1 concluse; 5.2 chiusa nel perimetro ridotto approvato (Smart Product Titles Advanced, niente Gift Finder).

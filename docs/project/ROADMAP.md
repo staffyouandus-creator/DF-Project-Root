@@ -152,9 +152,25 @@ Apri una fase per leggere i requisiti conclusi, le checklist dei punti parziali,
 | ✅ **5.4 — PWA/Fidelizzazione** | v3.7.45.1–v3.7.46 | Conclusa nel perimetro accettato — 100%, 19/19 gate | Preservare consenso, TTL, deduplicazione, destinazione e prestazioni |
 | ✅ **5.5 — Performance/qualità** | v3.7.46 | Conclusa nel perimetro accettato — 100%, tutti e sei i requisiti chiusi | Preservare qualità, consenso, accessibilità e monitoraggio campo |
 | ✅ **6 — Frontend definitivo** | v3.7.47 | Chiusa ridotta — 100% nel perimetro attivo approvato | 6.3 escluso; 6.5 Smart Search accettato, 4/4 attivi |
+| ○ *6-bis — Snellimento e restyling strutturale* |  | Da avviare — fase autonoma | Audit, struttura canonica, lotti reversibili, verifica e accettazione owner |
 | ○ *7 — Collaudo conclusivo* |  | Da svolgere | Accettazione globale e dossier finale |
 
 La transizione C (.24–.27) e la risoluzione LKI (.28 e .46) sono attività di consolidamento trasversali concluse nel loro perimetro. La loro chiusura non chiude automaticamente 5.3, 5.4 o 5.5.
+
+### 6-bis — Snellimento e restyling strutturale
+
+**Decisione 27/12/2026 — fase autonoma pianificata, da avviare.** Dopo il completamento e il collaudo degli interventi correnti, e prima della fase 7, effettuare una revisione strutturale dell'intero DealFinder: struttura delle directory, sorgenti e risorse grafiche. La numerazione 6-bis colloca il ciclo prima del collaudo finale senza riaprire la fase 6 conclusa, rinumerare la fase 7 o alterare la matrice congelata dei 34 requisiti originari e i 64 gate documentati. Il precedente [snellimento del 24 dicembre](PIANO-AUDIT-SNELLIMENTO-SORGENTI-2026-12-24.md) resta concluso nel suo perimetro; il nuovo ciclo è distinto, senza release assegnata o percentuale di esecuzione attribuita.
+
+| Passo operativo | Perimetro e criterio di completamento |
+|---|---|
+| A — Baseline e inventario | Identificare la versione effettivamente installata e verificata; confrontare il sorgente accettato, l'inventario della ROOT e gli asset distribuiti per categoria, numero, byte, hash e stato. Separare sorgenti distribuibili, build, configurazioni locali, runtime, dati e archivi. Conservare il backup verificato di preintervento e una strategia di rollback fuori dalla ROOT pubblica. |
+| B — Grafo delle dipendenze | Censire riferimenti diretti e dinamici in PHP, CSS, JS, markup, contenuti, traduzioni, manifest/revisioni, rewrite/redirect, asset responsive, componenti e bundle statici Next/React. Verificare anche percorsi storici, lazy-loading, fallback, meta/social, sitemap, amministrazione, applicazioni e build. Nessun file si considera obsoleto soltanto perché vecchio, duplicato nel nome o privo di un riferimento testuale evidente. |
+| C — Convenzioni e consolidamento | Definire directory e nomi canonici, stabili, leggibili e coerenti; evitare cartelle/file duplicati ad ogni versione quando non necessari. Preferire revisioni di contenuto o versione nei manifest e URL di cache-busting, con politiche cache coerenti; preservare URL, contratti, compatibilità, licenze e alias ancora necessari. Centralizzare componenti, configurazioni e logica ripetuta dimostrando equivalenza funzionale; non riscrivere moduli indipendenti solo per uniformità estetica. |
+| D — Risorse grafiche | Censire formati, risoluzioni, peso, varianti, duplicati esatti e contenuti visualmente simili. Ottimizzare formati e immagini responsive senza ridurre qualità percepita, accessibilità o coerenza con il design approvato. Usare sorgenti canoniche ove compatibile e mantenere le varianti realmente necessarie; nessuna eliminazione finché tutti i riferimenti e i fallback non risultano riconciliati. |
+| E — Lotti reversibili | Presentare prima dell'intervento inventario, proposta di struttura, mappa vecchio/nuovo, lista delle rimozioni motivate, impatto e precondizioni. Implementare per lotti coerenti nella copia verificata, con patch, precheck, manifest hash e rollback; coordinare cache e redirect. L'owner esegue manualmente eventuali cancellazioni in produzione solo dopo verifica degli esatti percorsi, backup e test della sostituzione. Vietati cancellazioni indiscriminate, script di pulizia generici e archivi/backup esposti nella ROOT. |
+| F — Verifica e chiusura | Confrontare prima/dopo quantità, byte, qualità immagini, dipendenze, link e richieste asset, errori 404, navigazione e funzionalità. Test di regressione PHP compatibile con hosting, frontend desktop/tablet/mobile, temi, sette lingue/mercati, SEO, accessibilità, sicurezza e superfici interne. Rigenerare e collaudare in modo riproducibile eventuali bundle statici/fingerprint interessati, senza aggirare i controlli d'integrità. Verificare patch e rollback; consolidare la baseline solo dopo installazione manuale e accettazione esplicita dell'owner. |
+
+**Invarianti:** non alterare funzionalità accettate, contratti esterni, credenziali, autorizzazioni, MySQL/schema/dati, TTL, cron, quote, acquisizione commerciale, sicurezza o routing pubblico senza un intervento separato e autorizzato. Niente nuovi costi o deploy automatico. Il dossier pubblico contiene sintesi sanificate e risultati aggregati; elenco dei file, sorgenti completi, backup, configurazioni e dati operativi rimangono riservati. I passi A–F sono criteri operativi del nuovo ciclo, non nuovi gate dei 64 esistenti. Il collaudo complessivo della fase 7 resta da avviare dopo l'accettazione di questo consolidamento.
 
 ## Matrice completa: 34 requisiti originari
 
@@ -210,7 +226,8 @@ Legenda: **C** concluso nel perimetro accettato; **P** documentato o parzialment
 | ✅ 2 — Verifiche 5.3/5.4 | Ricerca MySQL accettata in perimetro ridotto e ciclo PWA/alert collaudato | Esiti documentati, coupon automatici sospesi |
 | 3 — 5.5 | Audit misurato e ottimizzazioni mirate | Performance, SEO, errori, accessibilità, immagini proprie, analytics minimizzata e collaudi |
 | 4 — Resto della fase 6 | Progettare e realizzare frontend definitivo | Mockup approvato, token, transizione incrementale e parità funzionale |
-| 5 — 7 | Collaudo globale e chiusura | Gate accettati, evidenze, limitazioni, documentazione e kit finale |
+| 5 — 6-bis | Snellimento e restyling strutturale autonomo | Inventario, dipendenze, convenzioni canoniche, lotti reversibili, verifiche e accettazione |
+| 6 — 7 | Collaudo globale e chiusura | Gate accettati, evidenze, limitazioni, documentazione e kit finale |
 
 Questa sequenza è una proposta operativa, non un elenco di lavori già conclusi; non implica una release per tranche né scadenze fisse. Accorpare gli interventi compatibili per minimizzare l'impatto sull'utente, ma non comprimere i collaudi. La pulizia DB è una possibile attività separata, non autorizza DDL o cancellazioni. Nessun budget aggiuntivo, nuovo provider o produzione automatica.
 
