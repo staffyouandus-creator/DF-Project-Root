@@ -1,5 +1,11 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 28 dicembre 2026 — Ripresa v3.7.47.22 e diagnosi Smart Search (preliminare)
+
+- Integrità kit di continuità verificata offline: manifest e 1.755 sorgenti coerenti con il tree sorgente dichiarato; versione .22 osservata nel footer pubblico. Accettazione esplicita owner ancora pendente.
+- Analisi statica in sola lettura e 8/8 casi sintetici del Worker storico con trasporto simulato: 204/429 normali, 503 e altri stati inattesi classificati come errore. Nessuna chiamata realizzata al provider o allo scheduler di produzione. Causa live non accertata; attendere report operativo sanificato e correlazione temporale. [Evidenza QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/fd6dfe5c870e3cd2e71dbfb71abe9f7a05556371/evidence/2026-12-28-smart-search-preliminary-diagnosis-aggregate.json).
+- Nessuna modifica applicativa, nuova release, attivazione, cache, database, quote o Worker. Matrice 34 requisiti / 64 gate invariata; fase 6-bis pianificata e fase 7 da avviare. Pin sorgente privato invariato.
+
 ## 27 dicembre 2026, 14:47 CET — .15 accettata e .16 candidata
 
 - **Checkpoint precedente accettato:** v3.7.47.15, accettata il 27/12/2026 alle 14:39 CET dopo verifica pubblica: 34/36 categorie con prodotti (29 con sconto, 5 senza ribasso), Industry 4 senza badge; quick-card, CTA Trends e mega-menu corretti. Pin privato `71c5485ddd3de47f225100362dc2ef22a812d75d`, source tree `8b980bec144aa098ccd7281164cb754a251caab1` (1.755 file). Pilot Trends ancora aperto.
