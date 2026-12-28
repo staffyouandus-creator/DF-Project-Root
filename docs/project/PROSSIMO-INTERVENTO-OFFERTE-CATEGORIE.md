@@ -1,5 +1,7 @@
 # Prossimo intervento richiesto — pagina Offerte per categoria e Scelte rapide
 
+**Aggiornamento operativo 28/12/2026, 13:29 CET:** preparazione distinta nell'attesa del collaudo Smart Search. Audit esatto .29, [proposta visuale/architetturale](PROPOSTA-OFFERTE-PER-CATEGORIA-2026-12-28.md) e mockup desktop/mobile consegnati all'owner; 7/7 indici categoria osservati in prefetch, 168/252 celle snapshot scontato, nessuna richiesta provider. Raccomandata pagina `/offerte/per-categoria/` con due modalità sotto Offerte; alternativa vista `/offerte/?vista=categorie`. Slug e composizione in attesa di approvazione, nessun codice o installazione modificati, nessuna release assegnata. Fase 7 continua e 34/64 invariati.
+
 **26 dicembre 2026 ore 19:40 CET.** Input dell'owner per la prossima conversazione dopo la chiusura della fase di sviluppo sulla baseline v3.7.47.6. Questo è un requisito di prodotto e un piano preliminare, non una funzionalità implementata, non una nuova release e non una riapertura di 6.3 o di altri gate. La fase 7 collaudo complessivo resta distinta e pendente; riconciliare la sequenza con l'owner all'avvio.
 
 ## Obiettivo
@@ -13,4 +15,4 @@ Realizzare una pagina originale del portale che consenta di individuare rapidame
 - Conservare tutte le lingue/marketplace e SEO (canonical/hreflang, link, markup semantico), performance, anti-regressione Smart Search, Brand, homepage e Search/Compare. Niente grafici, provider o nuove dipendenze imposte. Test sintetici e passivi, poi installazione manuale di sola patch incrementale su autorizzazione.
 
 ## Stato
-Richiesto e pianificato; non avviato. Primo passo nella prossima conversazione: audit sorgenti esatti v3.7.47.6 e proposta visuale/architetturale, confronto con l'owner, poi realizzazione incrementale. Non associare una release fino a implementazione effettiva. Fonte autorevole [checkpoint accettato](../../checkpoints/v3.7.47.6/README.md) e [roadmap](ROADMAP.md).
+Richiesto; audit sorgenti esatti della baseline attuale .29 e mockup/proposta visuale completati. Attesa scelta esplicita owner prima dell'implementazione incrementale. Non associare una release fino a implementazione effettiva. Fonte autorevole [checkpoint accettato](../../checkpoints/v3.7.47.6/README.md) e [roadmap](ROADMAP.md).
