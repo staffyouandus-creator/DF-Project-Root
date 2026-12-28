@@ -1,5 +1,12 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 28 dicembre 2026 — .23 installazione osservata e .24 export realmente rigenerati
+
+- .23 osservata nel footer pubblico alle 08:16 CET, pin installato privato `243c469d29d7679fb856dae77bddebf94e286b42`; nessuna accettazione o esito diagnostico reale presunto. Follow-up Smart Search separato alle 09:05 CET senza refresh.
+- .24 candidata: 462/462 riferimenti PHP attuali ricatturati, build Next.js 16.5.1 / React 19.2.1 reale (252 dettagli categorie, 196 dettagli collezioni, 14 Offerte/Natale); hash e fingerprint calcolati sui sorgenti finali, nessuna scorciatoia. 7 sostituzioni, zero aggiunte/rimozioni, pin privato `7d54c9bb83b4e09a23e9fb92871ab54b1099bba9`, tree sorgente calcolato `4b831f63a0bd3e8c187d0ba8c94761e8531d2407` (1.755 file).
+- QA PHP 8.0.30: 462/462 DOM, gate, main/SEO e slot sintetici; 9 fallback negativi, 84 ulteriori route/locale e 505 asserzioni; Chrome for Testing 151, 56 coppie responsive e pixel hero. Replay visivo senza JS; nessuna chiamata realizzata al provider, nessuna attestazione live. Checksum, CRC e ZIP DOS/Windows verificati. [QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/54af520a48a450385633a5514f90798bb48b3e63/evidence/2026-12-28-v374724-next-catalog-real-export-aggregate.json).
+- 64 componenti Home/Blog/Compare/Hero restano da riallineare realmente; nessun bypass. Worker/diagnostica .23, quote, DB, cache, SEO e URL invariati. 34 requisiti/64 gate invariati; fase 6-bis pianificata e 7 da avviare. .24 non installata né accettata.
+
 ## 28 dicembre 2026 — v3.7.47.23 candidata diagnostica Smart Search
 
 - L’inventario privato fornito dall’owner non mostra snapshot Smart Search correnti; ultimo 503 correlato a ricevuta fallita dopo riserva. Non è attribuita una causa provider senza ulteriore evidenza.
