@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 28 dicembre 2026 — 6-bis, export ROOT temporaneo (non una release)
+
+- Owner approva export Admin protetto; preparato e consegnato add-on separato, versione .26 invariata. 1.751 percorsi attesi e 65 legacy, tre sostituzioni e due aggiunte interne, zero rimozioni. PHP 8.0.30, 25 accessi negati e 16 verifiche avverse in fixture. Inventario reale ancora atteso, nessuna attestazione di integrità o autorizzazione a cancellazione. Smart Search naturale 10:00:37 CET 503 con categoria market_configuration prima del trasporto; analisi separata, niente refresh forzato. [QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/f2dc657f1617dc767d4afbd6ec274e6162ab8018/evidence/2026-12-28-v374726-root-inventory-addon-aggregate.json). 34/64 invariati; fase 7 non avviata.
+
 ## 28 dicembre 2026 — 6-bis, mappa canonica e verifica alias
 
 - Source-only .26 1.751 file e 71.596.560 byte, tree verificato, zero collisioni casefold. 14/14 wrapper associati a controller presenti; 11 ponti interni conservati. 64/64 HTTP passive: 46 alias asset, 14 redirect storici e quattro 410, 12 alias interni byte-identici. 15/28 valori hash delle regole immutable generate storici e non correnti: nessuna modifica a cache o TTL. [QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/6443cb7b2d17cd06daad0a13443bb6abbaff261d/evidence/2026-12-28-v374726-6bis-structure-aggregate.json). Manifest atteso e rapporto privato pronti; inventario fisico ROOT non attestato, proposta export di soli metadati nell'Admin protetto in attesa di decisione owner. Nessuna patch, nessuna cancellazione, 34/64 invariati, fase 7 da avviare.
