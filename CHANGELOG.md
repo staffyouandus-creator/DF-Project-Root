@@ -1,5 +1,11 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 28 dicembre 2026 — v3.7.47.23 candidata diagnostica Smart Search
+
+- L’inventario privato fornito dall’owner non mostra snapshot Smart Search correnti; ultimo 503 correlato a ricevuta fallita dopo riserva. Non è attribuita una causa provider senza ulteriore evidenza.
+- Candidata .23: due sostituzioni, nessuna aggiunta o rimozione di sorgenti. Diagnostica privata e limitata all’ultimo errore dopo riserva, mantenendo la ricevuta e il comportamento precedente. Nessuna modifica Worker/cron, provider, quote, DB, cache o fingerprint. Pin candidato privato `bcae807aa49d638e6273f56cae09ffb3ae01179c`, tree sorgente calcolato `0c108ed93a6dca48345ba4c2bc0e6f0920f5dc16` (1.755 file). Installazione e accettazione non confermate; .22 osservata online.
+- QA isolata con PHP 8.0.30 CLI (sorgente ufficiale verificato), 2 lint, 15 casi, 59 asserzioni di parità; trasporto simulato, nessuna chiamata realizzata. Patch/rollback DOS/Windows con SHA-256 e CRC verificati. [Evidenza QA](https://github.com/staffyouandus-creator/DF-Project-QA/blob/12891f9d6230cddb391117d7403018a80ba6e526/evidence/2026-12-28-v374723-smart-search-diagnostics-candidate-aggregate.json). Prossimo gate: accettazione .22, installazione manuale .23, osservazione esclusivamente di un normale tentativo eleggibile. Matrice 34/64 invariata, fase 6-bis pianificata e 7 da avviare.
+
 ## 28 dicembre 2026 — Correlazione ricevuta Smart Search
 
 - La ricevuta privata fornita dall’owner coincide temporalmente con l’ultimo 503 osservato e attesta la riserva effettuata con stato finale failed. La causa esatta resta aperta nel percorso acquisizione, validazione, lease o pubblicazione snapshot; attendere inventario sanificato dei soli snapshot esistenti. [Evidenza QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/36096c6f13171b5985c2a54b3294ba527c13ae69/evidence/2026-12-28-smart-search-receipt-correlation-aggregate.json). Nessuna richiesta aggiuntiva, modifiche, nuova release o ripubblicazione di log raw.
