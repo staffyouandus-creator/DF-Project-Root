@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 28 dicembre 2026 — v3.7.47.26 candidata ottimizzazione frontend
+
+- 12 sostituzioni, 0 aggiunte/eliminazioni. ProductCard minificato 589.487 → 220.532 byte, React/Terze licenze mantenute, nuovo SRI; script Scelte rapide limitato alla homepage, 56 inclusioni evitate su 105 contesti verificati. 526 export Next rigenerati realmente, 127 verificati invariati, 653/653; 462 parità route/slot, 105 parità pagina/lingua, 700 SRI, 70 visual, 14 interazioni menu/Compare e 14 prodotto (42 handoff effettivi per build), 25 fallback Next, nessuna chiamata realizzata al provider. [QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/c724cf32e87c7df522edfaff17a45095f553c176/evidence/2026-12-28-v374726-frontend-optimization-aggregate.json). Pacchetti patch/rollback con roundtrip e checksum confermati; installazione manuale e accettazione ancora pendenti. 6-bis in corso, fase 7 non avviata, nessuna modifica produzione/DB/cache/Worker/provider.
+
 ## 28 dicembre 2026 — 6-bis, audit CSS/JS e prototipo
 
 - 15 pagine osservate, 324 dichiarazioni risolte, SRI 104/104, revisioni hash 301/301; 6 asset compressi corrispondenti al sorgente. Nessun doppio percorso dichiarato. ProductCard PoC da 589.487 a 220.532 byte con licenze conservate; 120 confronti isolati (22 sostituzioni, sei fallback), nessuna richiesta provider. Otto pagine includono il piccolo script quick senza il relativo DOM; condizionalità Home proposta. [QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/2f8bed668aba281c7891ca5cb83b4f23c1605b95/evidence/2026-12-28-v374725-6bis-cssjs-poc-aggregate.json). Nessun nuovo rilascio, nessuna modifica di produzione; integrare con gate SRI/Next e test completi prima della patch.
