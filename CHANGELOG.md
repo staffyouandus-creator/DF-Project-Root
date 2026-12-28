@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 28 dicembre 2026 — 6-bis accettato; avvio fase 7
+
+**Aggiornamento operativo 28/12/2026, 11:47 CET — 6-bis accettato, fase 7 avviata:** l’owner conferma espressamente l’accettazione nel perimetro A–F verificato e la rimozione manuale dei due file provvisori dell’inventario ROOT. Baseline .27 invariata (1.752 file, 71.596.987 byte), nessuna nuova patch o cancellazione. [QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/7a34337ce9eaa516f4036b13cfb84abf47a0da31/evidence/2026-12-28-v374727-installation-6bis-closure-aggregate.json). Matrice 34/64 e 24/24 attivi invariati. Avviato il collaudo conclusivo in sola lettura e in fixture; Smart Search naturale 12:05 e pubblicazione/copertura dati Trends restano verifiche residue, non ancora attestate. Nessuna accettazione globale anticipata.
+
 ## 28 dicembre 2026 — v3.7.47.27 installata; verifica finale 6-bis
 
 - Owner conferma alle 10:45 CET. 15/15 HTTP 200, 14 versioni portale .27, 4/4 SRI ProductCard e 2/2 licenze ripristinate con SHA live esatti, 5 HEAD interni 403 + Admin 401. 35 coppie visual tablet CSS dark e 21 coppie keyboard/336 focus-stop aggiuntive, nessuna chiamata reale in fixture. Source-only 1.752 file, 71.596.987 byte (-804.995 rispetto a .25); nessuna modifica grafica. [QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/7a34337ce9eaa516f4036b13cfb84abf47a0da31/evidence/2026-12-28-v374727-installation-6bis-closure-aggregate.json). A–F verificati nel perimetro documentato; accettazione owner, giro naturale Smart Search e fase 7 ancora pendenti. Nessuna attestazione di tutti gli hash live o rimozione fisica dei due soli file temporanei.
