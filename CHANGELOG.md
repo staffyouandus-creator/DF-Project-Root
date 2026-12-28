@@ -1,5 +1,12 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 28 dicembre 2026 — Audit offline Next.js e report Smart Search
+
+- 12 bundle statici, 653/653 frammenti integri, 11/11 checksum esterni e digest incorporato della griglia Home corrispondenti. L’integrità dei byte non equivale alla compatibilità con il rendering corrente: fingerprint condiviso diverso per 462 varianti (252 dettagli categoria, 196 dettagli collezione, 14 Offerte/stagionale); altre 64 voci con digest sorgente non allineato (Home, Blog, Compare e hero). Il riferimento statico Search corrisponde al segmento PHP; selezione effettiva degli altri percorsi non attestata. Fallback PHP conservato, nessuna modifica a fingerprint/manifest o contenuti.
+- Successivo intervento: acquisizione dei modelli PHP correnti in fixture senza rete, build Next reale con toolchain verificata, confronto DOM/SEO/URL/multilingua e test di fallback, prima di ogni delta. Nessuna esecuzione PHP/Next o parità visiva attestata in questo checkpoint.
+- Report operativo Smart Search ricevuto: conferma stati 503 intermittenti, causa incidente non determinata. Serve correlazione con ricevuta esistente; nessun refresh, log raw o dato privato pubblicato.
+- [Evidenza QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/20c177db729f579c4489b7485e3ca46229fcce68/evidence/2026-12-28-next-export-inventory-aggregate.json). Matrice, pin privato e release .22 invariati; nessuna nuova patch o modifica live.
+
 ## 28 dicembre 2026 — Ripresa v3.7.47.22 e diagnosi Smart Search (preliminare)
 
 - Integrità kit di continuità verificata offline: manifest e 1.755 sorgenti coerenti con il tree sorgente dichiarato; versione .22 osservata nel footer pubblico. Accettazione esplicita owner ancora pendente.
