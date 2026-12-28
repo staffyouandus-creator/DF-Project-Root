@@ -1,5 +1,10 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 28 dicembre 2026 — 6-bis, allineamento source-only autorizzato
+
+- Quattro residui storici esclusi dal nuovo riferimento di sviluppo dopo approvazione owner alle 09:02 CET. Comparazione verificata: quattro soli file rimossi, da 1.755 a 1.751 file, -436.591 byte. Storico preservato e nessuna modifica al sito, DB, cache, provider o Worker; nessuna patch né incremento versione. [QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/79fc119c0b298f73081f3dee444e96c6580bd085/evidence/2026-12-28-v374725-6bis-source-alignment-aggregate.json).
+- L'inventario fisico ROOT FTP resta aperto; prossima analisi di carico CSS/JS e runtime condivisi. 6-bis in corso, 7 da avviare; 34/64 invariati.
+
 ## 28 dicembre 2026 — .25 installazione confermata, 6-bis inventario A/B
 
 - .25 installazione confermata dall’owner alle 08:50 CET, proseguimento della roadmap richiesto. 9 pagine HTTP 200 in sola osservazione, .25 su otto superfici portale, Hub indipendente. Pin installato privato `3190edfa001dcd06d12f4cf99610a381175e162b`; accettazione globale non presunta. Smart Search naturale 09:05 CET separato.
