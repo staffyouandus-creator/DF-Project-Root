@@ -1,9 +1,9 @@
 # Proposta — Offerte per categoria e Scelte rapide
 
-**28/12/2026, audit preliminare su v3.7.47.29.** Preparazione separata dal collaudo fase 7, in attesa di decisione owner su slug/composizione. Non costituisce una release, non modifica sorgenti/runtime, non apre nuovi gate.
+**28/12/2026, audit preliminare su v3.7.47.29.** Preparazione separata dal collaudo fase 7, pagina e layout approvati dall’owner alle 13:39 CET, slug modificato in `/offerte/cat/` alle 13:41 CET. Sviluppo isolato dalla .29; nessuna distribuzione o pubblicazione prima del collaudo e della chiusura fase 7.
 
 ## Raccomandazione
-Nuova pagina **/offerte/per-categoria/** con selettore a due modalità nella famiglia Offerte: Top offerte (attuale /offerte/) e Per categoria. Nessun nuovo elemento nella navbar principale. In alternativa una vista query `/offerte/?vista=categorie` sotto la stessa canonical, se l'owner preferisce nessun nuovo URL. Non implementare nessuna opzione finché non approvata. /categorie/ mantiene ricerca per reparto (anche prodotti senza sconto verificato); /trends/ mantiene le nove raccolte e relative evidenze. Questa pagina deve essere distinta: solo sconti verificati, raggruppati per categoria, non duplicare le pagine esistenti.
+Nuova pagina **/offerte/cat/** con selettore a due modalità nella famiglia Offerte: Top offerte (attuale /offerte/) e Per categoria. Nessun nuovo elemento nella navbar principale. Decisione definitiva owner: pagina separata con slug breve `/offerte/cat/`. /categorie/ mantiene ricerca per reparto (anche prodotti senza sconto verificato); /trends/ mantiene le nove raccolte e relative evidenze. Questa pagina deve essere distinta: solo sconti verificati, raggruppati per categoria, non duplicare le pagine esistenti.
 
 ## Composizione del mockup
 - Header/footer/hero già approvati e gerarchia esistente. Selettore Top offerte / Per categoria.
@@ -35,4 +35,4 @@ Nuova pagina **/offerte/per-categoria/** con selettore a due modalità nella fam
 Riguarda l'indice Categorie esistente, non una promessa di copertura della nuova pagina: soglia min saving, deduplica e dinamica degli snapshot possono abbassare il numero di card. Tutti i 7 URL HTTP200; nessuna interrogazione provider, nessun payload commerciale pubblicato. Il caso PL rende essenziale un fallback onesto, non compensare con offerte di altri mercati.
 
 ## Test prima di qualsiasi consegna
-Validazione slug sconosciuti/noindex/canonical/hreflang, 7×36 filtri, 7 mercati e varianti di stato (nessun dato, parziale, scadenza, duplicati e valuta errata), prova limiti in memoria e nessuna chiamata provider, versionamento Next realmente rigenerato, UI desktop/tablet/mobile, tastiera/focus/contrast/dark e parità Top offerte/Trends/Categorie/Home/Search/Compare, ZIP Windows e rollback esatto. Non assegnata versione, implementazione pendente di scelta owner e conclusione tecnica della fase 7.
+Validazione slug sconosciuti/noindex/canonical/hreflang, 7×36 filtri, 7 mercati e varianti di stato (nessun dato, parziale, scadenza, duplicati e valuta errata), prova limiti in memoria e nessuna chiamata provider, versionamento Next realmente rigenerato, UI desktop/tablet/mobile, tastiera/focus/contrast/dark e parità Top offerte/Trends/Categorie/Home/Search/Compare, ZIP Windows e rollback esatto. Non assegnata versione installabile. Implementazione su copia isolata autorizzata; consegna subordinata alla conclusione tecnica della fase 7.
