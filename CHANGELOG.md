@@ -1,5 +1,12 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 28 dicembre 2026 — .25 installazione confermata, 6-bis inventario A/B
+
+- .25 installazione confermata dall’owner alle 08:50 CET, proseguimento della roadmap richiesto. 9 pagine HTTP 200 in sola osservazione, .25 su otto superfici portale, Hub indipendente. Pin installato privato `3190edfa001dcd06d12f4cf99610a381175e162b`; accettazione globale non presunta. Smart Search naturale 09:05 CET separato.
+- Fase 6-bis avviata in sola lettura: source-only 1.755 file e 72.401.982 byte, tree verificato; 815 raster (54.828.628 byte). 2 gruppi duplicati esatti, solo licenze da preservare; 136 candidati dHash, non prova di ridondanza. 3.009 archi letterali PHP/asset e ulteriori candidati dinamici; nessuna conclusione di inutilizzo dalla sola assenza di riferimento.
+- Primo lotto proposto, non effettuato: 4 asset lightbox pregressi per 436.591 byte, zero riferimenti attuali e 4/4 URL storici HTTP 404; sostituti correnti 200. Allineamento source-only da approvare, non ripristinare file obsoleti, nessuna cancellazione in produzione. L’inventario FTP fisico completo e la risoluzione dei riferimenti dinamici restano aperti. Stima PNG lossless in memoria 263.852 byte, nessuna modifica; non vale l’impatto di 55 sostituzioni in questa tranche.
+- [QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/03e5bde8f4ed33119c71891528fe6c81e5c431e7/evidence/2026-12-28-v374725-6bis-inventory-aggregate.json); report privato registrato al checkpoint `e2280c6b9047c9e58afafc2dd5cc16f227de88ba`. 34/64 invariati; 6-bis in corso, 7 da avviare. Nessuna nuova release, patch o cambi DB/cache/provider/quote.
+
 ## 28 dicembre 2026 — .24 installata e .25 candidata conclusiva riallineamento Next.js
 
 - .24 installazione confermata dall'owner ore 08:33 CET e osservata su cinque pagine pubbliche HTTP 200 in sola lettura (home, dettaglio categoria, dettaglio collezione, Offerte, Natale). Pin installato privato `b8e9ab553646998386b0e786ce8ed933fb8bb8af`; accettazione globale non presunta.
