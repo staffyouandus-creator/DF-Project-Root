@@ -1,5 +1,7 @@
 # Roadmap completa — percorso verso la conclusione
 
+**Aggiornamento operativo 28/12/2026:** v3.7.47.23 è una candidata diagnostica Smart Search, non installata né accettata. Baseline operativa .22 osservata; conferma owner della .22 necessaria prima del delta. Due sostituzioni, trasporto simulato, 15 casi / 59 asserzioni su PHP 8.0.30, checksum verificati. Nessun aggiornamento Worker, cache, database, quote o fingerprint. Prossimo gate: installazione manuale con backup/rollback e osservazione naturale del prossimo tentativo eleggibile, senza forzare refresh. [Evidenza QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/12891f9d6230cddb391117d7403018a80ba6e526/evidence/2026-12-28-v374723-smart-search-diagnostics-candidate-aggregate.json). Stato dei 34 requisiti / 64 gate, 6-bis e 7 invariato. L'audit Next.js resta preliminare: 462 varianti e 64 componenti da rigenerare realmente.
+
 **Stato corrente — 27/12/2026:** distinguere i riferimenti, senza confondere installazione, accettazione e candidatura.
 
 - **Checkpoint precedente accettato:** v3.7.47.11 — accettata dall’owner il 27/12/2026 alle 11:52 CET; pin privato `1483312445c57e7ee3630d8aa5c567ae096b8487`, branch `accepted/v3.7.47.11-collections-2026-12-27`, source tree `0f570e37d362c6be01df68208c680d90b3d769c4` (1.708 file).
