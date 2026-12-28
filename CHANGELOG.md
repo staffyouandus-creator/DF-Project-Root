@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 28 dicembre 2026 — 6-bis, audit CSS/JS e prototipo
+
+- 15 pagine osservate, 324 dichiarazioni risolte, SRI 104/104, revisioni hash 301/301; 6 asset compressi corrispondenti al sorgente. Nessun doppio percorso dichiarato. ProductCard PoC da 589.487 a 220.532 byte con licenze conservate; 120 confronti isolati (22 sostituzioni, sei fallback), nessuna richiesta provider. Otto pagine includono il piccolo script quick senza il relativo DOM; condizionalità Home proposta. [QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/2f8bed668aba281c7891ca5cb83b4f23c1605b95/evidence/2026-12-28-v374725-6bis-cssjs-poc-aggregate.json). Nessun nuovo rilascio, nessuna modifica di produzione; integrare con gate SRI/Next e test completi prima della patch.
+
 ## 28 dicembre 2026 — 6-bis, allineamento source-only autorizzato
 
 - Quattro residui storici esclusi dal nuovo riferimento di sviluppo dopo approvazione owner alle 09:02 CET. Comparazione verificata: quattro soli file rimossi, da 1.755 a 1.751 file, -436.591 byte. Storico preservato e nessuna modifica al sito, DB, cache, provider o Worker; nessuna patch né incremento versione. [QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/79fc119c0b298f73081f3dee444e96c6580bd085/evidence/2026-12-28-v374725-6bis-source-alignment-aggregate.json).
