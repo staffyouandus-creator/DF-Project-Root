@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 28 dicembre 2026 — v3.7.47.27 candidata; ROOT e Smart Search
+
+- ROOT osservata: 1.748/1.751 dimensioni corrispondenti, 65/65 residui assenti, due licenze da ripristinare, un esempio differente conservato. [QA inventario](https://github.com/staffyouandus-creator/DF-Project-QA/blob/806e31c6c89dea0571dc6e6fdc6506c0867d2db8/evidence/2026-12-28-v374726-root-inventory-observed-aggregate.json). .27: isolato catalogo statico dal resolver tag/CMS per scheduler, 7/7 snapshot in fixture, 56 seed simulati e 9 guardie; 69 righe normali pari, nessuna chiamata reale e policy provider invariata. Patch con due ripristini licenze e chiusura export; 462 route Next rigenerate, 191 conservate, 653/653; 105 main/SEO e 700 SRI, 70 visual, 14 interazioni. [QA candidata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/f8d1f386edd703f28418f2208dd36bac7914d83c/evidence/2026-12-28-v374727-smart-search-root-alignment-aggregate.json). Installazione manuale e riscontro naturale pendenti; nessuna cancellazione live o modifica a DB/cache/configurazioni.
+
 ## 28 dicembre 2026 — 6-bis, export ROOT temporaneo (non una release)
 
 - Owner approva export Admin protetto; preparato e consegnato add-on separato, versione .26 invariata. 1.751 percorsi attesi e 65 legacy, tre sostituzioni e due aggiunte interne, zero rimozioni. PHP 8.0.30, 25 accessi negati e 16 verifiche avverse in fixture. Inventario reale ancora atteso, nessuna attestazione di integrità o autorizzazione a cancellazione. Smart Search naturale 10:00:37 CET 503 con categoria market_configuration prima del trasporto; analisi separata, niente refresh forzato. [QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/f2dc657f1617dc767d4afbd6ec274e6162ab8018/evidence/2026-12-28-v374726-root-inventory-addon-aggregate.json). 34/64 invariati; fase 7 non avviata.
