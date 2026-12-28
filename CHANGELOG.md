@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 28 dicembre 2026 — Correlazione ricevuta Smart Search
+
+- La ricevuta privata fornita dall’owner coincide temporalmente con l’ultimo 503 osservato e attesta la riserva effettuata con stato finale failed. La causa esatta resta aperta nel percorso acquisizione, validazione, lease o pubblicazione snapshot; attendere inventario sanificato dei soli snapshot esistenti. [Evidenza QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/36096c6f13171b5985c2a54b3294ba527c13ae69/evidence/2026-12-28-smart-search-receipt-correlation-aggregate.json). Nessuna richiesta aggiuntiva, modifiche, nuova release o ripubblicazione di log raw.
+
 ## 28 dicembre 2026 — Audit offline Next.js e report Smart Search
 
 - 12 bundle statici, 653/653 frammenti integri, 11/11 checksum esterni e digest incorporato della griglia Home corrispondenti. L’integrità dei byte non equivale alla compatibilità con il rendering corrente: fingerprint condiviso diverso per 462 varianti (252 dettagli categoria, 196 dettagli collezione, 14 Offerte/stagionale); altre 64 voci con digest sorgente non allineato (Home, Blog, Compare e hero). Il riferimento statico Search corrisponde al segmento PHP; selezione effettiva degli altri percorsi non attestata. Fallback PHP conservato, nessuna modifica a fingerprint/manifest o contenuti.
