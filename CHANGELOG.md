@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 28 dicembre 2026 — v3.7.47.27 installata; verifica finale 6-bis
+
+- Owner conferma alle 10:45 CET. 15/15 HTTP 200, 14 versioni portale .27, 4/4 SRI ProductCard e 2/2 licenze ripristinate con SHA live esatti, 5 HEAD interni 403 + Admin 401. 35 coppie visual tablet CSS dark e 21 coppie keyboard/336 focus-stop aggiuntive, nessuna chiamata reale in fixture. Source-only 1.752 file, 71.596.987 byte (-804.995 rispetto a .25); nessuna modifica grafica. [QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/7a34337ce9eaa516f4036b13cfb84abf47a0da31/evidence/2026-12-28-v374727-installation-6bis-closure-aggregate.json). A–F verificati nel perimetro documentato; accettazione owner, giro naturale Smart Search e fase 7 ancora pendenti. Nessuna attestazione di tutti gli hash live o rimozione fisica dei due soli file temporanei.
+
 ## 28 dicembre 2026 — v3.7.47.27 candidata; ROOT e Smart Search
 
 - ROOT osservata: 1.748/1.751 dimensioni corrispondenti, 65/65 residui assenti, due licenze da ripristinare, un esempio differente conservato. [QA inventario](https://github.com/staffyouandus-creator/DF-Project-QA/blob/806e31c6c89dea0571dc6e6fdc6506c0867d2db8/evidence/2026-12-28-v374726-root-inventory-observed-aggregate.json). .27: isolato catalogo statico dal resolver tag/CMS per scheduler, 7/7 snapshot in fixture, 56 seed simulati e 9 guardie; 69 righe normali pari, nessuna chiamata reale e policy provider invariata. Patch con due ripristini licenze e chiusura export; 462 route Next rigenerate, 191 conservate, 653/653; 105 main/SEO e 700 SRI, 70 visual, 14 interazioni. [QA candidata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/f8d1f386edd703f28418f2208dd36bac7914d83c/evidence/2026-12-28-v374727-smart-search-root-alignment-aggregate.json). Installazione manuale e riscontro naturale pendenti; nessuna cancellazione live o modifica a DB/cache/configurazioni.
