@@ -1,5 +1,7 @@
 # Proposta — Offerte per categoria e Scelte rapide
 
+**Aggiornamento operativo 28/12/2026, 14:30 CET — v3.7.47.30 candidata, patch consegnata:** dopo accettazione fase 7 sulla .29 alle 14:20, versione incrementale separata per /offerte/cat/ approvata. 19 sostituzioni + 4 aggiunte, nessuna cancellazione; 1.756 sorgenti, 71.607.585 byte. 648 PHP lint 8.0.30, 528 export Next reali (462 route/66 componenti), 462/462 gate e main/SEO con sola eccezione tab approvato, 105 confronti pagina/lingua e 700 SRI, 294 route/filtro, 56 responsive senza overflow/errori JS, 28 axe main senza violazioni rilevate (3108 nodi incompleti da verificare manualmente). [QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/096b97ac798651812383dd108bb1c2e3870eef63/evidence/2026-12-28-v374730-offers-cat-candidate-aggregate.json). ZIP patch e rollback Windows/DOS byte-esatti verificati; nessuna modifica DB/cache/Worker/provider/quote; noindex pilot fuori sitemap, nessuna nuova acquisizione. Owner deve installare manualmente solo la patch sulla .29, nessun file da eliminare. Installazione e collaudo live/accettazione pilot pendenti; .29 rimane installata e accettata. 34/64 invariati; fase 7 chiusa.
+
 **28/12/2026, audit preliminare su v3.7.47.29.** Preparazione separata dal collaudo fase 7, pagina e layout approvati dall’owner alle 13:39 CET, slug modificato in `/offerte/cat/` alle 13:41 CET. Sviluppo isolato dalla .29; nessuna distribuzione o pubblicazione prima del collaudo e della chiusura fase 7.
 
 ## Raccomandazione
