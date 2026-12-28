@@ -1,6 +1,6 @@
 # DealFinder — dossier conclusivo fase 7
 
-**Stato al 28 dicembre 2026, 14:18 CET: dossier tecnico completato, esito naturale Smart Search positivo; accettazione esplicita dell’owner ancora pendente.** Non è un rilascio, non richiede caricare o eliminare file. Baseline installata v3.7.47.29, owner conferma installazione alle 12:31 CET e accesso Admin/navigazione alle 12:43 CET.
+**Stato al 28 dicembre 2026, 14:20 CET: fase 7 accettata esplicitamente dall’owner nel perimetro documentato.** Non è un rilascio, non richiede caricare o eliminare file. Baseline installata v3.7.47.29, owner conferma installazione alle 12:31 CET e accesso Admin/navigazione alle 12:43 CET.
 
 ## 1. Perimetro consolidato
 - Matrice originale congelata: 34 ID, tutti nello stesso ordine della roadmap approvata e dello snapshot storico. 21 conclusi integralmente, 3 nel perimetro ridotto, 6 ridimensionati, 1 sospeso (5.3.4), 3 esclusi; 24/24 attivi accettati nel perimetro documentato. 64 gate documentati, tutti marcati verificati per il rispettivo perimetro originario. Fase 7 non aggiunge né rinumera gate.
@@ -19,7 +19,7 @@ v3.7.47.29: 1.752 file source-only, 71.585.527 byte; sorgenti ricostruiti e tree
 | D — UX/accessibilità | ✅ 105/105 Hub mobile senza overflow in fixture; 20/20 replay HTML live a viewport 320–1440 e menu tastiera; 56/56 scenari axe WCAG 2.0/2.1 A/AA senza violazioni automatiche nella candidata .29. Owner conferma normale navigazione incluso Hub mobile. Non è certificazione WCAG né analisi manuale esaustiva. |
 | E — Dati e servizi | ✅ Trends: 19/63 celle snapshot visibili in sette mercati, resto editoriale secondo policy; Google test live positivo e breadcrumb valido, URL non ancora nell'indice. Monitoraggio esterno separato, ricontrollo 4 gennaio 2027; nessuna patch. Smart Search: receipt naturale `ok` 12:00:38 CET (UK, tentativo 6), [QA](https://github.com/staffyouandus-creator/DF-Project-QA/blob/ea702fc4bad9a76e594f72502cd847e324fdab59/evidence/2026-12-28-v374729-smart-search-natural-success-aggregate.json); non prova tutti i mercati, nessun refresh forzato. |
 | F — Protezione/operatività | ✅ 10/10 frontiere passive agli status attesi, owner conferma accesso admin con 2FA, Dashboard e navigazione. Non prova scritture, credenziali o header applicativi autenticati. |
-| G — Dossier e decisione | 🚧 Dossier tecnico completato con E verificato; sottoporre l'accettazione finale esplicita nel perimetro dichiarato. Non scambiare installazione per accettazione globale. |
+| G — Dossier e decisione | ✅ Dossier completato, accettazione esplicita owner 14:20 CET acquisita. |
 
 ## 4. Decisioni e monitoraggi esterni
 - Smart Search: .27 separa la configurazione statica dal resolver; .28/.29 non mutano lo scheduler. Il report ricevuto alle 14:16 attesta receipt `ok` del 12:00:38, tentativo 6, cursor 2 (UK). Il vecchio diagnostico delle 10:00:37 resta immutato perché conserva l'ultimo fallimento; non indica un nuovo errore. Worker info 11–14; l'esatto HTTP delle 14:00 non è mostrato, receipt invariata coerente con intervallo minimo 7200s. [Evidenza](https://github.com/staffyouandus-creator/DF-Project-QA/blob/ea702fc4bad9a76e594f72502cd847e324fdab59/evidence/2026-12-28-v374729-smart-search-natural-success-aggregate.json). Non è prova di refresh live dei sette mercati. Nessuna modifica DB/cache/Worker/quote o reset.
@@ -27,8 +27,8 @@ v3.7.47.29: 1.752 file source-only, 71.585.527 byte; sorgenti ricostruiti e tree
 - CrUX: follow-up già previsto 28 gennaio 2027. Non trasformare tempi di osservazione esterni in nuova release.
 - Nessun intervento di restyling o nuovo ampliamento previsto senza decisione esplicita. Non introdurre nuove funzioni, nuove route o modifiche commerciali per il solo collaudo.
 
-## 5. Decisione finale (da completare)
+## 5. Decisione finale
 - Esito naturale Smart Search: **positivo, una pubblicazione naturale attestata**.
 - Stato indicizzazione: **non ancora indicizzata; monitoraggio esterno**.
-- Accettazione globale owner: **pendente**.
+- Accettazione globale owner: **accettata 14:20 CET** («Accetto la fase 7, procediamo»). Monitoraggi esterni distinti.
 - In caso di esito provider negativo, documentare causa, fallback e limiti; non dichiarare refresh riuscito. L'owner può decidere sul perimetro effettivamente verificato senza falsare il dato.
