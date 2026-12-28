@@ -1,5 +1,11 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 28 dicembre 2026 — .24 installata e .25 candidata conclusiva riallineamento Next.js
+
+- .24 installazione confermata dall'owner ore 08:33 CET e osservata su cinque pagine pubbliche HTTP 200 in sola lettura (home, dettaglio categoria, dettaglio collezione, Offerte, Natale). Pin installato privato `b8e9ab553646998386b0e786ce8ed933fb8bb8af`; accettazione globale non presunta.
+- .25 candidata: 64 componenti Home/Blog/Compare/Hero verificati contro il PHP corrente e realmente ricompilati con Next 16.5.1/React 19.2.1; 462 export dei percorsi rigenerati sul sorgente definitivo; 127 frammenti preesistenti selezionati correttamente (133 route/locale). Totale 653/653 verificati, 526 re-export reali. Hero con bandiera o enfasi mantiene fallback PHP (due casi equivalenti). Nessuna modifica ai guard generali, quote, DB, cache, Worker, provider, JS, CSS o URL. 16 sostituzioni; pin candidato `5c13a7cd827a5025398a9683db6e7f78a4b428bc`, tree sorgente calcolato `7cb9eae5bde3a0c6ccfbcec885001353cc67cbbd` (1.755 file).
+- QA locale PHP 8.0.30: 462/462 DOM, gate, main/SEO e slot sintetici; 56 route componente, 24 hero, 2 sintetici, 2 fallback arricchiti, 133 ulteriori route/locale, 25 fallback negativi, 70 coppie desktop/mobile e 14 coppie interazione JS; nessuna chiamata realizzata al provider. ZIP DOS/Windows, SHA-256 e CRC verificati. [QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/936b43a624e657b8f7afe5cd6d671fbc65ec75f6/evidence/2026-12-28-v374725-next-components-complete-aggregate.json). Attesa installazione e accettazione .25. Smart Search follow-up 09:05 CET invariato. Matrice 34/64 invariata, fase 6-bis pianificata e 7 da avviare.
+
 ## 28 dicembre 2026 — .23 installazione osservata e .24 export realmente rigenerati
 
 - .23 osservata nel footer pubblico alle 08:16 CET, pin installato privato `243c469d29d7679fb856dae77bddebf94e286b42`; nessuna accettazione o esito diagnostico reale presunto. Follow-up Smart Search separato alle 09:05 CET senza refresh.
