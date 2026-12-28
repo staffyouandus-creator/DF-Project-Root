@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 28 dicembre 2026 — v3.7.47.26 installazione confermata
+
+- Owner conferma alle 09:45 CET. Osservazione passiva 15/15 HTTP 200, versione .26 su 14 superfici; Hub indipendente. ProductCard 4/4 SRI, 220.532 byte esatti, gzip effettivo osservato 70.156; script Scelte rapide limitato alla Home, 8 precedenti inclusioni non più dichiarate. [QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/f97ed96c227cdb7378d091fc6de87cac72b1dd4c/evidence/2026-12-28-v374726-frontend-installation-aggregate.json). Pin installato privato `521ae33e9aabaa69d89eced11ead872aec74abb5`, tree invariato. Nessuna attestazione FTP complessiva o accettazione globale. 6-bis in corso, 7 da avviare; 34/64 invariati.
+
 ## 28 dicembre 2026 — v3.7.47.26 candidata ottimizzazione frontend
 
 - 12 sostituzioni, 0 aggiunte/eliminazioni. ProductCard minificato 589.487 → 220.532 byte, React/Terze licenze mantenute, nuovo SRI; script Scelte rapide limitato alla homepage, 56 inclusioni evitate su 105 contesti verificati. 526 export Next rigenerati realmente, 127 verificati invariati, 653/653; 462 parità route/slot, 105 parità pagina/lingua, 700 SRI, 70 visual, 14 interazioni menu/Compare e 14 prodotto (42 handoff effettivi per build), 25 fallback Next, nessuna chiamata realizzata al provider. [QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/c724cf32e87c7df522edfaff17a45095f553c176/evidence/2026-12-28-v374726-frontend-optimization-aggregate.json). Pacchetti patch/rollback con roundtrip e checksum confermati; installazione manuale e accettazione ancora pendenti. 6-bis in corso, fase 7 non avviata, nessuna modifica produzione/DB/cache/Worker/provider.
