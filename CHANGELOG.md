@@ -1,5 +1,9 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 28 dicembre 2026 — 6-bis, mappa canonica e verifica alias
+
+- Source-only .26 1.751 file e 71.596.560 byte, tree verificato, zero collisioni casefold. 14/14 wrapper associati a controller presenti; 11 ponti interni conservati. 64/64 HTTP passive: 46 alias asset, 14 redirect storici e quattro 410, 12 alias interni byte-identici. 15/28 valori hash delle regole immutable generate storici e non correnti: nessuna modifica a cache o TTL. [QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/6443cb7b2d17cd06daad0a13443bb6abbaff261d/evidence/2026-12-28-v374726-6bis-structure-aggregate.json). Manifest atteso e rapporto privato pronti; inventario fisico ROOT non attestato, proposta export di soli metadati nell'Admin protetto in attesa di decisione owner. Nessuna patch, nessuna cancellazione, 34/64 invariati, fase 7 da avviare.
+
 ## 28 dicembre 2026 — v3.7.47.26 installazione confermata
 
 - Owner conferma alle 09:45 CET. Osservazione passiva 15/15 HTTP 200, versione .26 su 14 superfici; Hub indipendente. ProductCard 4/4 SRI, 220.532 byte esatti, gzip effettivo osservato 70.156; script Scelte rapide limitato alla Home, 8 precedenti inclusioni non più dichiarate. [QA aggregata](https://github.com/staffyouandus-creator/DF-Project-QA/blob/f97ed96c227cdb7378d091fc6de87cac72b1dd4c/evidence/2026-12-28-v374726-frontend-installation-aggregate.json). Pin installato privato `521ae33e9aabaa69d89eced11ead872aec74abb5`, tree invariato. Nessuna attestazione FTP complessiva o accettazione globale. 6-bis in corso, 7 da avviare; 34/64 invariati.
