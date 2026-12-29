@@ -1,4 +1,7 @@
 # DealFinder — Roadmap di ripartenza v3.7.48
+
+**Documento storico, superato dalla [roadmap di ripresa .48.1](ROADMAP-V3.7.48.1-RIPRESA.md).** La .48 e la .48.1 sono state installate; non leggere il testo originale come stato corrente.
+
 **Checkpoint 28 dicembre 2026, ore 20:31 CET.** Il proprietario chiude il ciclo delle sotto-release v3.7.47 e indica v3.7.48 come prossimo rilascio, con priorità assoluta al popolamento delle card di Trends. Questo documento è la proposta di sequenza da presentare e concordare nella nuova chat. Non costituisce una release .48 né un'autorizzazione ad aumentare quote, creare fonti di dati, cambiare contratti o distribuire codice.
 
 ## Stato della roadmap storica

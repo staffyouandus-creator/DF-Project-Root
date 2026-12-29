@@ -1,5 +1,8 @@
 # Istruzioni operative del progetto DF-Project-Root
 
+**Stato corrente 29/12/2026, 09:18 CET — v3.7.48.1 installata e verificata:** 20 HTTP 200 e 404 pilot previsto, nessun 500. Trends 49/63 raccolte con prodotti (190 tessere), 63/63 descrizioni singole localizzate. Smart Search 7/7 × 24 keyword native osservate naturalmente. Admin .48 confermato dall'owner; installazione .48.1 confermata dall'owner, nessun accesso Admin anonimo. 34 requisiti/64 gate storici congelati, 24/24 attivi accettati. Prossimo sviluppo proposto: anteprime prodotto nelle notifiche push, dopo audit e approvazione del perimetro; residui Ricondizionati e monitoraggi esterni separati. [Roadmap aggiornata](https://github.com/staffyouandus-creator/DF-Project-Root/blob/main/docs/project/ROADMAP-V3.7.48.1-RIPRESA.md). [Evidenza live](https://github.com/staffyouandus-creator/DF-Project-QA/blob/main/evidence/2026-12-29-v37481-live-trends-smart-search-aggregate.json). Pin privato `9fb411b55ccf02769a3fa04eef78045242c1cb21`, source tree `2b19a46ce0ee104a0a57cfedd99153071ceca9dc`, 1.742 file. I paragrafi precedenti sono storico, non istruzioni di reinstallazione.
+
+
 **Stato corrente — 27/12/2026:** distinguere i riferimenti, senza confondere installazione, accettazione e candidatura.
 
 - **Checkpoint precedente accettato:** v3.7.47.11 — accettata dall’owner il 27/12/2026 alle 11:52 CET; pin privato `1483312445c57e7ee3630d8aa5c567ae096b8487`, branch `accepted/v3.7.47.11-collections-2026-12-27`, source tree `0f570e37d362c6be01df68208c680d90b3d769c4` (1.708 file).
