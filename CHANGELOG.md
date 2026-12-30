@@ -1,5 +1,13 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+## 30 dicembre 2026 — v3.7.48.13 stabile
+
+- .48.2: Web Push anteprima prodotto e Alert/Preferiti, UX accettata. .48.3–.48.11: audit mobile-first, header/menu accessibile condiviso, Lucide, palette originale, form verticali, CTA e logo ottimizzati; .48.12–.48.13: hero Trends canonica, tema plum distintivo, H1 integrato, asset responsive e regole hero. Hub e relative landing estensioni fuori perimetro.
+- Audit hero: 775 URL sitemap, 186 richieste pubbliche HTTP 200, 159 hero, 134 WebP, 78 layout Chromium replay. Release finale: 450 controlli superati, 28 layout Trends e 14 confronti, 5 lint PHP; overlay/rollback 11 file verificati. Dopo approvazione, 9/9 pagine pubbliche v3.7.48.13, asset Trends corrispondente. Non dichiarare WCAG o QA MySQL integrali.
+- Baseline privata 1.749 file, source commit `a4198e79038366b316905411feb78a28853f4faa`, tree `b36ddba557d2f04167404fd2c7ef382ae0fdea5c`. Nessun nuovo codice in questo consolidamento. [Roadmap](docs/project/ROADMAP-V3.7.48.13-STABILE.md).
+
+
+
 ## 29 dicembre 2026 — v3.7.48 e v3.7.48.1 installate
 
 - .48: piano ibrido approvato; sola lettura dei pool già autorizzati, evidenza condizioni legata alla singola offerta, rank/date verificati anche senza sconto; ripiego verificato sotto soglia solo Trends; tre selezioni proprie etichettate. 12 sostituzioni, rollback esatto. Owner conferma caricamento corretto, 08:57 CET: 49/63 celle con prodotti, 190 tessere (prima 19/63, 67).
