@@ -1,5 +1,8 @@
 # DF-Project — quadro d'insieme e priorità di avanzamento
 
+**Stato corrente 30/12/2026 — v3.7.48.13 stabile.** 24/24 requisiti storici attivi accettati; P7 mobile-first 🟩🟩⬜⬜⬜⬜ **2/6 tappe concluse (33% del numero di tappe)**. Contrasto hero P0 da concordare; risultati Search/Compare, catalogo/contenuti e performance/dispositivi da avviare. Hub ed estensioni esclusi. [Cruscotto corrente e checklist](ROADMAP.md#cruscotto-corrente--ciclo-v3748) · [Roadmap stabile](ROADMAP-V3.7.48.13-STABILE.md). I dati successivi sono cronologia storica e non stato corrente.
+
+
 **Stato corrente — 27/12/2026:** distinguere i riferimenti, senza confondere installazione, accettazione e candidatura.
 
 - **Checkpoint precedente accettato:** v3.7.47.11 — accettata dall’owner il 27/12/2026 alle 11:52 CET; pin privato `1483312445c57e7ee3630d8aa5c567ae096b8487`, branch `accepted/v3.7.47.11-collections-2026-12-27`, source tree `0f570e37d362c6be01df68208c680d90b3d769c4` (1.708 file).

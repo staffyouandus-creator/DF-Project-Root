@@ -1,5 +1,7 @@
 # Registro degli aggiornamenti — DF-Project-Root
 
+**30 dicembre 2026 — aggiornamento documentale, v3.7.48.13 invariata:** cruscotto grafico corrente in cima alla roadmap canonica e alla vista stabile, barre e checklist espandibili P7, 2/6 tappe concluse (conteggio tappe, non percentuale globale), P0 contrasto hero proposto, Hub escluso. Quadro d’insieme sincronizzato; matrice congelata 34 requisiti/64 gate, dashboard generato e cronologia preservati. Nessun cambiamento ai sorgenti o deploy.
+
 ## 30 dicembre 2026 — v3.7.48.13 stabile
 
 - .48.2: Web Push anteprima prodotto e Alert/Preferiti, UX accettata. .48.3–.48.11: audit mobile-first, header/menu accessibile condiviso, Lucide, palette originale, form verticali, CTA e logo ottimizzati; .48.12–.48.13: hero Trends canonica, tema plum distintivo, H1 integrato, asset responsive e regole hero. Hub e relative landing estensioni fuori perimetro.
